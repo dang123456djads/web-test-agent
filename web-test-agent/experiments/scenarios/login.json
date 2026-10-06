@@ -1,0 +1,186 @@
+[
+  {
+    "id": "login-valid-001",
+    "category": "login",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "c1a2b3c4-0001-4000-8000-000000000001",
+      "name": "Valid Credentials Login",
+      "description": "User logs in successfully with valid admin credentials",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "73ea23dc-37a6-439c-8656-4501de34e6dd",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input field",
+          "locator": "#email"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "fe9725b5-b016-4929-b4e7-2fd32e54642f",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input field",
+          "locator": "#password"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "fc8f0ae9-ada3-4f25-aca6-594aeee9be9f",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Click Login button",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard page should be visible"
+        },
+        {
+          "type": "no_error",
+          "description": "No error notification should appear"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-04T05:00:00.000Z",
+        "agentGoal": "Login to dashboard with valid credentials",
+        "stepCount": 3,
+        "durationMs": 500,
+        "tags": [
+          "login",
+          "valid"
+        ]
+      }
+    }
+  },
+  {
+    "id": "login-invalid-pass-002",
+    "category": "login",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "c1a2b3c4-0001-4000-8000-000000000002",
+      "name": "Wrong Password Login",
+      "description": "User attempts login with incorrect password, expecting error message",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "83212523-6466-4d1a-9996-7a136418f0e8",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input field",
+          "locator": "#email"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "6c0a3d0e-86b6-4951-92a3-6972fc4f2d15",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "wrongpassword999"
+          },
+          "targetDescription": "Password input field",
+          "locator": "#password"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "caeda941-e5bf-4af7-9750-1445aaa0b10f",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Click Login button",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "Error message should be visible"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-04T05:00:00.000Z",
+        "agentGoal": "Verify error message on incorrect password",
+        "stepCount": 3,
+        "durationMs": 500,
+        "tags": [
+          "login",
+          "invalid"
+        ]
+      }
+    }
+  },
+  {
+    "id": "login-empty-fields-003",
+    "category": "login",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#login-btn"
+    },
+    "testCase": {
+      "id": "c1a2b3c4-0001-4000-8000-000000000003",
+      "name": "Empty Fields Login",
+      "description": "User clicks login button with empty fields, expecting validation warning",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "218d807b-f93c-4ea3-815f-593990ad6530",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Click Login button",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "Validation error message should be displayed"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-04T05:00:00.000Z",
+        "agentGoal": "Verify validation on empty submission",
+        "stepCount": 1,
+        "durationMs": 300,
+        "tags": [
+          "login",
+          "validation"
+        ]
+      }
+    }
+  }
+]

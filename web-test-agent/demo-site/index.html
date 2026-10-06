@@ -156,7 +156,7 @@
 
     <div id="error-message" role="alert"></div>
 
-    <button class="btn-primary" id="login-btn" onclick="handleLogin()">
+    <button class="btn-primary" id="login-btn" aria-label="Đăng nhập" onclick="handleLogin()">
       Đăng nhập
     </button>
 
@@ -373,7 +373,6 @@
         if (loginPage) loginPage.style.display = 'block';
         document.title = 'Demo Site – Web Test Agent';
         const curPage = document.getElementById('current-page');
-        if (curPage) curPage.textContent = 'login';
       }
     }
     window.addEventListener('DOMContentLoaded', handleHashRoute);
@@ -381,6 +380,97 @@
     if (document.readyState !== 'loading') {
       handleHashRoute();
     }
+
+    // ─── M9/M10 Self-Healing DOM Mutation Support ───────────────
+    window.applyMutation = function(mutationType, targetSelector) {
+      const getTarget = function(defaultSel) {
+        const sel = targetSelector || defaultSel;
+        try {
+          return document.querySelector(sel);
+        } catch {
+          return null;
+        }
+      };
+
+      // ── Legacy M9 branches (backward compatible with 1-arg calls) ──
+      if (mutationType === 'id_mutation') {
+        const btn = document.getElementById('login-btn');
+        if (btn) {
+          btn.id = 'login-submit';
+          btn.setAttribute('aria-label', 'Login');
+          btn.textContent = 'Login';
+        }
+      } else if (mutationType === 'attribute_mutation') {
+        const email = document.getElementById('email');
+        if (email) {
+          email.setAttribute('placeholder', 'Enter your corporate username or email');
+          email.setAttribute('aria-label', 'Work email address');
+        }
+      } else if (mutationType === 'ambiguous_ui') {
+        const loginPage = document.getElementById('login-page');
+        if (loginPage && !document.getElementById('ambiguous-btn-2')) {
+          const btn2 = document.createElement('button');
+          btn2.id = 'ambiguous-btn-2';
+          btn2.className = 'btn-primary';
+          btn2.textContent = 'Đăng nhập';
+          btn2.style.marginTop = '0.5rem';
+          btn2.onclick = handleLogin;
+          loginPage.appendChild(btn2);
+        }
+      }
+      // ── M10 Granular Mutation Types ──
+      else if (mutationType === 'id') {
+        const el = getTarget('#login-btn');
+        if (el) {
+          el.id = 'login-submit';
+        }
+      } else if (mutationType === 'class') {
+        const el = getTarget('#login-btn');
+        if (el) {
+          el.className = 'btn-auth-submit';
+        }
+      } else if (mutationType === 'aria-label') {
+        const el = getTarget('#login-btn');
+        if (el) {
+          el.setAttribute('aria-label', 'Submit credentials');
+        }
+      } else if (mutationType === 'placeholder') {
+        const el = getTarget('#email');
+        if (el) {
+          el.setAttribute('placeholder', 'Enter your corporate username or email');
+        }
+      } else if (mutationType === 'text') {
+        const el = getTarget('#login-btn');
+        if (el) {
+          el.textContent = 'Sign In Now';
+        }
+      }
+      // ── Universal Reset ──
+      else if (mutationType === 'reset') {
+        const btnSubmit = document.getElementById('login-submit') || document.getElementById('login-btn');
+        if (btnSubmit) {
+          btnSubmit.id = 'login-btn';
+          btnSubmit.className = 'btn-primary';
+          btnSubmit.textContent = 'Đăng nhập';
+          btnSubmit.setAttribute('aria-label', 'Đăng nhập');
+        }
+        const email = document.getElementById('email');
+        if (email) {
+          email.setAttribute('placeholder', 'admin@example.com');
+          email.removeAttribute('aria-label');
+        }
+        const ambBtn = document.getElementById('ambiguous-btn-2');
+        if (ambBtn) ambBtn.remove();
+      }
+    };
+
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const mutationParam = urlParams.get('mutation');
+      if (mutationParam) {
+        window.applyMutation(mutationParam);
+      }
+    } catch {}
   </script>
 </body>
 </html>

@@ -1,0 +1,347 @@
+[
+  {
+    "id": "login-mutation-id-001",
+    "category": "locator_mutation",
+    "mutation": "id",
+    "mutationTarget": "#login-btn",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-submit"
+    },
+    "testCase": {
+      "id": "c1a2b3c4-0002-4000-8000-000000000001",
+      "name": "Login with ID Mutation on Submit Button",
+      "description": "Button ID mutates from #login-btn to #login-submit",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "0ecb14bf-6bb2-4c7d-9dac-e3d2db469e89",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input field",
+          "locator": "#email"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "b66a6773-c6b6-458e-b7f7-4e260914b999",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input field",
+          "locator": "#password"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "7d55bcc8-3fb8-4124-bbf0-58d1263e1383",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Click Login button",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard page should be visible"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-04T05:00:00.000Z",
+        "agentGoal": "Login to dashboard",
+        "stepCount": 3,
+        "durationMs": 500,
+        "tags": [
+          "mutation",
+          "id"
+        ]
+      }
+    }
+  },
+  {
+    "id": "login-mutation-class-001",
+    "category": "locator_mutation",
+    "mutation": "class",
+    "mutationTarget": "#login-btn",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "c1a2b3c4-0002-4000-8000-000000000002",
+      "name": "Login with Class Mutation on Submit Button",
+      "description": "Button class mutates from .btn-primary to .btn-auth-submit",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "62fb991e-4a8b-4795-b040-f7c927045441",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input field",
+          "locator": "#email"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "d067fa89-3ad4-46c5-92b3-a85705e99a7d",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input field",
+          "locator": "#password"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "7437cd41-3164-4b8e-bf1d-71560147d33a",
+            "type": "click",
+            "target_description": "#login-page .btn-primary"
+          },
+          "targetDescription": "Click Login button",
+          "locator": "#login-page .btn-primary"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard page should be visible"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-04T05:00:00.000Z",
+        "agentGoal": "Login to dashboard",
+        "stepCount": 3,
+        "durationMs": 500,
+        "tags": [
+          "mutation",
+          "class"
+        ]
+      }
+    }
+  },
+  {
+    "id": "login-mutation-aria-001",
+    "category": "locator_mutation",
+    "mutation": "aria-label",
+    "mutationTarget": "#login-btn",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "c1a2b3c4-0002-4000-8000-000000000003",
+      "name": "Login with Aria-Label Mutation on Submit Button",
+      "description": "Button aria-label mutates from 'Đăng nhập' to 'Submit credentials'",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "773403cc-aac5-40b8-833c-96ae2f6c5182",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input field",
+          "locator": "#email"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "b4b73925-8799-48bf-a6ce-1ce226399582",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input field",
+          "locator": "#password"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e6942a9e-182a-45fe-b85b-630e17c3b6fa",
+            "type": "click",
+            "target_description": "button[aria-label=\"Đăng nhập\"]"
+          },
+          "targetDescription": "Click Login button",
+          "locator": "button[aria-label=\"Đăng nhập\"]"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard page should be visible"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-04T05:00:00.000Z",
+        "agentGoal": "Login to dashboard",
+        "stepCount": 3,
+        "durationMs": 500,
+        "tags": [
+          "mutation",
+          "aria-label"
+        ]
+      }
+    }
+  },
+  {
+    "id": "login-mutation-placeholder-001",
+    "category": "locator_mutation",
+    "mutation": "placeholder",
+    "mutationTarget": "#email",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "c1a2b3c4-0002-4000-8000-000000000004",
+      "name": "Login with Placeholder Mutation on Email Input",
+      "description": "Email input placeholder mutates from 'admin@example.com' to corporate placeholder",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "ce84803f-e13b-49e4-b042-ac50ff211f26",
+            "type": "fill",
+            "target_description": "input[placeholder=\"admin@example.com\"]",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input field",
+          "locator": "input[placeholder=\"admin@example.com\"]"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e49c5544-2322-40b5-b72c-c6e15e4991e0",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input field",
+          "locator": "#password"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "53a234b3-8ac7-4080-8ef7-20c3eaf70918",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Click Login button",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard page should be visible"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-04T05:00:00.000Z",
+        "agentGoal": "Login to dashboard",
+        "stepCount": 3,
+        "durationMs": 500,
+        "tags": [
+          "mutation",
+          "placeholder"
+        ]
+      }
+    }
+  },
+  {
+    "id": "login-mutation-text-001",
+    "category": "locator_mutation",
+    "mutation": "text",
+    "mutationTarget": "#login-btn",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "c1a2b3c4-0002-4000-8000-000000000005",
+      "name": "Login with Text Mutation on Submit Button",
+      "description": "Button visible text mutates from 'Đăng nhập' to 'Sign In Now'",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "9bf99545-afb1-49f8-b43c-2a6fb31a020d",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input field",
+          "locator": "#email"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "1004b275-7aa9-4cf9-a286-4644d25cd43f",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input field",
+          "locator": "#password"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "8d997e5a-6fec-45b2-8c38-b5794d90f1cc",
+            "type": "click",
+            "target_description": "button:has-text(\"Đăng nhập\")"
+          },
+          "targetDescription": "Click Login button",
+          "locator": "button:has-text(\"Đăng nhập\")"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard page should be visible"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-04T05:00:00.000Z",
+        "agentGoal": "Login to dashboard",
+        "stepCount": 3,
+        "durationMs": 500,
+        "tags": [
+          "mutation",
+          "text"
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,153 @@
+import express, { Request, Response } from 'express';
+import cors from 'cors';
+import * as path from 'path';
+import { randomUUID } from 'crypto';
+import { getLogger } from '../logger';
+import { createRun, getRun, listRuns } from './runs-store';
+import { executeRun } from './runner';
+import { logStreamManager } from './log-stream';
+
+// ============================================================
+// Web Dashboard Server – web-test-agent / src/server/app.ts
+// Deliverable 2: Wired POST /api/runs, GET /api/runs, GET /api/runs/:id.
+// ============================================================
+
+const log = getLogger('dashboard-server');
+const app = express();
+const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3001;
+
+// Restrict CORS to localhost origins only (Vite dev: 5173, same-origin: 3001)
+app.use(cors({
+  origin: ['http://localhost:5173', 'http://localhost:3001', 'http://127.0.0.1:5173'],
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type'],
+}));
+
+app.use(express.json());
+
+// Serve static frontend assets from public directory
+const publicDir = path.resolve(__dirname, 'public');
+app.use(express.static(publicDir));
+
+// Also serve generated reports statically so links work directly
+const reportsDir = path.resolve(process.cwd(), 'reports');
+app.use('/reports', express.static(reportsDir));
+
+// ------------------------------------------------------------
+// 1. POST /api/runs
+// Trigger a test run with { url, objective }, return runId immediately.
+// ------------------------------------------------------------
+app.post('/api/runs', (req: Request, res: Response) => {
+  const { url, objective } = req.body;
+  if (!url || !objective) {
+    return res.status(400).json({ error: 'url and objective are required' });
+  }
+
+  const runId = randomUUID();
+  log.info({ event: 'run_triggered', runId, url, objective }, `Received POST /api/runs for run ${runId}`);
+
+  createRun({
+    id: runId,
+    url,
+    objective,
+    startedAt: Date.now(),
+  });
+
+  // Kick off asynchronous run (fire-and-forget from HTTP response perspective)
+  executeRun(runId, url, objective).catch((err) => {
+    log.error({ event: 'async_run_error', runId, error: String(err) }, 'Background run failed');
+  });
+
+  // Respond immediately
+  return res.status(202).json({
+    runId,
+    status: 'running',
+  });
+});
+
+// ------------------------------------------------------------
+// 2. GET /api/runs
+// Return list of past runs (id, url, objective, status, startedAt, finishedAt).
+// ------------------------------------------------------------
+app.get('/api/runs', (_req: Request, res: Response) => {
+  const runs = listRuns();
+  return res.json({ runs });
+});
+
+// ------------------------------------------------------------
+// 3. GET /api/runs/:id
+// Return full run details and report links.
+// ------------------------------------------------------------
+app.get('/api/runs/:id', (req: Request, res: Response) => {
+  const id = req.params['id'] as string;
+  const run = getRun(id);
+  if (!run) {
+    return res.status(404).json({ error: `Run with id ${id} not found` });
+  }
+
+  return res.json({
+    runId: run.id,
+    id: run.id,
+    url: run.url,
+    objective: run.objective,
+    status: run.status,
+    startedAt: run.startedAt,
+    finishedAt: run.finishedAt,
+    reportPath: run.reportPath,
+    matchedScenario: run.matchedScenario,
+  });
+});
+
+// ------------------------------------------------------------
+// 3b. GET /api/scenarios
+// Return available pre-defined scenarios for the dashboard dropdown.
+// ------------------------------------------------------------
+app.get('/api/scenarios', (_req: Request, res: Response) => {
+  try {
+    const { ScenarioLoader } = require('../experiment/scenario-loader');
+    const scenariosPath = path.resolve(process.cwd(), 'experiments', 'scenarios', 'login.json');
+    const scenarios = ScenarioLoader.loadFromPath(scenariosPath);
+    return res.json({
+      scenarios: scenarios.map((s: any) => ({
+        id: s.id,
+        name: s.testCase.name,
+        description: s.testCase.description,
+      })),
+    });
+  } catch (err) {
+    log.warn({ event: 'get_scenarios_failed', error: String(err) }, 'Failed to load scenarios list');
+    return res.json({ scenarios: [] });
+  }
+});
+
+// ------------------------------------------------------------
+// 4. GET /api/runs/:id/stream
+// Server-Sent Events endpoint streaming real-time log lines (Deliverable 3).
+// ------------------------------------------------------------
+app.get('/api/runs/:id/stream', (req: Request, res: Response) => {
+  const id = req.params['id'] as string;
+  const run = getRun(id);
+  if (!run) {
+    res.status(404).json({ error: `Run ${id} not found` });
+    return;
+  }
+
+  log.info({ event: 'sse_client_connected', runId: id }, `SSE stream client connected for run ${id}`);
+
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive');
+  res.flushHeaders?.();
+
+  logStreamManager.registerClient(id, res, run);
+});
+
+export { app };
+
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`\n============================================================`);
+    console.log(`🚀 Web Test Agent Dashboard running at: http://localhost:${PORT}`);
+    console.log(`============================================================\n`);
+  });
+}

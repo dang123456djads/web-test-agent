@@ -182,7 +182,25 @@ File cấu hình chính: [`configs/default.json`](configs/default.json)
 | **M8** | Reporter | HTML/JSON reports |
 | **M9** | Self-healing | Tự phục hồi locator khi DOM thay đổi |
 | **M10** | Integration | End-to-end pipeline hoàn chỉnh |
-| **M11** | Evaluation & Demo | Benchmark, demo-site, paper metrics |
+| **M11** ✅ | Web Dashboard & Experiments | Minimal local web UI, experiment harness, metrics & reports |
+
+---
+
+## 🖥️ M11 Web Dashboard & Execution Architecture
+
+Hệ thống cung cấp một dashboard web local (`npm run dashboard`, port 3001) phục vụ demo và theo dõi test runs trực quan:
+
+- **Khởi chạy dashboard:** `npm run dashboard`
+- **API endpoints:**
+  - `POST /api/runs`: Nhận `{ url, objective }`, sinh `runId` và thực thi bất đồng bộ, phản hồi ngay trạng thái `running`.
+  - `GET /api/runs/:id`: Trả về trạng thái, thời gian chạy, file báo cáo HTML và trường `matchedScenario`.
+  - `GET /api/runs`: Liệt kê lịch sử các test runs đã thực hiện.
+  - `GET /api/scenarios`: Danh sách các scenarios có sẵn để lựa chọn.
+  - `GET /api/runs/:id/stream`: Server-Sent Events (SSE) stream log trực tiếp khi test đang chạy.
+
+> **⚠️ Lưu ý kiến trúc (Architectural Note - M11 Phase 1):**  
+> Trong phiên bản demo hiện tại của Dashboard, runner ánh xạ mục tiêu kiểm thử (`objective`) sang các bộ kịch bản mẫu đã được chuẩn hóa (pre-validated scenarios trong `experiments/scenarios/login.json`) và thực thi qua pipeline `TestCaseReplayer` (tích hợp `GroundingEngine` M3) → `TestEvaluator` (M7) → `TestReporter` (M8).  
+> Cơ chế lập kế hoạch tự động hoàn toàn bằng LLM (`Agent.run` M5) và sinh test case động (`TestGenerator` M6) đòi hỏi cấu hình `ANTHROPIC_API_KEY` hoạt động và là tính năng mở rộng tiếp theo khi tích hợp đầy đủ khóa API. Trường `matchedScenario` trong API và giao diện thể hiện minh bạch kịch bản nào đã được kích hoạt.
 
 ---
 
