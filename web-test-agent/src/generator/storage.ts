@@ -88,10 +88,24 @@ export class TestCaseStorage {
 
   /**
    * Deletes a test case JSON file.
+   * Rejects deletion if the target path resolves to protected directories (data/generation-runs or experiments/generated).
    */
   async delete(filePath: string): Promise<boolean> {
-    if (!fs.existsSync(filePath)) return false;
-    await fs.promises.unlink(filePath);
+    const resolved = path.resolve(filePath);
+    const protectedDirs = [
+      path.resolve(process.cwd(), 'data/generation-runs'),
+      path.resolve(process.cwd(), 'experiments/generated'),
+    ];
+
+    for (const pDir of protectedDirs) {
+      const rel = path.relative(pDir, resolved);
+      if (rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel))) {
+        throw new Error(`Deletion forbidden: path "${filePath}" resolves to protected directory "${pDir}"`);
+      }
+    }
+
+    if (!fs.existsSync(resolved)) return false;
+    await fs.promises.unlink(resolved);
     return true;
   }
 }

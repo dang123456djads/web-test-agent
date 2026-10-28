@@ -1,0 +1,65 @@
+{
+  "id": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+    "name": "Đăng nhập thành công với tài khoản đúng",
+    "description": "Kiểm thử đăng nhập thành công khi sử dụng email và mật khẩu hợp lệ",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang đăng nhập hiển thị bình thường"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "ab0e7e77-1143-4da5-9223-8b27a3ef4fb0",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Nhập email hợp lệ",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "4e66e5bb-a605-441f-b616-678a1e606a4d",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Nhập password hợp lệ",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "8e486fc7-7b3c-4896-a081-9f110ff5b7f1",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nhấn nút Đăng nhập"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#message",
+        "description": "Xác nhận hiển thị thông báo thành công"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-10-22T03:29:10.309Z",
+      "agentGoal": "Đăng nhập thành công với tài khoản đúng",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

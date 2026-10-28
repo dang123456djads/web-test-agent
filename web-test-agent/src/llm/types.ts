@@ -23,12 +23,16 @@ export interface LLMRequest {
   temperature?: number;
   /** Conversation message history if multi-turn */
   messages?: LLMMessage[];
+  /** Optional JSON Schema for strict structured output */
+  responseSchema?: any;
 }
+
 
 export interface LLMUsage {
   inputTokens: number;
   outputTokens: number;
   totalTokens: number;
+  thinkingTokens?: number;
 }
 
 export interface LLMResponse {
@@ -43,7 +47,7 @@ export interface LLMResponse {
 }
 
 export interface LLMClientConfig {
-  /** Anthropic API Key. Defaults to process.env.ANTHROPIC_API_KEY */
+  /** Gemini API Key. Defaults to process.env.GEMINI_API_KEY */
   apiKey?: string;
   /** Default model. Defaults to 'claude-3-5-sonnet-20241022' */
   defaultModel?: string;
@@ -60,6 +64,8 @@ export interface LLMClientConfig {
 export interface LLMClient {
   /** Send completion request to LLM and return normalized response */
   complete(request: LLMRequest): Promise<LLMResponse>;
+  /** Optional method returning the effective model id that will be requested */
+  getEffectiveModel?(): string;
 }
 
 // ─── Error Classes ───────────────────────────────────────────
@@ -77,7 +83,7 @@ export class LLMError extends Error {
 }
 
 export class APIKeyMissingError extends LLMError {
-  constructor(message = 'ANTHROPIC_API_KEY is not set. Please set it in .env or pass it in config.') {
+  constructor(message = 'GEMINI_API_KEY is not set. Please set it in .env or pass it in config.') {
     super(message, undefined, 'API_KEY_MISSING');
     this.name = 'APIKeyMissingError';
   }
@@ -91,7 +97,7 @@ export class LLMTimeoutError extends LLMError {
 }
 
 export class RateLimitError extends LLMError {
-  constructor(message = 'Anthropic API rate limit exceeded.') {
+  constructor(message = 'Gemini API rate limit exceeded.') {
     super(message, 429, 'RATE_LIMIT');
     this.name = 'RateLimitError';
   }

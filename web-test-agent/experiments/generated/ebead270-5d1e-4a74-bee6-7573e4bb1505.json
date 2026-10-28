@@ -1,0 +1,65 @@
+{
+  "id": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+    "name": "Đăng nhập thất bại khi sai password",
+    "description": "Kiểm thử hệ thống hiển thị thông báo lỗi khi nhập đúng email nhưng sai mật khẩu.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang web đã được tải tại đường dẫn chỉ định"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "5f166f13-1b16-4b70-93d1-9a264446ae1f",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Trường nhập Email",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "6f12478a-1b21-4ad1-af0b-d46e392b7f39",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "wrongpassword"
+        },
+        "targetDescription": "Trường nhập Mật khẩu",
+        "value": "wrongpassword"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "c40109bf-4d66-45e8-a4d5-096430272825",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Xác nhận thông báo lỗi hiển thị khi sai password"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-10-22T03:28:45.192Z",
+      "agentGoal": "Đăng nhập thất bại khi sai password",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

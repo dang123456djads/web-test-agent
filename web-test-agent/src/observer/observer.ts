@@ -9,6 +9,7 @@ import {
   ObserverConfig,
   ConsoleMessage,
   NetworkRequest,
+  CompactObservation,
 } from './types';
 
 // ============================================================
@@ -106,6 +107,20 @@ export class Observer {
     );
 
     return observation;
+  }
+
+  /**
+   * Capture a token-efficient compact observation (interactive elements, page signals, noise filtered)
+   */
+  async observeCompact(page?: Page, maxElements = 60, maxSignals = 20): Promise<CompactObservation> {
+    const targetPage = page ?? this.currentPage;
+    if (!targetPage) {
+      throw new Error('Observer: No active page to observe. Call attach(page) or pass page to observeCompact().');
+    }
+    if (page && page !== this.currentPage) {
+      this.attach(page);
+    }
+    return await this.domObserver.observeCompact(targetPage, maxElements, maxSignals);
   }
 
   /**

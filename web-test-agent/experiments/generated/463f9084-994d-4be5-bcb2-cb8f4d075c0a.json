@@ -1,0 +1,65 @@
+{
+  "id": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+    "name": "Đăng nhập thất bại do sai password",
+    "description": "Kiểm thử hệ thống thông báo lỗi khi nhập sai mật khẩu",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang đăng nhập hiển thị bình thường"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "9963b02b-6eaa-412c-a359-d9402db2657d",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Nhập email hợp lệ",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "3241d50b-c834-4262-821f-0f96c0d3ab02",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "wrongpassword"
+        },
+        "targetDescription": "Nhập password không đúng",
+        "value": "wrongpassword"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "e00d7735-0be6-4759-9a9f-9d8ab1f0c7b6",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nhấn nút Đăng nhập"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Xác nhận hiển thị thông báo lỗi khi mật khẩu sai"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-10-22T03:29:10.310Z",
+      "agentGoal": "Đăng nhập thất bại do sai password",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

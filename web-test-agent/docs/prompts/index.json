@@ -1,0 +1,20 @@
+{
+  "rq1-slice1-v1.2": {
+    "sha256": "d305a0377c418fe9b6a622948185e23aa5c2916c9ac54e28ae520bbd6fe7742d",
+    "file": "rq1-slice1-v1.2.txt",
+    "source": "Task log transcript_full.jsonl line 390 (conversation c9b491a6-8a82-46ae-9f28-796b2311e3d6)",
+    "matchesReported": true
+  },
+  "rq1-slice1-v1.3": {
+    "sha256": "a16c0cd8f3641b02a8fa51ca052ee524e5ed37018f2e77c87755bb9e349379eb",
+    "file": "rq1-slice1-v1.3.txt",
+    "source": "Task log transcript_full.jsonl lines 429-434 (conversation c9b491a6-8a82-46ae-9f28-796b2311e3d6)",
+    "matchesReported": true
+  },
+  "rq1-slice1-v1.4": {
+    "sha256": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+    "file": "rq1-slice1-v1.4.txt",
+    "source": "src/generator/requirement-generator.ts (active codebase; task log lines 922-945)",
+    "matchesReported": true
+  }
+}

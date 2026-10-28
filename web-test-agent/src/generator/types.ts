@@ -129,3 +129,149 @@ export interface GeneratorOptions {
   testCaseDescription?: string;
   tags?: string[];
 }
+
+// ─── Requirement-based Generator Contracts (RQ1) ───────────────
+export interface RawGeneratedStep {
+  order: number;
+  action: {
+    type: 'click' | 'fill' | 'select' | 'hover' | 'press' | 'navigate' | 'wait';
+    target_description: string;
+    value?: string;
+  };
+  targetDescription?: string;
+}
+
+export interface RawGeneratedAssertion {
+  type: string;
+  target?: string;
+  expected?: string;
+  description: string;
+}
+
+export interface RawGeneratedScenario {
+  name: string;
+  description: string;
+  category: 'positive' | 'negative_invalid_input' | 'negative_empty' | 'boundary' | 'other';
+  isPositive: boolean;
+  preconditions?: string[];
+  steps: RawGeneratedStep[];
+  assertions: RawGeneratedAssertion[];
+  oracle_confidence?: 'high' | 'medium' | 'low';
+  oracle_confidence_reason?: string;
+  validationFlags?: string[];
+}
+
+export interface StepGroundingVerdict {
+  order: number;
+  targetDescription: string;
+  grounded: boolean;
+  matchedSelector?: string;
+  confidence: number;
+  reason?: string;
+}
+
+export interface ScenarioValidationVerdict {
+  scenarioId: string;
+  name: string;
+  zodValid: boolean;
+  zodErrors: ValidationError[];
+  supportedAssertions: boolean;
+  invalidAssertionTypes: string[];
+  grounded: boolean;
+  groundedStepRatio: number;
+  stepGrounding: StepGroundingVerdict[];
+  oracleConfidence: 'high' | 'medium' | 'low';
+  oracleConfidenceReason?: string;
+  validationFlags: string[];
+  isPositive: boolean;
+  runnable: boolean;
+  accepted: boolean;
+  rejectionReason?: string;
+  testCase?: TestCase;
+  category?: string;
+}
+
+export interface GenerationMetadata {
+  model: string;
+  modelVersion?: string;
+  promptVersion: string;
+  systemPromptHash: string;
+  prompt: {
+    systemPrompt: string;
+    userPrompt: string;
+  };
+  rawResponse: string;
+  tokenUsage: {
+    inputTokens: number;
+    outputTokens: number;
+    thinkingTokens?: number;
+    totalTokens: number;
+  };
+  latencyMs: number;
+  groundedStepRatio: number;
+  validationFlags: string[];
+  oracleConfidence: 'high' | 'medium' | 'low';
+  accepted: boolean;
+  generatedAt: string;
+}
+
+export interface GenerationRunRecord {
+  requirement: string;
+  testData: string | null;
+  expectedOutcomes: string | null;
+  url: string;
+  promptVersion: string;
+  systemPromptHash: string;
+  requestedModel: string | null;
+  servedModelVersion: string | null;
+  generatedAt: string;
+  tokenUsage: {
+    inputTokens: number;
+    outputTokens: number;
+    thinkingTokens: number;
+    totalTokens: number;
+  } | null;
+  latencyMs: number;
+  rawResponse: string | null;
+  cleanedResponse?: string | null;
+  error: string | null;
+  label?: string;
+  recoveredFrom?: string | null;
+  originalPromptVersion?: string | null;
+}
+
+export interface GenerationRunResult {
+  runId: string;
+  requirement: string;
+  testData?: string;
+  expectedOutcomes?: string;
+  url: string;
+  metrics: {
+    generatedCount: number;
+    acceptedCount: number;
+    verifiedCount: number;
+    weakOracleCount: number;
+    zodValidRate: number;
+    groundedStepRatio: number;
+    oracleConfidenceDist: {
+      high: number;
+      medium: number;
+      low: number;
+    };
+    llmCalls: number;
+    inputTokens: number;
+    outputTokens: number;
+    thinkingTokens: number;
+    totalTokens: number;
+    latencyMs: number;
+  };
+  model: string;
+  scenarios: Array<{
+    scenario: any; // ExperimentScenario
+    verdict: ScenarioValidationVerdict;
+    meta: GenerationMetadata;
+  }>;
+  rawJson: string;
+}
+
+

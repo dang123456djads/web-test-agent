@@ -1,0 +1,43 @@
+{
+  "id": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+    "name": "Đăng nhập thất bại khi bỏ trống ô nhập",
+    "description": "Kiểm thử hệ thống xử lý khi người dùng không nhập email và mật khẩu mà bấm đăng nhập.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang web đã được tải tại đường dẫn chỉ định"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "af461313-0cc4-4bc7-9147-a779e88ea46b",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Xác nhận thông báo lỗi hiển thị khi bỏ trống ô nhập"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-10-22T03:28:45.193Z",
+      "agentGoal": "Đăng nhập thất bại khi bỏ trống ô nhập",
+      "stepCount": 1,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

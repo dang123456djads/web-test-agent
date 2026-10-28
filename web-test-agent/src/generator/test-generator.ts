@@ -1,7 +1,7 @@
 import { getLogger } from '../logger';
 import { LLMClient, LLMRequest } from '../llm/types';
 import { AgentRunResult, AgentStep } from '../agent/types';
-import { Observation } from '../observer/types';
+import { Observation, CompactElement, PageSignal } from '../observer/types';
 import {
   TestCase,
   TestStep,
@@ -9,9 +9,11 @@ import {
   TestCaseMetadata,
   GeneratorInput,
   GeneratorOptions,
+  GenerationRunResult,
 } from './types';
 import { normalizeTestCase } from './normalizer';
 import { assertValidTestCase } from './validator';
+import { RequirementTestGenerator, RequirementGeneratorOptions } from './requirement-generator';
 
 // ============================================================
 // Test Generator – web-test-agent / src/generator/test-generator.ts
@@ -59,6 +61,41 @@ export class TestGenerator {
     if ('status' in result && result.status !== 'completed') return false;
     return true;
   }
+
+  /**
+   * Generates validated test scenarios directly from a natural-language requirement
+   * and single-page observation (Thesis RQ1 Slice 1).
+   */
+  async generateFromRequirement(
+    url: string,
+    pageTitle: string,
+    requirement: string,
+    elements: CompactElement[],
+    pageSignals: PageSignal[],
+    testData?: string,
+    expectedOutcomes?: string,
+    options?: RequirementGeneratorOptions
+  ): Promise<GenerationRunResult> {
+    if (!this.llmClient) {
+      throw new TestGenerationError(
+        'Cannot generate from requirement: LLM client is required',
+        'llm_client_missing'
+      );
+    }
+    const reqGen = new RequirementTestGenerator(this.llmClient);
+    return await reqGen.generateFromRequirement(
+      url,
+      pageTitle,
+      requirement,
+      elements,
+      pageSignals,
+      testData,
+      expectedOutcomes,
+      options
+    );
+  }
+
+
 
   /**
    * Generates a validated TestCase from an AgentRunResult or GeneratorInput.

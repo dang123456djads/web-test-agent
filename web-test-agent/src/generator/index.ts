@@ -10,3 +10,5 @@ export * from './test-generator';
 export * from './replay';
 export * from './storage';
 export * from './formatter';
+export * from './requirement-validator';
+export * from './requirement-generator';

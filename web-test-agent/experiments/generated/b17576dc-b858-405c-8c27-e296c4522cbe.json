@@ -1,0 +1,43 @@
+{
+  "id": "b17576dc-b858-405c-8c27-e296c4522cbe",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "b17576dc-b858-405c-8c27-e296c4522cbe",
+    "name": "Đăng nhập thất bại do bỏ trống ô nhập liệu",
+    "description": "Kiểm thử hệ thống báo lỗi khi không nhập thông tin tài khoản và mật khẩu",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang web đã được tải tại URL mục tiêu"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "04d86c4b-12eb-41ac-a14b-4e08ac188f01",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nhấn nút Đăng nhập khi các ô chưa có dữ liệu"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Xác minh hiển thị vùng thông báo lỗi khi để trống trường thông tin"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-10-22T03:28:19.396Z",
+      "agentGoal": "Đăng nhập thất bại do bỏ trống ô nhập liệu",
+      "stepCount": 1,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

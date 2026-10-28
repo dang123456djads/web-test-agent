@@ -4,5 +4,5 @@
 // ============================================================
 
 export * from './types';
-export * from './anthropic-client';
-export { AnthropicClient as LlmClient } from './anthropic-client';
+export * from './gemini-client';
+export { GeminiClient as LlmClient } from './gemini-client';

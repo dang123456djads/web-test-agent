@@ -1,0 +1,65 @@
+{
+  "id": "28edd35d-43e1-427d-93af-6821d2313b7c",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "28edd35d-43e1-427d-93af-6821d2313b7c",
+    "name": "Đăng nhập thất bại do sai username",
+    "description": "Kiểm thử xử lý lỗi khi nhập sai email/username",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang web đã được tải tại URL mục tiêu"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "b1feb80e-97ed-4bb0-9442-c0a3ac3b4b72",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "wrong_user@example.com"
+        },
+        "targetDescription": "Nhập Email không tồn tại",
+        "value": "wrong_user@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "97f5a582-731a-43a7-aff1-b576b1506467",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Nhập Password",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "fa6ecea1-cbf2-41d7-aa23-d058539ea5d5",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nhấn nút Đăng nhập"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Xác minh hiển thị vùng thông báo lỗi"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-10-22T03:28:19.392Z",
+      "agentGoal": "Đăng nhập thất bại do sai username",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

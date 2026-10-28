@@ -51,3 +51,42 @@ export interface ObserverConfig {
   /** Whether to capture full DOM HTML (default: true) */
   captureDom?: boolean;
 }
+
+// ─── Page Signals (Headings & Feedback Containers) ─────────────
+export const PageSignalSchema = z.object({
+  selector: z.string(),
+  tag: z.string(),
+  type: z.enum(['heading', 'feedback']),
+  text: z.string().optional(),
+  visible: z.boolean(),
+});
+export type PageSignal = z.infer<typeof PageSignalSchema>;
+
+// ─── Compact Element for Token-Efficient Prompting ────────────
+export const CompactElementSchema = z.object({
+  tag: z.string(),
+  role: z.string().optional(),
+  accessibleName: z.string().optional(),
+  id: z.string().optional(),
+  name: z.string().optional(),
+  placeholder: z.string().optional(),
+  type: z.string().optional(),
+  visibleText: z.string().optional(),
+  nearbyLabel: z.string().optional(),
+});
+export type CompactElement = z.infer<typeof CompactElementSchema>;
+
+export interface CompactObservation {
+  url: string;
+  title: string;
+  rawElements: CompactElement[];
+  elements: CompactElement[];
+  pageSignals: PageSignal[];
+  noiseFilterStats: {
+    rawCount: number;
+    droppedNoNameOrText: number;
+    excludedSkipLinks: number;
+    keptCount: number;
+  };
+}
+
