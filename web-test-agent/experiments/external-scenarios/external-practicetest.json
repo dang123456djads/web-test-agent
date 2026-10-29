@@ -1,0 +1,47 @@
+{
+  "id": "external-practicetest-valid-001",
+  "category": "valid_credentials",
+  "mutation": null,
+  "testCase": {
+    "id": "87b86b1b-a3f6-4911-a247-3718f8653e1d",
+    "name": "Practice Test Login",
+    "description": "Log in with student / Password123",
+    "startUrl": "https://practicetestautomation.com/practice-test-login/",
+    "preconditions": [],
+    "steps": [
+      {
+        "order": 1,
+        "action": { "id": "4dc96006-5cc0-4299-a24a-2e5233a2837e", "type": "fill", "target_description": "Username input field", "value": "student" },
+        "targetDescription": "Username input field",
+        "locator": "#username"
+      },
+      {
+        "order": 2,
+        "action": { "id": "c7458b9a-2871-41f5-9d1e-7cd68f58de8c", "type": "fill", "target_description": "Password input field", "value": "Password123" },
+        "targetDescription": "Password input field",
+        "locator": "#password"
+      },
+      {
+        "order": 3,
+        "action": { "id": "f628d0f5-0aa4-4a39-bb73-2d7bc54d30ed", "type": "click", "target_description": "Submit button" },
+        "targetDescription": "Submit button",
+        "locator": "#submit"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": ".post-title",
+        "description": "Verify success title is visible"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-10-07T10:56:45.000Z",
+      "agentGoal": "login-valid-001",
+      "stepCount": 3,
+      "durationMs": 5000,
+      "framework": "playwright",
+      "tags": ["external", "login", "valid"]
+    }
+  }
+}

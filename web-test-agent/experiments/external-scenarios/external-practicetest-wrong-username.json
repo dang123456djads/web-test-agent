@@ -1,0 +1,55 @@
+[
+  {
+    "id": "external-practicetest-wrong-username-001",
+    "category": "invalid_credentials",
+    "mutation": null,
+    "testCase": {
+      "id": "e9503687-6e68-485f-aa26-81a0b5664c98",
+      "name": "Practice Test Login - Wrong Username",
+      "description": "Log in with wrong username",
+      "startUrl": "https://practicetestautomation.com/practice-test-login/",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": { "id": "19503687-6e68-485f-aa26-81a0b5664c98", "type": "fill", "target_description": "Username input field", "value": "wrongstudent" },
+          "targetDescription": "Username input field",
+          "locator": "#username"
+        },
+        {
+          "order": 2,
+          "action": { "id": "29503687-6e68-485f-aa26-81a0b5664c98", "type": "fill", "target_description": "Password input field", "value": "Password123" },
+          "targetDescription": "Password input field",
+          "locator": "#password"
+        },
+        {
+          "order": 3,
+          "action": { "id": "39503687-6e68-485f-aa26-81a0b5664c98", "type": "click", "target_description": "Submit button" },
+          "targetDescription": "Submit button",
+          "locator": "#submit"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error",
+          "description": "Verify error element is visible"
+        },
+        {
+          "type": "element_text",
+          "target": "#error",
+          "expected": "username is invalid",
+          "description": "Verify error text indicates invalid username"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-07T10:00:00.000Z",
+        "agentGoal": "external-practicetest-wrong-username-001",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": ["external", "login", "invalid"]
+      }
+    }
+  }
+]
