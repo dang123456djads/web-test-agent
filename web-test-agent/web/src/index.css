@@ -1,111 +1,167 @@
+/* ============================================================
+   Design tokens – Smart Lab / AI Testing Dashboard
+   Light  = lamp on  (bright clean lab: off-white, teal, slate)
+   Dark   = lamp off (lab at night: near-black blue-gray)
+   data-theme is set on <html> before first paint (index.html).
+   ============================================================ */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  color-scheme: light;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, 'Liberation Mono', Menlo, monospace;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --bg: #f3f5f6;
+  --bg-elev: #ffffff;
+  --panel: #ffffff;
+  --panel-highlight: rgba(255, 255, 255, 0.95);
+  --border: #d3dce2;
+  --border-strong: #b4c1ca;
+  --text: #13202a;
+  --text-muted: #4b5c69;
+  --accent: #0f766e;
+  --accent-hover: #0b5d56;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --glow: #ffc84a;
+  --grid-line: rgba(19, 32, 42, 0.04);
+  --grid-line-major: rgba(19, 32, 42, 0.065);
+  --shadow: 0 1px 2px rgba(19, 32, 42, 0.06), 0 8px 24px -16px rgba(19, 32, 42, 0.25);
+  --row-alt: #f6f8f9;
+  --row-active: rgba(15, 118, 110, 0.08);
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --pass: #157a3a;
+  --pass-bg: #e5f4ea;
+  --fail: #b42318;
+  --fail-bg: #fdecea;
+  --unknown: #475467;
+  --unknown-bg: #edf0f3;
+  --warn: #8f5400;
+  --warn-bg: #fcf1db;
+
+  /* Log / code panel: dark inset in both themes */
+  --log-bg: #0c131b;
+  --log-border: #1f2b37;
+  --log-text: #d5e0ea;
+  --log-muted: #8c9cab;
+  --log-module: #7cc7f0;
+  --log-warn: #f5c451;
+  --log-error: #ff9e9e;
+
+  --radius: 6px;
+  --radius-sm: 4px;
+  --theme-duration: 600ms;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+[data-theme='dark'] {
+  color-scheme: dark;
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+  --bg: #090e13;
+  --bg-elev: #0e151c;
+  --panel: #111921;
+  --panel-highlight: rgba(255, 255, 255, 0.045);
+  --border: #223140;
+  --border-strong: #31455a;
+  --text: #e3eaf0;
+  --text-muted: #97a7b6;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-contrast: #04211e;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --glow: #ffcf5c;
+  --grid-line: rgba(140, 175, 205, 0.05);
+  --grid-line-major: rgba(140, 175, 205, 0.09);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px -18px rgba(0, 0, 0, 0.8);
+  --row-alt: #0f171f;
+  --row-active: rgba(45, 212, 191, 0.09);
+
+  --pass: #4ade80;
+  --pass-bg: rgba(74, 222, 128, 0.12);
+  --fail: #ff8a80;
+  --fail-bg: rgba(255, 138, 128, 0.12);
+  --unknown: #a9b6c3;
+  --unknown-bg: rgba(169, 182, 195, 0.12);
+  --warn: #fbbf24;
+  --warn-bg: rgba(251, 191, 36, 0.12);
+
+  --log-bg: #060a0e;
+  --log-border: #1a2632;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+* {
   box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
 }
 
 body {
   margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--bg);
+  /* Blueprint grid: major 120px / minor 24px */
+  background-image:
+    linear-gradient(var(--grid-line-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  transition:
+    background-color var(--theme-duration) ease,
+    color var(--theme-duration) ease;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Theme switch via View Transitions: a circular reveal from the lamp bulb
+   (driven from theme.ts). Colour transitions are paused meanwhile so the
+   snapshots show the final colours, not a grey mid-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-switching--off::view-transition-old(root) {
+  z-index: 2;
+}
+
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }

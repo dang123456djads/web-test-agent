@@ -1,0 +1,196 @@
+/* ============================================================
+   LampSwitch – pendant lamp with a pull cord (theme switch)
+   Geometry is in SVG user units = px at scale 1 (132 × ~164).
+   --pull (px) is driven from JS while dragging / springing back.
+   ============================================================ */
+
+.lamp {
+  --pull: 0px;
+  --cord-x: 88px;
+  --cord-top: 96px;
+  --cord-len: 34px;
+  --lamp-scale: 1;
+
+  position: absolute;
+  top: 0;
+  right: 24px;
+  width: 132px;
+  height: calc(var(--cord-top) + var(--cord-len) + 36px);
+  transform: scale(var(--lamp-scale));
+  transform-origin: top right;
+  z-index: 60;
+  pointer-events: none; /* only the handle is interactive */
+}
+
+.lamp__body {
+  display: block;
+  overflow: visible;
+}
+
+/* ── metal, cable, shade ───────────────────────────────────── */
+.lamp__metal {
+  fill: #3b4955;
+}
+
+.lamp__cable {
+  stroke: #3b4955;
+  stroke-width: 2;
+}
+
+.lamp__shade-highlight {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.lamp__rim {
+  fill: #161d24;
+  stroke-width: 1.5;
+  transition: stroke 300ms ease;
+}
+
+.lamp__glow-stop {
+  stop-color: var(--glow);
+}
+
+.lamp__filament {
+  fill: none;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+/* ── OFF: dim bulb, faint rim light, no cone ───────────────── */
+.lamp--off .lamp__rim {
+  stroke: rgba(160, 195, 225, 0.35);
+}
+
+.lamp--off .lamp__bulb {
+  fill: #5d5846;
+  stroke: rgba(255, 236, 170, 0.25);
+  stroke-width: 1;
+}
+
+.lamp--off .lamp__filament {
+  stroke: rgba(255, 220, 140, 0.35);
+}
+
+.lamp--off .lamp__cone {
+  opacity: 0;
+}
+
+/* ── ON: warm bulb with halo + cone (snaps on, no fade) ────── */
+.lamp--on .lamp__rim {
+  stroke: rgba(255, 214, 120, 0.85);
+}
+
+.lamp--on .lamp__bulb {
+  fill: url(#lamp-bulb-on);
+  stroke: #ffd36b;
+  stroke-width: 1;
+  filter: drop-shadow(0 0 5px rgba(255, 200, 74, 0.95)) drop-shadow(0 0 16px rgba(255, 190, 60, 0.7));
+}
+
+.lamp--on .lamp__filament {
+  stroke: #c98a12;
+}
+
+.lamp--on .lamp__cone {
+  opacity: 1;
+}
+
+/* ── pull cord + handle ────────────────────────────────────── */
+.lamp__cord {
+  position: absolute;
+  left: calc(var(--cord-x) - 1px);
+  top: var(--cord-top);
+  width: 2px;
+  height: calc(var(--cord-len) + var(--pull));
+  background: linear-gradient(#8592a0, #5f6d7a);
+  border-radius: 1px;
+}
+
+.lamp__handle {
+  position: absolute;
+  left: calc(var(--cord-x) - 18px);
+  top: calc(var(--cord-top) + var(--cord-len) + var(--pull) - 4px);
+  width: 36px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: grab;
+  touch-action: none; /* we handle vertical drag ourselves */
+  pointer-events: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lamp--dragging .lamp__handle {
+  cursor: grabbing;
+}
+
+.lamp__handle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.lamp__bead {
+  display: block;
+  width: 12px;
+  height: 20px;
+  margin-top: 4px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #6d7a86, #b8c4ce 45%, #6d7a86);
+  box-shadow:
+    inset 0 -2px 0 rgba(0, 0, 0, 0.25),
+    0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: box-shadow 150ms ease;
+}
+
+.lamp--on .lamp__bead {
+  background: linear-gradient(90deg, #a77a1f, #f1cf7d 45%, #a77a1f);
+}
+
+/* past the threshold while dragging: a ring signals "release to switch" */
+.lamp--armed .lamp__bead {
+  box-shadow:
+    inset 0 -2px 0 rgba(0, 0, 0, 0.25),
+    0 0 0 3px var(--accent-soft),
+    0 0 0 4px var(--accent);
+}
+
+/* ── light spill over the page (lamp on) ───────────────────── */
+.lamp-spill {
+  --spill-x: calc(100% - 90px);
+  --spill-y: 100px;
+
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  /* ≤ 18% at the bulb, fading out well before the main reading area */
+  background: radial-gradient(
+    ellipse 70vmax 55vmax at var(--spill-x) var(--spill-y),
+    rgba(255, 200, 74, 0.18) 0%,
+    rgba(255, 200, 74, 0.08) 28%,
+    rgba(255, 200, 74, 0.03) 50%,
+    rgba(255, 200, 74, 0) 72%
+  );
+  transition: opacity var(--theme-duration) ease;
+}
+
+.lamp-spill--on {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .lamp {
+    --lamp-scale: 0.72;
+    right: 8px;
+  }
+}
