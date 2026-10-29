@@ -167,7 +167,17 @@ export async function runMutationCli(rawArgs: string[] = process.argv.slice(2)) 
   const metrics = args.configs.map((c) => computeMutationMetrics(records, selected, c));
   const generatedAt = new Date().toISOString();
   const { jsonPath, mdPath } = writeMutationReport(
-    { generatedAt, scenariosPath, repeat: args.repeat, llmModel, catalog: selected, records, metrics },
+    {
+      generatedAt,
+      scenariosPath,
+      repeat: args.repeat,
+      llmModel,
+      llmRequestedModel: llmModel,
+      llmServedModels: tracker?.servedModels ?? [],
+      catalog: selected,
+      records,
+      metrics,
+    },
     outputDir
   );
 

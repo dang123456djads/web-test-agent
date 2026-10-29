@@ -14,6 +14,10 @@ export interface MutationReportInput {
   repeat: number;
   /** Model behind the grounding/healing LLM fallback; null = deterministic only */
   llmModel: string | null;
+  /** Requested model id (same as llmModel); null = deterministic only */
+  llmRequestedModel?: string | null;
+  /** Model versions the API reported serving, de-duplicated; null entry = not reported */
+  llmServedModels?: Array<string | null>;
   catalog: readonly UiMutation[];
   records: MutationRunRecord[];
   metrics: MutationMetrics[];
@@ -47,6 +51,9 @@ export function buildMutationMarkdown(input: MutationReportInput): string {
   lines.push(`- Scenarios: \`${input.scenariosPath}\``);
   lines.push(`- Mutations: ${input.catalog.length} · Repeats: ${input.repeat}`);
   lines.push(`- LLM fallback: ${input.llmModel ?? 'disabled (deterministic grounding/healing only)'}`);
+  if (input.llmServedModels && input.llmServedModels.length > 0) {
+    lines.push(`- LLM served model versions: ${input.llmServedModels.map((v) => v ?? 'not reported').join(', ')}`);
+  }
   lines.push('');
 
   lines.push('| Configuration | Recovery (breaking cases) | Controls passed | Unsafe heals | Flaky | LLM calls | LLM-error cases | Avg ms/run |');

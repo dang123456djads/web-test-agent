@@ -182,7 +182,8 @@ export class GeminiClient implements LLMClient {
       const finishReason = response.response.candidates?.[0]?.finishReason;
 
       // Report the model the API says actually served the request, not just what we asked for.
-      const servedModel: string = response.response.modelVersion ?? modelName;
+      const servedModelVersion: string | null = response.response.modelVersion ?? null;
+      const servedModel: string = servedModelVersion ?? modelName;
       if (servedModel !== modelName) {
         log.warn(
           { event: 'llm_model_mismatch', requested_model: modelName, served_model: servedModel },
@@ -205,6 +206,8 @@ export class GeminiClient implements LLMClient {
       return {
         content: text,
         model: servedModel,
+        requestedModel: modelName,
+        servedModelVersion,
         usage,
         stopReason: finishReason,
       };

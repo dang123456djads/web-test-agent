@@ -18,6 +18,7 @@ export interface LlmCallStats {
 export class TrackingLlmClient implements LLMClient {
   private stats: LlmCallStats = TrackingLlmClient.empty();
   private total = 0;
+  private readonly served: Array<string | null> = [];
 
   constructor(private readonly inner: LLMClient) {}
 
@@ -29,7 +30,10 @@ export class TrackingLlmClient implements LLMClient {
     this.stats.calls++;
     this.total++;
     try {
-      return await this.inner.complete(request);
+      const response = await this.inner.complete(request);
+      const version = response.servedModelVersion ?? null;
+      if (!this.served.includes(version)) this.served.push(version);
+      return response;
     } catch (err) {
       this.stats.errors++;
       this.stats.lastError = String(err);
@@ -51,6 +55,14 @@ export class TrackingLlmClient implements LLMClient {
 
   get totalCalls(): number {
     return this.total;
+  }
+
+  /**
+   * Model versions the API reported serving over all successful calls,
+   * de-duplicated in first-seen order; null = a response without one.
+   */
+  get servedModels(): Array<string | null> {
+    return [...this.served];
   }
 }
 

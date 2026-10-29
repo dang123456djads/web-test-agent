@@ -40,6 +40,13 @@ export interface LLMResponse {
   content: string;
   /** Model used for generation */
   model: string;
+  /** Model id that was requested, when the client reports it */
+  requestedModel?: string;
+  /**
+   * Model version the API reports as having served the request (Gemini
+   * `modelVersion`); null when the API did not report one.
+   */
+  servedModelVersion?: string | null;
   /** Token usage statistics */
   usage: LLMUsage;
   /** Termination reason (e.g., 'end_turn', 'max_tokens', 'stop_sequence') */
