@@ -229,7 +229,7 @@
       </button>
     </div>
 
-    <button class="btn-danger" id="logout-btn" onclick="handleLogout()" style="margin-top:1rem;">
+    <button class="btn-danger" id="logout-btn" data-testid="logout" onclick="handleLogout()" style="margin-top:1rem;">
       Đăng xuất
     </button>
 
@@ -241,10 +241,73 @@
   <script>
     // ─── Login logic ─────────────────────────────────────────
     const VALID_CREDENTIALS = { email: 'admin@example.com', password: 'password123' };
+    // Held by reference so UI mutations that rename ids keep the app working
+    const EMAIL_INPUT    = document.getElementById('email');
+    const PASSWORD_INPUT = document.getElementById('password');
+
+    // ─── Phase 5 Seeded Defects (RQ3) ────────────────────────
+    // Catalog + rationale: src/defects/catalog.ts. Keep this list in sync
+    // (enforced by tests/unit/defect-catalog.test.ts).
+    const KNOWN_DEFECTS = [
+      'empty_accepted', 'empty_password_accepted', 'email_not_checked',
+      'password_not_checked', 'password_prefix_match',
+      'valid_shows_error', 'invalid_silent', 'wrong_error_text',
+      'empty_error_missing', 'success_with_error_toast', 'role_message_hidden',
+      'valid_does_nothing', 'double_submit_required', 'login_btn_disabled',
+      'enter_key_ignored', 'counter_decrement_noop', 'logout_noop',
+      'counter_increment_by_two', 'counter_not_reset_on_logout',
+      'role_message_wrong_value', 'page_indicator_stale',
+      'no_hash_after_login', 'about_link_opens_settings',
+      'settings_back_noop', 'profile_link_dead',
+    ];
+
+    let activeDefect = 'none';
+    let submitAttempts = 0;
+    function isDefect(name) { return activeDefect === name; }
+
+    window.listDefects = function() { return KNOWN_DEFECTS.slice(); };
+
+    // Returns false for unknown ids so callers can fail loudly on typos.
+    window.applyDefect = function(name) {
+      if (!name || name === 'reset' || name === 'none') {
+        activeDefect = 'none';
+      } else if (KNOWN_DEFECTS.indexOf(name) === -1) {
+        console.warn('Unknown defect: ' + name);
+        return false;
+      } else {
+        activeDefect = name;
+      }
+      submitAttempts = 0;
+      const loginBtn = document.getElementById('login-btn') || document.getElementById('login-submit');
+      if (loginBtn) loginBtn.disabled = isDefect('login_btn_disabled');
+      return true;
+    };
+
+    function setCurrentPage(name) {
+      if (isDefect('page_indicator_stale')) return;
+      document.getElementById('current-page').textContent = name;
+    }
+
+    function enterDashboard() {
+      document.getElementById('login-page').style.display   = 'none';
+      document.getElementById('dashboard-page').style.display = 'block';
+      setCurrentPage('dashboard');
+      document.title = 'Dashboard – Web Test Agent';
+      if (!isDefect('no_hash_after_login')) window.location.hash = '#dashboard';
+      if (isDefect('success_with_error_toast') && !document.getElementById('session-toast')) {
+        const toast = document.createElement('div');
+        toast.id = 'session-toast';
+        toast.className = 'error';
+        toast.setAttribute('role', 'alert');
+        toast.style.cssText = 'color:#fca5a5; font-size:0.85rem; margin-top:0.5rem;';
+        toast.textContent = 'Phiên đăng nhập gặp lỗi, vui lòng thử lại.';
+        document.getElementById('dashboard-page').appendChild(toast);
+      }
+    }
 
     function handleLogin() {
-      const email    = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
+      const email    = EMAIL_INPUT.value.trim();
+      const password = PASSWORD_INPUT.value;
       const errorEl  = document.getElementById('error-message');
       const msgEl    = document.getElementById('message');
 
@@ -252,21 +315,52 @@
       msgEl.className = '';
       msgEl.style.display = 'none';
 
+      submitAttempts++;
+      if (isDefect('double_submit_required') && submitAttempts < 2) {
+        return;
+      }
+
       if (!email || !password) {
+        if (!email && !password && isDefect('empty_accepted')) {
+          enterDashboard();
+          return;
+        }
+        if (email === VALID_CREDENTIALS.email && !password && isDefect('empty_password_accepted')) {
+          enterDashboard();
+          return;
+        }
+        if (isDefect('empty_error_missing')) {
+          return;
+        }
         errorEl.textContent = 'Vui lòng nhập đầy đủ email và mật khẩu.';
         errorEl.style.display = 'block';
         return;
       }
 
-      if (email === VALID_CREDENTIALS.email && password === VALID_CREDENTIALS.password) {
-        // Success
-        document.getElementById('login-page').style.display   = 'none';
-        document.getElementById('dashboard-page').style.display = 'block';
-        document.getElementById('current-page').textContent   = 'dashboard';
-        document.title = 'Dashboard – Web Test Agent';
-        window.location.hash = '#dashboard';
+      const isCorrectEmail = (email === VALID_CREDENTIALS.email) ||
+                             (isDefect('email_not_checked') && email.length > 0);
+      const isCorrectPassword = (password === VALID_CREDENTIALS.password) ||
+                                (isDefect('password_not_checked') && password.length > 0) ||
+                                (isDefect('password_prefix_match') && VALID_CREDENTIALS.password.startsWith(password));
+      const isValid = isCorrectEmail && isCorrectPassword;
+
+      if (isValid) {
+        if (isDefect('valid_shows_error')) {
+          errorEl.textContent = 'Đăng nhập thất bại.';
+          errorEl.style.display = 'block';
+          return;
+        }
+        if (isDefect('valid_does_nothing')) {
+          return;
+        }
+        enterDashboard();
       } else {
-        errorEl.textContent = 'Email hoặc mật khẩu không đúng.';
+        if (isDefect('invalid_silent')) {
+          return;
+        }
+        errorEl.textContent = isDefect('wrong_error_text')
+          ? 'Vui lòng nhập đầy đủ email và mật khẩu.'
+          : 'Email hoặc mật khẩu không đúng.';
         errorEl.style.display = 'block';
         msgEl.className = 'error';
         msgEl.textContent = 'Đăng nhập thất bại.';
@@ -276,6 +370,8 @@
     // ─── Counter ─────────────────────────────────────────────
     let counterValue = 0;
     function changeCounter(delta) {
+      if (delta < 0 && isDefect('counter_decrement_noop')) return;
+      if (delta > 0 && isDefect('counter_increment_by_two')) delta = 2;
       counterValue += delta;
       document.getElementById('counter-value').textContent = counterValue;
     }
@@ -283,8 +379,9 @@
     // ─── Role select ─────────────────────────────────────────
     function handleRoleChange(value) {
       const el = document.getElementById('role-message');
-      if (value) {
-        el.textContent = `Đã chọn vai trò: ${value}`;
+      if (value && !isDefect('role_message_hidden')) {
+        const shown = isDefect('role_message_wrong_value') ? 'admin' : value;
+        el.textContent = `Đã chọn vai trò: ${shown}`;
         el.style.display = 'block';
       } else {
         el.style.display = 'none';
@@ -298,6 +395,11 @@
       const profileSec = document.getElementById('profile-section');
       const msgEl = document.getElementById('message-dashboard');
 
+      if (section === 'about' && isDefect('about_link_opens_settings')) section = 'settings';
+      if (section === 'profile' && isDefect('profile_link_dead')) return;
+      if (section === 'dashboard' && isDefect('settings_back_noop') &&
+          settingsSec && settingsSec.style.display === 'block') return;
+
       if (aboutSec) aboutSec.style.display = 'none';
       if (settingsSec) settingsSec.style.display = 'none';
       if (profileSec) profileSec.style.display = 'none';
@@ -306,22 +408,22 @@
         if (aboutSec) aboutSec.style.display = 'block';
         document.title = 'About – Web Test Agent';
         window.location.hash = '#about';
-        document.getElementById('current-page').textContent = 'about';
+        setCurrentPage('about');
       } else if (section === 'settings') {
         if (settingsSec) settingsSec.style.display = 'block';
         document.title = 'Settings – Web Test Agent';
         window.location.hash = '#settings';
-        document.getElementById('current-page').textContent = 'settings';
+        setCurrentPage('settings');
       } else if (section === 'profile') {
         if (profileSec) profileSec.style.display = 'block';
         document.title = 'Profile – Web Test Agent';
         window.location.hash = '#profile';
-        document.getElementById('current-page').textContent = 'profile';
+        setCurrentPage('profile');
       } else {
         // Return to main dashboard view
         document.title = 'Dashboard – Web Test Agent';
         window.location.hash = '#dashboard';
-        document.getElementById('current-page').textContent = 'dashboard';
+        setCurrentPage('dashboard');
       }
 
       if (msgEl) {
@@ -335,20 +437,24 @@
 
     // ─── Logout ──────────────────────────────────────────────
     function handleLogout() {
+      if (isDefect('logout_noop')) return;
       document.getElementById('dashboard-page').style.display = 'none';
       document.getElementById('login-page').style.display     = 'block';
-      document.getElementById('email').value    = '';
-      document.getElementById('password').value = '';
-      document.getElementById('current-page').textContent = 'login';
+      EMAIL_INPUT.value    = '';
+      PASSWORD_INPUT.value = '';
+      setCurrentPage('login');
       document.title = 'Demo Site – Web Test Agent';
       window.location.hash = '';
-      counterValue = 0;
-      document.getElementById('counter-value').textContent = '0';
+      if (!isDefect('counter_not_reset_on_logout')) {
+        counterValue = 0;
+        document.getElementById('counter-value').textContent = '0';
+      }
     }
 
     // ─── Enter key support ───────────────────────────────────
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
+        if (isDefect('enter_key_ignored')) return;
         const loginPage = document.getElementById('login-page');
         if (loginPage && loginPage.style.display !== 'none') handleLogin();
       }
@@ -381,8 +487,137 @@
       handleHashRoute();
     }
 
+    // ─── Phase 4 UI/DOM Mutations (RQ2) ──────────────────────
+    // Catalog + rationale: src/mutations/catalog.ts. Keep keys in sync
+    // (enforced by tests/unit/mutation-catalog.test.ts). Each mutation
+    // changes the UI only, never behaviour. Undo = reload the page.
+    function byId(id) { return document.getElementById(id); }
+    function labelFor(id) { return document.querySelector('label[for="' + id + '"]'); }
+    function insertLoginDecoy(id, text, ariaLabel, onclick, before) {
+      const real = byId('login-btn');
+      real.id = 'login-submit';
+      const decoy = document.createElement('button');
+      decoy.id = id;
+      decoy.className = 'btn-secondary';
+      decoy.textContent = text;
+      if (ariaLabel) decoy.setAttribute('aria-label', ariaLabel);
+      decoy.onclick = onclick;
+      real.parentNode.insertBefore(decoy, before ? real : real.nextSibling);
+    }
+
+    const MUTATIONS = {
+      btn_id_renamed: function() { byId('login-btn').id = 'submit-login'; },
+      email_id_renamed: function() {
+        labelFor('email').htmlFor = 'user-email';
+        byId('email').id = 'user-email';
+      },
+      password_name_changed: function() { byId('password').name = 'pwd'; },
+      btn_class_renamed: function() { byId('login-btn').className = 'btn-auth'; },
+      logout_testid_removed: function() { byId('logout-btn').removeAttribute('data-testid'); },
+      increment_id_renamed: function() { byId('increment-btn').id = 'counter-plus'; },
+      select_id_renamed: function() {
+        labelFor('role-select').htmlFor = 'user-role';
+        byId('role-select').id = 'user-role';
+      },
+      email_type_changed: function() { byId('email').type = 'text'; },
+      btn_text_changed: function() { byId('login-btn').textContent = 'Sign in'; },
+      btn_text_and_aria_changed: function() {
+        const btn = byId('login-btn');
+        btn.textContent = 'Sign in';
+        btn.setAttribute('aria-label', 'Sign in');
+      },
+      about_link_text_changed: function() { byId('about-link').textContent = 'Giới thiệu'; },
+      logout_text_changed: function() { byId('logout-btn').textContent = 'Thoát'; },
+      email_placeholder_changed: function() { byId('email').placeholder = 'you@company.com'; },
+      aria_label_changed: function() { byId('login-btn').setAttribute('aria-label', 'Submit credentials'); },
+      btn_wrapped: function() {
+        const btn = byId('login-btn');
+        const wrap = document.createElement('div');
+        wrap.className = 'form-actions';
+        btn.parentNode.insertBefore(wrap, btn);
+        wrap.appendChild(btn);
+      },
+      inputs_reordered: function() {
+        const emailLabel = labelFor('email');
+        emailLabel.parentNode.insertBefore(labelFor('password'), emailLabel);
+        emailLabel.parentNode.insertBefore(byId('password'), emailLabel);
+      },
+      btn_tag_changed: function() {
+        const btn = byId('login-btn');
+        const div = document.createElement('div');
+        div.id = btn.id;
+        div.className = btn.className;
+        div.setAttribute('role', 'button');
+        div.setAttribute('aria-label', btn.getAttribute('aria-label'));
+        div.tabIndex = 0;
+        div.textContent = btn.textContent.trim();
+        div.style.cssText = 'padding:0.7rem; border-radius:8px; text-align:center; font-weight:600; cursor:pointer;';
+        div.onclick = handleLogin;
+        btn.replaceWith(div);
+      },
+      nav_links_reordered: function() {
+        const about = byId('about-link');
+        about.parentNode.insertBefore(byId('settings-link'), about);
+      },
+      decoy_duplicate_login_btn: function() {
+        insertLoginDecoy('sso-login-btn', 'Đăng nhập', 'Đăng nhập bằng SSO', function() {
+          const errorEl = byId('error-message');
+          errorEl.textContent = 'Đăng nhập SSO chưa được hỗ trợ.';
+          errorEl.style.display = 'block';
+        }, true);
+      },
+      decoy_takes_old_id: function() {
+        insertLoginDecoy('login-btn', 'Quên mật khẩu?', null, function() {
+          const msgEl = byId('message');
+          msgEl.className = 'success';
+          msgEl.textContent = 'Đã gửi email khôi phục mật khẩu.';
+        }, false);
+      },
+      hidden_duplicate_email: function() {
+        const hidden = document.createElement('input');
+        hidden.type = 'hidden';
+        hidden.name = 'email';
+        hidden.id = 'email-legacy';
+        byId('login-page').insertBefore(hidden, byId('login-page').firstChild);
+      },
+      login_btn_rewritten: function() {
+        const btn = byId('login-btn');
+        btn.id = 'btn-x9';
+        btn.className = 'c-1';
+        btn.textContent = 'Tiếp tục';
+        btn.removeAttribute('aria-label');
+        btn.style.cssText = 'background:#7c3aed; color:#fff;';
+      },
+      email_rewritten: function() {
+        const label = labelFor('email');
+        const input = byId('email');
+        label.htmlFor = 'f-1';
+        label.textContent = 'Tài khoản';
+        input.id = 'f-1';
+        input.name = 'f1';
+        input.type = 'text';
+        input.removeAttribute('placeholder');
+        input.autocomplete = 'off';
+      },
+      control_btn_class_changed: function() { byId('login-btn').className = 'btn-auth-submit'; },
+      control_restyled: function() {
+        [EMAIL_INPUT, PASSWORD_INPUT].forEach(function(el) {
+          el.style.borderRadius = '2px';
+          el.style.background = '#1e293b';
+          el.style.width = '90%';
+        });
+        byId('login-btn').style.background = '#0ea5e9';
+      },
+    };
+
+    window.listMutations = function() { return Object.keys(MUTATIONS); };
+
     // ─── M9/M10 Self-Healing DOM Mutation Support ───────────────
     window.applyMutation = function(mutationType, targetSelector) {
+      if (Object.prototype.hasOwnProperty.call(MUTATIONS, mutationType)) {
+        MUTATIONS[mutationType]();
+        return true;
+      }
       const getTarget = function(defaultSel) {
         const sel = targetSelector || defaultSel;
         try {
@@ -447,6 +682,7 @@
       }
       // ── Universal Reset ──
       else if (mutationType === 'reset') {
+        window.applyDefect('reset');
         const btnSubmit = document.getElementById('login-submit') || document.getElementById('login-btn');
         if (btnSubmit) {
           btnSubmit.id = 'login-btn';
@@ -461,7 +697,11 @@
         }
         const ambBtn = document.getElementById('ambiguous-btn-2');
         if (ambBtn) ambBtn.remove();
+      } else {
+        console.warn('Unknown mutation: ' + mutationType);
+        return false;
       }
+      return true;
     };
 
     try {
@@ -469,6 +709,10 @@
       const mutationParam = urlParams.get('mutation');
       if (mutationParam) {
         window.applyMutation(mutationParam);
+      }
+      const defectParam = urlParams.get('defect');
+      if (defectParam) {
+        window.applyDefect(defectParam);
       }
     } catch {}
   </script>

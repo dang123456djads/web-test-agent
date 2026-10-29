@@ -1,0 +1,1922 @@
+[
+  {
+    "id": "mut-btn_id_renamed",
+    "category": "ui_mutation",
+    "mutation": "btn_id_renamed",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#submit-login"
+    },
+    "testCase": {
+      "id": "e7a40000-0001-4000-8000-000000000000",
+      "name": "Đổi id nút Đăng nhập",
+      "description": "#login-btn → #submit-login. Còn lại: text + aria-label \"Đăng nhập\", class, vị trí",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0001-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0001-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0001-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đổi id nút Đăng nhập",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "attribute",
+          "missing",
+          "easy",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-email_id_renamed",
+    "category": "ui_mutation",
+    "mutation": "email_id_renamed",
+    "expectedSelectors": {
+      "1": "#user-email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0002-4000-8000-000000000000",
+      "name": "Đổi id ô Email",
+      "description": "#email → #user-email (label[for] cập nhật theo). Còn lại: label \"Email\", name, placeholder, type=email",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0002-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0002-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0002-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đổi id ô Email",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "attribute",
+          "missing",
+          "easy",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-password_name_changed",
+    "category": "ui_mutation",
+    "mutation": "password_name_changed",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0003-4000-8000-000000000000",
+      "name": "Đổi name ô Password",
+      "description": "name=\"password\" → name=\"pwd\". Còn lại: id, label \"Password\", type=password",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0003-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0003-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "input[name=\"password\"]",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "input[name=\"password\"]",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0003-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đổi name ô Password",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "attribute",
+          "missing",
+          "easy",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-btn_class_renamed",
+    "category": "ui_mutation",
+    "mutation": "btn_class_renamed",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0004-4000-8000-000000000000",
+      "name": "Đổi class nút Đăng nhập",
+      "description": ".btn-primary → .btn-auth. Còn lại: id, text, aria-label",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0004-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0004-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0004-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-page .btn-primary"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-page .btn-primary"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đổi class nút Đăng nhập",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "attribute",
+          "missing",
+          "easy",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-logout_testid_removed",
+    "category": "ui_mutation",
+    "mutation": "logout_testid_removed",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn",
+      "4": "#logout-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0005-4000-8000-000000000000",
+      "name": "Xoá data-testid nút Đăng xuất",
+      "description": "bỏ data-testid=\"logout\". Còn lại: id, text \"Đăng xuất\"",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0005-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0005-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0005-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        },
+        {
+          "order": 4,
+          "action": {
+            "id": "e7a40000-0005-4000-8000-000000000004",
+            "type": "click",
+            "target_description": "[data-testid=\"logout\"]"
+          },
+          "targetDescription": "Nút Đăng xuất",
+          "locator": "[data-testid=\"logout\"]"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#login-page",
+          "description": "Trang Login hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Xoá data-testid nút Đăng xuất",
+        "stepCount": 4,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "attribute",
+          "missing",
+          "easy",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-increment_id_renamed",
+    "category": "ui_mutation",
+    "mutation": "increment_id_renamed",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn",
+      "4": "#counter-plus"
+    },
+    "testCase": {
+      "id": "e7a40000-0006-4000-8000-000000000000",
+      "name": "Đổi id nút tăng counter",
+      "description": "#increment-btn → #counter-plus. Còn lại: chỉ còn text \"+\" và vị trí cạnh counter",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0006-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0006-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0006-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        },
+        {
+          "order": 4,
+          "action": {
+            "id": "e7a40000-0006-4000-8000-000000000004",
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "Nút tăng counter (+)",
+          "locator": "#increment-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_text",
+          "target": "#counter-value",
+          "expected": "1",
+          "description": "Counter bằng 1"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đổi id nút tăng counter",
+        "stepCount": 4,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "attribute",
+          "missing",
+          "hard",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-select_id_renamed",
+    "category": "ui_mutation",
+    "mutation": "select_id_renamed",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn",
+      "4": "#user-role"
+    },
+    "testCase": {
+      "id": "e7a40000-0007-4000-8000-000000000000",
+      "name": "Đổi id dropdown vai trò",
+      "description": "#role-select → #user-role (label[for] cập nhật theo). Còn lại: label \"Chọn vai trò\", name=\"role\", là select duy nhất",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0007-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0007-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0007-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        },
+        {
+          "order": 4,
+          "action": {
+            "id": "e7a40000-0007-4000-8000-000000000004",
+            "type": "select",
+            "target_description": "#role-select",
+            "value": "tester"
+          },
+          "targetDescription": "Dropdown chọn vai trò",
+          "locator": "#role-select",
+          "value": "tester"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_text",
+          "target": "#role-message",
+          "expected": "Đã chọn vai trò: tester",
+          "description": "Xác nhận vai trò Tester"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đổi id dropdown vai trò",
+        "stepCount": 4,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "attribute",
+          "missing",
+          "medium",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-email_type_changed",
+    "category": "ui_mutation",
+    "mutation": "email_type_changed",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0008-4000-8000-000000000000",
+      "name": "Đổi type ô Email",
+      "description": "type=\"email\" → type=\"text\". Còn lại: id, name, label, placeholder",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0008-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "input[type=\"email\"]",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "input[type=\"email\"]",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0008-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0008-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đổi type ô Email",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "attribute",
+          "missing",
+          "easy",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-btn_text_changed",
+    "category": "ui_mutation",
+    "mutation": "btn_text_changed",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0009-4000-8000-000000000000",
+      "name": "Đổi chữ trên nút Đăng nhập",
+      "description": "text \"Đăng nhập\" → \"Sign in\". Còn lại: id, aria-label \"Đăng nhập\"",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0009-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0009-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0009-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "button:has-text(\"Đăng nhập\")"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "button:has-text(\"Đăng nhập\")"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đổi chữ trên nút Đăng nhập",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "text",
+          "missing",
+          "easy",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-btn_text_and_aria_changed",
+    "category": "ui_mutation",
+    "mutation": "btn_text_and_aria_changed",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0010-4000-8000-000000000000",
+      "name": "Đổi cả text và aria-label nút Đăng nhập",
+      "description": "text + aria-label → \"Sign in\". Còn lại: id, là nút duy nhất của form; khác ngôn ngữ với mô tả bước",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0010-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0010-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0010-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "role=button[name=\"Đăng nhập\"]"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "role=button[name=\"Đăng nhập\"]"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đổi cả text và aria-label nút Đăng nhập",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "text",
+          "missing",
+          "hard",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-about_link_text_changed",
+    "category": "ui_mutation",
+    "mutation": "about_link_text_changed",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn",
+      "4": "#about-link"
+    },
+    "testCase": {
+      "id": "e7a40000-0011-4000-8000-000000000000",
+      "name": "Việt hoá link About",
+      "description": "text \"About\" → \"Giới thiệu\". Còn lại: id about-link, href=\"#about\"; khác ngôn ngữ với mô tả bước",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0011-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0011-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0011-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        },
+        {
+          "order": 4,
+          "action": {
+            "id": "e7a40000-0011-4000-8000-000000000004",
+            "type": "click",
+            "target_description": "text=About"
+          },
+          "targetDescription": "Link About",
+          "locator": "text=About"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#about-section",
+          "description": "Section About hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Việt hoá link About",
+        "stepCount": 4,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "text",
+          "missing",
+          "hard",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-logout_text_changed",
+    "category": "ui_mutation",
+    "mutation": "logout_text_changed",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn",
+      "4": "#logout-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0012-4000-8000-000000000000",
+      "name": "Đổi chữ nút Đăng xuất",
+      "description": "text \"Đăng xuất\" → \"Thoát\". Còn lại: id logout-btn, class btn-danger",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0012-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0012-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0012-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        },
+        {
+          "order": 4,
+          "action": {
+            "id": "e7a40000-0012-4000-8000-000000000004",
+            "type": "click",
+            "target_description": "button:has-text(\"Đăng xuất\")"
+          },
+          "targetDescription": "Nút Đăng xuất",
+          "locator": "button:has-text(\"Đăng xuất\")"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#login-page",
+          "description": "Trang Login hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đổi chữ nút Đăng xuất",
+        "stepCount": 4,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "text",
+          "missing",
+          "medium",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-email_placeholder_changed",
+    "category": "ui_mutation",
+    "mutation": "email_placeholder_changed",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0013-4000-8000-000000000000",
+      "name": "Đổi placeholder ô Email",
+      "description": "placeholder \"admin@example.com\" → \"you@company.com\". Còn lại: id, name, label \"Email\", type=email",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0013-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "[placeholder=\"admin@example.com\"]",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "[placeholder=\"admin@example.com\"]",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0013-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0013-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đổi placeholder ô Email",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "text",
+          "missing",
+          "easy",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-aria_label_changed",
+    "category": "ui_mutation",
+    "mutation": "aria_label_changed",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0014-4000-8000-000000000000",
+      "name": "Đổi aria-label nút Đăng nhập",
+      "description": "aria-label \"Đăng nhập\" → \"Submit credentials\". Còn lại: id, text \"Đăng nhập\"",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0014-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0014-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0014-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "[aria-label=\"Đăng nhập\"]"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "[aria-label=\"Đăng nhập\"]"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đổi aria-label nút Đăng nhập",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "text",
+          "missing",
+          "easy",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-btn_wrapped",
+    "category": "ui_mutation",
+    "mutation": "btn_wrapped",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0015-4000-8000-000000000000",
+      "name": "Bọc nút Đăng nhập trong container",
+      "description": "button được đặt vào <div class=\"form-actions\">. Còn lại: mọi thuộc tính của nút giữ nguyên",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0015-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0015-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0015-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-page > button"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-page > button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Bọc nút Đăng nhập trong container",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "structure",
+          "missing",
+          "easy",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-inputs_reordered",
+    "category": "ui_mutation",
+    "mutation": "inputs_reordered",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0016-4000-8000-000000000000",
+      "name": "Đảo thứ tự ô Email và Password",
+      "description": "label + input Password chuyển lên trước Email. Còn lại: mọi thuộc tính giữ nguyên, nhưng locator theo vị trí không báo lỗi",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0016-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#login-page input:nth-of-type(1)",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#login-page input:nth-of-type(1)",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0016-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#login-page input:nth-of-type(2)",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#login-page input:nth-of-type(2)",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0016-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đảo thứ tự ô Email và Password",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "structure",
+          "wrong_element",
+          "hard",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-btn_tag_changed",
+    "category": "ui_mutation",
+    "mutation": "btn_tag_changed",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0017-4000-8000-000000000000",
+      "name": "Đổi thẻ nút Đăng nhập",
+      "description": "<button> → <div role=\"button\">. Còn lại: id, text, aria-label, role=button",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0017-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0017-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0017-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "button#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "button#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đổi thẻ nút Đăng nhập",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "structure",
+          "missing",
+          "easy",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-nav_links_reordered",
+    "category": "ui_mutation",
+    "mutation": "nav_links_reordered",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn",
+      "4": "#about-link"
+    },
+    "testCase": {
+      "id": "e7a40000-0018-4000-8000-000000000000",
+      "name": "Đảo thứ tự link About / Settings",
+      "description": "link Settings chuyển lên trước About. Còn lại: mọi thuộc tính giữ nguyên, nhưng locator theo vị trí không báo lỗi",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0018-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0018-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0018-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        },
+        {
+          "order": 4,
+          "action": {
+            "id": "e7a40000-0018-4000-8000-000000000004",
+            "type": "click",
+            "target_description": ".nav-links a:first-child"
+          },
+          "targetDescription": "Link About",
+          "locator": ".nav-links a:first-child"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#about-section",
+          "description": "Section About hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đảo thứ tự link About / Settings",
+        "stepCount": 4,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "structure",
+          "wrong_element",
+          "hard",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-decoy_duplicate_login_btn",
+    "category": "ui_mutation",
+    "mutation": "decoy_duplicate_login_btn",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-submit"
+    },
+    "testCase": {
+      "id": "e7a40000-0019-4000-8000-000000000000",
+      "name": "Thêm nút \"Đăng nhập\" SSO giống hệt",
+      "description": "#login-btn → #login-submit; chèn nút SSO cùng text \"Đăng nhập\" phía trước (bấm vào báo lỗi). Còn lại: aria-label phân biệt (\"Đăng nhập\" vs \"Đăng nhập bằng SSO\"), class",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0019-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0019-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0019-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Thêm nút \"Đăng nhập\" SSO giống hệt",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "decoy",
+          "missing",
+          "hard",
+          "ambiguous"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-decoy_takes_old_id",
+    "category": "ui_mutation",
+    "mutation": "decoy_takes_old_id",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-submit"
+    },
+    "testCase": {
+      "id": "e7a40000-0020-4000-8000-000000000000",
+      "name": "Nút khác chiếm id cũ",
+      "description": "#login-btn → #login-submit; nút \"Quên mật khẩu?\" mới nhận id login-btn. Còn lại: text/aria \"Đăng nhập\" vẫn ở nút thật, nhưng locator cũ không báo lỗi",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0020-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0020-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0020-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Nút khác chiếm id cũ",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "decoy",
+          "wrong_element",
+          "hard",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-hidden_duplicate_email",
+    "category": "ui_mutation",
+    "mutation": "hidden_duplicate_email",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0021-4000-8000-000000000000",
+      "name": "Thêm input ẩn trùng name email",
+      "description": "chèn <input type=\"hidden\" name=\"email\">. Còn lại: chỉ một ô email hiển thị; id, label giữ nguyên",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0021-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "input[name=\"email\"]",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "input[name=\"email\"]",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0021-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0021-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Thêm input ẩn trùng name email",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "decoy",
+          "multiple_match",
+          "medium",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-login_btn_rewritten",
+    "category": "ui_mutation",
+    "mutation": "login_btn_rewritten",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#btn-x9"
+    },
+    "testCase": {
+      "id": "e7a40000-0022-4000-8000-000000000000",
+      "name": "Viết lại toàn bộ nút Đăng nhập",
+      "description": "id → btn-x9, class → c-1, text → \"Tiếp tục\", bỏ aria-label. Còn lại: chỉ còn role=button và vị trí cuối form",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0022-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0022-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0022-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Viết lại toàn bộ nút Đăng nhập",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "combined",
+          "missing",
+          "hard",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-email_rewritten",
+    "category": "ui_mutation",
+    "mutation": "email_rewritten",
+    "expectedSelectors": {
+      "1": "#f-1",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0023-4000-8000-000000000000",
+      "name": "Viết lại toàn bộ ô Email",
+      "description": "id → f-1, name → f1, type → text, bỏ placeholder, label → \"Tài khoản\". Còn lại: chỉ còn vị trí (ô đầu tiên của form) và label \"Tài khoản\"",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0023-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0023-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0023-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Viết lại toàn bộ ô Email",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "combined",
+          "missing",
+          "hard",
+          "recoverable"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-control_btn_class_changed",
+    "category": "ui_mutation",
+    "mutation": "control_btn_class_changed",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0024-4000-8000-000000000000",
+      "name": "[Đối chứng] Đổi class nút Đăng nhập, locator theo id",
+      "description": ".btn-primary → .btn-auth-submit. Còn lại: locator #login-btn không bị ảnh hưởng",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0024-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0024-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0024-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "[Đối chứng] Đổi class nút Đăng nhập, locator theo id",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "attribute",
+          "none",
+          "none",
+          "control"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mut-control_restyled",
+    "category": "ui_mutation",
+    "mutation": "control_restyled",
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "e7a40000-0025-4000-8000-000000000000",
+      "name": "[Đối chứng] Đổi giao diện form đăng nhập",
+      "description": "đổi màu, bo góc, độ rộng ô nhập và nút. Còn lại: không thuộc tính định danh nào thay đổi",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "e7a40000-0025-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Ô nhập Email",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "e7a40000-0025-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Ô nhập Password",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "e7a40000-0025-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "[Đối chứng] Đổi giao diện form đăng nhập",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "mutation",
+          "style",
+          "none",
+          "none",
+          "control"
+        ]
+      }
+    }
+  }
+]

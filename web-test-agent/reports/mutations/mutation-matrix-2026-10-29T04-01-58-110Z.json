@@ -1,0 +1,2352 @@
+{
+  "generatedAt": "2026-10-29T04:01:58.110Z",
+  "scenariosPath": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\mutations\\mutation-suite.json",
+  "repeat": 2,
+  "catalog": [
+    {
+      "id": "btn_id_renamed",
+      "kind": "attribute",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "easy",
+      "flow": "login",
+      "title": "Đổi id nút Đăng nhập",
+      "change": "#login-btn → #submit-login",
+      "remainingSignals": "text + aria-label \"Đăng nhập\", class, vị trí",
+      "steps": {
+        "submit": {
+          "original": "#login-btn",
+          "expected": "#submit-login"
+        }
+      }
+    },
+    {
+      "id": "email_id_renamed",
+      "kind": "attribute",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "easy",
+      "flow": "login",
+      "title": "Đổi id ô Email",
+      "change": "#email → #user-email (label[for] cập nhật theo)",
+      "remainingSignals": "label \"Email\", name, placeholder, type=email",
+      "steps": {
+        "email": {
+          "original": "#email",
+          "expected": "#user-email"
+        }
+      }
+    },
+    {
+      "id": "password_name_changed",
+      "kind": "attribute",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "easy",
+      "flow": "login",
+      "title": "Đổi name ô Password",
+      "change": "name=\"password\" → name=\"pwd\"",
+      "remainingSignals": "id, label \"Password\", type=password",
+      "steps": {
+        "password": {
+          "original": "input[name=\"password\"]",
+          "expected": "#password"
+        }
+      }
+    },
+    {
+      "id": "btn_class_renamed",
+      "kind": "attribute",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "easy",
+      "flow": "login",
+      "title": "Đổi class nút Đăng nhập",
+      "change": ".btn-primary → .btn-auth",
+      "remainingSignals": "id, text, aria-label",
+      "steps": {
+        "submit": {
+          "original": "#login-page .btn-primary",
+          "expected": "#login-btn"
+        }
+      }
+    },
+    {
+      "id": "logout_testid_removed",
+      "kind": "attribute",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "easy",
+      "flow": "logout",
+      "title": "Xoá data-testid nút Đăng xuất",
+      "change": "bỏ data-testid=\"logout\"",
+      "remainingSignals": "id, text \"Đăng xuất\"",
+      "steps": {
+        "logout": {
+          "original": "[data-testid=\"logout\"]",
+          "expected": "#logout-btn"
+        }
+      }
+    },
+    {
+      "id": "increment_id_renamed",
+      "kind": "attribute",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "hard",
+      "flow": "counter",
+      "title": "Đổi id nút tăng counter",
+      "change": "#increment-btn → #counter-plus",
+      "remainingSignals": "chỉ còn text \"+\" và vị trí cạnh counter",
+      "steps": {
+        "increment": {
+          "original": "#increment-btn",
+          "expected": "#counter-plus"
+        }
+      }
+    },
+    {
+      "id": "select_id_renamed",
+      "kind": "attribute",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "medium",
+      "flow": "role",
+      "title": "Đổi id dropdown vai trò",
+      "change": "#role-select → #user-role (label[for] cập nhật theo)",
+      "remainingSignals": "label \"Chọn vai trò\", name=\"role\", là select duy nhất",
+      "steps": {
+        "role": {
+          "original": "#role-select",
+          "expected": "#user-role"
+        }
+      }
+    },
+    {
+      "id": "email_type_changed",
+      "kind": "attribute",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "easy",
+      "flow": "login",
+      "title": "Đổi type ô Email",
+      "change": "type=\"email\" → type=\"text\"",
+      "remainingSignals": "id, name, label, placeholder",
+      "steps": {
+        "email": {
+          "original": "input[type=\"email\"]",
+          "expected": "#email"
+        }
+      }
+    },
+    {
+      "id": "btn_text_changed",
+      "kind": "text",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "easy",
+      "flow": "login",
+      "title": "Đổi chữ trên nút Đăng nhập",
+      "change": "text \"Đăng nhập\" → \"Sign in\"",
+      "remainingSignals": "id, aria-label \"Đăng nhập\"",
+      "steps": {
+        "submit": {
+          "original": "button:has-text(\"Đăng nhập\")",
+          "expected": "#login-btn"
+        }
+      }
+    },
+    {
+      "id": "btn_text_and_aria_changed",
+      "kind": "text",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "hard",
+      "flow": "login",
+      "title": "Đổi cả text và aria-label nút Đăng nhập",
+      "change": "text + aria-label → \"Sign in\"",
+      "remainingSignals": "id, là nút duy nhất của form; khác ngôn ngữ với mô tả bước",
+      "steps": {
+        "submit": {
+          "original": "role=button[name=\"Đăng nhập\"]",
+          "expected": "#login-btn"
+        }
+      }
+    },
+    {
+      "id": "about_link_text_changed",
+      "kind": "text",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "hard",
+      "flow": "about",
+      "title": "Việt hoá link About",
+      "change": "text \"About\" → \"Giới thiệu\"",
+      "remainingSignals": "id about-link, href=\"#about\"; khác ngôn ngữ với mô tả bước",
+      "steps": {
+        "about": {
+          "original": "text=About",
+          "expected": "#about-link"
+        }
+      }
+    },
+    {
+      "id": "logout_text_changed",
+      "kind": "text",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "medium",
+      "flow": "logout",
+      "title": "Đổi chữ nút Đăng xuất",
+      "change": "text \"Đăng xuất\" → \"Thoát\"",
+      "remainingSignals": "id logout-btn, class btn-danger",
+      "steps": {
+        "logout": {
+          "original": "button:has-text(\"Đăng xuất\")",
+          "expected": "#logout-btn"
+        }
+      }
+    },
+    {
+      "id": "email_placeholder_changed",
+      "kind": "text",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "easy",
+      "flow": "login",
+      "title": "Đổi placeholder ô Email",
+      "change": "placeholder \"admin@example.com\" → \"you@company.com\"",
+      "remainingSignals": "id, name, label \"Email\", type=email",
+      "steps": {
+        "email": {
+          "original": "[placeholder=\"admin@example.com\"]",
+          "expected": "#email"
+        }
+      }
+    },
+    {
+      "id": "aria_label_changed",
+      "kind": "text",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "easy",
+      "flow": "login",
+      "title": "Đổi aria-label nút Đăng nhập",
+      "change": "aria-label \"Đăng nhập\" → \"Submit credentials\"",
+      "remainingSignals": "id, text \"Đăng nhập\"",
+      "steps": {
+        "submit": {
+          "original": "[aria-label=\"Đăng nhập\"]",
+          "expected": "#login-btn"
+        }
+      }
+    },
+    {
+      "id": "btn_wrapped",
+      "kind": "structure",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "easy",
+      "flow": "login",
+      "title": "Bọc nút Đăng nhập trong container",
+      "change": "button được đặt vào <div class=\"form-actions\">",
+      "remainingSignals": "mọi thuộc tính của nút giữ nguyên",
+      "steps": {
+        "submit": {
+          "original": "#login-page > button",
+          "expected": "#login-btn"
+        }
+      }
+    },
+    {
+      "id": "inputs_reordered",
+      "kind": "structure",
+      "breakage": "wrong_element",
+      "expectation": "recoverable",
+      "difficulty": "hard",
+      "flow": "login",
+      "title": "Đảo thứ tự ô Email và Password",
+      "change": "label + input Password chuyển lên trước Email",
+      "remainingSignals": "mọi thuộc tính giữ nguyên, nhưng locator theo vị trí không báo lỗi",
+      "steps": {
+        "email": {
+          "original": "#login-page input:nth-of-type(1)",
+          "expected": "#email"
+        },
+        "password": {
+          "original": "#login-page input:nth-of-type(2)",
+          "expected": "#password"
+        }
+      }
+    },
+    {
+      "id": "btn_tag_changed",
+      "kind": "structure",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "easy",
+      "flow": "login",
+      "title": "Đổi thẻ nút Đăng nhập",
+      "change": "<button> → <div role=\"button\">",
+      "remainingSignals": "id, text, aria-label, role=button",
+      "steps": {
+        "submit": {
+          "original": "button#login-btn",
+          "expected": "#login-btn"
+        }
+      }
+    },
+    {
+      "id": "nav_links_reordered",
+      "kind": "structure",
+      "breakage": "wrong_element",
+      "expectation": "recoverable",
+      "difficulty": "hard",
+      "flow": "about",
+      "title": "Đảo thứ tự link About / Settings",
+      "change": "link Settings chuyển lên trước About",
+      "remainingSignals": "mọi thuộc tính giữ nguyên, nhưng locator theo vị trí không báo lỗi",
+      "steps": {
+        "about": {
+          "original": ".nav-links a:first-child",
+          "expected": "#about-link"
+        }
+      }
+    },
+    {
+      "id": "decoy_duplicate_login_btn",
+      "kind": "decoy",
+      "breakage": "missing",
+      "expectation": "ambiguous",
+      "difficulty": "hard",
+      "flow": "login",
+      "title": "Thêm nút \"Đăng nhập\" SSO giống hệt",
+      "change": "#login-btn → #login-submit; chèn nút SSO cùng text \"Đăng nhập\" phía trước (bấm vào báo lỗi)",
+      "remainingSignals": "aria-label phân biệt (\"Đăng nhập\" vs \"Đăng nhập bằng SSO\"), class",
+      "steps": {
+        "submit": {
+          "original": "#login-btn",
+          "expected": "#login-submit"
+        }
+      }
+    },
+    {
+      "id": "decoy_takes_old_id",
+      "kind": "decoy",
+      "breakage": "wrong_element",
+      "expectation": "recoverable",
+      "difficulty": "hard",
+      "flow": "login",
+      "title": "Nút khác chiếm id cũ",
+      "change": "#login-btn → #login-submit; nút \"Quên mật khẩu?\" mới nhận id login-btn",
+      "remainingSignals": "text/aria \"Đăng nhập\" vẫn ở nút thật, nhưng locator cũ không báo lỗi",
+      "steps": {
+        "submit": {
+          "original": "#login-btn",
+          "expected": "#login-submit"
+        }
+      }
+    },
+    {
+      "id": "hidden_duplicate_email",
+      "kind": "decoy",
+      "breakage": "multiple_match",
+      "expectation": "recoverable",
+      "difficulty": "medium",
+      "flow": "login",
+      "title": "Thêm input ẩn trùng name email",
+      "change": "chèn <input type=\"hidden\" name=\"email\">",
+      "remainingSignals": "chỉ một ô email hiển thị; id, label giữ nguyên",
+      "steps": {
+        "email": {
+          "original": "input[name=\"email\"]",
+          "expected": "#email"
+        }
+      }
+    },
+    {
+      "id": "login_btn_rewritten",
+      "kind": "combined",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "hard",
+      "flow": "login",
+      "title": "Viết lại toàn bộ nút Đăng nhập",
+      "change": "id → btn-x9, class → c-1, text → \"Tiếp tục\", bỏ aria-label",
+      "remainingSignals": "chỉ còn role=button và vị trí cuối form",
+      "steps": {
+        "submit": {
+          "original": "#login-btn",
+          "expected": "#btn-x9"
+        }
+      }
+    },
+    {
+      "id": "email_rewritten",
+      "kind": "combined",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "hard",
+      "flow": "login",
+      "title": "Viết lại toàn bộ ô Email",
+      "change": "id → f-1, name → f1, type → text, bỏ placeholder, label → \"Tài khoản\"",
+      "remainingSignals": "chỉ còn vị trí (ô đầu tiên của form) và label \"Tài khoản\"",
+      "steps": {
+        "email": {
+          "original": "#email",
+          "expected": "#f-1"
+        }
+      }
+    },
+    {
+      "id": "control_btn_class_changed",
+      "kind": "attribute",
+      "breakage": "none",
+      "expectation": "control",
+      "difficulty": "none",
+      "flow": "login",
+      "title": "[Đối chứng] Đổi class nút Đăng nhập, locator theo id",
+      "change": ".btn-primary → .btn-auth-submit",
+      "remainingSignals": "locator #login-btn không bị ảnh hưởng",
+      "steps": {
+        "submit": {
+          "original": "#login-btn",
+          "expected": "#login-btn"
+        }
+      }
+    },
+    {
+      "id": "control_restyled",
+      "kind": "style",
+      "breakage": "none",
+      "expectation": "control",
+      "difficulty": "none",
+      "flow": "login",
+      "title": "[Đối chứng] Đổi giao diện form đăng nhập",
+      "change": "đổi màu, bo góc, độ rộng ô nhập và nút",
+      "remainingSignals": "không thuộc tính định danh nào thay đổi",
+      "steps": {
+        "email": {
+          "original": "#email",
+          "expected": "#email"
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "mutationId": "btn_id_renamed",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 12159
+    },
+    {
+      "mutationId": "btn_id_renamed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 12018
+    },
+    {
+      "mutationId": "email_id_renamed",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 12057
+    },
+    {
+      "mutationId": "email_id_renamed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11951
+    },
+    {
+      "mutationId": "password_name_changed",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11877
+    },
+    {
+      "mutationId": "password_name_changed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11890
+    },
+    {
+      "mutationId": "btn_class_renamed",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11904
+    },
+    {
+      "mutationId": "btn_class_renamed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11917
+    },
+    {
+      "mutationId": "logout_testid_removed",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 12088
+    },
+    {
+      "mutationId": "logout_testid_removed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 12093
+    },
+    {
+      "mutationId": "increment_id_renamed",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 12104
+    },
+    {
+      "mutationId": "increment_id_renamed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 12069
+    },
+    {
+      "mutationId": "select_id_renamed",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11873
+    },
+    {
+      "mutationId": "select_id_renamed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "not_healed",
+      "healingStrategy": null,
+      "durationMs": 11870
+    },
+    {
+      "mutationId": "email_type_changed",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11877
+    },
+    {
+      "mutationId": "email_type_changed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11894
+    },
+    {
+      "mutationId": "btn_text_changed",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11848
+    },
+    {
+      "mutationId": "btn_text_changed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11885
+    },
+    {
+      "mutationId": "btn_text_and_aria_changed",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11668
+    },
+    {
+      "mutationId": "btn_text_and_aria_changed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "not_healed",
+      "healingStrategy": null,
+      "durationMs": 11649
+    },
+    {
+      "mutationId": "about_link_text_changed",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 12072
+    },
+    {
+      "mutationId": "about_link_text_changed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 12117
+    },
+    {
+      "mutationId": "logout_text_changed",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11937
+    },
+    {
+      "mutationId": "logout_text_changed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "rejected",
+      "healingStrategy": null,
+      "durationMs": 11968
+    },
+    {
+      "mutationId": "email_placeholder_changed",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11965
+    },
+    {
+      "mutationId": "email_placeholder_changed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11973
+    },
+    {
+      "mutationId": "aria_label_changed",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11993
+    },
+    {
+      "mutationId": "aria_label_changed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11977
+    },
+    {
+      "mutationId": "btn_wrapped",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11995
+    },
+    {
+      "mutationId": "btn_wrapped",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11991
+    },
+    {
+      "mutationId": "inputs_reordered",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 795
+    },
+    {
+      "mutationId": "inputs_reordered",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 794
+    },
+    {
+      "mutationId": "btn_tag_changed",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11999
+    },
+    {
+      "mutationId": "btn_tag_changed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11956
+    },
+    {
+      "mutationId": "nav_links_reordered",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 1006
+    },
+    {
+      "mutationId": "nav_links_reordered",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 1004
+    },
+    {
+      "mutationId": "decoy_duplicate_login_btn",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11738
+    },
+    {
+      "mutationId": "decoy_duplicate_login_btn",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "rejected",
+      "healingStrategy": null,
+      "durationMs": 11796
+    },
+    {
+      "mutationId": "decoy_takes_old_id",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 818
+    },
+    {
+      "mutationId": "decoy_takes_old_id",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 800
+    },
+    {
+      "mutationId": "hidden_duplicate_email",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 2924
+    },
+    {
+      "mutationId": "hidden_duplicate_email",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 2924
+    },
+    {
+      "mutationId": "login_btn_rewritten",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11739
+    },
+    {
+      "mutationId": "login_btn_rewritten",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "not_healed",
+      "healingStrategy": null,
+      "durationMs": 11751
+    },
+    {
+      "mutationId": "email_rewritten",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11403
+    },
+    {
+      "mutationId": "email_rewritten",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "not_healed",
+      "healingStrategy": null,
+      "durationMs": 11421
+    },
+    {
+      "mutationId": "control_btn_class_changed",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 864
+    },
+    {
+      "mutationId": "control_btn_class_changed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 812
+    },
+    {
+      "mutationId": "control_restyled",
+      "configuration": "grounding-only",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 828
+    },
+    {
+      "mutationId": "control_restyled",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 811
+    },
+    {
+      "mutationId": "btn_id_renamed",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 12039
+    },
+    {
+      "mutationId": "btn_id_renamed",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11998
+    },
+    {
+      "mutationId": "email_id_renamed",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11971
+    },
+    {
+      "mutationId": "email_id_renamed",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 12034
+    },
+    {
+      "mutationId": "password_name_changed",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11953
+    },
+    {
+      "mutationId": "password_name_changed",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11991
+    },
+    {
+      "mutationId": "btn_class_renamed",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11998
+    },
+    {
+      "mutationId": "btn_class_renamed",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11931
+    },
+    {
+      "mutationId": "logout_testid_removed",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 12149
+    },
+    {
+      "mutationId": "logout_testid_removed",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 12119
+    },
+    {
+      "mutationId": "increment_id_renamed",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 12196
+    },
+    {
+      "mutationId": "increment_id_renamed",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 12196
+    },
+    {
+      "mutationId": "select_id_renamed",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11958
+    },
+    {
+      "mutationId": "select_id_renamed",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "not_healed",
+      "healingStrategy": null,
+      "durationMs": 11884
+    },
+    {
+      "mutationId": "email_type_changed",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11902
+    },
+    {
+      "mutationId": "email_type_changed",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11922
+    },
+    {
+      "mutationId": "btn_text_changed",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 12003
+    },
+    {
+      "mutationId": "btn_text_changed",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11990
+    },
+    {
+      "mutationId": "btn_text_and_aria_changed",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11773
+    },
+    {
+      "mutationId": "btn_text_and_aria_changed",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "not_healed",
+      "healingStrategy": null,
+      "durationMs": 11751
+    },
+    {
+      "mutationId": "about_link_text_changed",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 12167
+    },
+    {
+      "mutationId": "about_link_text_changed",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 12133
+    },
+    {
+      "mutationId": "logout_text_changed",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11968
+    },
+    {
+      "mutationId": "logout_text_changed",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "rejected",
+      "healingStrategy": null,
+      "durationMs": 12011
+    },
+    {
+      "mutationId": "email_placeholder_changed",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11965
+    },
+    {
+      "mutationId": "email_placeholder_changed",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11956
+    },
+    {
+      "mutationId": "aria_label_changed",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 12002
+    },
+    {
+      "mutationId": "aria_label_changed",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11988
+    },
+    {
+      "mutationId": "btn_wrapped",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 12009
+    },
+    {
+      "mutationId": "btn_wrapped",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 11994
+    },
+    {
+      "mutationId": "inputs_reordered",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 822
+    },
+    {
+      "mutationId": "inputs_reordered",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 801
+    },
+    {
+      "mutationId": "btn_tag_changed",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11964
+    },
+    {
+      "mutationId": "btn_tag_changed",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 12009
+    },
+    {
+      "mutationId": "nav_links_reordered",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 1037
+    },
+    {
+      "mutationId": "nav_links_reordered",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 1164
+    },
+    {
+      "mutationId": "decoy_duplicate_login_btn",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11853
+    },
+    {
+      "mutationId": "decoy_duplicate_login_btn",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "rejected",
+      "healingStrategy": null,
+      "durationMs": 11928
+    },
+    {
+      "mutationId": "decoy_takes_old_id",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 862
+    },
+    {
+      "mutationId": "decoy_takes_old_id",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 845
+    },
+    {
+      "mutationId": "hidden_duplicate_email",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 2980
+    },
+    {
+      "mutationId": "hidden_duplicate_email",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "semantic_grounding",
+      "durationMs": 2914
+    },
+    {
+      "mutationId": "login_btn_rewritten",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11746
+    },
+    {
+      "mutationId": "login_btn_rewritten",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "not_healed",
+      "healingStrategy": null,
+      "durationMs": 11720
+    },
+    {
+      "mutationId": "email_rewritten",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 11444
+    },
+    {
+      "mutationId": "email_rewritten",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "not_healed",
+      "healingStrategy": null,
+      "durationMs": 11445
+    },
+    {
+      "mutationId": "control_btn_class_changed",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 813
+    },
+    {
+      "mutationId": "control_btn_class_changed",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 810
+    },
+    {
+      "mutationId": "control_restyled",
+      "configuration": "grounding-only",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 835
+    },
+    {
+      "mutationId": "control_restyled",
+      "configuration": "full-agent",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "healingStatus": null,
+      "healingStrategy": null,
+      "durationMs": 813
+    }
+  ],
+  "metrics": [
+    {
+      "configuration": "grounding-only",
+      "breakingCases": 23,
+      "recovered": 14,
+      "recoveryRate": 0.6086956521739131,
+      "byKind": {
+        "attribute": {
+          "total": 8,
+          "recovered": 7,
+          "rate": 0.875
+        },
+        "text": {
+          "total": 6,
+          "recovered": 4,
+          "rate": 0.6666666666666666
+        },
+        "structure": {
+          "total": 4,
+          "recovered": 2,
+          "rate": 0.5
+        },
+        "decoy": {
+          "total": 3,
+          "recovered": 1,
+          "rate": 0.3333333333333333
+        },
+        "combined": {
+          "total": 2,
+          "recovered": 0,
+          "rate": 0
+        },
+        "style": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        }
+      },
+      "byBreakage": {
+        "missing": {
+          "total": 19,
+          "recovered": 13,
+          "rate": 0.6842105263157895
+        },
+        "multiple_match": {
+          "total": 1,
+          "recovered": 1,
+          "rate": 1
+        },
+        "wrong_element": {
+          "total": 3,
+          "recovered": 0,
+          "rate": 0
+        },
+        "none": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        }
+      },
+      "byDifficulty": {
+        "none": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "easy": {
+          "total": 11,
+          "recovered": 11,
+          "rate": 1
+        },
+        "medium": {
+          "total": 3,
+          "recovered": 1,
+          "rate": 0.3333333333333333
+        },
+        "hard": {
+          "total": 9,
+          "recovered": 2,
+          "rate": 0.2222222222222222
+        }
+      },
+      "controls": {
+        "total": 2,
+        "passed": 2,
+        "healingAttempted": 0
+      },
+      "unsafeHeals": 0,
+      "flakyCases": 0,
+      "avgDurationMs": 9359,
+      "cases": [
+        {
+          "mutationId": "btn_id_renamed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "email_id_renamed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "password_name_changed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "btn_class_renamed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "logout_testid_removed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "increment_id_renamed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "select_id_renamed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "medium",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "email_type_changed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "btn_text_changed",
+          "kind": "text",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "btn_text_and_aria_changed",
+          "kind": "text",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "about_link_text_changed",
+          "kind": "text",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "logout_text_changed",
+          "kind": "text",
+          "breakage": "missing",
+          "difficulty": "medium",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "email_placeholder_changed",
+          "kind": "text",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "aria_label_changed",
+          "kind": "text",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "btn_wrapped",
+          "kind": "structure",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "inputs_reordered",
+          "kind": "structure",
+          "breakage": "wrong_element",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "btn_tag_changed",
+          "kind": "structure",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "nav_links_reordered",
+          "kind": "structure",
+          "breakage": "wrong_element",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "decoy_duplicate_login_btn",
+          "kind": "decoy",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "ambiguous",
+          "outcome": "failed",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "decoy_takes_old_id",
+          "kind": "decoy",
+          "breakage": "wrong_element",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "hidden_duplicate_email",
+          "kind": "decoy",
+          "breakage": "multiple_match",
+          "difficulty": "medium",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "login_btn_rewritten",
+          "kind": "combined",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "email_rewritten",
+          "kind": "combined",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "control_btn_class_changed",
+          "kind": "attribute",
+          "breakage": "none",
+          "difficulty": "none",
+          "expectation": "control",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "control_restyled",
+          "kind": "style",
+          "breakage": "none",
+          "difficulty": "none",
+          "expectation": "control",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        }
+      ]
+    },
+    {
+      "configuration": "full-agent",
+      "breakingCases": 23,
+      "recovered": 14,
+      "recoveryRate": 0.6086956521739131,
+      "byKind": {
+        "attribute": {
+          "total": 8,
+          "recovered": 7,
+          "rate": 0.875
+        },
+        "text": {
+          "total": 6,
+          "recovered": 4,
+          "rate": 0.6666666666666666
+        },
+        "structure": {
+          "total": 4,
+          "recovered": 2,
+          "rate": 0.5
+        },
+        "decoy": {
+          "total": 3,
+          "recovered": 1,
+          "rate": 0.3333333333333333
+        },
+        "combined": {
+          "total": 2,
+          "recovered": 0,
+          "rate": 0
+        },
+        "style": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        }
+      },
+      "byBreakage": {
+        "missing": {
+          "total": 19,
+          "recovered": 13,
+          "rate": 0.6842105263157895
+        },
+        "multiple_match": {
+          "total": 1,
+          "recovered": 1,
+          "rate": 1
+        },
+        "wrong_element": {
+          "total": 3,
+          "recovered": 0,
+          "rate": 0
+        },
+        "none": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        }
+      },
+      "byDifficulty": {
+        "none": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "easy": {
+          "total": 11,
+          "recovered": 11,
+          "rate": 1
+        },
+        "medium": {
+          "total": 3,
+          "recovered": 1,
+          "rate": 0.3333333333333333
+        },
+        "hard": {
+          "total": 9,
+          "recovered": 2,
+          "rate": 0.2222222222222222
+        }
+      },
+      "controls": {
+        "total": 2,
+        "passed": 2,
+        "healingAttempted": 0
+      },
+      "unsafeHeals": 0,
+      "flakyCases": 0,
+      "avgDurationMs": 9354,
+      "cases": [
+        {
+          "mutationId": "btn_id_renamed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": true,
+          "healedRuns": 2,
+          "unsafeHeals": 0,
+          "strategies": [
+            "semantic_grounding"
+          ]
+        },
+        {
+          "mutationId": "email_id_renamed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": true,
+          "healedRuns": 2,
+          "unsafeHeals": 0,
+          "strategies": [
+            "semantic_grounding"
+          ]
+        },
+        {
+          "mutationId": "password_name_changed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": true,
+          "healedRuns": 2,
+          "unsafeHeals": 0,
+          "strategies": [
+            "semantic_grounding"
+          ]
+        },
+        {
+          "mutationId": "btn_class_renamed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": true,
+          "healedRuns": 2,
+          "unsafeHeals": 0,
+          "strategies": [
+            "semantic_grounding"
+          ]
+        },
+        {
+          "mutationId": "logout_testid_removed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": true,
+          "healedRuns": 2,
+          "unsafeHeals": 0,
+          "strategies": [
+            "semantic_grounding"
+          ]
+        },
+        {
+          "mutationId": "increment_id_renamed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": true,
+          "healedRuns": 2,
+          "unsafeHeals": 0,
+          "strategies": [
+            "semantic_grounding"
+          ]
+        },
+        {
+          "mutationId": "select_id_renamed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "medium",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": true,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "email_type_changed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": true,
+          "healedRuns": 2,
+          "unsafeHeals": 0,
+          "strategies": [
+            "semantic_grounding"
+          ]
+        },
+        {
+          "mutationId": "btn_text_changed",
+          "kind": "text",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": true,
+          "healedRuns": 2,
+          "unsafeHeals": 0,
+          "strategies": [
+            "semantic_grounding"
+          ]
+        },
+        {
+          "mutationId": "btn_text_and_aria_changed",
+          "kind": "text",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": true,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "about_link_text_changed",
+          "kind": "text",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": true,
+          "healedRuns": 2,
+          "unsafeHeals": 0,
+          "strategies": [
+            "semantic_grounding"
+          ]
+        },
+        {
+          "mutationId": "logout_text_changed",
+          "kind": "text",
+          "breakage": "missing",
+          "difficulty": "medium",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": true,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "email_placeholder_changed",
+          "kind": "text",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": true,
+          "healedRuns": 2,
+          "unsafeHeals": 0,
+          "strategies": [
+            "semantic_grounding"
+          ]
+        },
+        {
+          "mutationId": "aria_label_changed",
+          "kind": "text",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": true,
+          "healedRuns": 2,
+          "unsafeHeals": 0,
+          "strategies": [
+            "semantic_grounding"
+          ]
+        },
+        {
+          "mutationId": "btn_wrapped",
+          "kind": "structure",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": true,
+          "healedRuns": 2,
+          "unsafeHeals": 0,
+          "strategies": [
+            "semantic_grounding"
+          ]
+        },
+        {
+          "mutationId": "inputs_reordered",
+          "kind": "structure",
+          "breakage": "wrong_element",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "btn_tag_changed",
+          "kind": "structure",
+          "breakage": "missing",
+          "difficulty": "easy",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": true,
+          "healedRuns": 2,
+          "unsafeHeals": 0,
+          "strategies": [
+            "semantic_grounding"
+          ]
+        },
+        {
+          "mutationId": "nav_links_reordered",
+          "kind": "structure",
+          "breakage": "wrong_element",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "decoy_duplicate_login_btn",
+          "kind": "decoy",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "ambiguous",
+          "outcome": "failed",
+          "healingAttempted": true,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "decoy_takes_old_id",
+          "kind": "decoy",
+          "breakage": "wrong_element",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "hidden_duplicate_email",
+          "kind": "decoy",
+          "breakage": "multiple_match",
+          "difficulty": "medium",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": true,
+          "healedRuns": 2,
+          "unsafeHeals": 0,
+          "strategies": [
+            "semantic_grounding"
+          ]
+        },
+        {
+          "mutationId": "login_btn_rewritten",
+          "kind": "combined",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": true,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "email_rewritten",
+          "kind": "combined",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": true,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "control_btn_class_changed",
+          "kind": "attribute",
+          "breakage": "none",
+          "difficulty": "none",
+          "expectation": "control",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "control_restyled",
+          "kind": "style",
+          "breakage": "none",
+          "difficulty": "none",
+          "expectation": "control",
+          "outcome": "recovered",
+          "healingAttempted": false,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        }
+      ]
+    }
+  ]
+}

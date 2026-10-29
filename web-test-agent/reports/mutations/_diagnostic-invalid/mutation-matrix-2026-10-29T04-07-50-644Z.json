@@ -1,0 +1,224 @@
+{
+  "generatedAt": "2026-10-29T04:07:50.644Z",
+  "scenariosPath": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\mutations\\mutation-suite.json",
+  "repeat": 1,
+  "llmModel": "gemini-3.6-flash",
+  "catalog": [
+    {
+      "id": "btn_text_and_aria_changed",
+      "kind": "text",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "hard",
+      "flow": "login",
+      "title": "Đổi cả text và aria-label nút Đăng nhập",
+      "change": "text + aria-label → \"Sign in\"",
+      "remainingSignals": "id, là nút duy nhất của form; khác ngôn ngữ với mô tả bước",
+      "steps": {
+        "submit": {
+          "original": "role=button[name=\"Đăng nhập\"]",
+          "expected": "#login-btn"
+        }
+      }
+    },
+    {
+      "id": "login_btn_rewritten",
+      "kind": "combined",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "hard",
+      "flow": "login",
+      "title": "Viết lại toàn bộ nút Đăng nhập",
+      "change": "id → btn-x9, class → c-1, text → \"Tiếp tục\", bỏ aria-label",
+      "remainingSignals": "chỉ còn role=button và vị trí cuối form",
+      "steps": {
+        "submit": {
+          "original": "#login-btn",
+          "expected": "#btn-x9"
+        }
+      }
+    },
+    {
+      "id": "email_rewritten",
+      "kind": "combined",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "hard",
+      "flow": "login",
+      "title": "Viết lại toàn bộ ô Email",
+      "change": "id → f-1, name → f1, type → text, bỏ placeholder, label → \"Tài khoản\"",
+      "remainingSignals": "chỉ còn vị trí (ô đầu tiên của form) và label \"Tài khoản\"",
+      "steps": {
+        "email": {
+          "original": "#email",
+          "expected": "#f-1"
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "mutationId": "btn_text_and_aria_changed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "not_healed",
+      "healingStrategy": null,
+      "durationMs": 17350
+    },
+    {
+      "mutationId": "login_btn_rewritten",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "not_healed",
+      "healingStrategy": null,
+      "durationMs": 16406
+    },
+    {
+      "mutationId": "email_rewritten",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "not_healed",
+      "healingStrategy": null,
+      "durationMs": 16511
+    }
+  ],
+  "metrics": [
+    {
+      "configuration": "full-agent",
+      "breakingCases": 3,
+      "recovered": 0,
+      "recoveryRate": 0,
+      "byKind": {
+        "attribute": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "text": {
+          "total": 1,
+          "recovered": 0,
+          "rate": 0
+        },
+        "structure": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "decoy": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "combined": {
+          "total": 2,
+          "recovered": 0,
+          "rate": 0
+        },
+        "style": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        }
+      },
+      "byBreakage": {
+        "missing": {
+          "total": 3,
+          "recovered": 0,
+          "rate": 0
+        },
+        "multiple_match": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "wrong_element": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "none": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        }
+      },
+      "byDifficulty": {
+        "none": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "easy": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "medium": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "hard": {
+          "total": 3,
+          "recovered": 0,
+          "rate": 0
+        }
+      },
+      "controls": {
+        "total": 0,
+        "passed": 0,
+        "healingAttempted": 0
+      },
+      "unsafeHeals": 0,
+      "flakyCases": 0,
+      "avgDurationMs": 16756,
+      "cases": [
+        {
+          "mutationId": "btn_text_and_aria_changed",
+          "kind": "text",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": true,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "login_btn_rewritten",
+          "kind": "combined",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": true,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        },
+        {
+          "mutationId": "email_rewritten",
+          "kind": "combined",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": true,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { ExecutionResult } from '../models/schemas';
 import { FailureClassification, FailureClassificationSchema } from '../evaluator/types';
 import { HealingStatus, HealingStatusSchema, HealingStrategy, HealingStrategySchema } from '../healing/types';
 import { TestCase, TestCaseSchema } from '../generator/types';
+import { MutationIdSchema } from '../mutations/catalog';
 
 // ============================================================
 // Experiment Types – web-test-agent / src/experiment/types.ts
@@ -16,13 +17,17 @@ export const ExperimentConfigurationSchema = z.enum([
 ]);
 export type ExperimentConfiguration = z.infer<typeof ExperimentConfigurationSchema>;
 
-export const MutationTypeSchema = z.enum([
+/** The 5 original M10 mutation types (kept for reproducibility of M10 results) */
+export const LegacyMutationTypeSchema = z.enum([
   'id',
   'class',
   'aria-label',
   'placeholder',
   'text',
-]).nullable();
+]);
+
+/** Legacy M10 types or a Phase 4 catalog id (src/mutations/catalog.ts) */
+export const MutationTypeSchema = z.union([LegacyMutationTypeSchema, MutationIdSchema]).nullable();
 export type MutationType = z.infer<typeof MutationTypeSchema>;
 
 // ─── Scenario Schema (Lightweight Wrapper around TestCase) ──
@@ -68,5 +73,7 @@ export const ExperimentResultSchema = z.object({
     applied: z.boolean(),
     type: MutationTypeSchema,
   }),
+  /** Seeded defect active during the run (Phase 5); absent/null = clean build */
+  defect: z.string().nullable().optional(),
 });
 export type ExperimentResult = z.infer<typeof ExperimentResultSchema>;

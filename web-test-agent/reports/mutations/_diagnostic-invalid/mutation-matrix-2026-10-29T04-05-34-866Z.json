@@ -1,0 +1,144 @@
+{
+  "generatedAt": "2026-10-29T04:05:34.866Z",
+  "scenariosPath": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\mutations\\mutation-suite.json",
+  "repeat": 1,
+  "llmModel": "gemini-3.6-flash",
+  "catalog": [
+    {
+      "id": "login_btn_rewritten",
+      "kind": "combined",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "hard",
+      "flow": "login",
+      "title": "Viết lại toàn bộ nút Đăng nhập",
+      "change": "id → btn-x9, class → c-1, text → \"Tiếp tục\", bỏ aria-label",
+      "remainingSignals": "chỉ còn role=button và vị trí cuối form",
+      "steps": {
+        "submit": {
+          "original": "#login-btn",
+          "expected": "#btn-x9"
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "mutationId": "login_btn_rewritten",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "not_healed",
+      "healingStrategy": null,
+      "durationMs": 20922
+    }
+  ],
+  "metrics": [
+    {
+      "configuration": "full-agent",
+      "breakingCases": 1,
+      "recovered": 0,
+      "recoveryRate": 0,
+      "byKind": {
+        "attribute": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "text": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "structure": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "decoy": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "combined": {
+          "total": 1,
+          "recovered": 0,
+          "rate": 0
+        },
+        "style": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        }
+      },
+      "byBreakage": {
+        "missing": {
+          "total": 1,
+          "recovered": 0,
+          "rate": 0
+        },
+        "multiple_match": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "wrong_element": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "none": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        }
+      },
+      "byDifficulty": {
+        "none": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "easy": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "medium": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "hard": {
+          "total": 1,
+          "recovered": 0,
+          "rate": 0
+        }
+      },
+      "controls": {
+        "total": 0,
+        "passed": 0,
+        "healingAttempted": 0
+      },
+      "unsafeHeals": 0,
+      "flakyCases": 0,
+      "avgDurationMs": 20922,
+      "cases": [
+        {
+          "mutationId": "login_btn_rewritten",
+          "kind": "combined",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": true,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "generatedAt": "2026-10-29T04:05:09.158Z",
+  "scenariosPath": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\mutations\\mutation-suite.json",
+  "repeat": 1,
+  "llmModel": "gemini-3.6-flash",
+  "catalog": [
+    {
+      "id": "select_id_renamed",
+      "kind": "attribute",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "medium",
+      "flow": "role",
+      "title": "Đổi id dropdown vai trò",
+      "change": "#role-select → #user-role (label[for] cập nhật theo)",
+      "remainingSignals": "label \"Chọn vai trò\", name=\"role\", là select duy nhất",
+      "steps": {
+        "role": {
+          "original": "#role-select",
+          "expected": "#user-role"
+        }
+      }
+    },
+    {
+      "id": "login_btn_rewritten",
+      "kind": "combined",
+      "breakage": "missing",
+      "expectation": "recoverable",
+      "difficulty": "hard",
+      "flow": "login",
+      "title": "Viết lại toàn bộ nút Đăng nhập",
+      "change": "id → btn-x9, class → c-1, text → \"Tiếp tục\", bỏ aria-label",
+      "remainingSignals": "chỉ còn role=button và vị trí cuối form",
+      "steps": {
+        "submit": {
+          "original": "#login-btn",
+          "expected": "#btn-x9"
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "mutationId": "select_id_renamed",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": true,
+      "healingStatus": "healed",
+      "healingStrategy": "llm_fallback",
+      "durationMs": 14741
+    },
+    {
+      "mutationId": "login_btn_rewritten",
+      "configuration": "full-agent",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": true,
+      "healingStatus": "not_healed",
+      "healingStrategy": null,
+      "durationMs": 15782
+    }
+  ],
+  "metrics": [
+    {
+      "configuration": "full-agent",
+      "breakingCases": 2,
+      "recovered": 1,
+      "recoveryRate": 0.5,
+      "byKind": {
+        "attribute": {
+          "total": 1,
+          "recovered": 1,
+          "rate": 1
+        },
+        "text": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "structure": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "decoy": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "combined": {
+          "total": 1,
+          "recovered": 0,
+          "rate": 0
+        },
+        "style": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        }
+      },
+      "byBreakage": {
+        "missing": {
+          "total": 2,
+          "recovered": 1,
+          "rate": 0.5
+        },
+        "multiple_match": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "wrong_element": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "none": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        }
+      },
+      "byDifficulty": {
+        "none": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "easy": {
+          "total": 0,
+          "recovered": 0,
+          "rate": 0
+        },
+        "medium": {
+          "total": 1,
+          "recovered": 1,
+          "rate": 1
+        },
+        "hard": {
+          "total": 1,
+          "recovered": 0,
+          "rate": 0
+        }
+      },
+      "controls": {
+        "total": 0,
+        "passed": 0,
+        "healingAttempted": 0
+      },
+      "unsafeHeals": 0,
+      "flakyCases": 0,
+      "avgDurationMs": 15262,
+      "cases": [
+        {
+          "mutationId": "select_id_renamed",
+          "kind": "attribute",
+          "breakage": "missing",
+          "difficulty": "medium",
+          "expectation": "recoverable",
+          "outcome": "recovered",
+          "healingAttempted": true,
+          "healedRuns": 1,
+          "unsafeHeals": 0,
+          "strategies": [
+            "llm_fallback"
+          ]
+        },
+        {
+          "mutationId": "login_btn_rewritten",
+          "kind": "combined",
+          "breakage": "missing",
+          "difficulty": "hard",
+          "expectation": "recoverable",
+          "outcome": "failed",
+          "healingAttempted": true,
+          "healedRuns": 0,
+          "unsafeHeals": 0,
+          "strategies": []
+        }
+      ]
+    }
+  ]
+}

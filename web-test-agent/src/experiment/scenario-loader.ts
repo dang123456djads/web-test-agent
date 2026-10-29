@@ -22,7 +22,10 @@ export class ScenarioLoader {
 
     const stat = fs.statSync(resolvedPath);
     if (stat.isDirectory()) {
-      const files = fs.readdirSync(resolvedPath).filter((f) => f.endsWith('.json'));
+      // *.meta.json are generation sidecars (experiments/generated), not scenarios
+      const files = fs
+        .readdirSync(resolvedPath)
+        .filter((f) => f.endsWith('.json') && !f.endsWith('.meta.json'));
       const allScenarios: ExperimentScenario[] = [];
       for (const file of files) {
         allScenarios.push(...this.loadFile(path.join(resolvedPath, file)));

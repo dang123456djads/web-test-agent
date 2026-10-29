@@ -51,9 +51,11 @@ function buildConfigComparisonTable(metrics: ExperimentMetrics): string {
         ? `${healingData.healed}/${healingData.attempted} (${(healingData.successRate * 100).toFixed(0)}%)`
         : `<span style="color:#94a3b8">n/a</span>`;
 
+      const configLabel = config === 'grounding-only' ? 'grounding-only (heuristic, no LLM)' : config;
+
       return `
       <tr>
-        <td><strong>${escapeHtml(config)}</strong></td>
+        <td><strong>${escapeHtml(configLabel)}</strong></td>
         <td>${total}</td>
         <td style="color:${passColor}"><strong>${passRate}%</strong></td>
         <td>${pass}</td>
@@ -89,7 +91,10 @@ function buildRobustnessTable(metrics: ExperimentMetrics): string {
   const mutTypes = [...new Set(metrics.robustness.map((r) => r.mutationType))].sort();
   const configs = ['baseline', 'grounding-only', 'full-agent'];
 
-  const headerCells = configs.map((c) => `<th>${escapeHtml(c)}</th>`).join('');
+  const headerCells = configs.map((c) => {
+    const configLabel = c === 'grounding-only' ? 'grounding-only (heuristic, no LLM)' : c;
+    return `<th>${escapeHtml(configLabel)}</th>`;
+  }).join('');
 
   const rows = mutTypes
     .map((mut) => {
@@ -186,7 +191,7 @@ function buildEvalReliabilitySection(metrics: ExperimentMetrics): string {
       const passColor = e.passRate >= 0.6 ? '#10b981' : '#ef4444';
       return `
     <tr>
-      <td><strong>${escapeHtml(e.configuration)}</strong></td>
+      <td><strong>${escapeHtml(e.configuration === 'grounding-only' ? 'grounding-only (heuristic, no LLM)' : e.configuration)}</strong></td>
       <td>${e.total}</td>
       <td style="color:#10b981">${e.pass}</td>
       <td style="color:#ef4444">${e.fail}</td>
