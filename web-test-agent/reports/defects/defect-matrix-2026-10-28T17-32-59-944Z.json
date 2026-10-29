@@ -1,0 +1,5308 @@
+{
+  "generatedAt": "2026-10-28T17:32:59.944Z",
+  "scenariosPath": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\defects\\reference-suite.json",
+  "repeat": 1,
+  "catalog": [
+    {
+      "id": "empty_accepted",
+      "category": "validation",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Chấp nhận đăng nhập khi bỏ trống cả hai ô",
+      "expectedBehavior": "Bỏ trống email và mật khẩu thì hiện lỗi \"Vui lòng nhập đầy đủ email và mật khẩu.\"",
+      "defectiveBehavior": "Vào thẳng Dashboard",
+      "observableVia": [
+        "element_visible",
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-login-empty-both"
+      ]
+    },
+    {
+      "id": "empty_password_accepted",
+      "category": "validation",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Chấp nhận email đúng với mật khẩu trống",
+      "expectedBehavior": "Mật khẩu trống thì hiện lỗi yêu cầu nhập đầy đủ",
+      "defectiveBehavior": "Email đúng + mật khẩu trống vẫn vào Dashboard",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-login-empty-password"
+      ]
+    },
+    {
+      "id": "email_not_checked",
+      "category": "validation",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Không kiểm tra email",
+      "expectedBehavior": "Email sai thì hiện \"Email hoặc mật khẩu không đúng.\"",
+      "defectiveBehavior": "Email bất kỳ (khác rỗng) + mật khẩu đúng vẫn đăng nhập được",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-login-wrong-email"
+      ]
+    },
+    {
+      "id": "password_not_checked",
+      "category": "validation",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Không kiểm tra mật khẩu",
+      "expectedBehavior": "Mật khẩu sai thì hiện \"Email hoặc mật khẩu không đúng.\"",
+      "defectiveBehavior": "Email đúng + mật khẩu bất kỳ (khác rỗng) vẫn đăng nhập được",
+      "observableVia": [
+        "element_visible",
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-login-wrong-password",
+        "ref-login-password-prefix"
+      ]
+    },
+    {
+      "id": "password_prefix_match",
+      "category": "validation",
+      "feature": "login",
+      "trigger": "specific_data",
+      "title": "So khớp mật khẩu theo tiền tố",
+      "expectedBehavior": "Chỉ đúng mật khẩu \"password123\" mới đăng nhập được",
+      "defectiveBehavior": "Mật khẩu là tiền tố của mật khẩu đúng (vd. \"password\") cũng được chấp nhận",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-login-password-prefix"
+      ]
+    },
+    {
+      "id": "valid_shows_error",
+      "category": "feedback",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "Tài khoản đúng nhưng báo lỗi",
+      "expectedBehavior": "Tài khoản đúng thì vào Dashboard, không có thông báo lỗi",
+      "defectiveBehavior": "Hiện \"Đăng nhập thất bại.\" và ở lại trang Login",
+      "observableVia": [
+        "element_visible",
+        "no_error",
+        "url_contains"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "invalid_silent",
+      "category": "feedback",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Sai tài khoản nhưng không báo lỗi",
+      "expectedBehavior": "Sai email/mật khẩu thì hiện thông báo lỗi",
+      "defectiveBehavior": "Không hiện gì, người dùng không biết đã thất bại",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-login-wrong-password"
+      ]
+    },
+    {
+      "id": "wrong_error_text",
+      "category": "feedback",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Sai nội dung thông báo lỗi",
+      "expectedBehavior": "Sai mật khẩu thì hiện \"Email hoặc mật khẩu không đúng.\"",
+      "defectiveBehavior": "Hiện nhầm \"Vui lòng nhập đầy đủ email và mật khẩu.\"",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-login-wrong-password"
+      ]
+    },
+    {
+      "id": "empty_error_missing",
+      "category": "feedback",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Bỏ trống ô nhưng không báo lỗi",
+      "expectedBehavior": "Bỏ trống thì hiện lỗi yêu cầu nhập đầy đủ",
+      "defectiveBehavior": "Không hiện gì, vẫn ở trang Login",
+      "observableVia": [
+        "element_visible",
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-login-empty-both"
+      ]
+    },
+    {
+      "id": "success_with_error_toast",
+      "category": "feedback",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "Đăng nhập thành công kèm thông báo lỗi giả",
+      "expectedBehavior": "Vào Dashboard không có thông báo lỗi nào",
+      "defectiveBehavior": "Vào Dashboard nhưng có thêm toast lỗi role=\"alert\"",
+      "observableVia": [
+        "no_error"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "role_message_hidden",
+      "category": "feedback",
+      "feature": "role",
+      "trigger": "happy_path",
+      "title": "Chọn vai trò không có xác nhận",
+      "expectedBehavior": "Chọn vai trò thì hiện \"Đã chọn vai trò: <vai trò>\"",
+      "defectiveBehavior": "Không hiện thông báo xác nhận",
+      "observableVia": [
+        "element_visible",
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-role-select"
+      ]
+    },
+    {
+      "id": "valid_does_nothing",
+      "category": "action",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "Nút Đăng nhập không phản hồi với tài khoản đúng",
+      "expectedBehavior": "Bấm Đăng nhập với tài khoản đúng thì vào Dashboard",
+      "defectiveBehavior": "Không có gì xảy ra",
+      "observableVia": [
+        "element_visible",
+        "url_contains"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "double_submit_required",
+      "category": "action",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "Phải bấm Đăng nhập hai lần",
+      "expectedBehavior": "Một lần bấm là đủ để xử lý đăng nhập",
+      "defectiveBehavior": "Lần bấm đầu tiên bị bỏ qua",
+      "observableVia": [
+        "element_visible",
+        "url_contains"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "login_btn_disabled",
+      "category": "action",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "Nút Đăng nhập bị vô hiệu hoá",
+      "expectedBehavior": "Nút Đăng nhập luôn bấm được",
+      "defectiveBehavior": "Nút có thuộc tính disabled, không bấm được",
+      "observableVia": [
+        "step_failure"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "enter_key_ignored",
+      "category": "action",
+      "feature": "login",
+      "trigger": "alternate_path",
+      "title": "Phím Enter không gửi form",
+      "expectedBehavior": "Nhấn Enter ở form đăng nhập tương đương bấm nút Đăng nhập",
+      "defectiveBehavior": "Nhấn Enter không có tác dụng",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-login-enter-key"
+      ]
+    },
+    {
+      "id": "counter_decrement_noop",
+      "category": "action",
+      "feature": "counter",
+      "trigger": "happy_path",
+      "title": "Nút giảm counter không hoạt động",
+      "expectedBehavior": "Bấm \"−\" thì counter giảm 1",
+      "defectiveBehavior": "Counter giữ nguyên",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-counter-decrement"
+      ]
+    },
+    {
+      "id": "logout_noop",
+      "category": "action",
+      "feature": "logout",
+      "trigger": "happy_path",
+      "title": "Nút Đăng xuất không hoạt động",
+      "expectedBehavior": "Bấm Đăng xuất thì quay về trang Login",
+      "defectiveBehavior": "Vẫn ở Dashboard",
+      "observableVia": [
+        "element_visible",
+        "step_failure"
+      ],
+      "referenceScenarios": [
+        "ref-logout"
+      ]
+    },
+    {
+      "id": "counter_increment_by_two",
+      "category": "state",
+      "feature": "counter",
+      "trigger": "happy_path",
+      "title": "Counter tăng sai bước",
+      "expectedBehavior": "Bấm \"+\" thì counter tăng 1",
+      "defectiveBehavior": "Counter tăng 2",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-counter-increment"
+      ]
+    },
+    {
+      "id": "counter_not_reset_on_logout",
+      "category": "state",
+      "feature": "counter",
+      "trigger": "multi_step",
+      "title": "Counter không reset khi đăng xuất",
+      "expectedBehavior": "Đăng xuất rồi đăng nhập lại thì counter về 0",
+      "defectiveBehavior": "Counter giữ giá trị của phiên trước",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-counter-reset-after-logout"
+      ]
+    },
+    {
+      "id": "role_message_wrong_value",
+      "category": "state",
+      "feature": "role",
+      "trigger": "specific_data",
+      "title": "Hiển thị sai vai trò đã chọn",
+      "expectedBehavior": "Thông báo hiện đúng vai trò vừa chọn",
+      "defectiveBehavior": "Luôn hiện \"admin\" bất kể chọn gì",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-role-select"
+      ]
+    },
+    {
+      "id": "page_indicator_stale",
+      "category": "state",
+      "feature": "navigation",
+      "trigger": "happy_path",
+      "title": "Chỉ báo trang hiện tại không cập nhật",
+      "expectedBehavior": "\"Trang hiện tại\" phản ánh đúng trang/section đang mở",
+      "defectiveBehavior": "Luôn hiển thị \"login\"",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid",
+        "ref-settings-back"
+      ]
+    },
+    {
+      "id": "no_hash_after_login",
+      "category": "navigation",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "URL không chuyển sang #dashboard sau đăng nhập",
+      "expectedBehavior": "Đăng nhập thành công thì URL chứa #dashboard",
+      "defectiveBehavior": "Dashboard hiện ra nhưng URL không đổi",
+      "observableVia": [
+        "url_contains"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "about_link_opens_settings",
+      "category": "navigation",
+      "feature": "navigation",
+      "trigger": "happy_path",
+      "title": "Link About mở nhầm Settings",
+      "expectedBehavior": "Bấm About thì hiện section \"Về chúng tôi\"",
+      "defectiveBehavior": "Hiện section Settings",
+      "observableVia": [
+        "element_visible",
+        "url_contains"
+      ],
+      "referenceScenarios": [
+        "ref-nav-about"
+      ]
+    },
+    {
+      "id": "settings_back_noop",
+      "category": "navigation",
+      "feature": "navigation",
+      "trigger": "multi_step",
+      "title": "Nút \"Quay lại Dashboard\" trong Settings không hoạt động",
+      "expectedBehavior": "Bấm quay lại thì về Dashboard (URL #dashboard)",
+      "defectiveBehavior": "Vẫn ở Settings",
+      "observableVia": [
+        "url_contains",
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-settings-back"
+      ]
+    },
+    {
+      "id": "profile_link_dead",
+      "category": "navigation",
+      "feature": "navigation",
+      "trigger": "multi_step",
+      "title": "Link Profile không mở được",
+      "expectedBehavior": "Bấm \"Xem thông tin Profile\" thì hiện section Profile",
+      "defectiveBehavior": "Section Profile không hiện",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-nav-profile"
+      ]
+    }
+  ],
+  "scenarioIds": [
+    "ref-login-valid",
+    "ref-login-wrong-password",
+    "ref-login-wrong-email",
+    "ref-login-empty-both",
+    "ref-login-empty-password",
+    "ref-login-password-prefix",
+    "ref-login-enter-key",
+    "ref-counter-increment",
+    "ref-counter-decrement",
+    "ref-counter-reset-after-logout",
+    "ref-logout",
+    "ref-role-select",
+    "ref-nav-about",
+    "ref-nav-profile",
+    "ref-settings-back"
+  ],
+  "records": [
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1038
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 857
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 860
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 861
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 832
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 857
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 837
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 836
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 847
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 847
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 877
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 834
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 809
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 826
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11727
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 853
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 829
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 853
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 901
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 839
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 870
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 853
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 845
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 849
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 822
+    },
+    {
+      "scenarioId": "ref-login-valid",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 812
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 830
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 809
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 790
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 850
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 809
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 816
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 807
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 822
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 923
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 814
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 813
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 777
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 839
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 911
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11731
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 803
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 811
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 817
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 820
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 823
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 815
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 810
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 807
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 846
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 790
+    },
+    {
+      "scenarioId": "ref-login-wrong-password",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 799
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 799
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 820
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 836
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 847
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 813
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 816
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 841
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 810
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 888
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 813
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 791
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 828
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 844
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 808
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11699
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 843
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 808
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 818
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 845
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 847
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 804
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 809
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 796
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 874
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 807
+    },
+    {
+      "scenarioId": "ref-login-wrong-email",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 796
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 506
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 469
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 464
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 520
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 499
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 470
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 526
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 469
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 451
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 484
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 511
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 497
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 473
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 484
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11368
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 469
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 461
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 494
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 479
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 460
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 482
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 488
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 544
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 463
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 439
+    },
+    {
+      "scenarioId": "ref-login-empty-both",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 482
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 672
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 659
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 655
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 663
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 637
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 653
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 634
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 665
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 645
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 623
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 623
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 624
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 618
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 692
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11529
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 652
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 668
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 648
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 644
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 636
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 679
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 667
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 637
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 631
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 629
+    },
+    {
+      "scenarioId": "ref-login-empty-password",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 634
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 842
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 813
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 813
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 847
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 803
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 909
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 842
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 854
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 795
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 799
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 849
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 801
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 821
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 801
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11721
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 804
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 819
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 797
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 833
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 794
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 812
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 811
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 844
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 797
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 824
+    },
+    {
+      "scenarioId": "ref-login-password-prefix",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 816
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 807
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 771
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 797
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 789
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 806
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 806
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 788
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 793
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 804
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 808
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 784
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 804
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 775
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 778
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 784
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 777
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 794
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 789
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 816
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 797
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 789
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 788
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 789
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 829
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 767
+    },
+    {
+      "scenarioId": "ref-login-enter-key",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 801
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1007
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1020
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1010
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1013
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1008
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1005
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11928
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 998
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 999
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1027
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1022
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1006
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11912
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11943
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11725
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1013
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1039
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1034
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 1014
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1018
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1034
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1015
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1021
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1044
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 999
+    },
+    {
+      "scenarioId": "ref-counter-increment",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1114
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1003
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1010
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1038
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1021
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1005
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1021
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11912
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1011
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1009
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1002
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1007
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 999
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11899
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11932
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11732
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 994
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 1046
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 993
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1022
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1010
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1012
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 990
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 990
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1021
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1019
+    },
+    {
+      "scenarioId": "ref-counter-decrement",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1011
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1769
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1778
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1801
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1760
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1762
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1785
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11924
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1751
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1772
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1761
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1717
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1753
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11920
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11914
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11730
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1761
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1817
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 12338
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1768
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 1745
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1756
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1777
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1760
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1778
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1781
+    },
+    {
+      "scenarioId": "ref-counter-reset-after-logout",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1749
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 985
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1016
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 954
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1022
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1023
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 989
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11954
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1208
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1017
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1013
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 996
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1023
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11921
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11892
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11727
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1039
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 999
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 1002
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1007
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1044
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1022
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1016
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 986
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1018
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 989
+    },
+    {
+      "scenarioId": "ref-logout",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1035
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1013
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1020
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 997
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 985
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 987
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 995
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11912
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1011
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 992
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 991
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1071
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 981
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11914
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11934
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11700
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 996
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1011
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1015
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 975
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 995
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 1000
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1008
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 974
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 989
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 988
+    },
+    {
+      "scenarioId": "ref-role-select",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 981
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 999
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 992
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1003
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1026
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1003
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1004
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11904
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1025
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 998
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1007
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 998
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1038
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11903
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11918
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11705
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 998
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 997
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1003
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1007
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1013
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 999
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 974
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1014
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 1001
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1000
+    },
+    {
+      "scenarioId": "ref-nav-about",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1003
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1197
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1191
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1212
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1216
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1178
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1145
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11893
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1196
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1196
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1169
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1206
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1166
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11887
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11936
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11687
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1191
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1199
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1195
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1217
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1228
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1182
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1179
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1146
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1177
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1184
+    },
+    {
+      "scenarioId": "ref-nav-profile",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 1180
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1178
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1190
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1198
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1162
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1186
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1163
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11902
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1171
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1190
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1190
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1186
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1187
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11894
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11959
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11708
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1275
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1187
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1192
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1224
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1208
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1196
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 1215
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1272
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1200
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 1194
+    },
+    {
+      "scenarioId": "ref-settings-back",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1193
+    }
+  ],
+  "metrics": [
+    {
+      "configuration": "baseline",
+      "totalDefects": 25,
+      "detectedDefects": 25,
+      "detectionRate": 1,
+      "byCategory": {
+        "validation": {
+          "total": 5,
+          "detected": 5,
+          "rate": 1
+        },
+        "feedback": {
+          "total": 6,
+          "detected": 6,
+          "rate": 1
+        },
+        "action": {
+          "total": 6,
+          "detected": 6,
+          "rate": 1
+        },
+        "state": {
+          "total": 4,
+          "detected": 4,
+          "rate": 1
+        },
+        "navigation": {
+          "total": 4,
+          "detected": 4,
+          "rate": 1
+        }
+      },
+      "byTrigger": {
+        "happy_path": {
+          "total": 12,
+          "detected": 12,
+          "rate": 1
+        },
+        "negative_input": {
+          "total": 7,
+          "detected": 7,
+          "rate": 1
+        },
+        "specific_data": {
+          "total": 2,
+          "detected": 2,
+          "rate": 1
+        },
+        "alternate_path": {
+          "total": 1,
+          "detected": 1,
+          "rate": 1
+        },
+        "multi_step": {
+          "total": 3,
+          "detected": 3,
+          "rate": 1
+        }
+      },
+      "totalScenarios": 15,
+      "validScenarios": 15,
+      "falseAlarmRate": 0,
+      "flakyCells": 0,
+      "scenarios": [
+        {
+          "scenarioId": "ref-login-valid",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 7
+        },
+        {
+          "scenarioId": "ref-login-wrong-password",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 5
+        },
+        {
+          "scenarioId": "ref-login-wrong-email",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 5
+        },
+        {
+          "scenarioId": "ref-login-empty-both",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 4
+        },
+        {
+          "scenarioId": "ref-login-empty-password",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 4
+        },
+        {
+          "scenarioId": "ref-login-password-prefix",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 5
+        },
+        {
+          "scenarioId": "ref-login-enter-key",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 4
+        },
+        {
+          "scenarioId": "ref-counter-increment",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 5
+        },
+        {
+          "scenarioId": "ref-counter-decrement",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 5
+        },
+        {
+          "scenarioId": "ref-counter-reset-after-logout",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 6
+        },
+        {
+          "scenarioId": "ref-logout",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 5
+        },
+        {
+          "scenarioId": "ref-role-select",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 6
+        },
+        {
+          "scenarioId": "ref-nav-about",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 5
+        },
+        {
+          "scenarioId": "ref-nav-profile",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 5
+        },
+        {
+          "scenarioId": "ref-settings-back",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 6
+        }
+      ],
+      "defects": [
+        {
+          "defectId": "empty_accepted",
+          "category": "validation",
+          "trigger": "negative_input",
+          "detected": true,
+          "killedBy": [
+            "ref-login-empty-both"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 1
+          }
+        },
+        {
+          "defectId": "empty_password_accepted",
+          "category": "validation",
+          "trigger": "negative_input",
+          "detected": true,
+          "killedBy": [
+            "ref-login-empty-password"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 1
+          }
+        },
+        {
+          "defectId": "email_not_checked",
+          "category": "validation",
+          "trigger": "negative_input",
+          "detected": true,
+          "killedBy": [
+            "ref-login-wrong-email"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 1
+          }
+        },
+        {
+          "defectId": "password_not_checked",
+          "category": "validation",
+          "trigger": "negative_input",
+          "detected": true,
+          "killedBy": [
+            "ref-login-wrong-password",
+            "ref-login-password-prefix"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 2
+          }
+        },
+        {
+          "defectId": "password_prefix_match",
+          "category": "validation",
+          "trigger": "specific_data",
+          "detected": true,
+          "killedBy": [
+            "ref-login-password-prefix"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 1
+          }
+        },
+        {
+          "defectId": "valid_shows_error",
+          "category": "feedback",
+          "trigger": "happy_path",
+          "detected": true,
+          "killedBy": [
+            "ref-login-valid",
+            "ref-login-enter-key",
+            "ref-counter-increment",
+            "ref-counter-decrement",
+            "ref-counter-reset-after-logout",
+            "ref-logout",
+            "ref-role-select",
+            "ref-nav-about",
+            "ref-nav-profile",
+            "ref-settings-back"
+          ],
+          "killKinds": {
+            "step": 8,
+            "assertion": 2
+          }
+        },
+        {
+          "defectId": "invalid_silent",
+          "category": "feedback",
+          "trigger": "negative_input",
+          "detected": true,
+          "killedBy": [
+            "ref-login-wrong-password",
+            "ref-login-wrong-email",
+            "ref-login-password-prefix"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 3
+          }
+        },
+        {
+          "defectId": "wrong_error_text",
+          "category": "feedback",
+          "trigger": "negative_input",
+          "detected": true,
+          "killedBy": [
+            "ref-login-wrong-password",
+            "ref-login-wrong-email"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 2
+          }
+        },
+        {
+          "defectId": "empty_error_missing",
+          "category": "feedback",
+          "trigger": "negative_input",
+          "detected": true,
+          "killedBy": [
+            "ref-login-empty-both",
+            "ref-login-empty-password"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 2
+          }
+        },
+        {
+          "defectId": "success_with_error_toast",
+          "category": "feedback",
+          "trigger": "happy_path",
+          "detected": true,
+          "killedBy": [
+            "ref-login-valid"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 1
+          }
+        },
+        {
+          "defectId": "role_message_hidden",
+          "category": "feedback",
+          "trigger": "happy_path",
+          "detected": true,
+          "killedBy": [
+            "ref-role-select"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 1
+          }
+        },
+        {
+          "defectId": "valid_does_nothing",
+          "category": "action",
+          "trigger": "happy_path",
+          "detected": true,
+          "killedBy": [
+            "ref-login-valid",
+            "ref-login-enter-key",
+            "ref-counter-increment",
+            "ref-counter-decrement",
+            "ref-counter-reset-after-logout",
+            "ref-logout",
+            "ref-role-select",
+            "ref-nav-about",
+            "ref-nav-profile",
+            "ref-settings-back"
+          ],
+          "killKinds": {
+            "step": 8,
+            "assertion": 2
+          }
+        },
+        {
+          "defectId": "double_submit_required",
+          "category": "action",
+          "trigger": "happy_path",
+          "detected": true,
+          "killedBy": [
+            "ref-login-valid",
+            "ref-login-wrong-password",
+            "ref-login-wrong-email",
+            "ref-login-empty-both",
+            "ref-login-empty-password",
+            "ref-login-password-prefix",
+            "ref-login-enter-key",
+            "ref-counter-increment",
+            "ref-counter-decrement",
+            "ref-counter-reset-after-logout",
+            "ref-logout",
+            "ref-role-select",
+            "ref-nav-about",
+            "ref-nav-profile",
+            "ref-settings-back"
+          ],
+          "killKinds": {
+            "step": 8,
+            "assertion": 7
+          }
+        },
+        {
+          "defectId": "login_btn_disabled",
+          "category": "action",
+          "trigger": "happy_path",
+          "detected": true,
+          "killedBy": [
+            "ref-login-valid",
+            "ref-login-wrong-password",
+            "ref-login-wrong-email",
+            "ref-login-empty-both",
+            "ref-login-empty-password",
+            "ref-login-password-prefix",
+            "ref-counter-increment",
+            "ref-counter-decrement",
+            "ref-counter-reset-after-logout",
+            "ref-logout",
+            "ref-role-select",
+            "ref-nav-about",
+            "ref-nav-profile",
+            "ref-settings-back"
+          ],
+          "killKinds": {
+            "step": 14,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "enter_key_ignored",
+          "category": "action",
+          "trigger": "alternate_path",
+          "detected": true,
+          "killedBy": [
+            "ref-login-enter-key"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 1
+          }
+        },
+        {
+          "defectId": "counter_decrement_noop",
+          "category": "action",
+          "trigger": "happy_path",
+          "detected": true,
+          "killedBy": [
+            "ref-counter-decrement"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 1
+          }
+        },
+        {
+          "defectId": "logout_noop",
+          "category": "action",
+          "trigger": "happy_path",
+          "detected": true,
+          "killedBy": [
+            "ref-counter-reset-after-logout",
+            "ref-logout"
+          ],
+          "killKinds": {
+            "step": 1,
+            "assertion": 1
+          }
+        },
+        {
+          "defectId": "counter_increment_by_two",
+          "category": "state",
+          "trigger": "happy_path",
+          "detected": true,
+          "killedBy": [
+            "ref-counter-increment"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 1
+          }
+        },
+        {
+          "defectId": "counter_not_reset_on_logout",
+          "category": "state",
+          "trigger": "multi_step",
+          "detected": true,
+          "killedBy": [
+            "ref-counter-reset-after-logout"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 1
+          }
+        },
+        {
+          "defectId": "role_message_wrong_value",
+          "category": "state",
+          "trigger": "specific_data",
+          "detected": true,
+          "killedBy": [
+            "ref-role-select"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 1
+          }
+        },
+        {
+          "defectId": "page_indicator_stale",
+          "category": "state",
+          "trigger": "happy_path",
+          "detected": true,
+          "killedBy": [
+            "ref-login-valid",
+            "ref-settings-back"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 2
+          }
+        },
+        {
+          "defectId": "no_hash_after_login",
+          "category": "navigation",
+          "trigger": "happy_path",
+          "detected": true,
+          "killedBy": [
+            "ref-login-valid"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 1
+          }
+        },
+        {
+          "defectId": "about_link_opens_settings",
+          "category": "navigation",
+          "trigger": "happy_path",
+          "detected": true,
+          "killedBy": [
+            "ref-nav-about"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 1
+          }
+        },
+        {
+          "defectId": "settings_back_noop",
+          "category": "navigation",
+          "trigger": "multi_step",
+          "detected": true,
+          "killedBy": [
+            "ref-settings-back"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 1
+          }
+        },
+        {
+          "defectId": "profile_link_dead",
+          "category": "navigation",
+          "trigger": "multi_step",
+          "detected": true,
+          "killedBy": [
+            "ref-nav-profile"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 1
+          }
+        }
+      ],
+      "matrix": {
+        "empty_accepted": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "killed",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "empty_password_accepted": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "killed",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "email_not_checked": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "killed",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "password_not_checked": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "killed",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "killed",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "password_prefix_match": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "killed",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "valid_shows_error": {
+          "ref-login-valid": "killed",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "killed",
+          "ref-counter-increment": "killed",
+          "ref-counter-decrement": "killed",
+          "ref-counter-reset-after-logout": "killed",
+          "ref-logout": "killed",
+          "ref-role-select": "killed",
+          "ref-nav-about": "killed",
+          "ref-nav-profile": "killed",
+          "ref-settings-back": "killed"
+        },
+        "invalid_silent": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "killed",
+          "ref-login-wrong-email": "killed",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "killed",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "wrong_error_text": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "killed",
+          "ref-login-wrong-email": "killed",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "empty_error_missing": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "killed",
+          "ref-login-empty-password": "killed",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "success_with_error_toast": {
+          "ref-login-valid": "killed",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "role_message_hidden": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "killed",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "valid_does_nothing": {
+          "ref-login-valid": "killed",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "killed",
+          "ref-counter-increment": "killed",
+          "ref-counter-decrement": "killed",
+          "ref-counter-reset-after-logout": "killed",
+          "ref-logout": "killed",
+          "ref-role-select": "killed",
+          "ref-nav-about": "killed",
+          "ref-nav-profile": "killed",
+          "ref-settings-back": "killed"
+        },
+        "double_submit_required": {
+          "ref-login-valid": "killed",
+          "ref-login-wrong-password": "killed",
+          "ref-login-wrong-email": "killed",
+          "ref-login-empty-both": "killed",
+          "ref-login-empty-password": "killed",
+          "ref-login-password-prefix": "killed",
+          "ref-login-enter-key": "killed",
+          "ref-counter-increment": "killed",
+          "ref-counter-decrement": "killed",
+          "ref-counter-reset-after-logout": "killed",
+          "ref-logout": "killed",
+          "ref-role-select": "killed",
+          "ref-nav-about": "killed",
+          "ref-nav-profile": "killed",
+          "ref-settings-back": "killed"
+        },
+        "login_btn_disabled": {
+          "ref-login-valid": "killed",
+          "ref-login-wrong-password": "killed",
+          "ref-login-wrong-email": "killed",
+          "ref-login-empty-both": "killed",
+          "ref-login-empty-password": "killed",
+          "ref-login-password-prefix": "killed",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "killed",
+          "ref-counter-decrement": "killed",
+          "ref-counter-reset-after-logout": "killed",
+          "ref-logout": "killed",
+          "ref-role-select": "killed",
+          "ref-nav-about": "killed",
+          "ref-nav-profile": "killed",
+          "ref-settings-back": "killed"
+        },
+        "enter_key_ignored": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "killed",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "counter_decrement_noop": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "killed",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "logout_noop": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "killed",
+          "ref-logout": "killed",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "counter_increment_by_two": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "killed",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "counter_not_reset_on_logout": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "killed",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "role_message_wrong_value": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "killed",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "page_indicator_stale": {
+          "ref-login-valid": "killed",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "killed"
+        },
+        "no_hash_after_login": {
+          "ref-login-valid": "killed",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "about_link_opens_settings": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "killed",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "survived"
+        },
+        "settings_back_noop": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "survived",
+          "ref-settings-back": "killed"
+        },
+        "profile_link_dead": {
+          "ref-login-valid": "survived",
+          "ref-login-wrong-password": "survived",
+          "ref-login-wrong-email": "survived",
+          "ref-login-empty-both": "survived",
+          "ref-login-empty-password": "survived",
+          "ref-login-password-prefix": "survived",
+          "ref-login-enter-key": "survived",
+          "ref-counter-increment": "survived",
+          "ref-counter-decrement": "survived",
+          "ref-counter-reset-after-logout": "survived",
+          "ref-logout": "survived",
+          "ref-role-select": "survived",
+          "ref-nav-about": "survived",
+          "ref-nav-profile": "killed",
+          "ref-settings-back": "survived"
+        }
+      }
+    }
+  ]
+}

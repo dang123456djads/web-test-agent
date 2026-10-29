@@ -1,0 +1,4367 @@
+{
+  "generatedAt": "2026-10-29T02:36:37.269Z",
+  "scenariosPath": "experiments/generated",
+  "repeat": 1,
+  "catalog": [
+    {
+      "id": "empty_accepted",
+      "category": "validation",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Chấp nhận đăng nhập khi bỏ trống cả hai ô",
+      "expectedBehavior": "Bỏ trống email và mật khẩu thì hiện lỗi \"Vui lòng nhập đầy đủ email và mật khẩu.\"",
+      "defectiveBehavior": "Vào thẳng Dashboard",
+      "observableVia": [
+        "element_visible",
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-login-empty-both"
+      ]
+    },
+    {
+      "id": "empty_password_accepted",
+      "category": "validation",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Chấp nhận email đúng với mật khẩu trống",
+      "expectedBehavior": "Mật khẩu trống thì hiện lỗi yêu cầu nhập đầy đủ",
+      "defectiveBehavior": "Email đúng + mật khẩu trống vẫn vào Dashboard",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-login-empty-password"
+      ]
+    },
+    {
+      "id": "email_not_checked",
+      "category": "validation",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Không kiểm tra email",
+      "expectedBehavior": "Email sai thì hiện \"Email hoặc mật khẩu không đúng.\"",
+      "defectiveBehavior": "Email bất kỳ (khác rỗng) + mật khẩu đúng vẫn đăng nhập được",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-login-wrong-email"
+      ]
+    },
+    {
+      "id": "password_not_checked",
+      "category": "validation",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Không kiểm tra mật khẩu",
+      "expectedBehavior": "Mật khẩu sai thì hiện \"Email hoặc mật khẩu không đúng.\"",
+      "defectiveBehavior": "Email đúng + mật khẩu bất kỳ (khác rỗng) vẫn đăng nhập được",
+      "observableVia": [
+        "element_visible",
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-login-wrong-password",
+        "ref-login-password-prefix"
+      ]
+    },
+    {
+      "id": "password_prefix_match",
+      "category": "validation",
+      "feature": "login",
+      "trigger": "specific_data",
+      "title": "So khớp mật khẩu theo tiền tố",
+      "expectedBehavior": "Chỉ đúng mật khẩu \"password123\" mới đăng nhập được",
+      "defectiveBehavior": "Mật khẩu là tiền tố của mật khẩu đúng (vd. \"password\") cũng được chấp nhận",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-login-password-prefix"
+      ]
+    },
+    {
+      "id": "valid_shows_error",
+      "category": "feedback",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "Tài khoản đúng nhưng báo lỗi",
+      "expectedBehavior": "Tài khoản đúng thì vào Dashboard, không có thông báo lỗi",
+      "defectiveBehavior": "Hiện \"Đăng nhập thất bại.\" và ở lại trang Login",
+      "observableVia": [
+        "element_visible",
+        "no_error",
+        "url_contains"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "invalid_silent",
+      "category": "feedback",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Sai tài khoản nhưng không báo lỗi",
+      "expectedBehavior": "Sai email/mật khẩu thì hiện thông báo lỗi",
+      "defectiveBehavior": "Không hiện gì, người dùng không biết đã thất bại",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-login-wrong-password"
+      ]
+    },
+    {
+      "id": "wrong_error_text",
+      "category": "feedback",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Sai nội dung thông báo lỗi",
+      "expectedBehavior": "Sai mật khẩu thì hiện \"Email hoặc mật khẩu không đúng.\"",
+      "defectiveBehavior": "Hiện nhầm \"Vui lòng nhập đầy đủ email và mật khẩu.\"",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-login-wrong-password"
+      ]
+    },
+    {
+      "id": "empty_error_missing",
+      "category": "feedback",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Bỏ trống ô nhưng không báo lỗi",
+      "expectedBehavior": "Bỏ trống thì hiện lỗi yêu cầu nhập đầy đủ",
+      "defectiveBehavior": "Không hiện gì, vẫn ở trang Login",
+      "observableVia": [
+        "element_visible",
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-login-empty-both"
+      ]
+    },
+    {
+      "id": "success_with_error_toast",
+      "category": "feedback",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "Đăng nhập thành công kèm thông báo lỗi giả",
+      "expectedBehavior": "Vào Dashboard không có thông báo lỗi nào",
+      "defectiveBehavior": "Vào Dashboard nhưng có thêm toast lỗi role=\"alert\"",
+      "observableVia": [
+        "no_error"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "role_message_hidden",
+      "category": "feedback",
+      "feature": "role",
+      "trigger": "happy_path",
+      "title": "Chọn vai trò không có xác nhận",
+      "expectedBehavior": "Chọn vai trò thì hiện \"Đã chọn vai trò: <vai trò>\"",
+      "defectiveBehavior": "Không hiện thông báo xác nhận",
+      "observableVia": [
+        "element_visible",
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-role-select"
+      ]
+    },
+    {
+      "id": "valid_does_nothing",
+      "category": "action",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "Nút Đăng nhập không phản hồi với tài khoản đúng",
+      "expectedBehavior": "Bấm Đăng nhập với tài khoản đúng thì vào Dashboard",
+      "defectiveBehavior": "Không có gì xảy ra",
+      "observableVia": [
+        "element_visible",
+        "url_contains"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "double_submit_required",
+      "category": "action",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "Phải bấm Đăng nhập hai lần",
+      "expectedBehavior": "Một lần bấm là đủ để xử lý đăng nhập",
+      "defectiveBehavior": "Lần bấm đầu tiên bị bỏ qua",
+      "observableVia": [
+        "element_visible",
+        "url_contains"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "login_btn_disabled",
+      "category": "action",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "Nút Đăng nhập bị vô hiệu hoá",
+      "expectedBehavior": "Nút Đăng nhập luôn bấm được",
+      "defectiveBehavior": "Nút có thuộc tính disabled, không bấm được",
+      "observableVia": [
+        "step_failure"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "enter_key_ignored",
+      "category": "action",
+      "feature": "login",
+      "trigger": "alternate_path",
+      "title": "Phím Enter không gửi form",
+      "expectedBehavior": "Nhấn Enter ở form đăng nhập tương đương bấm nút Đăng nhập",
+      "defectiveBehavior": "Nhấn Enter không có tác dụng",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-login-enter-key"
+      ]
+    },
+    {
+      "id": "counter_decrement_noop",
+      "category": "action",
+      "feature": "counter",
+      "trigger": "happy_path",
+      "title": "Nút giảm counter không hoạt động",
+      "expectedBehavior": "Bấm \"−\" thì counter giảm 1",
+      "defectiveBehavior": "Counter giữ nguyên",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-counter-decrement"
+      ]
+    },
+    {
+      "id": "logout_noop",
+      "category": "action",
+      "feature": "logout",
+      "trigger": "happy_path",
+      "title": "Nút Đăng xuất không hoạt động",
+      "expectedBehavior": "Bấm Đăng xuất thì quay về trang Login",
+      "defectiveBehavior": "Vẫn ở Dashboard",
+      "observableVia": [
+        "element_visible",
+        "step_failure"
+      ],
+      "referenceScenarios": [
+        "ref-logout"
+      ]
+    },
+    {
+      "id": "counter_increment_by_two",
+      "category": "state",
+      "feature": "counter",
+      "trigger": "happy_path",
+      "title": "Counter tăng sai bước",
+      "expectedBehavior": "Bấm \"+\" thì counter tăng 1",
+      "defectiveBehavior": "Counter tăng 2",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-counter-increment"
+      ]
+    },
+    {
+      "id": "counter_not_reset_on_logout",
+      "category": "state",
+      "feature": "counter",
+      "trigger": "multi_step",
+      "title": "Counter không reset khi đăng xuất",
+      "expectedBehavior": "Đăng xuất rồi đăng nhập lại thì counter về 0",
+      "defectiveBehavior": "Counter giữ giá trị của phiên trước",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-counter-reset-after-logout"
+      ]
+    },
+    {
+      "id": "role_message_wrong_value",
+      "category": "state",
+      "feature": "role",
+      "trigger": "specific_data",
+      "title": "Hiển thị sai vai trò đã chọn",
+      "expectedBehavior": "Thông báo hiện đúng vai trò vừa chọn",
+      "defectiveBehavior": "Luôn hiện \"admin\" bất kể chọn gì",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-role-select"
+      ]
+    },
+    {
+      "id": "page_indicator_stale",
+      "category": "state",
+      "feature": "navigation",
+      "trigger": "happy_path",
+      "title": "Chỉ báo trang hiện tại không cập nhật",
+      "expectedBehavior": "\"Trang hiện tại\" phản ánh đúng trang/section đang mở",
+      "defectiveBehavior": "Luôn hiển thị \"login\"",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid",
+        "ref-settings-back"
+      ]
+    },
+    {
+      "id": "no_hash_after_login",
+      "category": "navigation",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "URL không chuyển sang #dashboard sau đăng nhập",
+      "expectedBehavior": "Đăng nhập thành công thì URL chứa #dashboard",
+      "defectiveBehavior": "Dashboard hiện ra nhưng URL không đổi",
+      "observableVia": [
+        "url_contains"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "about_link_opens_settings",
+      "category": "navigation",
+      "feature": "navigation",
+      "trigger": "happy_path",
+      "title": "Link About mở nhầm Settings",
+      "expectedBehavior": "Bấm About thì hiện section \"Về chúng tôi\"",
+      "defectiveBehavior": "Hiện section Settings",
+      "observableVia": [
+        "element_visible",
+        "url_contains"
+      ],
+      "referenceScenarios": [
+        "ref-nav-about"
+      ]
+    },
+    {
+      "id": "settings_back_noop",
+      "category": "navigation",
+      "feature": "navigation",
+      "trigger": "multi_step",
+      "title": "Nút \"Quay lại Dashboard\" trong Settings không hoạt động",
+      "expectedBehavior": "Bấm quay lại thì về Dashboard (URL #dashboard)",
+      "defectiveBehavior": "Vẫn ở Settings",
+      "observableVia": [
+        "url_contains",
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-settings-back"
+      ]
+    },
+    {
+      "id": "profile_link_dead",
+      "category": "navigation",
+      "feature": "navigation",
+      "trigger": "multi_step",
+      "title": "Link Profile không mở được",
+      "expectedBehavior": "Bấm \"Xem thông tin Profile\" thì hiện section Profile",
+      "defectiveBehavior": "Section Profile không hiện",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-nav-profile"
+      ]
+    }
+  ],
+  "scenarioIds": [
+    "28edd35d-43e1-427d-93af-6821d2313b7c",
+    "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+    "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+    "6484165e-806f-47c8-b556-8b7dd8524de7",
+    "742d9ab3-8bdb-4824-9167-208331c941f0",
+    "7d8d9ed5-edaf-404c-8b65-161263d13583",
+    "806ffecb-5c3b-47f4-afe7-197759156e9b",
+    "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+    "95231ed1-aafc-467b-8471-90ea7084490d",
+    "b17576dc-b858-405c-8c27-e296c4522cbe",
+    "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+    "f94b12ef-7572-4abb-98f7-1d0362ed0648"
+  ],
+  "records": [
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 871
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 820
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 829
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 824
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 775
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 789
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 809
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 806
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 812
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 843
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 780
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 797
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 769
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 789
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11728
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 798
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 771
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 784
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 773
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 757
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 774
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 772
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 815
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 779
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 773
+    },
+    {
+      "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 787
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 789
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 832
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 788
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 767
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 789
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 795
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 818
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 811
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 846
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 859
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 861
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 848
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 780
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 805
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11667
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 781
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 795
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 800
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 821
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 793
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 791
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 804
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 773
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 778
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 797
+    },
+    {
+      "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 829
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 785
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 799
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 787
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 783
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 790
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 793
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 773
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 801
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 821
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 782
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 713
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 798
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 773
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 812
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11696
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 777
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 757
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 803
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 780
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 781
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 794
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 790
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 786
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 772
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 797
+    },
+    {
+      "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 779
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 800
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 774
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 804
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 793
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 806
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 821
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 815
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 806
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 851
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 840
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 777
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 927
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 874
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 786
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11694
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 869
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 794
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 795
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 807
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 823
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 816
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 815
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 755
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 782
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 752
+    },
+    {
+      "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 777
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 799
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 842
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 767
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 791
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 776
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 792
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 763
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 779
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 796
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 811
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 809
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 788
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 768
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 773
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11640
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 804
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 768
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 786
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 767
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 784
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 762
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 790
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 780
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 784
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 797
+    },
+    {
+      "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 798
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 770
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 751
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 782
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 776
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 762
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 764
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 765
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 786
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 774
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 793
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 787
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 769
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 793
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 782
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11672
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 761
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 767
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 780
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 800
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 783
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 785
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 798
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 809
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 771
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 780
+    },
+    {
+      "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 792
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 484
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 437
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 453
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 455
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 475
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 428
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 464
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 464
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 438
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 431
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 437
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 456
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 426
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 454
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11293
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 468
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 459
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 488
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 476
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 418
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 455
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 458
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 435
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 456
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 472
+    },
+    {
+      "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 455
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 767
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 821
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 781
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 791
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 777
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 766
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 771
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 766
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 779
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 769
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 759
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 769
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 770
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 825
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11653
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 786
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 783
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 790
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 784
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 789
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 781
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 783
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 777
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 783
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 795
+    },
+    {
+      "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 770
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 422
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 447
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 452
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 440
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 446
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 458
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 453
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 453
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 473
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 436
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 453
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 450
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 447
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 451
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11303
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 438
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 434
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 453
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 422
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 439
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 434
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 452
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 439
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 433
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 438
+    },
+    {
+      "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 410
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 437
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 434
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 445
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 468
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 437
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 440
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 421
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 424
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 420
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 450
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 452
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 453
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 450
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 435
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11311
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 422
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 440
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 451
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 432
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 431
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 451
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 425
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 418
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 425
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 431
+    },
+    {
+      "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 442
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 765
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 769
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 776
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 765
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 791
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 773
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 776
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 788
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 767
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 763
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 789
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 759
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 757
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 768
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11647
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 781
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 799
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 768
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 778
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 786
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 777
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 779
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 770
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 792
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 778
+    },
+    {
+      "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 783
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 815
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 791
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 778
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 831
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 789
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 814
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 758
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 786
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 801
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 823
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 791
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 797
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 796
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 775
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11644
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 756
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 782
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 778
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 805
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 770
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 792
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 799
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 790
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 789
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 794
+    },
+    {
+      "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 779
+    }
+  ],
+  "metrics": [
+    {
+      "configuration": "baseline",
+      "totalDefects": 25,
+      "detectedDefects": 7,
+      "detectionRate": 0.28,
+      "byCategory": {
+        "validation": {
+          "total": 5,
+          "detected": 3,
+          "rate": 0.6
+        },
+        "feedback": {
+          "total": 6,
+          "detected": 2,
+          "rate": 0.3333333333333333
+        },
+        "action": {
+          "total": 6,
+          "detected": 2,
+          "rate": 0.3333333333333333
+        },
+        "state": {
+          "total": 4,
+          "detected": 0,
+          "rate": 0
+        },
+        "navigation": {
+          "total": 4,
+          "detected": 0,
+          "rate": 0
+        }
+      },
+      "byTrigger": {
+        "happy_path": {
+          "total": 12,
+          "detected": 2,
+          "rate": 0.16666666666666666
+        },
+        "negative_input": {
+          "total": 7,
+          "detected": 5,
+          "rate": 0.7142857142857143
+        },
+        "specific_data": {
+          "total": 2,
+          "detected": 0,
+          "rate": 0
+        },
+        "alternate_path": {
+          "total": 1,
+          "detected": 0,
+          "rate": 0
+        },
+        "multi_step": {
+          "total": 3,
+          "detected": 0,
+          "rate": 0
+        }
+      },
+      "totalScenarios": 12,
+      "validScenarios": 9,
+      "falseAlarmRate": 0.25,
+      "flakyCells": 0,
+      "scenarios": [
+        {
+          "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 4
+        },
+        {
+          "scenarioId": "42bf8de9-5c50-4cdb-abc5-a5502523b7fa",
+          "cleanRuns": 1,
+          "cleanPasses": 0,
+          "valid": false,
+          "flaky": false,
+          "kills": 0
+        },
+        {
+          "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 4
+        },
+        {
+          "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 4
+        },
+        {
+          "scenarioId": "742d9ab3-8bdb-4824-9167-208331c941f0",
+          "cleanRuns": 1,
+          "cleanPasses": 0,
+          "valid": false,
+          "flaky": false,
+          "kills": 0
+        },
+        {
+          "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 4
+        },
+        {
+          "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 4
+        },
+        {
+          "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 4
+        },
+        {
+          "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 4
+        },
+        {
+          "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 4
+        },
+        {
+          "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+          "cleanRuns": 1,
+          "cleanPasses": 1,
+          "valid": true,
+          "flaky": false,
+          "kills": 4
+        },
+        {
+          "scenarioId": "f94b12ef-7572-4abb-98f7-1d0362ed0648",
+          "cleanRuns": 1,
+          "cleanPasses": 0,
+          "valid": false,
+          "flaky": false,
+          "kills": 0
+        }
+      ],
+      "defects": [
+        {
+          "defectId": "empty_accepted",
+          "category": "validation",
+          "trigger": "negative_input",
+          "detected": true,
+          "killedBy": [
+            "806ffecb-5c3b-47f4-afe7-197759156e9b",
+            "95231ed1-aafc-467b-8471-90ea7084490d",
+            "b17576dc-b858-405c-8c27-e296c4522cbe"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 3
+          }
+        },
+        {
+          "defectId": "empty_password_accepted",
+          "category": "validation",
+          "trigger": "negative_input",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "email_not_checked",
+          "category": "validation",
+          "trigger": "negative_input",
+          "detected": true,
+          "killedBy": [
+            "28edd35d-43e1-427d-93af-6821d2313b7c",
+            "7d8d9ed5-edaf-404c-8b65-161263d13583",
+            "8a34b481-1932-43d8-9ae7-6fc28d1b2fec"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 3
+          }
+        },
+        {
+          "defectId": "password_not_checked",
+          "category": "validation",
+          "trigger": "negative_input",
+          "detected": true,
+          "killedBy": [
+            "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+            "6484165e-806f-47c8-b556-8b7dd8524de7",
+            "ebead270-5d1e-4a74-bee6-7573e4bb1505"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 3
+          }
+        },
+        {
+          "defectId": "password_prefix_match",
+          "category": "validation",
+          "trigger": "specific_data",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "valid_shows_error",
+          "category": "feedback",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "invalid_silent",
+          "category": "feedback",
+          "trigger": "negative_input",
+          "detected": true,
+          "killedBy": [
+            "28edd35d-43e1-427d-93af-6821d2313b7c",
+            "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+            "6484165e-806f-47c8-b556-8b7dd8524de7",
+            "7d8d9ed5-edaf-404c-8b65-161263d13583",
+            "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+            "ebead270-5d1e-4a74-bee6-7573e4bb1505"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 6
+          }
+        },
+        {
+          "defectId": "wrong_error_text",
+          "category": "feedback",
+          "trigger": "negative_input",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "empty_error_missing",
+          "category": "feedback",
+          "trigger": "negative_input",
+          "detected": true,
+          "killedBy": [
+            "806ffecb-5c3b-47f4-afe7-197759156e9b",
+            "95231ed1-aafc-467b-8471-90ea7084490d",
+            "b17576dc-b858-405c-8c27-e296c4522cbe"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 3
+          }
+        },
+        {
+          "defectId": "success_with_error_toast",
+          "category": "feedback",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "role_message_hidden",
+          "category": "feedback",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "valid_does_nothing",
+          "category": "action",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "double_submit_required",
+          "category": "action",
+          "trigger": "happy_path",
+          "detected": true,
+          "killedBy": [
+            "28edd35d-43e1-427d-93af-6821d2313b7c",
+            "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+            "6484165e-806f-47c8-b556-8b7dd8524de7",
+            "7d8d9ed5-edaf-404c-8b65-161263d13583",
+            "806ffecb-5c3b-47f4-afe7-197759156e9b",
+            "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+            "95231ed1-aafc-467b-8471-90ea7084490d",
+            "b17576dc-b858-405c-8c27-e296c4522cbe",
+            "ebead270-5d1e-4a74-bee6-7573e4bb1505"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 9
+          }
+        },
+        {
+          "defectId": "login_btn_disabled",
+          "category": "action",
+          "trigger": "happy_path",
+          "detected": true,
+          "killedBy": [
+            "28edd35d-43e1-427d-93af-6821d2313b7c",
+            "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+            "6484165e-806f-47c8-b556-8b7dd8524de7",
+            "7d8d9ed5-edaf-404c-8b65-161263d13583",
+            "806ffecb-5c3b-47f4-afe7-197759156e9b",
+            "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+            "95231ed1-aafc-467b-8471-90ea7084490d",
+            "b17576dc-b858-405c-8c27-e296c4522cbe",
+            "ebead270-5d1e-4a74-bee6-7573e4bb1505"
+          ],
+          "killKinds": {
+            "step": 9,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "enter_key_ignored",
+          "category": "action",
+          "trigger": "alternate_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "counter_decrement_noop",
+          "category": "action",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "logout_noop",
+          "category": "action",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "counter_increment_by_two",
+          "category": "state",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "counter_not_reset_on_logout",
+          "category": "state",
+          "trigger": "multi_step",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "role_message_wrong_value",
+          "category": "state",
+          "trigger": "specific_data",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "page_indicator_stale",
+          "category": "state",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "no_hash_after_login",
+          "category": "navigation",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "about_link_opens_settings",
+          "category": "navigation",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "settings_back_noop",
+          "category": "navigation",
+          "trigger": "multi_step",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "profile_link_dead",
+          "category": "navigation",
+          "trigger": "multi_step",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        }
+      ],
+      "matrix": {
+        "empty_accepted": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "killed",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "killed",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "killed",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "empty_password_accepted": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "email_not_checked": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "killed",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "killed",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "killed",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "password_not_checked": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "killed",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "killed",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "killed",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "password_prefix_match": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "valid_shows_error": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "invalid_silent": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "killed",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "killed",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "killed",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "killed",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "killed",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "killed",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "wrong_error_text": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "empty_error_missing": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "killed",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "killed",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "killed",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "success_with_error_toast": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "role_message_hidden": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "valid_does_nothing": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "double_submit_required": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "killed",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "killed",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "killed",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "killed",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "killed",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "killed",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "killed",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "killed",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "killed",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "login_btn_disabled": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "killed",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "killed",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "killed",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "killed",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "killed",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "killed",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "killed",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "killed",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "killed",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "enter_key_ignored": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "counter_decrement_noop": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "logout_noop": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "counter_increment_by_two": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "counter_not_reset_on_logout": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "role_message_wrong_value": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "page_indicator_stale": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "no_hash_after_login": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "about_link_opens_settings": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "settings_back_noop": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        },
+        "profile_link_dead": {
+          "28edd35d-43e1-427d-93af-6821d2313b7c": "survived",
+          "42bf8de9-5c50-4cdb-abc5-a5502523b7fa": "invalid_scenario",
+          "463f9084-994d-4be5-bcb2-cb8f4d075c0a": "survived",
+          "6484165e-806f-47c8-b556-8b7dd8524de7": "survived",
+          "742d9ab3-8bdb-4824-9167-208331c941f0": "invalid_scenario",
+          "7d8d9ed5-edaf-404c-8b65-161263d13583": "survived",
+          "806ffecb-5c3b-47f4-afe7-197759156e9b": "survived",
+          "8a34b481-1932-43d8-9ae7-6fc28d1b2fec": "survived",
+          "95231ed1-aafc-467b-8471-90ea7084490d": "survived",
+          "b17576dc-b858-405c-8c27-e296c4522cbe": "survived",
+          "ebead270-5d1e-4a74-bee6-7573e4bb1505": "survived",
+          "f94b12ef-7572-4abb-98f7-1d0362ed0648": "invalid_scenario"
+        }
+      }
+    }
+  ]
+}

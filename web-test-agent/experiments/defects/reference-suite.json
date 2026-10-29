@@ -1,0 +1,1249 @@
+[
+  {
+    "id": "ref-login-valid",
+    "category": "functional",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "d5ef0000-0001-4000-8000-000000000000",
+      "name": "Đăng nhập thành công với tài khoản hợp lệ",
+      "description": "Tài khoản đúng → vào Dashboard, URL #dashboard, chỉ báo trang cập nhật, không có lỗi",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "d5ef0000-0001-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Nhập email hợp lệ",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "d5ef0000-0001-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Nhập mật khẩu hợp lệ",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "d5ef0000-0001-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        },
+        {
+          "type": "url_contains",
+          "expected": "#dashboard",
+          "description": "URL chứa #dashboard"
+        },
+        {
+          "type": "element_text",
+          "target": "#current-page",
+          "expected": "dashboard",
+          "description": "Chỉ báo trang hiện tại là dashboard"
+        },
+        {
+          "type": "no_error",
+          "description": "Không có thông báo lỗi nào hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đăng nhập thành công với tài khoản hợp lệ",
+        "stepCount": 3,
+        "durationMs": 0,
+        "tags": [
+          "reference",
+          "seeded-defects",
+          "handwritten"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-login-wrong-password",
+    "category": "functional",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "d5ef0000-0002-4000-8000-000000000000",
+      "name": "Đăng nhập thất bại khi sai mật khẩu",
+      "description": "Email đúng + mật khẩu sai → thông báo lỗi đúng nội dung",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "d5ef0000-0002-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Nhập email hợp lệ",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "d5ef0000-0002-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "wrongpass"
+          },
+          "targetDescription": "Nhập mật khẩu sai",
+          "locator": "#password",
+          "value": "wrongpass"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "d5ef0000-0002-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "Thông báo lỗi hiển thị"
+        },
+        {
+          "type": "element_text",
+          "target": "#error-message",
+          "expected": "Email hoặc mật khẩu không đúng.",
+          "description": "Nội dung lỗi sai tài khoản"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đăng nhập thất bại khi sai mật khẩu",
+        "stepCount": 3,
+        "durationMs": 0,
+        "tags": [
+          "reference",
+          "seeded-defects",
+          "handwritten"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-login-wrong-email",
+    "category": "functional",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "d5ef0000-0003-4000-8000-000000000000",
+      "name": "Đăng nhập thất bại khi sai email",
+      "description": "Email sai + mật khẩu đúng → thông báo lỗi",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "d5ef0000-0003-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "wrong@example.com"
+          },
+          "targetDescription": "Nhập email sai",
+          "locator": "#email",
+          "value": "wrong@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "d5ef0000-0003-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Nhập mật khẩu hợp lệ",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "d5ef0000-0003-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "Thông báo lỗi hiển thị"
+        },
+        {
+          "type": "element_text",
+          "target": "#error-message",
+          "expected": "Email hoặc mật khẩu không đúng.",
+          "description": "Nội dung lỗi sai tài khoản"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đăng nhập thất bại khi sai email",
+        "stepCount": 3,
+        "durationMs": 0,
+        "tags": [
+          "reference",
+          "seeded-defects",
+          "handwritten"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-login-empty-both",
+    "category": "functional",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#login-btn"
+    },
+    "testCase": {
+      "id": "d5ef0000-0004-4000-8000-000000000000",
+      "name": "Đăng nhập thất bại khi bỏ trống cả hai ô",
+      "description": "Không nhập gì, bấm Đăng nhập → lỗi yêu cầu nhập đầy đủ",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "d5ef0000-0004-4000-8000-000000000001",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "Thông báo lỗi hiển thị"
+        },
+        {
+          "type": "element_text",
+          "target": "#error-message",
+          "expected": "Vui lòng nhập đầy đủ email và mật khẩu.",
+          "description": "Nội dung lỗi bỏ trống"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đăng nhập thất bại khi bỏ trống cả hai ô",
+        "stepCount": 1,
+        "durationMs": 0,
+        "tags": [
+          "reference",
+          "seeded-defects",
+          "handwritten"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-login-empty-password",
+    "category": "functional",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#login-btn"
+    },
+    "testCase": {
+      "id": "d5ef0000-0005-4000-8000-000000000000",
+      "name": "Đăng nhập thất bại khi bỏ trống mật khẩu",
+      "description": "Email đúng + mật khẩu trống → lỗi yêu cầu nhập đầy đủ",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "d5ef0000-0005-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Nhập email hợp lệ",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "d5ef0000-0005-4000-8000-000000000002",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "Thông báo lỗi hiển thị"
+        },
+        {
+          "type": "element_text",
+          "target": "#error-message",
+          "expected": "Vui lòng nhập đầy đủ email và mật khẩu.",
+          "description": "Nội dung lỗi bỏ trống"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đăng nhập thất bại khi bỏ trống mật khẩu",
+        "stepCount": 2,
+        "durationMs": 0,
+        "tags": [
+          "reference",
+          "seeded-defects",
+          "handwritten"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-login-password-prefix",
+    "category": "functional",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn"
+    },
+    "testCase": {
+      "id": "d5ef0000-0006-4000-8000-000000000000",
+      "name": "Đăng nhập thất bại khi mật khẩu thiếu ký tự",
+      "description": "Mật khẩu là tiền tố của mật khẩu đúng → vẫn phải báo lỗi",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "d5ef0000-0006-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Nhập email hợp lệ",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "d5ef0000-0006-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password"
+          },
+          "targetDescription": "Nhập mật khẩu thiếu ký tự cuối",
+          "locator": "#password",
+          "value": "password"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "d5ef0000-0006-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "Thông báo lỗi hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đăng nhập thất bại khi mật khẩu thiếu ký tự",
+        "stepCount": 3,
+        "durationMs": 0,
+        "tags": [
+          "reference",
+          "seeded-defects",
+          "handwritten"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-login-enter-key",
+    "category": "functional",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#password"
+    },
+    "testCase": {
+      "id": "d5ef0000-0007-4000-8000-000000000000",
+      "name": "Đăng nhập bằng phím Enter",
+      "description": "Nhấn Enter trong ô mật khẩu tương đương bấm Đăng nhập",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "d5ef0000-0007-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Nhập email hợp lệ",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "d5ef0000-0007-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Nhập mật khẩu hợp lệ",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "d5ef0000-0007-4000-8000-000000000003",
+            "type": "press",
+            "target_description": "#password",
+            "value": "Enter"
+          },
+          "targetDescription": "Nhấn Enter",
+          "locator": "#password",
+          "value": "Enter"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#dashboard-page",
+          "description": "Dashboard hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đăng nhập bằng phím Enter",
+        "stepCount": 3,
+        "durationMs": 0,
+        "tags": [
+          "reference",
+          "seeded-defects",
+          "handwritten"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-counter-increment",
+    "category": "functional",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn",
+      "4": "#increment-btn"
+    },
+    "testCase": {
+      "id": "d5ef0000-0008-4000-8000-000000000000",
+      "name": "Counter tăng 1 khi bấm +",
+      "description": "Đăng nhập, bấm + một lần → counter = 1",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "d5ef0000-0008-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Nhập email hợp lệ",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "d5ef0000-0008-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Nhập mật khẩu hợp lệ",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "d5ef0000-0008-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm nút Đăng nhập",
+          "locator": "#login-btn"
+        },
+        {
+          "order": 4,
+          "action": {
+            "id": "d5ef0000-0008-4000-8000-000000000004",
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "Bấm nút +",
+          "locator": "#increment-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_text",
+          "target": "#counter-value",
+          "expected": "1",
+          "description": "Counter bằng 1"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Counter tăng 1 khi bấm +",
+        "stepCount": 4,
+        "durationMs": 0,
+        "tags": [
+          "reference",
+          "seeded-defects",
+          "handwritten"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-counter-decrement",
+    "category": "functional",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn",
+      "4": "#decrement-btn"
+    },
+    "testCase": {
+      "id": "d5ef0000-0009-4000-8000-000000000000",
+      "name": "Counter giảm 1 khi bấm −",
+      "description": "Đăng nhập, bấm − một lần → counter = -1",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "d5ef0000-0009-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Nhập email hợp lệ",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "d5ef0000-0009-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Nhập mật khẩu hợp lệ",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "d5ef0000-0009-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm nút Đăng nhập",
+          "locator": "#login-btn"
+        },
+        {
+          "order": 4,
+          "action": {
+            "id": "d5ef0000-0009-4000-8000-000000000004",
+            "type": "click",
+            "target_description": "#decrement-btn"
+          },
+          "targetDescription": "Bấm nút −",
+          "locator": "#decrement-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_text",
+          "target": "#counter-value",
+          "expected": "-1",
+          "description": "Counter bằng -1"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Counter giảm 1 khi bấm −",
+        "stepCount": 4,
+        "durationMs": 0,
+        "tags": [
+          "reference",
+          "seeded-defects",
+          "handwritten"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-counter-reset-after-logout",
+    "category": "functional",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn",
+      "4": "#increment-btn",
+      "5": "#logout-btn",
+      "6": "#email",
+      "7": "#password",
+      "8": "#login-btn"
+    },
+    "testCase": {
+      "id": "d5ef0000-0010-4000-8000-000000000000",
+      "name": "Counter reset sau khi đăng xuất",
+      "description": "Tăng counter, đăng xuất, đăng nhập lại → counter = 0",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "d5ef0000-0010-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Nhập email hợp lệ",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "d5ef0000-0010-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Nhập mật khẩu hợp lệ",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "d5ef0000-0010-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm nút Đăng nhập",
+          "locator": "#login-btn"
+        },
+        {
+          "order": 4,
+          "action": {
+            "id": "d5ef0000-0010-4000-8000-000000000004",
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "Bấm nút +",
+          "locator": "#increment-btn"
+        },
+        {
+          "order": 5,
+          "action": {
+            "id": "d5ef0000-0010-4000-8000-000000000005",
+            "type": "click",
+            "target_description": "#logout-btn"
+          },
+          "targetDescription": "Bấm Đăng xuất",
+          "locator": "#logout-btn"
+        },
+        {
+          "order": 6,
+          "action": {
+            "id": "d5ef0000-0010-4000-8000-000000000006",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Nhập email hợp lệ",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 7,
+          "action": {
+            "id": "d5ef0000-0010-4000-8000-000000000007",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Nhập mật khẩu hợp lệ",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 8,
+          "action": {
+            "id": "d5ef0000-0010-4000-8000-000000000008",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm nút Đăng nhập",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_text",
+          "target": "#counter-value",
+          "expected": "0",
+          "description": "Counter về 0"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Counter reset sau khi đăng xuất",
+        "stepCount": 8,
+        "durationMs": 0,
+        "tags": [
+          "reference",
+          "seeded-defects",
+          "handwritten"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-logout",
+    "category": "functional",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn",
+      "4": "#logout-btn"
+    },
+    "testCase": {
+      "id": "d5ef0000-0011-4000-8000-000000000000",
+      "name": "Đăng xuất quay về trang Login",
+      "description": "Đăng nhập rồi đăng xuất → trang Login hiển thị",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "d5ef0000-0011-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Nhập email hợp lệ",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "d5ef0000-0011-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Nhập mật khẩu hợp lệ",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "d5ef0000-0011-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm nút Đăng nhập",
+          "locator": "#login-btn"
+        },
+        {
+          "order": 4,
+          "action": {
+            "id": "d5ef0000-0011-4000-8000-000000000004",
+            "type": "click",
+            "target_description": "#logout-btn"
+          },
+          "targetDescription": "Bấm Đăng xuất",
+          "locator": "#logout-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#login-page",
+          "description": "Trang Login hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Đăng xuất quay về trang Login",
+        "stepCount": 4,
+        "durationMs": 0,
+        "tags": [
+          "reference",
+          "seeded-defects",
+          "handwritten"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-role-select",
+    "category": "functional",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn",
+      "4": "#role-select"
+    },
+    "testCase": {
+      "id": "d5ef0000-0012-4000-8000-000000000000",
+      "name": "Chọn vai trò hiển thị xác nhận",
+      "description": "Chọn vai trò Tester → hiện \"Đã chọn vai trò: tester\"",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "d5ef0000-0012-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Nhập email hợp lệ",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "d5ef0000-0012-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Nhập mật khẩu hợp lệ",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "d5ef0000-0012-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm nút Đăng nhập",
+          "locator": "#login-btn"
+        },
+        {
+          "order": 4,
+          "action": {
+            "id": "d5ef0000-0012-4000-8000-000000000004",
+            "type": "select",
+            "target_description": "#role-select",
+            "value": "tester"
+          },
+          "targetDescription": "Chọn vai trò Tester",
+          "locator": "#role-select",
+          "value": "tester"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#role-message",
+          "description": "Thông báo vai trò hiển thị"
+        },
+        {
+          "type": "element_text",
+          "target": "#role-message",
+          "expected": "Đã chọn vai trò: tester",
+          "description": "Đúng vai trò đã chọn"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Chọn vai trò hiển thị xác nhận",
+        "stepCount": 4,
+        "durationMs": 0,
+        "tags": [
+          "reference",
+          "seeded-defects",
+          "handwritten"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-nav-about",
+    "category": "functional",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn",
+      "4": "#about-link"
+    },
+    "testCase": {
+      "id": "d5ef0000-0013-4000-8000-000000000000",
+      "name": "Mở section About",
+      "description": "Bấm About → hiện section Về chúng tôi",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "d5ef0000-0013-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Nhập email hợp lệ",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "d5ef0000-0013-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Nhập mật khẩu hợp lệ",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "d5ef0000-0013-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm nút Đăng nhập",
+          "locator": "#login-btn"
+        },
+        {
+          "order": 4,
+          "action": {
+            "id": "d5ef0000-0013-4000-8000-000000000004",
+            "type": "click",
+            "target_description": "#about-link"
+          },
+          "targetDescription": "Bấm link About",
+          "locator": "#about-link"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#about-section",
+          "description": "Section About hiển thị"
+        },
+        {
+          "type": "url_contains",
+          "expected": "#about",
+          "description": "URL chứa #about"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Mở section About",
+        "stepCount": 4,
+        "durationMs": 0,
+        "tags": [
+          "reference",
+          "seeded-defects",
+          "handwritten"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-nav-profile",
+    "category": "functional",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn",
+      "4": "#settings-link",
+      "5": "#profile-link"
+    },
+    "testCase": {
+      "id": "d5ef0000-0014-4000-8000-000000000000",
+      "name": "Mở Profile từ Settings",
+      "description": "Settings → Xem thông tin Profile → hiện section Profile",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "d5ef0000-0014-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Nhập email hợp lệ",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "d5ef0000-0014-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Nhập mật khẩu hợp lệ",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "d5ef0000-0014-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm nút Đăng nhập",
+          "locator": "#login-btn"
+        },
+        {
+          "order": 4,
+          "action": {
+            "id": "d5ef0000-0014-4000-8000-000000000004",
+            "type": "click",
+            "target_description": "#settings-link"
+          },
+          "targetDescription": "Bấm link Settings",
+          "locator": "#settings-link"
+        },
+        {
+          "order": 5,
+          "action": {
+            "id": "d5ef0000-0014-4000-8000-000000000005",
+            "type": "click",
+            "target_description": "#profile-link"
+          },
+          "targetDescription": "Bấm link Profile",
+          "locator": "#profile-link"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#profile-section",
+          "description": "Section Profile hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Mở Profile từ Settings",
+        "stepCount": 5,
+        "durationMs": 0,
+        "tags": [
+          "reference",
+          "seeded-defects",
+          "handwritten"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-settings-back",
+    "category": "functional",
+    "mutation": null,
+    "expectedSelectors": {
+      "1": "#email",
+      "2": "#password",
+      "3": "#login-btn",
+      "4": "#settings-link",
+      "5": "#settings-back-btn"
+    },
+    "testCase": {
+      "id": "d5ef0000-0015-4000-8000-000000000000",
+      "name": "Quay lại Dashboard từ Settings",
+      "description": "Settings → Quay lại Dashboard → URL #dashboard, chỉ báo trang là dashboard",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "d5ef0000-0015-4000-8000-000000000001",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Nhập email hợp lệ",
+          "locator": "#email",
+          "value": "admin@example.com"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "d5ef0000-0015-4000-8000-000000000002",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Nhập mật khẩu hợp lệ",
+          "locator": "#password",
+          "value": "password123"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "d5ef0000-0015-4000-8000-000000000003",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm nút Đăng nhập",
+          "locator": "#login-btn"
+        },
+        {
+          "order": 4,
+          "action": {
+            "id": "d5ef0000-0015-4000-8000-000000000004",
+            "type": "click",
+            "target_description": "#settings-link"
+          },
+          "targetDescription": "Bấm link Settings",
+          "locator": "#settings-link"
+        },
+        {
+          "order": 5,
+          "action": {
+            "id": "d5ef0000-0015-4000-8000-000000000005",
+            "type": "click",
+            "target_description": "#settings-back-btn"
+          },
+          "targetDescription": "Bấm Quay lại Dashboard",
+          "locator": "#settings-back-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "url_contains",
+          "expected": "#dashboard",
+          "description": "URL chứa #dashboard"
+        },
+        {
+          "type": "element_text",
+          "target": "#current-page",
+          "expected": "dashboard",
+          "description": "Chỉ báo trang hiện tại là dashboard"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-10-29T00:00:00.000Z",
+        "agentGoal": "Quay lại Dashboard từ Settings",
+        "stepCount": 5,
+        "durationMs": 0,
+        "tags": [
+          "reference",
+          "seeded-defects",
+          "handwritten"
+        ]
+      }
+    }
+  }
+]
