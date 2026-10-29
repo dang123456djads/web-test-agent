@@ -39,13 +39,13 @@ export class CandidateRanker {
   /**
    * Rank, score, and detect ambiguity among generated candidates.
    */
-  rankCandidates(candidates: GroundingCandidateWithEvidence[]): RankingResult {
+  rankCandidates(candidates: GroundingCandidateWithEvidence[], applyWeights = true): RankingResult {
     if (candidates.length === 0) {
       return { ranked: [], ambiguous: false, scoreGap: 0 };
     }
 
-    // 1. Calculate weighted score for each candidate
-    const scoredCandidates: GroundingCandidateWithEvidence[] = candidates.map((c) => {
+    // 1. Calculate weighted score for each candidate (if requested)
+    const scoredCandidates: GroundingCandidateWithEvidence[] = applyWeights ? candidates.map((c) => {
       const strategyWeight = STRATEGY_STABILITY_WEIGHTS[c.strategy] ?? 0.5;
       // Formula: 70% relevance match + 30% strategy stability
       const finalScore = Math.min(1.0, c.score * 0.7 + strategyWeight * 0.3);
@@ -59,7 +59,7 @@ export class CandidateRanker {
           ...c.evidence,
         ],
       };
-    });
+    }) : candidates;
 
     // 2. Deduplicate equivalent locators (keep highest score)
     const locatorMap = new Map<string, GroundingCandidateWithEvidence>();

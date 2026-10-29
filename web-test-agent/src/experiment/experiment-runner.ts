@@ -6,12 +6,14 @@ import { Observer } from '../observer/observer';
 import { PageManager } from '../executor/page-manager';
 import { GroundingEngine } from '../grounding/grounding-engine';
 import { SelfHealingEngine } from '../healing/self-healing-engine';
-import { TestCaseReplayer } from '../generator/replay';
+import { TestCaseReplayer, evaluateTestAssertion } from '../generator/replay';
 import { TestEvaluator } from '../evaluator/evaluator';
 import { TestAction } from '../models/schemas';
-import { TestReplayResult, ReplayStepResult } from '../generator/types';
+import { TestReplayResult, ReplayStepResult, AssertionResult } from '../generator/types';
 import { HealingResult } from '../healing/types';
 import { getDb } from '../db/db';
+import { LLMClient } from '../llm/types';
+import { createDefaultLlmClient, describeLlmClient } from '../llm/default-client';
 import {
   ExperimentScenario,
   ExperimentConfiguration,
@@ -33,25 +35,64 @@ import type { EvaluationResult } from '../evaluator/types';
 
 const log = getLogger('experiment-runner');
 
+/**
+ * Requirement-generated scenarios (RQ1) carry the CSS selector only in
+ * action.target_description, without step.locator. Full-agent already
+ * falls back to target_description; apply the same rule up front so all
+ * three configurations replay identical input.
+ */
+export function withStepLocators(scenario: ExperimentScenario): ExperimentScenario {
+  if (scenario.testCase.steps.every((s) => s.locator)) return scenario;
+  return {
+    ...scenario,
+    testCase: {
+      ...scenario.testCase,
+      steps: scenario.testCase.steps.map((s) => (s.locator ? s : { ...s, locator: s.action.target_description })),
+    },
+  };
+}
+
 export interface RunnerOptions {
   timeoutMs?: number;
   stepDelayMs?: number;
   headless?: boolean;
+  /** Executor attempts per step, including the first (Executor default: 3; must be >= 1) */
+  retryCount?: number;
+  /**
+   * LLM used by the grounding / healing fallback.
+   * undefined = Gemini if GEMINI_API_KEY is set; null = deterministic only.
+   */
+  llmClient?: LLMClient | null;
 }
 
-const DEFAULT_OPTIONS: Required<RunnerOptions> = {
+/** Per-run context beyond the scenario itself (Phase 5 seeded defects). */
+export interface RunContext {
+  /** Seeded defect id injected via window.applyDefect after page load; null/undefined = clean build */
+  defect?: string | null;
+}
+
+const DEFAULT_OPTIONS: Required<Omit<RunnerOptions, 'llmClient'>> = {
   timeoutMs: 30_000,
   stepDelayMs: 150,
   headless: true,
+  retryCount: 3,
 };
 
 export class ExperimentRunner {
-  private readonly options: Required<RunnerOptions>;
+  private readonly options: Required<Omit<RunnerOptions, 'llmClient'>>;
   private readonly evaluator: TestEvaluator;
+  private readonly llmClient: LLMClient | null;
 
   constructor(options: RunnerOptions = {}) {
-    this.options = { ...DEFAULT_OPTIONS, ...options };
+    const { llmClient, ...rest } = options;
+    this.options = { ...DEFAULT_OPTIONS, ...rest };
     this.evaluator = new TestEvaluator({ includeEvidence: true });
+    this.llmClient = llmClient === undefined ? createDefaultLlmClient() : llmClient;
+  }
+
+  /** Model behind the LLM fallback of grounding-only / full-agent, or null if none */
+  get llmModel(): string | null {
+    return describeLlmClient(this.llmClient);
   }
 
   // ----------------------------------------------------------------
@@ -79,7 +120,8 @@ export class ExperimentRunner {
   // ----------------------------------------------------------------
   async runScenario(
     scenario: ExperimentScenario,
-    configurations?: ExperimentConfiguration[]
+    configurations?: ExperimentConfiguration[],
+    context: RunContext = {}
   ): Promise<ExperimentResult[]> {
     const configs: ExperimentConfiguration[] =
       configurations && configurations.length > 0
@@ -92,7 +134,7 @@ export class ExperimentRunner {
         { event: 'run_start', scenarioId: scenario.id, config },
         `Running "${scenario.id}" [${config}]`
       );
-      const result = await this.runOneConfig(scenario, config);
+      const result = await this.runOneConfig(scenario, config, context.defect ?? null);
       results.push(result);
       log.info(
         { event: 'run_done', scenarioId: scenario.id, config, verdict: result.evaluation.verdict },
@@ -108,8 +150,10 @@ export class ExperimentRunner {
   // ----------------------------------------------------------------
   private async runOneConfig(
     scenario: ExperimentScenario,
-    config: ExperimentConfiguration
+    config: ExperimentConfiguration,
+    defect: string | null
   ): Promise<ExperimentResult> {
+    scenario = withStepLocators(scenario);
     const experimentId = randomUUID();
     const startedAt = Date.now();
     const pageManager = new PageManager({ headless: this.options.headless });
@@ -123,9 +167,14 @@ export class ExperimentRunner {
       // 2. Always reset demo-site state
       await this.applyMutation(page, 'reset', undefined);
 
-      // 3. Apply scenario mutation if any
+      // 3. Apply scenario mutation if any (throws if the page rejects it)
       if (scenario.mutation !== null && scenario.mutation !== undefined) {
-        await this.applyMutation(page, scenario.mutation, scenario.mutationTarget);
+        await this.applyMutation(page, scenario.mutation, scenario.mutationTarget, true);
+      }
+
+      // 3b. Inject seeded defect if any (throws on unknown id)
+      if (defect) {
+        await this.applyDefect(page, defect);
       }
 
       // Clear locator_memory so each scenario execution starts with a clean memory state
@@ -160,6 +209,7 @@ export class ExperimentRunner {
         evalResult,
         healingResult,
         mutation: scenario.mutation ?? null,
+        defect,
       });
     } finally {
       await pageManager.close().catch(() => {});
@@ -170,7 +220,7 @@ export class ExperimentRunner {
   // Baseline: bare Replayer, no recovery
   // ----------------------------------------------------------------
   private async runBaseline(scenario: ExperimentScenario, page: Page): Promise<TestReplayResult> {
-    const executor = new Executor({ timeoutMs: this.options.timeoutMs });
+    const executor = new Executor({ timeoutMs: this.options.timeoutMs, retryCount: this.options.retryCount });
     const observer = new Observer();
     const replayer = new TestCaseReplayer(executor, observer);
     return replayer.replay(scenario.testCase, page, {
@@ -187,12 +237,12 @@ export class ExperimentRunner {
     scenario: ExperimentScenario,
     page: Page
   ): Promise<TestReplayResult> {
-    const executor = new Executor({ timeoutMs: this.options.timeoutMs });
+    const executor = new Executor({ timeoutMs: this.options.timeoutMs, retryCount: this.options.retryCount });
     const observer = new Observer();
-    const groundingEngine = new GroundingEngine({
-      enableLlmFallback: true,
-      enableMemory: false,
-    });
+    const groundingEngine = new GroundingEngine(
+      { enableLlmFallback: true, enableMemory: false },
+      this.llmClient ?? undefined
+    );
     const replayer = new TestCaseReplayer(executor, observer, groundingEngine);
     return replayer.replay(scenario.testCase, page, {
       stepDelayMs: this.options.stepDelayMs,
@@ -210,11 +260,13 @@ export class ExperimentRunner {
     scenario: ExperimentScenario,
     page: Page
   ): Promise<{ replayResult: TestReplayResult; healingResult?: HealingResult }> {
-    const executor = new Executor({ timeoutMs: this.options.timeoutMs });
+    const executor = new Executor({ timeoutMs: this.options.timeoutMs, retryCount: this.options.retryCount });
     const observer = new Observer();
     const healingEngine = new SelfHealingEngine(
       { enableMemory: true, enableSemantic: true, enableLlmFallback: true },
-      observer
+      observer,
+      undefined,
+      this.llmClient ?? undefined
     );
 
     const startTime = Date.now();
@@ -269,10 +321,10 @@ export class ExperimentRunner {
 
     // Assertions (only if all steps passed)
     let assertionsPassed = true;
-    const assertionResults: any[] = [];
+    const assertionResults: AssertionResult[] = [];
     if (allStepsPassed) {
       for (const assertion of scenario.testCase.assertions) {
-        const res = await this.evalAssertion(assertion, page);
+        const res = await evaluateTestAssertion(assertion, page);
         assertionResults.push(res);
         if (!res.passed) {
           assertionsPassed = false;
@@ -297,60 +349,6 @@ export class ExperimentRunner {
     };
   }
 
-  // ----------------------------------------------------------------
-  // Inline assertion evaluator (for full-agent path)
-  // ----------------------------------------------------------------
-  private async evalAssertion(
-    assertion: { type: string; target?: string; expected?: string; description: string },
-    page: Page
-  ): Promise<{ assertion: any; passed: boolean; actual?: string; error?: string }> {
-    try {
-      switch (assertion.type) {
-        case 'element_visible': {
-          const isVisible = await page.locator(assertion.target!).isVisible().catch(() => false);
-          return {
-            assertion,
-            passed: isVisible,
-            actual: isVisible ? 'visible' : 'hidden',
-            error: isVisible ? undefined : `Expected "${assertion.target}" to be visible`,
-          };
-        }
-        case 'no_error': {
-          const errorEl = page.locator('#error-message, .error, [role="alert"]');
-          const count = await errorEl.count().catch(() => 0);
-          let hasError = false;
-          let errorText = '';
-          for (let i = 0; i < count; i++) {
-            if (await errorEl.nth(i).isVisible().catch(() => false)) {
-              hasError = true;
-              errorText = (await errorEl.nth(i).textContent().catch(() => '')) ?? '';
-              break;
-            }
-          }
-          return {
-            assertion,
-            passed: !hasError,
-            actual: hasError ? `error: "${errorText.trim()}"` : 'no errors',
-            error: hasError ? `Found error: "${errorText.trim()}"` : undefined,
-          };
-        }
-        case 'url_contains': {
-          const url = page.url();
-          const passed = url.includes(assertion.expected ?? '');
-          return {
-            assertion,
-            passed,
-            actual: url,
-            error: passed ? undefined : `URL does not contain "${assertion.expected}"`,
-          };
-        }
-        default:
-          return { assertion, passed: false, error: `Unsupported assertion type: ${assertion.type}` };
-      }
-    } catch (err) {
-      return { assertion, passed: false, error: `Assertion error: ${String(err)}` };
-    }
-  }
 
   // ----------------------------------------------------------------
   // Apply demo-site mutation via page.evaluate
@@ -358,19 +356,40 @@ export class ExperimentRunner {
   private async applyMutation(
     page: Page,
     mutationType: string,
-    mutationTarget: string | undefined
+    mutationTarget: string | undefined,
+    required = false
   ): Promise<void> {
+    let accepted: boolean | null = null;
     try {
-      await page.evaluate(
+      accepted = await page.evaluate(
         ({ type, target }: { type: string; target: string | undefined }) => {
-          if (typeof (window as any).applyMutation === 'function') {
-            (window as any).applyMutation(type, target);
-          }
+          if (typeof (window as any).applyMutation !== 'function') return null;
+          return (window as any).applyMutation(type, target) !== false;
         },
         { type: mutationType, target: mutationTarget }
       );
     } catch (err) {
       log.warn({ event: 'mutation_error', type: mutationType }, `Mutation error: ${String(err)}`);
+      accepted = false;
+    }
+    // A scenario mutation that silently did not apply would be scored as
+    // "robust"; only the best-effort reset may be skipped.
+    if (required && accepted !== true) {
+      throw new Error(`Page under test rejected UI mutation "${mutationType}" (missing window.applyMutation or unknown id)`);
+    }
+  }
+
+  // ----------------------------------------------------------------
+  // Inject a seeded defect. Unlike mutations, failure here is fatal:
+  // a defect that silently did not apply would count as "not detected".
+  // ----------------------------------------------------------------
+  private async applyDefect(page: Page, defectId: string): Promise<void> {
+    const accepted = await page.evaluate((id: string) => {
+      const fn = (window as any).applyDefect;
+      return typeof fn === 'function' ? fn(id) !== false : false;
+    }, defectId);
+    if (!accepted) {
+      throw new Error(`Page under test rejected seeded defect "${defectId}" (missing window.applyDefect or unknown id)`);
     }
   }
 
@@ -387,10 +406,11 @@ export class ExperimentRunner {
     evalResult: EvaluationResult;
     healingResult: HealingResult | undefined;
     mutation: MutationType;
+    defect: string | null;
   }): ExperimentResult {
     const {
       experimentId, scenarioId, configuration, startedAt, durationMs,
-      replayResult, evalResult, healingResult, mutation,
+      replayResult, evalResult, healingResult, mutation, defect,
     } = params;
 
     // If replay failed with no steps attempted, classify as 'error'
@@ -444,6 +464,7 @@ export class ExperimentRunner {
         applied: mutation !== null,
         type: mutation,
       },
+      defect,
     };
   }
 

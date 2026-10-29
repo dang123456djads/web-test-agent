@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express, { Request, Response } from 'express';
 import cors from 'cors';
 import * as path from 'path';
@@ -105,7 +106,7 @@ app.get('/api/runs/:id', (req: Request, res: Response) => {
 app.get('/api/scenarios', (_req: Request, res: Response) => {
   try {
     const { ScenarioLoader } = require('../experiment/scenario-loader');
-    const scenariosPath = path.resolve(process.cwd(), 'experiments', 'scenarios', 'login.json');
+    const scenariosPath = path.resolve(process.cwd(), 'experiments', 'scenarios');
     const scenarios = ScenarioLoader.loadFromPath(scenariosPath);
     return res.json({
       scenarios: scenarios.map((s: any) => ({

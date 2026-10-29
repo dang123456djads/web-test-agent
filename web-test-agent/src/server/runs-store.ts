@@ -17,6 +17,7 @@ export interface RunRecord {
   finishedAt: number | null;
   reportPath: string | null;
   matchedScenario: string | null;
+  error: string | null;
 }
 
 /** Ensures the runs table exists (idempotent). */
@@ -32,6 +33,7 @@ export function ensureRunsTable(): void {
       finished_at      INTEGER,
       report_path      TEXT,
       matched_scenario TEXT,
+      error            TEXT,
       created_at       TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
@@ -39,10 +41,13 @@ export function ensureRunsTable(): void {
       ON runs (created_at DESC);
   `);
 
-  // Migration: add matched_scenario column if not already present in existing table
+  // Migration: add matched_scenario and error columns if not already present in existing table
   const tableInfo = db.prepare("PRAGMA table_info(runs)").all() as Array<{ name: string }>;
   if (!tableInfo.some((col) => col.name === 'matched_scenario')) {
     db.exec(`ALTER TABLE runs ADD COLUMN matched_scenario TEXT;`);
+  }
+  if (!tableInfo.some((col) => col.name === 'error')) {
+    db.exec(`ALTER TABLE runs ADD COLUMN error TEXT;`);
   }
 
   log.info({ event: 'runs_table_ready' }, 'runs table ensured in SQLite');
@@ -74,16 +79,18 @@ export function updateRun(
     finishedAt: number;
     reportPath: string | null;
     matchedScenario?: string | null;
+    error?: string | null;
   }
+
 ): void {
   ensureRunsTable();
   const db = getDb();
   const stmt = db.prepare(`
     UPDATE runs
-    SET status = ?, finished_at = ?, report_path = ?, matched_scenario = coalesce(?, matched_scenario)
+    SET status = ?, finished_at = ?, report_path = ?, matched_scenario = coalesce(?, matched_scenario), error = coalesce(?, error)
     WHERE id = ?
   `);
-  stmt.run(update.status, update.finishedAt, update.reportPath, update.matchedScenario ?? null, id);
+  stmt.run(update.status, update.finishedAt, update.reportPath, update.matchedScenario ?? null, update.error ?? null, id);
   log.info(
     { event: 'run_updated', runId: id, status: update.status, matchedScenario: update.matchedScenario },
     `Run ${id} updated to ${update.status}`
@@ -95,7 +102,7 @@ export function getRun(id: string): RunRecord | null {
   ensureRunsTable();
   const db = getDb();
   const row = db.prepare(`
-    SELECT id, url, objective, status, started_at, finished_at, report_path, matched_scenario
+    SELECT id, url, objective, status, started_at, finished_at, report_path, matched_scenario, error
     FROM runs
     WHERE id = ?
   `).get(id) as any;
@@ -110,6 +117,7 @@ export function getRun(id: string): RunRecord | null {
     finishedAt: row.finished_at,
     reportPath: row.report_path,
     matchedScenario: row.matched_scenario ?? null,
+    error: row.error ?? null,
   };
 }
 
@@ -118,7 +126,7 @@ export function listRuns(): RunRecord[] {
   ensureRunsTable();
   const db = getDb();
   const rows = db.prepare(`
-    SELECT id, url, objective, status, started_at, finished_at, report_path, matched_scenario
+    SELECT id, url, objective, status, started_at, finished_at, report_path, matched_scenario, error
     FROM runs
     ORDER BY started_at DESC
   `).all() as any[];
@@ -132,5 +140,6 @@ export function listRuns(): RunRecord[] {
     finishedAt: row.finished_at,
     reportPath: row.report_path,
     matchedScenario: row.matched_scenario ?? null,
+    error: row.error ?? null,
   }));
 }

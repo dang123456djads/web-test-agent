@@ -169,7 +169,7 @@ export class TestCaseReplayer {
 
     if (allStepsPassed && testCase.assertions.length > 0) {
       for (const assertion of testCase.assertions) {
-        const res = await this.evaluateAssertion(assertion, page);
+        const res = await evaluateTestAssertion(assertion, page);
         assertionResults.push(res);
         if (!res.passed) {
           allAssertionsPassed = false;
@@ -204,95 +204,98 @@ export class TestCaseReplayer {
       error: replayError,
     };
   }
+}
 
-  // ─── Assertion Evaluator ───────────────────────────────────
-  private async evaluateAssertion(assertion: TestAssertion, page: Page): Promise<AssertionResult> {
-    try {
-      switch (assertion.type) {
-        case 'url_contains': {
-          const currentUrl = page.url();
-          const expected = assertion.expected ?? '';
-          const passed = currentUrl.includes(expected);
-          return {
-            assertion,
-            passed,
-            actual: currentUrl,
-            error: passed ? undefined : `Expected URL to contain "${expected}", but got "${currentUrl}"`,
-          };
-        }
+// ─── Assertion Evaluator ─────────────────────────────────────
+// Single source of truth for assertion semantics. Shared by the replayer
+// (baseline / grounding-only), the experiment full-agent path and the
+// dashboard runner so every configuration judges the same page the same way.
+export async function evaluateTestAssertion(assertion: TestAssertion, page: Page): Promise<AssertionResult> {
+  try {
+    switch (assertion.type) {
+      case 'url_contains': {
+        const currentUrl = page.url();
+        const expected = assertion.expected ?? '';
+        const passed = currentUrl.includes(expected);
+        return {
+          assertion,
+          passed,
+          actual: currentUrl,
+          error: passed ? undefined : `Expected URL to contain "${expected}", but got "${currentUrl}"`,
+        };
+      }
 
-        case 'element_visible': {
-          const target = assertion.target!;
-          const locator = page.locator(target);
-          const isVisible = await locator.isVisible().catch(() => false);
-          return {
-            assertion,
-            passed: isVisible,
-            actual: isVisible ? 'visible' : 'hidden',
-            error: isVisible ? undefined : `Expected element "${target}" to be visible, but it was not`,
-          };
-        }
+      case 'element_visible': {
+        const target = assertion.target!;
+        const locator = page.locator(target);
+        const isVisible = await locator.isVisible().catch(() => false);
+        return {
+          assertion,
+          passed: isVisible,
+          actual: isVisible ? 'visible' : 'hidden',
+          error: isVisible ? undefined : `Expected element "${target}" to be visible, but it was not`,
+        };
+      }
 
-        case 'element_text': {
-          const target = assertion.target!;
-          const expected = assertion.expected ?? '';
-          const locator = page.locator(target);
-          const isVisible = await locator.isVisible().catch(() => false);
-          if (!isVisible) {
-            return {
-              assertion,
-              passed: false,
-              actual: 'element not visible',
-              error: `Element "${target}" not visible for text verification`,
-            };
-          }
-          const actualText = (await locator.textContent().catch(() => '')) ?? '';
-          const passed = actualText.includes(expected);
-          return {
-            assertion,
-            passed,
-            actual: actualText.trim(),
-            error: passed ? undefined : `Expected element "${target}" to contain "${expected}", got "${actualText.trim()}"`,
-          };
-        }
-
-        case 'no_error': {
-          // Check for visible error banner elements
-          const errorEl = page.locator('#error-message, .error, [role="alert"]');
-          const count = await errorEl.count().catch(() => 0);
-          let hasVisibleError = false;
-          let errorText = '';
-
-          for (let i = 0; i < count; i++) {
-            const el = errorEl.nth(i);
-            if (await el.isVisible().catch(() => false)) {
-              hasVisibleError = true;
-              errorText = (await el.textContent().catch(() => '')) ?? '';
-              break;
-            }
-          }
-
-          return {
-            assertion,
-            passed: !hasVisibleError,
-            actual: hasVisibleError ? `error displayed: "${errorText.trim()}"` : 'no errors',
-            error: hasVisibleError ? `Found unexpected error message: "${errorText.trim()}"` : undefined,
-          };
-        }
-
-        default:
+      case 'element_text': {
+        const target = assertion.target!;
+        const expected = assertion.expected ?? '';
+        const locator = page.locator(target);
+        const isVisible = await locator.isVisible().catch(() => false);
+        if (!isVisible) {
           return {
             assertion,
             passed: false,
-            error: `Unsupported assertion type: ${(assertion as any).type}`,
+            actual: 'element not visible',
+            error: `Element "${target}" not visible for text verification`,
           };
+        }
+        const actualText = (await locator.textContent().catch(() => '')) ?? '';
+        const passed = actualText.includes(expected);
+        return {
+          assertion,
+          passed,
+          actual: actualText.trim(),
+          error: passed ? undefined : `Expected element "${target}" to contain "${expected}", got "${actualText.trim()}"`,
+        };
       }
-    } catch (err) {
-      return {
-        assertion,
-        passed: false,
-        error: `Assertion evaluation error: ${String(err)}`,
-      };
+
+      case 'no_error': {
+        // Check for visible error banner elements
+        const errorEl = page.locator('#error-message, .error, [role="alert"]');
+        const count = await errorEl.count().catch(() => 0);
+        let hasVisibleError = false;
+        let errorText = '';
+
+        for (let i = 0; i < count; i++) {
+          const el = errorEl.nth(i);
+          if (await el.isVisible().catch(() => false)) {
+            hasVisibleError = true;
+            errorText = (await el.textContent().catch(() => '')) ?? '';
+            break;
+          }
+        }
+
+        return {
+          assertion,
+          passed: !hasVisibleError,
+          actual: hasVisibleError ? `error displayed: "${errorText.trim()}"` : 'no errors',
+          error: hasVisibleError ? `Found unexpected error message: "${errorText.trim()}"` : undefined,
+        };
+      }
+
+      default:
+        return {
+          assertion,
+          passed: false,
+          error: `Unsupported assertion type: ${(assertion as any).type}`,
+        };
     }
+  } catch (err) {
+    return {
+      assertion,
+      passed: false,
+      error: `Assertion evaluation error: ${String(err)}`,
+    };
   }
 }

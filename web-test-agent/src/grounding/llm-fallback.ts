@@ -81,7 +81,10 @@ Identify the best element and return the JSON object.`;
         systemPrompt,
         userPrompt,
         temperature: 0.0,
-        maxTokens: 500,
+        // Gemini thinking tokens count against maxOutputTokens: at 500 the
+        // JSON answer was cut off (stop_reason MAX_TOKENS) after ~480 thinking
+        // tokens. Same budget as the requirement generator.
+        maxTokens: 4096,
       });
 
       // 2. Parse and validate JSON

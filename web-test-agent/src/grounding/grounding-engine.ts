@@ -171,8 +171,8 @@ export class GroundingEngine {
         }
       }
 
-      // Re-rank post-validation
-      rankingResult = this.ranker.rankCandidates(ranked);
+      // Re-rank post-validation (skip weighting so we don't double-apply the 0.7 relevance weight)
+      rankingResult = this.ranker.rankCandidates(ranked, false);
       ranked = rankingResult.ranked;
       ambiguous = rankingResult.ambiguous;
     }

@@ -1,4 +1,5 @@
 import * as path from 'path';
+import { Page } from 'playwright';
 import { PageManager } from '../executor/page-manager';
 import { Executor } from '../executor/executor';
 import { Observer } from '../observer/observer';
@@ -9,7 +10,9 @@ import { ScenarioLoader } from '../experiment/scenario-loader';
 import { updateRun } from './runs-store';
 import { logStreamManager } from './log-stream';
 import { getLogger } from '../logger';
-import { TestCase, TestReplayResult, ReplayStepResult } from '../generator/types';
+import { TestCase, TestReplayResult, ReplayStepResult, AssertionResult } from '../generator/types';
+import { evaluateTestAssertion } from '../generator/replay';
+import { createDefaultLlmClient } from '../llm/default-client';
 import { TestAction } from '../models/schemas';
 
 // ============================================================
@@ -59,15 +62,21 @@ export async function executeRun(
 
     const page = await pageManager.launch();
 
+    // 0. Normalize URL
+    let normalizedUrl = url.trim();
+    if (!normalizedUrl.startsWith('http://') && !normalizedUrl.startsWith('https://') && !normalizedUrl.startsWith('file://')) {
+      normalizedUrl = 'https://' + normalizedUrl;
+    }
+
     // 1. Navigate to target URL
     logStreamManager.addLog(runId, {
       time: new Date().toISOString(),
       level: 'info',
       module: 'page-manager',
       event: 'page_navigated',
-      msg: `Navigating to ${url}`,
+      msg: `Navigating to ${normalizedUrl}`,
     });
-    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.goto(normalizedUrl, { waitUntil: 'domcontentloaded' });
 
     // 2. Reset any demo-site mutations
     await page.evaluate(() => {
@@ -77,11 +86,14 @@ export async function executeRun(
     }).catch(() => {});
 
     // 3. Match or build test case based on objective
-    const scenariosPath = path.resolve(process.cwd(), 'experiments', 'scenarios', 'login.json');
+    const scenariosPath = path.resolve(process.cwd(), 'experiments', 'scenarios');
+    const externalScenariosPath = path.resolve(process.cwd(), 'experiments', 'external-scenarios');
     let testCase: TestCase;
 
     try {
-      const scenarios = ScenarioLoader.loadFromPath(scenariosPath);
+      const scenarios1 = ScenarioLoader.loadFromPath(scenariosPath);
+      const scenarios2 = ScenarioLoader.loadFromPath(externalScenariosPath);
+      const scenarios = [...scenarios1, ...scenarios2];
       const lowerObj = objective.toLowerCase().trim();
 
       let matched = scenarios.find((s) => s.id === lowerObj || s.testCase.name.toLowerCase() === lowerObj);
@@ -100,7 +112,7 @@ export async function executeRun(
       if (matched) {
         matchedScenarioId = matched.id;
         testCase = JSON.parse(JSON.stringify(matched.testCase));
-        testCase.startUrl = url;
+        testCase.startUrl = normalizedUrl;
       } else {
         throw new Error('No scenario matched');
       }
@@ -110,7 +122,7 @@ export async function executeRun(
         id: runId,
         name: `Ad-hoc Run: ${objective}`,
         description: objective,
-        startUrl: url,
+        startUrl: normalizedUrl,
         preconditions: [],
         steps: [
           {
@@ -156,7 +168,7 @@ export async function executeRun(
     // 4. Execute test case steps with Executor & Observer
     const executor = new Executor({ timeoutMs: 15_000, retryCount: 1 });
     const observer = new Observer();
-    const groundingEngine = new GroundingEngine({ enableLlmFallback: true });
+    const groundingEngine = new GroundingEngine({ enableLlmFallback: true }, createDefaultLlmClient() ?? undefined);
 
     const stepResults: ReplayStepResult[] = [];
 
@@ -259,11 +271,20 @@ export async function executeRun(
       if (!stepPassed) break;
     }
 
+    const allStepsPassed = stepResults.every((s) => s.status === 'passed');
+    const assertionResults: AssertionResult[] = [];
+    if (allStepsPassed && testCase.assertions) {
+      for (const assertion of testCase.assertions) {
+        const res = await evaluateTestAssertion(assertion, page);
+        assertionResults.push(res);
+      }
+    }
+
     const replayResult: TestReplayResult = {
       testCaseId: testCase.id,
-      status: stepResults.every((s) => s.status === 'passed') ? 'passed' : 'failed',
+      status: (allStepsPassed && assertionResults.every(a => a.passed)) ? 'passed' : 'failed',
       steps: stepResults,
-      assertions: [],
+      assertions: assertionResults,
       durationMs: Date.now() - runStart,
     };
 
@@ -304,9 +325,11 @@ export async function executeRun(
         metadata: {
           runId,
           objective,
-          url,
+          url: normalizedUrl,
           matchedScenario: matchedScenarioId,
         },
+        startedAt: new Date(runStart).toISOString(),
+        finishedAt: new Date().toISOString(),
       },
       {
         htmlFilename: `run-${runId}.html`,
@@ -347,12 +370,24 @@ export async function executeRun(
 
     return exportResult.htmlPath;
   } catch (err) {
-    log.error({ event: 'run_failed', runId, error: String(err) }, `Run ${runId} threw an error: ${String(err)}`);
+    const errorStr = String(err);
+    log.error({ event: 'run_failed', runId, error: errorStr }, `Run ${runId} threw an error: ${errorStr}`);
+    
+    // Log the actual error string to the SSE stream so it shows in the UI immediately
+    logStreamManager.addLog(runId, {
+      time: new Date().toISOString(),
+      level: 'error',
+      module: 'runner',
+      event: 'run_error',
+      msg: `Run failed with error: ${errorStr}`,
+    });
+
     updateRun(runId, {
       status: 'failed',
       finishedAt: Date.now(),
       reportPath: null,
       matchedScenario: matchedScenarioId,
+      error: errorStr,
     });
     logStreamManager.completeRun(runId, 'failed', null);
     throw err;
