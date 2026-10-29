@@ -11,9 +11,11 @@ import {
   ExplorationConfig,
   ExplorationMetrics,
   ExplorationResult,
+  ExplorationStopReason,
   StateNode,
   StateTransition,
 } from './types';
+import type { SafetyGuard } from '../safety/safety-guard';
 
 // ============================================================
 // BFS Explorer – web-test-agent / src/explorer/bfs-explorer.ts
@@ -24,7 +26,7 @@ import {
 
 const log = getLogger('bfs-explorer');
 
-const DEFAULT_CONFIG: Required<ExplorationConfig> = {
+const DEFAULT_CONFIG: Required<Omit<ExplorationConfig, 'safetyGuard'>> = {
   maxDepth: 3,
   maxStates: 30,
   maxActionsPerState: 8,
@@ -32,7 +34,8 @@ const DEFAULT_CONFIG: Required<ExplorationConfig> = {
 };
 
 export class BfsExplorer {
-  private readonly config: Required<ExplorationConfig>;
+  private readonly config: Required<Omit<ExplorationConfig, 'safetyGuard'>>;
+  private readonly guard?: SafetyGuard;
   private readonly observer: Observer;
   private readonly groundingEngine: GroundingEngine;
   private readonly executor: Executor;
@@ -44,7 +47,9 @@ export class BfsExplorer {
     executor: Executor,
     config: ExplorationConfig = {}
   ) {
-    this.config = { ...DEFAULT_CONFIG, ...config };
+    const { safetyGuard, ...rest } = config;
+    this.config = { ...DEFAULT_CONFIG, ...rest };
+    this.guard = safetyGuard;
     this.observer = observer;
     this.groundingEngine = groundingEngine;
     this.executor = executor;
@@ -82,6 +87,10 @@ export class BfsExplorer {
     if (startUrl) {
       await page.goto(startUrl, { waitUntil: 'domcontentloaded' });
     }
+    if (this.guard) {
+      this.guard.allowOrigin(page.url());
+      await this.guard.attach(page);
+    }
 
     const entryUrl = page.url();
     const rootObs = await this.observer.observe(page);
@@ -104,7 +113,9 @@ export class BfsExplorer {
     // ─── 2. BFS Main Loop ──────────────────────────────────────
     let currentStateId: string = rootNode.stateId;
 
-    while (!frontier.isEmpty() && visitedStates.size < this.config.maxStates) {
+    const budgetLeft = () => !this.guard || this.guard.checkTime();
+
+    while (!frontier.isEmpty() && visitedStates.size < this.config.maxStates && budgetLeft()) {
       const current = frontier.dequeue()!;
 
       log.info(
@@ -136,6 +147,10 @@ export class BfsExplorer {
       for (const action of actions) {
         if (visitedStates.size >= this.config.maxStates) {
           log.info({ event: 'max_states_limit' }, 'Reached maxStates limit, halting BFS');
+          break;
+        }
+        if (!budgetLeft() || this.guard?.halted) {
+          log.warn({ event: 'safety_budget_stop' }, 'Safety budget exhausted, halting BFS');
           break;
         }
 
@@ -271,6 +286,14 @@ export class BfsExplorer {
       }
     }
 
+    if (this.guard) await this.guard.detach(page);
+
+    const stopReason: ExplorationStopReason = this.guard?.halted
+      ? 'budget_exhausted'
+      : frontier.isEmpty()
+        ? 'frontier_exhausted'
+        : 'max_states';
+
     const durationMs = Date.now() - startTime;
     const metrics: ExplorationMetrics = {
       statesDiscovered: visitedStates.size,
@@ -301,6 +324,8 @@ export class BfsExplorer {
       states: Array.from(visitedStates.values()),
       transitions,
       metrics,
+      stopReason,
+      ...(this.guard ? { safety: this.guard.report() } : {}),
     };
   }
 

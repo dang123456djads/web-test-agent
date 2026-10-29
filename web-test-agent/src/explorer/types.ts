@@ -1,5 +1,6 @@
 import { TestAction } from '../models/schemas';
 import { Observation } from '../observer/types';
+import type { SafetyGuard, SafetyReport } from '../safety/safety-guard';
 
 // ============================================================
 // BFS Explorer Types – web-test-agent / src/explorer/types.ts
@@ -53,7 +54,14 @@ export interface ExplorationConfig {
   maxActionsPerState?: number;
   /** Timeout for action execution in ms (default: 10000) */
   actionTimeoutMs?: number;
+  /**
+   * Phase 3b safety guard. Pair it with a GuardedExecutor; exploration
+   * stops as soon as the guard's budget is exhausted.
+   */
+  safetyGuard?: SafetyGuard;
 }
+
+export type ExplorationStopReason = 'frontier_exhausted' | 'max_states' | 'budget_exhausted';
 
 export interface ExplorationMetrics {
   statesDiscovered: number;
@@ -74,4 +82,7 @@ export interface ExplorationResult {
   states: StateNode[];
   transitions: StateTransition[];
   metrics: ExplorationMetrics;
+  stopReason: ExplorationStopReason;
+  /** Safety usage and violations, when a safety guard was configured */
+  safety?: SafetyReport;
 }

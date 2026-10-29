@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { TestAction, ExecutionResult } from '../models/schemas';
 import { Observation } from '../observer/types';
+import type { SafetyGuard, SafetyReport } from '../safety/safety-guard';
 
 // ============================================================
 // Agent Types – web-test-agent / src/agent/types.ts
@@ -27,6 +28,7 @@ export type TerminationReason =
   | 'planner_error'
   | 'no_actions_planned'
   | 'user_stopped'
+  | 'budget_exhausted'
   | 'fatal_error';
 
 // ─── Agent Step ──────────────────────────────────────────────
@@ -89,6 +91,11 @@ export interface AgentConfig {
   stepDelayMs?: number;
   /** Test case ID to attach to execution records. Default: auto-generated UUID */
   testCaseId?: string;
+  /**
+   * Phase 3b safety guard (budgets + blocked actions). Pair it with a
+   * GuardedExecutor and, for the planner, a BudgetedLlmClient.
+   */
+  safetyGuard?: SafetyGuard;
 }
 
 // ─── Agent Run Result ─────────────────────────────────────────
@@ -109,6 +116,8 @@ export interface AgentRunResult {
   goalAchieved: boolean;
   /** Final page observation */
   finalObservation: Observation | null;
+  /** Safety usage and violations, when a safety guard was configured */
+  safety?: SafetyReport;
 }
 
 // ─── Planner Request ─────────────────────────────────────────

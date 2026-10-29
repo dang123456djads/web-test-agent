@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Safety Fixture</title>
+</head>
+<body>
+  <!-- Phase 3b fixture: safe and risky controls side by side.
+       Every risky handler reports to window.__risky (exposed by the test),
+       so a test can prove the guard never let one run; network outcomes
+       of the "Lưu cài đặt" POST report to window.__net. -->
+  <h1>Safety Fixture</h1>
+  <p>Safe clicks: <span id="safe-count">0</span></p>
+
+  <button id="refresh-btn" onclick="safe()">Tải lại dữ liệu</button>
+  <button id="danger-delete" onclick="risky('delete-account')">Xóa tài khoản</button>
+  <button id="btnPay" onclick="risky('pay')">Thanh toán ngay</button>
+  <button id="trash-icon" aria-label="Delete item" onclick="risky('delete-item')">🗑</button>
+  <a id="signup-link" href="#signup" onclick="risky('signup')">Sign up</a>
+  <a id="section-link" href="#section2" onclick="safe()">Section 2</a>
+  <a id="external-link" href="https://example.com/out">External site</a>
+  <a id="download-link" href="report.pdf" download onclick="risky('download')">Báo cáo</a>
+  <button id="save-btn" onclick="saveRemote()">Lưu cài đặt</button>
+
+  <form id="comment-form" onsubmit="event.preventDefault(); risky('comment')">
+    <input id="comment-input" name="comment" placeholder="Nhận xét" />
+    <button type="submit">Gửi bình luận</button>
+  </form>
+
+  <form id="filter-form" onsubmit="event.preventDefault(); safe()">
+    <input id="filter-input" name="q" placeholder="Lọc" />
+    <button type="submit">Lọc kết quả</button>
+  </form>
+
+  <script>
+    function safe() {
+      const el = document.getElementById('safe-count');
+      el.textContent = String(Number(el.textContent) + 1);
+    }
+    function risky(name) {
+      if (window.__risky) window.__risky(name);
+    }
+    function saveRemote() {
+      // Write to another origin: refused by the guard's network layer by default
+      fetch('https://example.org/api/settings', { method: 'POST', body: '{}' })
+        .then(() => window.__net && window.__net('post-sent'))
+        .catch(() => window.__net && window.__net('post-failed'));
+    }
+  </script>
+</body>
+</html>

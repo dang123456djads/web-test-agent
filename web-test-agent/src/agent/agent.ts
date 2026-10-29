@@ -6,6 +6,7 @@ import { Executor } from '../executor/executor';
 import { BfsExplorer } from '../explorer/bfs-explorer';
 import { Planner } from './planner';
 import { createStateNode } from '../explorer/state';
+import type { SafetyGuard } from '../safety/safety-guard';
 import {
   AgentConfig,
   AgentRunResult,
@@ -33,7 +34,7 @@ import {
 
 const log = getLogger('agent');
 
-const DEFAULT_CONFIG: Required<AgentConfig> = {
+const DEFAULT_CONFIG: Required<Omit<AgentConfig, 'safetyGuard'>> = {
   maxSteps: 20,
   maxGroundingFailures: 3,
   maxExecutionFailures: 3,
@@ -52,7 +53,8 @@ export class Agent {
   private readonly groundingEngine: GroundingEngine;
   private readonly executor: Executor;
   private readonly explorer?: BfsExplorer;
-  private readonly config: Required<AgentConfig>;
+  private readonly config: Required<Omit<AgentConfig, 'safetyGuard'>>;
+  private readonly guard?: SafetyGuard;
 
   /** Internal agent state – reset on each run() call */
   private state!: AgentState;
@@ -73,7 +75,9 @@ export class Agent {
     this.groundingEngine = groundingEngine;
     this.executor = executor;
     this.explorer = explorer;
-    this.config = { ...DEFAULT_CONFIG, ...config };
+    const { safetyGuard, ...rest } = config;
+    this.config = { ...DEFAULT_CONFIG, ...rest };
+    this.guard = safetyGuard;
   }
 
   /**
@@ -138,6 +142,11 @@ export class Agent {
         return this.terminate('stopped', 'user_stopped', runStart);
       }
 
+      // Guard: safety budget (time / actions / LLM calls)
+      if (this.guard && !this.guard.checkTime()) {
+        return this.terminate('stopped', 'budget_exhausted', runStart);
+      }
+
       // Guard: max steps
       if (this.state.stepCount >= this.config.maxSteps) {
         log.info(
@@ -193,7 +202,7 @@ export class Agent {
           { event: 'agent.error', step: this.state.stepCount, error: String(err) },
           `Planner threw unexpected error: ${String(err)}`
         );
-        return this.terminate('failed', 'planner_error', runStart);
+        return this.terminate(...this.budgetOr('failed', 'planner_error'), runStart);
       }
 
       // Check if goal is achieved per planner
@@ -209,8 +218,11 @@ export class Agent {
         return this.terminate('completed', 'goal_achieved', runStart, true);
       }
 
-      // No action planned → cannot progress
+      // No action planned → cannot progress (an LLM refused by the budget ends up here)
       if (!plannerResponse.nextAction) {
+        if (this.guard?.halted) {
+          return this.terminate('stopped', 'budget_exhausted', runStart);
+        }
         log.warn(
           {
             event: 'agent.stop',
@@ -358,6 +370,10 @@ export class Agent {
         };
         this.state.history.push(agentStep);
 
+        if (this.guard?.halted) {
+          return this.terminate('stopped', 'budget_exhausted', runStart);
+        }
+
         if (consecutiveExecutionFailures >= this.config.maxExecutionFailures) {
           log.error(
             { event: 'agent.stop', reason: 'execution_failed', consecutive: consecutiveExecutionFailures },
@@ -415,6 +431,11 @@ export class Agent {
   }
 
   // ─── Private helpers ────────────────────────────────────────
+  /** Report a budget halt instead of the generic failure it caused */
+  private budgetOr(status: AgentStatus, reason: TerminationReason): [AgentStatus, TerminationReason] {
+    return this.guard?.halted ? ['stopped', 'budget_exhausted'] : [status, reason];
+  }
+
   private terminate(
     status: AgentStatus,
     reason: TerminationReason,
@@ -448,6 +469,7 @@ export class Agent {
       durationMs,
       goalAchieved,
       finalObservation: this.state.currentObservation,
+      ...(this.guard ? { safety: this.guard.report() } : {}),
     };
   }
 }
