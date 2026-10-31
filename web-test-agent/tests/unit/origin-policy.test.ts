@@ -149,3 +149,57 @@ describe('origin policy configuration', () => {
     expect(loadOriginPolicy(ROOT, {})).toMatchObject(DEFAULT_ORIGIN_POLICY);
   });
 });
+
+describe('own origins', () => {
+  const withOwn = (ownOrigins: string[], extra: Partial<typeof DEFAULT_ORIGIN_POLICY> = {}) =>
+    loadOriginPolicy(tempProject({ ...DEFAULT_ORIGIN_POLICY, ownOrigins, ...extra }), {});
+
+  it('allows localhost:4000 as a target but not as an own site while ownOrigins is empty', () => {
+    const policy = loadOriginPolicy(tempProject(), {});
+    expect(policy.ownOrigins).toEqual([]);
+    expect(checkTargetUrl('http://localhost:4000/', policy)).toMatchObject({ allowed: true, ownSite: false });
+    expect(isOwnSite('http://localhost:4000/', policy)).toBe(false);
+  });
+
+  it('makes an allowed origin listed in ownOrigins an own site, and only that origin', () => {
+    const policy = withOwn(['http://localhost:4000']);
+    expect(checkTargetUrl('http://localhost:4000/login', policy)).toMatchObject({ allowed: true, ownSite: true });
+    expect(checkTargetUrl('http://localhost:4001/', policy)).toMatchObject({ allowed: true, ownSite: false });
+    expect(checkTargetUrl('https://localhost:4000/', policy)).toMatchObject({ allowed: true, ownSite: false });
+    expect(checkTargetUrl('https://practicetestautomation.com/', policy)).toMatchObject({ allowed: true, ownSite: false });
+  });
+
+  it('never widens the allowlist: an origin only in ownOrigins is still rejected', () => {
+    const policy = withOwn(['https://own.example.com']);
+    const d = checkTargetUrl('https://own.example.com/', policy);
+    expect(d).toMatchObject({ allowed: false, ownSite: false });
+    expect(d.message).toMatch(/^URL rejected: origin https:\/\/own\.example\.com is not on the dashboard allowlist/);
+    expect(isOwnSite('https://own.example.com/', policy)).toBe(false);
+  });
+
+  it('does not make an override-allowed external origin an own site', () => {
+    const policy = withOwn(['https://own.example.com'], { allowExternalOverride: true });
+    expect(checkTargetUrl('https://own.example.com/', policy, { allowExternal: true })).toMatchObject({
+      allowed: true,
+      viaOverride: true,
+      ownSite: false,
+    });
+  });
+
+  it('keeps the demo-site files as own sites', () => {
+    const policy = withOwn([]);
+    expect(checkTargetUrl(fileUrl(policy.rootDir, 'demo-site/index.html'), policy)).toMatchObject({ allowed: true, ownSite: true });
+  });
+
+  it('falls back to the defaults when ownOrigins is not a string list', () => {
+    expect(loadOriginPolicy(tempProject({ ...DEFAULT_ORIGIN_POLICY, ownOrigins: 'http://localhost:4000' }), {})).toMatchObject(
+      DEFAULT_ORIGIN_POLICY
+    );
+  });
+
+  it('accepts an older policy file without ownOrigins', () => {
+    const { ownOrigins, ...older } = DEFAULT_ORIGIN_POLICY;
+    expect(ownOrigins).toEqual([]);
+    expect(loadOriginPolicy(tempProject(older), {}).ownOrigins).toEqual([]);
+  });
+});

@@ -37,8 +37,8 @@ import { LibraryEntry, loadLibrary, PlanMode, planFromLibrary } from './command-
 // Every run, library or generated, goes through the Phase 3b safety layer:
 // one SafetyGuard per run (action / LLM / time budgets, network guard),
 // GuardedExecutor for every step, BudgetedLlmClient for generation and
-// grounding. The network is read-only unless the target is the project's
-// own demo site. The API only starts runs whose origin the origin policy
+// grounding. The network is read-only unless the target is one of the
+// project's own sites (demo-site files, ownOrigins). The API only starts runs whose origin the origin policy
 // allows (src/safety/origin-policy.ts).
 // ============================================================
 
@@ -317,7 +317,7 @@ export async function runTestCase(
 // ----------------------------------------------------------------
 // 3. Safety for a run
 // ----------------------------------------------------------------
-/** One guard per run: budgets span the run; writes only on the project's own demo site */
+/** One guard per run: budgets span the run; writes only on the project's own sites */
 export function createRunGuard(url: string, policy = loadOriginPolicy()): SafetyGuard {
   return new SafetyGuard({ startUrl: url, readOnlyNetwork: !isOwnSite(url, policy) });
 }
@@ -325,8 +325,8 @@ export function createRunGuard(url: string, policy = loadOriginPolicy()): Safety
 function describeGuard(guard: SafetyGuard, url: string): string {
   const { limits } = guard.report();
   const network = guard.readOnlyNetwork
-    ? 'network read-only (target is not the project demo site)'
-    : 'same-origin writes allowed (project demo site)';
+    ? 'network read-only (target is not one of the project own sites)'
+    : 'same-origin writes allowed (project own site)';
   return `Safety guard on for ${url}: ${network}; budgets ${limits.maxActions} actions, ${limits.maxLlmCalls} LLM calls, ${Math.round(limits.maxDurationMs / 1000)}s`;
 }
 

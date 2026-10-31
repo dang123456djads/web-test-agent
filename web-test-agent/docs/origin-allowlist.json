@@ -1,5 +1,5 @@
 {
-  "$comment": "Targets the dashboard may test (src/safety/origin-policy.ts). file:// pages only under allowedFileDirs; \"http://host:*\" allows any port. Extra origins: DASHBOARD_EXTRA_ORIGINS (comma separated). allowExternalOverride lets a run request with allowExternal: true test any other http(s) origin; keep it false.",
+  "$comment": "Targets the dashboard may test (src/safety/origin-policy.ts). file:// pages only under allowedFileDirs; \"http://host:*\" allows any port. Own sites (network writes allowed, readOnlyNetwork off): files under allowedFileDirs plus allowed origins also listed in ownOrigins, e.g. \"http://localhost:4000\"; ownOrigins does not add origins to the allowlist. Extra origins: DASHBOARD_EXTRA_ORIGINS (comma separated). allowExternalOverride lets a run request with allowExternal: true test any other http(s) origin; keep it false.",
   "allowedFileDirs": ["demo-site"],
   "allowedOrigins": [
     "http://localhost:*",
@@ -8,5 +8,6 @@
     "https://127.0.0.1:*",
     "https://practicetestautomation.com"
   ],
+  "ownOrigins": [],
   "allowExternalOverride": false
 }

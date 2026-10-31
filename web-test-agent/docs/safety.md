@@ -67,7 +67,10 @@ Mọi lượt chạy, dù test lấy từ thư viện hay do LLM sinh, đều đ
 - Mọi bước đều chạy qua `GuardedExecutor`.
 - Lời gọi LLM khi sinh test và khi grounding đều đi qua `BudgetedLlmClient`.
 - Network guard được gắn trước khi tải trang.
-- `readOnlyNetwork` bật cho mọi đích không phải demo site của dự án.
+- `readOnlyNetwork` bật cho mọi đích không phải site của chính dự án. Site của dự án gồm file trong
+  `demo-site/` và các origin liệt kê trong `ownOrigins` của `docs/origin-allowlist.json` (mặc định rỗng,
+  ví dụ `"http://localhost:4000"`). `ownOrigins` không mở rộng danh sách cho phép: origin đó vẫn phải có
+  trong `allowedOrigins`.
 
 ## Kiểm chứng
 

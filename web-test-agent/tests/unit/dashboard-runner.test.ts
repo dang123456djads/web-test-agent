@@ -106,9 +106,16 @@ describe('planTestCases modes', () => {
 describe('createRunGuard', () => {
   const policy = loadOriginPolicy(ROOT, {});
 
-  it('allows same-origin writes only on the project demo site', () => {
+  it('allows same-origin writes on the project demo site', () => {
     const own = pathToFileURL(path.join(ROOT, 'demo-site/index.html')).href;
     expect(createRunGuard(own, policy).readOnlyNetwork).toBe(false);
+  });
+
+  it('keeps localhost read-only until it is listed in ownOrigins', () => {
+    expect(createRunGuard('http://localhost:4000/', policy).readOnlyNetwork).toBe(true);
+    const withOwn = { ...policy, ownOrigins: ['http://localhost:4000'] };
+    expect(createRunGuard('http://localhost:4000/', withOwn).readOnlyNetwork).toBe(false);
+    expect(createRunGuard('http://localhost:4001/', withOwn).readOnlyNetwork).toBe(true);
   });
 
   it('turns on the read-only network for every other target', () => {
