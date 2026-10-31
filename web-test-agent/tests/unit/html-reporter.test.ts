@@ -179,4 +179,31 @@ describe('M8 Unit: HtmlReporter & HTML Escaping', () => {
       expect(content).toContain('<!DOCTYPE html>');
     });
   });
+
+  describe('Run ID header', () => {
+    it('shows the dashboard run id as Run ID and keeps the report id as Report ID', () => {
+      const report = ReportBuilder.build({
+        reportId: 'aaaaaaaa-0000-4000-8000-000000000001',
+        metadata: { runId: '6198f8ca-bfa8-4d68-af4e-ac1f063b894a', objective: 'login' },
+      });
+      const html = new HtmlReporter(tmpReportsDir).render(report);
+
+      expect(html).toContain('<span>Run ID: <strong>6198f8ca-bfa8-4d68-af4e-ac1f063b894a</strong></span>');
+      expect(html).toContain('<span>Report ID: <strong>aaaaaaaa-0000-4000-8000-000000000001</strong></span>');
+      expect(html).not.toContain('Run ID: <strong>aaaaaaaa-0000-4000-8000-000000000001');
+    });
+
+    it('labels only the report id when the caller gave no run id', () => {
+      const report = ReportBuilder.build({ reportId: 'bbbbbbbb-0000-4000-8000-000000000002' });
+      const html = new HtmlReporter(tmpReportsDir).render(report);
+
+      expect(html).not.toContain('Run ID:');
+      expect(html).toContain('<span>Report ID: <strong>bbbbbbbb-0000-4000-8000-000000000002</strong></span>');
+    });
+
+    it('escapes the run id', () => {
+      const report = ReportBuilder.build({ metadata: { runId: '<b>x</b>' } });
+      expect(new HtmlReporter(tmpReportsDir).render(report)).toContain('Run ID: <strong>&lt;b&gt;x&lt;/b&gt;</strong>');
+    });
+  });
 });

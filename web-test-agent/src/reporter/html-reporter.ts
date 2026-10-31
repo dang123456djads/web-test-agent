@@ -42,7 +42,10 @@ export class HtmlReporter {
     const validated = ReportSchema.parse(report);
 
     const title = escapeHtml(`${validated.projectName} – Test Execution Report`);
-    const runId = escapeHtml(validated.reportId);
+    const reportId = escapeHtml(validated.reportId);
+    // The caller's run (e.g. the dashboard run record); the report has its own id
+    const runIdMeta = validated.metadata?.runId;
+    const runId = typeof runIdMeta === 'string' && runIdMeta.length > 0 ? escapeHtml(runIdMeta) : null;
     const started = escapeHtml(validated.startedAt);
     const finished = escapeHtml(validated.finishedAt);
     const duration = validated.durationMs;
@@ -376,7 +379,8 @@ export class HtmlReporter {
     <header>
       <h1>${title}</h1>
       <div class="header-meta">
-        <span>Run ID: <strong>${runId}</strong></span>
+        ${runId ? `<span>Run ID: <strong>${runId}</strong></span>` : ''}
+        <span>Report ID: <strong>${reportId}</strong></span>
         <span>Started: <strong>${started}</strong></span>
         <span>Finished: <strong>${finished}</strong></span>
         <span>Duration: <strong>${duration}ms</strong></span>
