@@ -9,6 +9,26 @@ interface Scenario {
   description: string
 }
 
+interface TestPlanPreview {
+  source: 'library' | 'generate'
+  reason: string
+  topics: string[]
+  variants: string[]
+  llmAvailable: boolean
+  tests: { id: string; name: string }[]
+}
+
+/** One-click example commands (VI); the server also understands English */
+const COMMAND_EXAMPLES = [
+  'Kiểm thử trang Login',
+  'Đăng nhập sai',
+  'Đăng xuất',
+  'Counter',
+  'Vai trò',
+  'Điều hướng',
+  'Toàn bộ',
+]
+
 interface RunRecord {
   id: string
   url: string
@@ -53,7 +73,8 @@ function App() {
   const { theme, toggle: toggleTheme } = useTheme()
   const [scenarios, setScenarios] = useState<Scenario[]>([])
   const [url, setUrl] = useState('file:///d:/NCKH_TestWeb/web-test-agent/demo-site/index.html')
-  const [selectedScenarioId, setSelectedScenarioId] = useState('')
+  const [command, setCommand] = useState('Kiểm thử trang Login')
+  const [plan, setPlan] = useState<TestPlanPreview | null>(null)
   const [status, setStatus] = useState<'idle' | 'running' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState('')
   // Derived from the existing /api fetches only (no extra requests)
@@ -74,9 +95,8 @@ function App() {
       .then(res => res.json())
       .then(data => {
         setApiOnline(true)
-        if (data.scenarios && data.scenarios.length > 0) {
+        if (data.scenarios) {
           setScenarios(data.scenarios)
-          setSelectedScenarioId(data.scenarios[0].id)
         }
       })
       .catch(err => {
@@ -86,6 +106,30 @@ function App() {
 
     fetchPastRuns()
   }, [])
+
+  // Preview which tests the command will run (debounced; no browser, no LLM)
+  useEffect(() => {
+    if (!command.trim() || !url.trim()) {
+      setPlan(null)
+      return
+    }
+    const controller = new AbortController()
+    const timer = setTimeout(() => {
+      fetch('/api/plan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: url.trim(), command }),
+        signal: controller.signal,
+      })
+        .then(res => (res.ok ? res.json() : null))
+        .then(data => setPlan(data))
+        .catch(() => {})
+    }, 250)
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
+  }, [command, url])
 
   // Auto-scroll logs
   useEffect(() => {
@@ -155,7 +199,8 @@ function App() {
 
   const handleRunTest = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!url || !selectedScenarioId) return
+    const objective = command.trim()
+    if (!url || !objective) return
 
     let normalizedUrl = url.trim();
     if (!normalizedUrl.startsWith('http://') && !normalizedUrl.startsWith('https://') && !normalizedUrl.startsWith('file://')) {
@@ -171,7 +216,7 @@ function App() {
       const res = await fetch('/api/runs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: normalizedUrl, objective: selectedScenarioId })
+        body: JSON.stringify({ url: normalizedUrl, objective })
       })
 
       if (!res.ok) {
@@ -185,12 +230,12 @@ function App() {
       const newRun: RunRecord = {
         id: data.runId,
         url: normalizedUrl,
-        objective: selectedScenarioId,
+        objective,
         status: 'running',
         startedAt: Date.now(),
         finishedAt: null,
         reportPath: null,
-        matchedScenario: selectedScenarioId,
+        matchedScenario: plan?.tests.map(t => t.id).join(', ') || null,
         error: null
       }
 
@@ -236,7 +281,7 @@ function App() {
               </dd>
             </div>
             <div className="status-strip__item">
-              <dt>Scenarios</dt>
+              <dt>Test library</dt>
               <dd className="mono">{scenarios.length}</dd>
             </div>
             <div className="status-strip__item">
@@ -274,25 +319,67 @@ function App() {
               </div>
 
               <div className="form-group">
-                <label htmlFor="scenario-select">Scenario</label>
-                <select
-                  id="scenario-select"
-                  value={selectedScenarioId}
-                  onChange={(e) => setSelectedScenarioId(e.target.value)}
-                  disabled={status === 'running' || scenarios.length === 0}
-                >
-                  {scenarios.map(s => (
-                    <option key={s.id} value={s.id}>
-                      {s.name}
-                    </option>
+                <label htmlFor="command-input">Test command</label>
+                <textarea
+                  id="command-input"
+                  className="command-input"
+                  rows={2}
+                  value={command}
+                  placeholder="VD: Kiểm thử trang Login, đăng nhập sai mật khẩu, đăng xuất…"
+                  onChange={(e) => setCommand(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                      e.preventDefault()
+                      e.currentTarget.form?.requestSubmit()
+                    }
+                  }}
+                  disabled={status === 'running'}
+                  aria-describedby="command-plan"
+                  required
+                />
+                <div className="command-examples" role="group" aria-label="Example commands">
+                  {COMMAND_EXAMPLES.map(example => (
+                    <button
+                      key={example}
+                      type="button"
+                      className="chip-btn"
+                      aria-pressed={command === example}
+                      onClick={() => setCommand(example)}
+                      disabled={status === 'running'}
+                    >
+                      {example}
+                    </button>
                   ))}
-                </select>
+                </div>
+              </div>
+
+              <div id="command-plan" className="plan-preview" aria-live="polite">
+                {!plan && <span className="plan-preview__muted">Nhập lệnh để xem các test sẽ chạy.</span>}
+                {plan?.source === 'library' && (
+                  <>
+                    <p className="plan-preview__title">
+                      Sẽ chạy <strong>{plan.tests.length}</strong> test có sẵn
+                    </p>
+                    <ul className="plan-preview__list">
+                      {plan.tests.map(t => (
+                        <li key={t.id}>{t.name}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                {plan?.source === 'generate' && (
+                  <p className={`plan-preview__title${plan.llmAvailable ? '' : ' plan-preview__title--warn'}`}>
+                    {plan.llmAvailable
+                      ? 'Không có test sẵn khớp lệnh: AI (Gemini) sẽ tự sinh test cho trang này.'
+                      : 'Không có test sẵn khớp lệnh và chưa cấu hình LLM. Thử: đăng nhập, đăng xuất, counter, vai trò, điều hướng, toàn bộ.'}
+                  </p>
+                )}
               </div>
 
               <button
                 type="submit"
                 className="btn btn--primary btn--block run-btn"
-                disabled={status === 'running' || scenarios.length === 0}
+                disabled={status === 'running' || !command.trim()}
               >
                 {status === 'running' ? 'Starting...' : 'RUN TEST'}
               </button>
@@ -320,8 +407,12 @@ function App() {
                   <dd className="value"><StatusChip status={currentRun.status} /></dd>
                 </div>
                 <div className="status-row">
-                  <dt className="label">Scenario</dt>
-                  <dd className="value mono">{currentRun.matchedScenario}</dd>
+                  <dt className="label">Command</dt>
+                  <dd className="value">{currentRun.objective}</dd>
+                </div>
+                <div className="status-row">
+                  <dt className="label">Tests</dt>
+                  <dd className="value mono">{currentRun.matchedScenario || '–'}</dd>
                 </div>
                 {currentRun.reportPath && (
                   <div className="status-row">
@@ -359,7 +450,7 @@ function App() {
                 <thead>
                   <tr>
                     <th scope="col">Time</th>
-                    <th scope="col">Scenario</th>
+                    <th scope="col">Command</th>
                     <th scope="col">Status</th>
                     <th scope="col">Report</th>
                     <th scope="col">Action</th>
@@ -374,7 +465,7 @@ function App() {
                   {pastRuns.map(run => (
                     <tr key={run.id} className={currentRun?.id === run.id ? 'active-row' : ''}>
                       <td className="mono nowrap">{new Date(run.startedAt).toLocaleString()}</td>
-                      <td className="mono">{run.matchedScenario || run.objective}</td>
+                      <td title={run.matchedScenario ?? undefined}>{run.objective}</td>
                       <td><StatusChip status={run.status} /></td>
                       <td>
                         {run.reportPath ? (

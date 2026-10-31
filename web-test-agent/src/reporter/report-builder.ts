@@ -47,7 +47,8 @@ export class ReportBuilder {
     for (const er of evalResults) {
       const flakiness = flakinessMap.get(er.testCaseId);
       const testName = er.testCaseName || er.testCaseId;
-      const duration = er.durationMs ?? 0;
+      // Test run time (replay), not the evaluator's own time; older results may lack it
+      const duration = er.metrics?.executionDurationMs ?? er.durationMs ?? 0;
       evalDurationSum += duration;
 
       const stepsCount = er.metrics?.totalSteps ?? er.stepEvaluations?.length ?? 0;

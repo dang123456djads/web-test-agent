@@ -7,6 +7,8 @@ import { getLogger } from '../logger';
 import { createRun, getRun, listRuns } from './runs-store';
 import { executeRun } from './runner';
 import { logStreamManager } from './log-stream';
+import { loadLibrary, planFromLibrary } from './command-planner';
+import { createDefaultLlmClient } from '../llm/default-client';
 
 // ============================================================
 // Web Dashboard Server – web-test-agent / src/server/app.ts
@@ -101,24 +103,43 @@ app.get('/api/runs/:id', (req: Request, res: Response) => {
 
 // ------------------------------------------------------------
 // 3b. GET /api/scenarios
-// Return available pre-defined scenarios for the dashboard dropdown.
+// Return the hand-written test library that test commands are matched against.
 // ------------------------------------------------------------
 app.get('/api/scenarios', (_req: Request, res: Response) => {
   try {
-    const { ScenarioLoader } = require('../experiment/scenario-loader');
-    const scenariosPath = path.resolve(process.cwd(), 'experiments', 'scenarios');
-    const scenarios = ScenarioLoader.loadFromPath(scenariosPath);
     return res.json({
-      scenarios: scenarios.map((s: any) => ({
-        id: s.id,
-        name: s.testCase.name,
-        description: s.testCase.description,
+      scenarios: loadLibrary().map((e) => ({
+        id: e.scenario.id,
+        name: e.scenario.testCase.name,
+        description: e.scenario.testCase.description,
+        startUrl: e.scenario.testCase.startUrl,
+        topics: e.topics,
       })),
     });
   } catch (err) {
     log.warn({ event: 'get_scenarios_failed', error: String(err) }, 'Failed to load scenarios list');
     return res.json({ scenarios: [] });
   }
+});
+
+// ------------------------------------------------------------
+// 3c. POST /api/plan
+// Preview which tests a command would run on a URL. No browser, no LLM call.
+// ------------------------------------------------------------
+app.post('/api/plan', (req: Request, res: Response) => {
+  const { url, command } = req.body ?? {};
+  if (typeof url !== 'string' || typeof command !== 'string' || !command.trim()) {
+    return res.status(400).json({ error: 'url and command are required' });
+  }
+  const plan = planFromLibrary(command, url, loadLibrary());
+  return res.json({
+    source: plan.source,
+    reason: plan.reason,
+    topics: plan.command.topics,
+    variants: plan.command.variants,
+    llmAvailable: createDefaultLlmClient() !== null,
+    tests: plan.scenarios.map((s) => ({ id: s.id, name: s.testCase.name })),
+  });
 });
 
 // ------------------------------------------------------------

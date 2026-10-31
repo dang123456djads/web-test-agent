@@ -236,4 +236,14 @@ describe('M8 Unit: ReportBuilder', () => {
     expect(report.durationMs).toBe(1000);
     expect(report.metrics.averageDurationMs).toBe(500);
   });
+
+  // 8. Per-test duration is the test's run time, not the evaluator's own time
+  it('reports each test with its execution time (metrics.executionDurationMs)', () => {
+    const base = makeEvalResult('tc-1', 'Test One', 'passed');
+    const r = { ...base, durationMs: 3, metrics: { ...base.metrics, executionDurationMs: 2400 } };
+
+    const report = ReportBuilder.build({ evaluationResults: [r] });
+
+    expect(report.testResults[0].durationMs).toBe(2400);
+  });
 });

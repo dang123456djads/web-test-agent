@@ -1,172 +1,153 @@
-import * as path from 'path';
 import { Page } from 'playwright';
 import { PageManager } from '../executor/page-manager';
 import { Executor } from '../executor/executor';
 import { Observer } from '../observer/observer';
+import { DomObserver } from '../observer/dom-observer';
 import { GroundingEngine } from '../grounding/grounding-engine';
 import { TestEvaluator } from '../evaluator/evaluator';
+import type { EvaluationResult } from '../evaluator/types';
 import { TestReporter } from '../reporter/reporter';
-import { ScenarioLoader } from '../experiment/scenario-loader';
 import { updateRun } from './runs-store';
 import { logStreamManager } from './log-stream';
 import { getLogger } from '../logger';
 import { TestCase, TestReplayResult, ReplayStepResult, AssertionResult } from '../generator/types';
 import { evaluateTestAssertion } from '../generator/replay';
+import { RequirementTestGenerator } from '../generator/requirement-generator';
+import { withStepLocators } from '../experiment/experiment-runner';
 import { createDefaultLlmClient } from '../llm/default-client';
+import { SafetyGuard } from '../safety/safety-guard';
+import { GuardedExecutor } from '../safety/guarded-executor';
 import { TestAction } from '../models/schemas';
+import { loadLibrary, planFromLibrary } from './command-planner';
 
 // ============================================================
 // Server Runner – web-test-agent / src/server/runner.ts
-// Executes an ad-hoc test run asynchronously for the dashboard.
+// Executes a dashboard test command asynchronously.
 //
-// ⚠️ ARCHITECTURAL LIMITATION NOTE (M11 / Phase 1):
-// The dashboard runner currently maps the requested objective or scenario
-// ID to pre-validated scenario templates (from experiments/scenarios/login.json)
-// and executes them via PageManager -> Executor -> Evaluator -> TestReporter.
-// Autonomous LLM-driven planning (M5 Agent.run) and on-the-fly test case
-// generation (M6 TestGenerator) require an active ANTHROPIC_API_KEY and LLM
-// connectivity, which is scoped as a future extension.
-// The `matchedScenario` field explicitly identifies which scenario template
-// was selected (or null if the generic 3-step fallback was used).
+// The objective is a free-text test command ("kiểm thử trang Login").
+// command-planner picks the matching hand-written scenarios for the page;
+// if none match, the RQ1 requirement generator writes test cases with the
+// LLM. Every test case runs in a fresh browser, and all results go into
+// one report. LLM-generated tests run under the Phase 3b SafetyGuard
+// because nobody has reviewed them.
 // ============================================================
 
 const log = getLogger('server-runner');
 
-export async function executeRun(
-  runId: string,
-  url: string,
-  objective: string
-): Promise<string> {
-  const runStart = Date.now();
-  const pageManager = new PageManager({ headless: true });
-  let matchedScenarioId: string | null = null;
-  logStreamManager.setActiveRun(runId);
+const EXECUTOR_OPTIONS = { timeoutMs: 15_000, retryCount: 1 };
 
-  try {
-    log.info({ event: 'run_executing', runId, url, objective }, `Executing run ${runId}`);
-    logStreamManager.addLog(runId, {
-      time: new Date().toISOString(),
-      level: 'info',
-      module: 'dashboard-server',
-      event: 'run_start',
-      msg: `Starting test execution for objective: "${objective}"`,
-    });
+type PlanSource = 'library' | 'generated';
 
-    logStreamManager.addLog(runId, {
-      time: new Date().toISOString(),
-      level: 'info',
-      module: 'page-manager',
-      event: 'browser_launch',
-      msg: 'Launching Chromium browser (headless mode)',
-    });
+function addLog(runId: string, level: string, module: string, event: string, msg: string, extra: object = {}): void {
+  logStreamManager.addLog(runId, { time: new Date().toISOString(), level, module, event, msg, ...extra });
+}
 
-    const page = await pageManager.launch();
+function normalizeUrl(url: string): string {
+  const trimmed = url.trim();
+  return /^(https?|file):\/\//.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
 
-    // 0. Normalize URL
-    let normalizedUrl = url.trim();
-    if (!normalizedUrl.startsWith('http://') && !normalizedUrl.startsWith('https://') && !normalizedUrl.startsWith('file://')) {
-      normalizedUrl = 'https://' + normalizedUrl;
-    }
-
-    // 1. Navigate to target URL
-    logStreamManager.addLog(runId, {
-      time: new Date().toISOString(),
-      level: 'info',
-      module: 'page-manager',
-      event: 'page_navigated',
-      msg: `Navigating to ${normalizedUrl}`,
-    });
-    await page.goto(normalizedUrl, { waitUntil: 'domcontentloaded' });
-
-    // 2. Reset any demo-site mutations
-    await page.evaluate(() => {
+async function resetDemoSite(page: Page): Promise<void> {
+  await page
+    .evaluate(() => {
       if ((window as any).applyMutation) {
         (window as any).applyMutation('reset');
       }
-    }).catch(() => {});
+    })
+    .catch(() => {});
+}
 
-    // 3. Match or build test case based on objective
-    const scenariosPath = path.resolve(process.cwd(), 'experiments', 'scenarios');
-    const externalScenariosPath = path.resolve(process.cwd(), 'experiments', 'external-scenarios');
-    let testCase: TestCase;
+// ----------------------------------------------------------------
+// 1. Command -> test cases
+// ----------------------------------------------------------------
+async function planTestCases(
+  runId: string,
+  url: string,
+  command: string
+): Promise<{ source: PlanSource; testCases: TestCase[]; scenarioIds: string[] }> {
+  const plan = planFromLibrary(command, url, loadLibrary());
+  addLog(runId, 'info', 'command-planner', 'command_parsed', `Command topics: ${plan.command.topics.join(', ') || 'none'}; ${plan.reason}`);
 
-    try {
-      const scenarios1 = ScenarioLoader.loadFromPath(scenariosPath);
-      const scenarios2 = ScenarioLoader.loadFromPath(externalScenariosPath);
-      const scenarios = [...scenarios1, ...scenarios2];
-      const lowerObj = objective.toLowerCase().trim();
+  if (plan.source === 'library') {
+    return {
+      source: 'library',
+      testCases: plan.scenarios.map((s) => ({ ...JSON.parse(JSON.stringify(s.testCase)), startUrl: url })),
+      scenarioIds: plan.scenarios.map((s) => s.id),
+    };
+  }
 
-      let matched = scenarios.find((s) => s.id === lowerObj || s.testCase.name.toLowerCase() === lowerObj);
-      if (!matched) {
-        matched = scenarios.find((s) =>
-          lowerObj.includes('invalid') || lowerObj.includes('wrong')
-            ? s.id.includes('invalid')
-            : s.id === 'login-valid-001'
-        );
-      }
+  const llmClient = createDefaultLlmClient();
+  if (!llmClient) {
+    throw new Error(
+      `${plan.reason}, and no LLM is configured to generate tests (GEMINI_API_KEY). ` +
+        'Try a command such as "kiểm thử đăng nhập", "đăng nhập sai", "đăng xuất", "counter", "vai trò", "điều hướng" or "toàn bộ".'
+    );
+  }
 
-      if (!matched && scenarios.length > 0) {
-        matched = scenarios[0];
-      }
+  addLog(runId, 'info', 'requirement-generator', 'generation_start', `Generating test cases with ${llmClient.getEffectiveModel?.() ?? 'LLM'}`);
+  const pageManager = new PageManager({ headless: true });
+  let observation;
+  try {
+    const page = await pageManager.launch();
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    observation = await new DomObserver().observeCompact(page);
+  } finally {
+    await pageManager.close().catch(() => {});
+  }
 
-      if (matched) {
-        matchedScenarioId = matched.id;
-        testCase = JSON.parse(JSON.stringify(matched.testCase));
-        testCase.startUrl = normalizedUrl;
-      } else {
-        throw new Error('No scenario matched');
-      }
-    } catch {
-      // Fallback simple test case (matchedScenarioId remains null)
-      testCase = {
-        id: runId,
-        name: `Ad-hoc Run: ${objective}`,
-        description: objective,
-        startUrl: normalizedUrl,
-        preconditions: [],
-        steps: [
-          {
-            order: 1,
-            action: { id: 'act-1', type: 'fill', target_description: '#email', value: 'admin@example.com' },
-            targetDescription: 'Email input field',
-            locator: '#email',
-          },
-          {
-            order: 2,
-            action: { id: 'act-2', type: 'fill', target_description: '#password', value: 'password123' },
-            targetDescription: 'Password input field',
-            locator: '#password',
-          },
-          {
-            order: 3,
-            action: { id: 'act-3', type: 'click', target_description: '#login-btn' },
-            targetDescription: 'Click Login button',
-            locator: '#login-btn',
-          },
-        ],
-        assertions: [],
-        metadata: {
-          generatedAt: new Date().toISOString(),
-          agentGoal: objective,
-          stepCount: 3,
-          durationMs: 0,
-          framework: 'playwright',
-          tags: ['ad-hoc'],
-        },
-      };
-    }
+  // Labelled so these runs stay apart from the RQ1 records in data/generation-runs
+  const generatorOptions = { saveScenarios: false, label: 'dashboard' };
+  const generation = await new RequirementTestGenerator(llmClient).generateFromRequirement(
+    url,
+    observation.title,
+    command,
+    observation.elements,
+    observation.pageSignals,
+    undefined,
+    undefined,
+    generatorOptions
+  );
+  const accepted = generation.scenarios.filter((s) => s.verdict.accepted && s.verdict.runnable);
+  addLog(
+    runId,
+    'info',
+    'requirement-generator',
+    'generation_done',
+    `LLM generated ${generation.scenarios.length} test case(s), ${accepted.length} passed validation`
+  );
+  if (accepted.length === 0) {
+    throw new Error(`The LLM generated ${generation.scenarios.length} test case(s) but none passed validation`);
+  }
+  return {
+    source: 'generated',
+    testCases: accepted.map((s) => ({ ...withStepLocators(s.scenario).testCase, startUrl: url })),
+    scenarioIds: accepted.map((s) => String(s.scenario.id)),
+  };
+}
 
-    logStreamManager.addLog(runId, {
-      time: new Date().toISOString(),
-      level: 'info',
-      module: 'scenario-loader',
-      event: 'scenario_matched',
-      scenarioId: matchedScenarioId,
-      msg: `Loaded test case "${testCase.name}" (${testCase.steps.length} steps)`,
+// ----------------------------------------------------------------
+// 2. One test case in a fresh browser
+// ----------------------------------------------------------------
+async function runTestCase(
+  runId: string,
+  testCase: TestCase,
+  index: number,
+  total: number,
+  source: PlanSource
+): Promise<EvaluationResult> {
+  const testStart = Date.now();
+  const pageManager = new PageManager({ headless: true });
+  try {
+    const page = await pageManager.launch();
+    addLog(runId, 'info', 'scenario-loader', 'test_start', `Test ${index}/${total}: "${testCase.name}" (${testCase.steps.length} steps)`, {
+      scenarioId: testCase.id,
     });
+    await page.goto(testCase.startUrl, { waitUntil: 'domcontentloaded' });
+    await resetDemoSite(page);
 
-    // 4. Execute test case steps with Executor & Observer
-    const executor = new Executor({ timeoutMs: 15_000, retryCount: 1 });
+    const guard = source === 'generated' ? new SafetyGuard({ startUrl: testCase.startUrl }) : null;
+    if (guard) await guard.attach(page);
+    const executor = guard ? new GuardedExecutor(guard, EXECUTOR_OPTIONS) : new Executor(EXECUTOR_OPTIONS);
     const observer = new Observer();
     const groundingEngine = new GroundingEngine({ enableLlmFallback: true }, createDefaultLlmClient() ?? undefined);
 
@@ -175,13 +156,7 @@ export async function executeRun(
     for (const step of testCase.steps) {
       const stepStart = Date.now();
       const locatorDesc = step.locator ?? step.targetDescription ?? step.action.target_description;
-
-      logStreamManager.addLog(runId, {
-        time: new Date().toISOString(),
-        level: 'info',
-        module: 'executor',
-        event: 'action_start',
-        msg: `Step ${step.order}: Executing ${step.action.type} on "${locatorDesc}"`,
+      addLog(runId, 'info', 'executor', 'action_start', `Step ${step.order}: Executing ${step.action.type} on "${locatorDesc}"`, {
         actionId: step.action.id,
       });
 
@@ -199,43 +174,19 @@ export async function executeRun(
       const res = await executor.execute(action, page, runId);
       if (res.status === 'passed') {
         stepPassed = true;
-        logStreamManager.addLog(runId, {
-          time: new Date().toISOString(),
-          level: 'info',
-          module: 'executor',
-          event: 'action_pass',
-          msg: `Step ${step.order} PASSED (${res.duration_ms}ms)`,
-          actionId: step.action.id,
-        });
-      } else if (groundingEngine && step.targetDescription) {
-        // Fallback to GroundingEngine
-        logStreamManager.addLog(runId, {
-          time: new Date().toISOString(),
-          level: 'warn',
-          module: 'grounding',
-          event: 'grounding_fallback',
-          msg: `Direct locator failed, attempting grounding fallback for "${step.targetDescription}"`,
-        });
-
+        addLog(runId, 'info', 'executor', 'action_pass', `Step ${step.order} PASSED (${res.duration_ms}ms)`, { actionId: step.action.id });
+      } else if (res.status !== 'skipped' && step.targetDescription) {
+        // Fallback to GroundingEngine (never for actions the safety guard refused)
+        addLog(runId, 'warn', 'grounding', 'grounding_fallback', `Direct locator failed, attempting grounding fallback for "${step.targetDescription}"`);
         try {
           const obs = await observer.observe(page);
-          const grounded = await groundingEngine.groundAction(
-            { ...action, target_description: step.targetDescription },
-            obs,
-            page
-          );
+          const grounded = await groundingEngine.groundAction({ ...action, target_description: step.targetDescription }, obs, page);
           if (grounded.success && grounded.action) {
             usedLocator = grounded.action.target_description;
             const retryRes = await executor.execute(grounded.action, page, runId);
             if (retryRes.status === 'passed') {
               stepPassed = true;
-              logStreamManager.addLog(runId, {
-                time: new Date().toISOString(),
-                level: 'info',
-                module: 'grounding',
-                event: 'grounding_success',
-                msg: `Step ${step.order} recovered via GroundingEngine -> "${usedLocator}"`,
-              });
+              addLog(runId, 'info', 'grounding', 'grounding_success', `Step ${step.order} recovered via GroundingEngine -> "${usedLocator}"`);
             } else {
               stepErrorMessage = retryRes.error_message;
             }
@@ -250,14 +201,7 @@ export async function executeRun(
       }
 
       if (!stepPassed) {
-        logStreamManager.addLog(runId, {
-          time: new Date().toISOString(),
-          level: 'error',
-          module: 'executor',
-          event: 'action_fail',
-          msg: `Step ${step.order} FAILED: ${stepErrorMessage}`,
-          actionId: step.action.id,
-        });
+        addLog(runId, 'error', 'executor', 'action_fail', `Step ${step.order} FAILED: ${stepErrorMessage}`, { actionId: step.action.id });
       }
 
       stepResults.push({
@@ -275,57 +219,78 @@ export async function executeRun(
     const assertionResults: AssertionResult[] = [];
     if (allStepsPassed && testCase.assertions) {
       for (const assertion of testCase.assertions) {
-        const res = await evaluateTestAssertion(assertion, page);
-        assertionResults.push(res);
+        assertionResults.push(await evaluateTestAssertion(assertion, page));
       }
+    }
+    for (const a of assertionResults.filter((r) => !r.passed)) {
+      addLog(runId, 'error', 'test-evaluator', 'assertion_fail', `Assertion failed: ${a.assertion.description ?? a.assertion.type} (${a.error ?? a.actual ?? ''})`);
     }
 
     const replayResult: TestReplayResult = {
       testCaseId: testCase.id,
-      status: (allStepsPassed && assertionResults.every(a => a.passed)) ? 'passed' : 'failed',
+      status: allStepsPassed && assertionResults.every((a) => a.passed) ? 'passed' : 'failed',
       steps: stepResults,
       assertions: assertionResults,
-      durationMs: Date.now() - runStart,
+      durationMs: Date.now() - testStart,
     };
 
-    // 5. Evaluate result
-    const evaluator = new TestEvaluator();
-    logStreamManager.addLog(runId, {
-      time: new Date().toISOString(),
-      level: 'info',
-      module: 'test-evaluator',
-      event: 'evaluator_start',
-      msg: `Evaluating test replay (${stepResults.length} steps executed)`,
-    });
+    const evalResult = await new TestEvaluator().evaluate(replayResult, testCase, page);
+    addLog(
+      runId,
+      evalResult.status === 'passed' ? 'info' : 'error',
+      'test-evaluator',
+      'test_done',
+      `Test ${index}/${total} ${evalResult.status.toUpperCase()}: "${testCase.name}"`
+    );
+    if (guard) await guard.detach(page);
+    return evalResult;
+  } finally {
+    await pageManager.close().catch(() => {});
+  }
+}
 
-    const evalResult = await evaluator.evaluate(replayResult, testCase, page);
+// ----------------------------------------------------------------
+// 3. Whole run: plan, execute every test case, one report
+// ----------------------------------------------------------------
+export async function executeRun(runId: string, url: string, objective: string): Promise<string> {
+  const runStart = Date.now();
+  let matchedScenarioId: string | null = null;
+  logStreamManager.setActiveRun(runId);
 
-    logStreamManager.addLog(runId, {
-      time: new Date().toISOString(),
-      level: 'info',
-      module: 'test-evaluator',
-      event: 'evaluator_complete',
-      msg: `Evaluation complete: ${evalResult.status.toUpperCase()} (${evalResult.failures.length} failures)`,
-    });
+  try {
+    log.info({ event: 'run_executing', runId, url, objective }, `Executing run ${runId}`);
+    addLog(runId, 'info', 'dashboard-server', 'run_start', `Test command: "${objective}"`);
 
-    // 6. Generate and export reports via TestReporter
-    logStreamManager.addLog(runId, {
-      time: new Date().toISOString(),
-      level: 'info',
-      module: 'test-reporter',
-      event: 'report_generating',
-      msg: 'Generating HTML and JSON execution reports',
-    });
+    const normalizedUrl = normalizeUrl(url);
+    const { source, testCases, scenarioIds } = await planTestCases(runId, normalizedUrl, objective);
+    matchedScenarioId = scenarioIds.join(', ');
+    addLog(
+      runId,
+      'info',
+      'scenario-loader',
+      'scenario_matched',
+      `${testCases.length} test case(s) from ${source === 'library' ? 'the hand-written library' : 'LLM generation'}`,
+      { scenarioId: matchedScenarioId }
+    );
 
-    const reporter = new TestReporter();
-    const exportResult = await reporter.generateAndExportAll(
+    const evaluationResults: EvaluationResult[] = [];
+    for (let i = 0; i < testCases.length; i++) {
+      evaluationResults.push(await runTestCase(runId, testCases[i], i + 1, testCases.length, source));
+    }
+
+    const passed = evaluationResults.filter((r) => r.status === 'passed').length;
+    addLog(runId, 'info', 'test-evaluator', 'evaluator_complete', `Summary: ${passed}/${evaluationResults.length} test case(s) passed`);
+
+    addLog(runId, 'info', 'test-reporter', 'report_generating', 'Generating HTML and JSON execution reports');
+    const exportResult = await new TestReporter().generateAndExportAll(
       {
         projectName: 'Web Test Agent Dashboard Run',
-        evaluationResults: [evalResult],
+        evaluationResults,
         metadata: {
           runId,
           objective,
           url: normalizedUrl,
+          source,
           matchedScenario: matchedScenarioId,
         },
         startedAt: new Date(runStart).toISOString(),
@@ -337,51 +302,26 @@ export async function executeRun(
         print: false,
       }
     );
+    addLog(runId, 'info', 'test-reporter', 'report_ready', `Report generated: ${exportResult.htmlPath}`);
 
-    logStreamManager.addLog(runId, {
-      time: new Date().toISOString(),
-      level: 'info',
-      module: 'test-reporter',
-      event: 'report_ready',
-      msg: `Report generated: ${exportResult.htmlPath}`,
-    });
-
-    // 7. Update run status in DB
-    const finalStatus = evalResult.status === 'passed' ? 'completed' : 'failed';
+    const finalStatus = passed === evaluationResults.length ? 'completed' : 'failed';
     updateRun(runId, {
       status: finalStatus,
       finishedAt: Date.now(),
       reportPath: exportResult.htmlPath,
       matchedScenario: matchedScenarioId,
     });
-
     log.info(
-      {
-        event: 'run_completed',
-        runId,
-        status: finalStatus,
-        reportPath: exportResult.htmlPath,
-        matchedScenario: matchedScenarioId,
-      },
-      `Run ${runId} finished with status: ${finalStatus} (scenario: ${matchedScenarioId ?? 'generic-fallback'})`
+      { event: 'run_completed', runId, status: finalStatus, reportPath: exportResult.htmlPath, matchedScenario: matchedScenarioId },
+      `Run ${runId} finished with status: ${finalStatus} (${passed}/${evaluationResults.length} passed)`
     );
-
     logStreamManager.completeRun(runId, finalStatus, exportResult.htmlPath);
-
     return exportResult.htmlPath;
   } catch (err) {
     const errorStr = String(err);
     log.error({ event: 'run_failed', runId, error: errorStr }, `Run ${runId} threw an error: ${errorStr}`);
-    
     // Log the actual error string to the SSE stream so it shows in the UI immediately
-    logStreamManager.addLog(runId, {
-      time: new Date().toISOString(),
-      level: 'error',
-      module: 'runner',
-      event: 'run_error',
-      msg: `Run failed with error: ${errorStr}`,
-    });
-
+    addLog(runId, 'error', 'runner', 'run_error', `Run failed with error: ${errorStr}`);
     updateRun(runId, {
       status: 'failed',
       finishedAt: Date.now(),
@@ -391,7 +331,5 @@ export async function executeRun(
     });
     logStreamManager.completeRun(runId, 'failed', null);
     throw err;
-  } finally {
-    await pageManager.close().catch(() => {});
   }
 }
