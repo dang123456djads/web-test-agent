@@ -6,6 +6,7 @@
 
 import * as path from 'path';
 import { loadLibrary } from '../../src/server/command-planner';
+import { DEMO_SITE_URL } from '../../src/experiment/project-paths';
 import { pathToFileURL } from 'url';
 import { createRunGuard, planTestCases, PlanDeps } from '../../src/server/runner';
 import { loadOriginPolicy } from '../../src/safety/origin-policy';
@@ -15,7 +16,7 @@ import { RequirementTestGenerator } from '../../src/generator/requirement-genera
 import { LLMClient } from '../../src/llm/types';
 
 const ROOT = path.resolve(__dirname, '../..');
-const DEMO_URL = 'file:///d:/NCKH_TestWeb/web-test-agent/demo-site/index.html';
+const DEMO_URL = DEMO_SITE_URL;
 const library = loadLibrary(ROOT);
 
 function stubDeps() {

@@ -10,6 +10,7 @@ import { logStreamManager } from './log-stream';
 import { loadLibrary, PLAN_MODES, PlanMode, planFromLibrary } from './command-planner';
 import { createDefaultLlmClient } from '../llm/default-client';
 import { checkTargetUrl, loadOriginPolicy } from '../safety/origin-policy';
+import { DEMO_SITE_URL } from '../experiment/project-paths';
 
 // ============================================================
 // Web Dashboard Server – web-test-agent / src/server/app.ts
@@ -142,6 +143,7 @@ app.get('/api/runs/:id', (req: Request, res: Response) => {
 app.get('/api/scenarios', (_req: Request, res: Response) => {
   try {
     return res.json({
+      demoSiteUrl: DEMO_SITE_URL,
       scenarios: loadLibrary().map((e) => ({
         id: e.scenario.id,
         name: e.scenario.testCase.name,
@@ -152,7 +154,7 @@ app.get('/api/scenarios', (_req: Request, res: Response) => {
     });
   } catch (err) {
     log.warn({ event: 'get_scenarios_failed', error: String(err) }, 'Failed to load scenarios list');
-    return res.json({ scenarios: [] });
+    return res.json({ demoSiteUrl: DEMO_SITE_URL, scenarios: [] });
   }
 });
 

@@ -14,6 +14,7 @@
 
 import { validateTestCase, assertValidTestCase, TestCaseValidationError } from '../../src/generator/validator';
 import { TestCase } from '../../src/generator/types';
+import { DEMO_SITE_URL } from '../../src/experiment/project-paths';
 
 function createValidTestCase(): TestCase {
   return {
@@ -105,7 +106,7 @@ describe('M6 Unit: Generator Validator', () => {
 
   it('5. should allow file:/// URLs for local testing', () => {
     const tc = createValidTestCase();
-    tc.startUrl = 'file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html';
+    tc.startUrl = DEMO_SITE_URL;
     const result = validateTestCase(tc);
     expect(result.valid).toBe(true);
   });

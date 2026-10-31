@@ -2,10 +2,12 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { ExperimentScenario, ExperimentScenarioSchema } from './types';
 import { getLogger } from '../logger';
+import { resolveScenarioPlaceholders } from './project-paths';
 
 // ============================================================
 // Scenario Loader – web-test-agent / src/experiment/scenario-loader.ts
 // Loads and validates experiment scenario definitions from JSON files.
+// "{{DEMO_SITE}}" in a file resolves to this checkout's demo-site folder.
 // ============================================================
 
 const log = getLogger('scenario-loader');
@@ -43,7 +45,7 @@ export class ScenarioLoader {
     const rawContent = fs.readFileSync(filePath, 'utf-8');
     let parsedJson: unknown;
     try {
-      parsedJson = JSON.parse(rawContent);
+      parsedJson = resolveScenarioPlaceholders(JSON.parse(rawContent));
     } catch (err) {
       throw new Error(`Invalid JSON in scenario file ${filePath}: ${String(err)}`);
     }

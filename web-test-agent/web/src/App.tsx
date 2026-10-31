@@ -109,7 +109,8 @@ function PartialWarning({ terms }: { terms?: string[] }) {
 function App() {
   const { theme, toggle: toggleTheme } = useTheme()
   const [scenarios, setScenarios] = useState<Scenario[]>([])
-  const [url, setUrl] = useState('file:///d:/NCKH_TestWeb/web-test-agent/demo-site/index.html')
+  // Filled with this checkout's demo site by /api/scenarios (no machine-specific path here)
+  const [url, setUrl] = useState('')
   const [command, setCommand] = useState('Kiểm thử trang Login')
   const [mode, setMode] = useState<PlanMode>('auto')
   const [plan, setPlan] = useState<TestPlanPreview | null>(null)
@@ -135,6 +136,9 @@ function App() {
         setApiOnline(true)
         if (data.scenarios) {
           setScenarios(data.scenarios)
+        }
+        if (typeof data.demoSiteUrl === 'string') {
+          setUrl(prev => prev || data.demoSiteUrl)
         }
       })
       .catch(err => {

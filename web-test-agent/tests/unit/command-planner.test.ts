@@ -5,9 +5,10 @@
 
 import * as path from 'path';
 import { loadLibrary, pageKey, parseCommand, planFromLibrary } from '../../src/server/command-planner';
+import { DEMO_SITE_URL } from '../../src/experiment/project-paths';
 
 const ROOT = path.resolve(__dirname, '../..');
-const DEMO_URL = 'file:///d:/NCKH_TestWeb/web-test-agent/demo-site/index.html'; // dashboard default (lowercase drive)
+const DEMO_URL = DEMO_SITE_URL; // this checkout's demo site, wherever it lives
 const PRACTICE_URL = 'https://practicetestautomation.com/practice-test-login/';
 
 const library = loadLibrary(ROOT);
@@ -63,7 +64,7 @@ describe('parseCommand', () => {
 
 describe('pageKey', () => {
   it('matches file URLs case-insensitively and web URLs by origin + path', () => {
-    expect(pageKey(DEMO_URL)).toBe(pageKey('file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html'));
+    expect(pageKey(DEMO_URL.toLowerCase())).toBe(pageKey(DEMO_URL.toUpperCase().replace(/^FILE:/, 'file:')));
     expect(pageKey('https://Example.com/login/?next=1#x')).toBe(pageKey('https://example.com/login'));
   });
 });

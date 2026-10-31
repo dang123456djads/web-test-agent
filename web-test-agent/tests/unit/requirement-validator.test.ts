@@ -6,6 +6,7 @@ import {
 } from '../../src/generator/requirement-validator';
 import { RawGeneratedScenario } from '../../src/generator/types';
 import { CompactElement, PageSignal } from '../../src/observer/types';
+import { DEMO_SITE_URL } from '../../src/experiment/project-paths';
 
 describe('RequirementScenarioValidator (Thesis RQ1 Slice 1)', () => {
   let validator: RequirementScenarioValidator;
@@ -68,7 +69,7 @@ describe('RequirementScenarioValidator (Thesis RQ1 Slice 1)', () => {
   beforeEach(() => {
     validator = new RequirementScenarioValidator();
     mockContext = {
-      url: 'file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html',
+      url: DEMO_SITE_URL,
       requirement: 'Kiểm thử đăng nhập: tài khoản đúng, sai username, sai password, bỏ trống ô',
       testData: 'valid: admin@example.com / password123',
       expectedOutcomes: 'valid login -> URL contains #dashboard',

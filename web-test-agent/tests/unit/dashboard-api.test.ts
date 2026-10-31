@@ -10,16 +10,15 @@ import * as path from 'path';
 import type { AddressInfo } from 'net';
 import type { Server } from 'http';
 import { pathToFileURL } from 'url';
+import { DEMO_SITE_URL } from '../../src/experiment/project-paths';
 
 jest.mock('../../src/server/runner', () => ({
   executeRun: jest.fn(async () => 'report.html'),
 }));
 
 const DB_FILE = path.join(os.tmpdir(), `dashboard-api-test-${process.pid}.db`);
-/** This checkout's demo site (the origin policy only allows the project's own folder) */
-const OWN_DEMO_URL = pathToFileURL(path.resolve(__dirname, '../../demo-site/index.html')).href;
-/** The library's scenarios point at the main checkout's demo site */
-const LIBRARY_DEMO_URL = 'file:///d:/NCKH_TestWeb/web-test-agent/demo-site/index.html';
+/** This checkout's demo site: allowed by the origin policy and the page of the library's tests */
+const DEMO_URL = DEMO_SITE_URL;
 
 function cleanup(): void {
   for (const suffix of ['', '-wal', '-shm']) {
@@ -61,33 +60,33 @@ describe('dashboard run API', () => {
   beforeEach(() => executeRun.mockClear());
 
   it('accepts a mode, passes it to the runner and returns it with the run', async () => {
-    const res = await post('/api/runs', { url: OWN_DEMO_URL, objective: 'đăng xuất', mode: 'library' });
+    const res = await post('/api/runs', { url: DEMO_URL, objective: 'đăng xuất', mode: 'library' });
     expect(res.status).toBe(202);
     const body = await res.json();
     expect(body).toMatchObject({ status: 'running', mode: 'library' });
-    expect(executeRun).toHaveBeenCalledWith(body.runId, OWN_DEMO_URL, 'đăng xuất', 'library');
+    expect(executeRun).toHaveBeenCalledWith(body.runId, DEMO_URL, 'đăng xuất', 'library');
 
     const run = await (await fetch(`${base}/api/runs/${body.runId}`)).json();
     expect(run).toMatchObject({ runId: body.runId, mode: 'library', source: null, partial: false, uncoveredTerms: [] });
   });
 
   it('stays backward compatible: no mode means auto', async () => {
-    const res = await post('/api/runs', { url: OWN_DEMO_URL, objective: 'login' });
+    const res = await post('/api/runs', { url: DEMO_URL, objective: 'login' });
     expect(res.status).toBe(202);
     const body = await res.json();
     expect(body.mode).toBe('auto');
-    expect(executeRun).toHaveBeenCalledWith(body.runId, OWN_DEMO_URL, 'login', 'auto');
+    expect(executeRun).toHaveBeenCalledWith(body.runId, DEMO_URL, 'login', 'auto');
   });
 
   it('rejects an unknown mode', async () => {
-    const res = await post('/api/runs', { url: OWN_DEMO_URL, objective: 'login', mode: 'llm-only' });
+    const res = await post('/api/runs', { url: DEMO_URL, objective: 'login', mode: 'llm-only' });
     expect(res.status).toBe(400);
     expect((await res.json()).error).toBe('mode must be one of: auto, library, generate');
     expect(executeRun).not.toHaveBeenCalled();
   });
 
   it('previews mode and partial coverage without running anything', async () => {
-    const res = await post('/api/plan', { url: LIBRARY_DEMO_URL, command: 'đăng nhập và giỏ hàng', mode: 'library' });
+    const res = await post('/api/plan', { url: DEMO_URL, command: 'đăng nhập và giỏ hàng', mode: 'library' });
     expect(res.status).toBe(200);
     const plan = await res.json();
     expect(plan).toMatchObject({ source: 'library', mode: 'library', partial: true, uncoveredTerms: ['cart'] });

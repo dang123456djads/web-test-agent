@@ -12,7 +12,7 @@
       "id": "d5ef0000-0001-4000-8000-000000000000",
       "name": "Đăng nhập thành công với tài khoản hợp lệ",
       "description": "Tài khoản đúng → vào Dashboard, URL #dashboard, chỉ báo trang cập nhật, không có lỗi",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -98,7 +98,7 @@
       "id": "d5ef0000-0002-4000-8000-000000000000",
       "name": "Đăng nhập thất bại khi sai mật khẩu",
       "description": "Email đúng + mật khẩu sai → thông báo lỗi đúng nội dung",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -175,7 +175,7 @@
       "id": "d5ef0000-0003-4000-8000-000000000000",
       "name": "Đăng nhập thất bại khi sai email",
       "description": "Email sai + mật khẩu đúng → thông báo lỗi",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -250,7 +250,7 @@
       "id": "d5ef0000-0004-4000-8000-000000000000",
       "name": "Đăng nhập thất bại khi bỏ trống cả hai ô",
       "description": "Không nhập gì, bấm Đăng nhập → lỗi yêu cầu nhập đầy đủ",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -302,7 +302,7 @@
       "id": "d5ef0000-0005-4000-8000-000000000000",
       "name": "Đăng nhập thất bại khi bỏ trống mật khẩu",
       "description": "Email đúng + mật khẩu trống → lỗi yêu cầu nhập đầy đủ",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -367,7 +367,7 @@
       "id": "d5ef0000-0006-4000-8000-000000000000",
       "name": "Đăng nhập thất bại khi mật khẩu thiếu ký tự",
       "description": "Mật khẩu là tiền tố của mật khẩu đúng → vẫn phải báo lỗi",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -438,7 +438,7 @@
       "id": "d5ef0000-0007-4000-8000-000000000000",
       "name": "Đăng nhập bằng phím Enter",
       "description": "Nhấn Enter trong ô mật khẩu tương đương bấm Đăng nhập",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -512,7 +512,7 @@
       "id": "d5ef0000-0008-4000-8000-000000000000",
       "name": "Counter tăng 1 khi bấm +",
       "description": "Đăng nhập, bấm + một lần → counter = 1",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -595,7 +595,7 @@
       "id": "d5ef0000-0009-4000-8000-000000000000",
       "name": "Counter giảm 1 khi bấm −",
       "description": "Đăng nhập, bấm − một lần → counter = -1",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -682,7 +682,7 @@
       "id": "d5ef0000-0010-4000-8000-000000000000",
       "name": "Counter reset sau khi đăng xuất",
       "description": "Tăng counter, đăng xuất, đăng nhập lại → counter = 0",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -809,7 +809,7 @@
       "id": "d5ef0000-0011-4000-8000-000000000000",
       "name": "Đăng xuất quay về trang Login",
       "description": "Đăng nhập rồi đăng xuất → trang Login hiển thị",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -891,7 +891,7 @@
       "id": "d5ef0000-0012-4000-8000-000000000000",
       "name": "Chọn vai trò hiển thị xác nhận",
       "description": "Chọn vai trò Tester → hiện \"Đã chọn vai trò: tester\"",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -981,7 +981,7 @@
       "id": "d5ef0000-0013-4000-8000-000000000000",
       "name": "Mở section About",
       "description": "Bấm About → hiện section Về chúng tôi",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -1069,7 +1069,7 @@
       "id": "d5ef0000-0014-4000-8000-000000000000",
       "name": "Mở Profile từ Settings",
       "description": "Settings → Xem thông tin Profile → hiện section Profile",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -1162,7 +1162,7 @@
       "id": "d5ef0000-0015-4000-8000-000000000000",
       "name": "Quay lại Dashboard từ Settings",
       "description": "Settings → Quay lại Dashboard → URL #dashboard, chỉ báo trang là dashboard",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
