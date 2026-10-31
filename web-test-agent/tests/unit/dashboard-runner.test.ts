@@ -6,7 +6,11 @@
 
 import * as path from 'path';
 import { loadLibrary } from '../../src/server/command-planner';
-import { planTestCases, PlanDeps } from '../../src/server/runner';
+import { pathToFileURL } from 'url';
+import { createRunGuard, planTestCases, PlanDeps } from '../../src/server/runner';
+import { loadOriginPolicy } from '../../src/safety/origin-policy';
+import { SafetyGuard } from '../../src/safety/safety-guard';
+import { BudgetedLlmClient } from '../../src/safety/budgeted-llm-client';
 import { RequirementTestGenerator } from '../../src/generator/requirement-generator';
 import { LLMClient } from '../../src/llm/types';
 
@@ -72,11 +76,14 @@ describe('planTestCases modes', () => {
 
   it("mode 'generate' ignores the library and uses the generator", async () => {
     const { deps } = stubDeps();
-    const planned = await planTestCases('run-gen', DEMO_URL, 'Kiểm thử trang Login', 'generate', deps);
+    const guard = new SafetyGuard({ startUrl: DEMO_URL, maxLlmCalls: 5 });
+    const planned = await planTestCases('run-gen', DEMO_URL, 'Kiểm thử trang Login', 'generate', deps, guard);
     expect(planned).toMatchObject({ source: 'generate', scenarioIds: ['generated-login-1'], partial: false, uncoveredTerms: [] });
     expect(generateSpy).toHaveBeenCalledTimes(1);
     expect(generateSpy.mock.calls[0][2]).toBe('Kiểm thử trang Login');
-    expect(deps.observePage).toHaveBeenCalledWith(DEMO_URL);
+    expect(deps.observePage).toHaveBeenCalledWith(DEMO_URL, guard);
+    // The generator gets the run's budgeted client, not the raw one
+    expect((generateSpy.mock.instances[0] as any).llmClient).toBeInstanceOf(BudgetedLlmClient);
   });
 
   it("mode 'auto' uses the library when it matches and reports partial coverage", async () => {
@@ -93,5 +100,20 @@ describe('planTestCases modes', () => {
     const planned = await planTestCases('run-auto-gen', DEMO_URL, 'kiểm thử giỏ hàng', 'auto', deps);
     expect(planned.source).toBe('generate');
     expect(deps.createLlmClient).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('createRunGuard', () => {
+  const policy = loadOriginPolicy(ROOT, {});
+
+  it('allows same-origin writes only on the project demo site', () => {
+    const own = pathToFileURL(path.join(ROOT, 'demo-site/index.html')).href;
+    expect(createRunGuard(own, policy).readOnlyNetwork).toBe(false);
+  });
+
+  it('turns on the read-only network for every other target', () => {
+    for (const url of ['https://practicetestautomation.com/practice-test-login/', 'http://localhost:5173/', 'http://127.0.0.1:3001/']) {
+      expect(createRunGuard(url, policy).readOnlyNetwork).toBe(true);
+    }
   });
 });

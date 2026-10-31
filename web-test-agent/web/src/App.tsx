@@ -28,6 +28,8 @@ interface TestPlanPreview {
   topics: string[]
   variants: string[]
   llmAvailable: boolean
+  originAllowed: boolean
+  originMessage: string | null
   tests: { id: string; name: string }[]
 }
 
@@ -427,7 +429,10 @@ function App() {
 
               <div id="command-plan" className="plan-preview" aria-live="polite">
                 {!plan && <span className="plan-preview__muted">Nhập lệnh để xem các test sẽ chạy.</span>}
-                {plan?.source === 'library' && plan.tests.length > 0 && (
+                {plan && !plan.originAllowed && (
+                  <p className="plan-preview__title plan-preview__title--warn" role="alert">{plan.originMessage}</p>
+                )}
+                {plan?.originAllowed && plan.source === 'library' && plan.tests.length > 0 && (
                   <>
                     <p className="plan-preview__title">
                       Sẽ chạy <strong>{plan.tests.length}</strong> test có sẵn
@@ -440,12 +445,12 @@ function App() {
                     {plan.partial && <PartialWarning terms={plan.uncoveredTerms} />}
                   </>
                 )}
-                {plan?.source === 'library' && plan.tests.length === 0 && (
+                {plan?.originAllowed && plan.source === 'library' && plan.tests.length === 0 && (
                   <p className="plan-preview__title plan-preview__title--warn">
                     Không có test sẵn khớp lệnh. Chế độ "Chỉ thư viện" không gọi AI nên sẽ không có test nào để chạy.
                   </p>
                 )}
-                {plan?.source === 'generate' && (
+                {plan?.originAllowed && plan.source === 'generate' && (
                   <p className={`plan-preview__title${plan.llmAvailable ? '' : ' plan-preview__title--warn'}`}>
                     {!plan.llmAvailable
                       ? 'Cần AI để sinh test nhưng chưa cấu hình LLM. Thử: đăng nhập, đăng xuất, counter, vai trò, điều hướng, toàn bộ.'

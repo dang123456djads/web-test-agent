@@ -46,6 +46,29 @@ run.safety?.violations;     // mọi hành động, điều hướng và request
 exploration.stopReason;     // 'frontier_exhausted' | 'max_states' | 'budget_exhausted'
 ```
 
+## Dashboard: origin được phép và lớp an toàn
+
+API dashboard (`POST /api/runs`) chỉ khởi chạy với URL mà
+[`src/safety/origin-policy.ts`](../src/safety/origin-policy.ts) cho phép. Danh sách nằm ở
+[`docs/origin-allowlist.json`](origin-allowlist.json):
+
+- trang `file://` nằm trong `demo-site/` của dự án,
+- `http(s)://localhost` và `http(s)://127.0.0.1` với mọi cổng,
+- `https://practicetestautomation.com`.
+
+Có thể thêm origin vào file trên hoặc vào biến môi trường `DASHBOARD_EXTRA_ORIGINS` (các origin cách nhau
+bằng dấu phẩy). Origin khác bị trả về HTTP 403 kèm thông báo lý do. Riêng trường hợp request gửi
+`allowExternal: true` **và** file đặt `allowExternalOverride: true` (mặc định là `false`) thì được chạy.
+Giao diện không có cách nào gửi `allowExternal`.
+
+Mọi lượt chạy, dù test lấy từ thư viện hay do LLM sinh, đều đi qua lớp an toàn:
+
+- Một `SafetyGuard` cho cả lượt, áp ngân sách cho số hành động, số lời gọi LLM và thời gian.
+- Mọi bước đều chạy qua `GuardedExecutor`.
+- Lời gọi LLM khi sinh test và khi grounding đều đi qua `BudgetedLlmClient`.
+- Network guard được gắn trước khi tải trang.
+- `readOnlyNetwork` bật cho mọi đích không phải demo site của dự án.
+
 ## Kiểm chứng
 
 `npm run test:safety` chạy unit test của bộ phân loại, ngân sách và origin, cùng e2e trên Chromium với

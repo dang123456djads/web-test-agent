@@ -1,0 +1,12 @@
+{
+  "$comment": "Targets the dashboard may test (src/safety/origin-policy.ts). file:// pages only under allowedFileDirs; \"http://host:*\" allows any port. Extra origins: DASHBOARD_EXTRA_ORIGINS (comma separated). allowExternalOverride lets a run request with allowExternal: true test any other http(s) origin; keep it false.",
+  "allowedFileDirs": ["demo-site"],
+  "allowedOrigins": [
+    "http://localhost:*",
+    "https://localhost:*",
+    "http://127.0.0.1:*",
+    "https://127.0.0.1:*",
+    "https://practicetestautomation.com"
+  ],
+  "allowExternalOverride": false
+}

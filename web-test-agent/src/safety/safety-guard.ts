@@ -104,6 +104,11 @@ export class SafetyGuard {
     return this.halt;
   }
 
+  /** Whether every non-GET request is aborted, same origin included */
+  get readOnlyNetwork(): boolean {
+    return this.config.readOnlyNetwork;
+  }
+
   /** Check the clock; halts the guard once maxDurationMs has elapsed */
   checkTime(): boolean {
     if (!this.halt && Date.now() - this.startedAt > this.config.maxDurationMs) {

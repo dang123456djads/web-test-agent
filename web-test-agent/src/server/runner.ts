@@ -1,6 +1,5 @@
 import { Page } from 'playwright';
 import { PageManager } from '../executor/page-manager';
-import { Executor } from '../executor/executor';
 import { Observer } from '../observer/observer';
 import { DomObserver } from '../observer/dom-observer';
 import { GroundingEngine } from '../grounding/grounding-engine';
@@ -19,6 +18,8 @@ import { LLMClient } from '../llm/types';
 import { CompactElement, PageSignal } from '../observer/types';
 import { SafetyGuard } from '../safety/safety-guard';
 import { GuardedExecutor } from '../safety/guarded-executor';
+import { BudgetedLlmClient } from '../safety/budgeted-llm-client';
+import { isOwnSite, loadOriginPolicy, normalizeTargetUrl } from '../safety/origin-policy';
 import { TestAction } from '../models/schemas';
 import { LibraryEntry, loadLibrary, PlanMode, planFromLibrary } from './command-planner';
 
@@ -31,8 +32,14 @@ import { LibraryEntry, loadLibrary, PlanMode, planFromLibrary } from './command-
 // if none match, the RQ1 requirement generator writes test cases with the
 // LLM ('auto'). 'library' mode never calls an LLM, 'generate' mode always
 // does. Every test case runs in a fresh browser, and all results go into
-// one report. LLM-generated tests run under the Phase 3b SafetyGuard
-// because nobody has reviewed them.
+// one report.
+//
+// Every run, library or generated, goes through the Phase 3b safety layer:
+// one SafetyGuard per run (action / LLM / time budgets, network guard),
+// GuardedExecutor for every step, BudgetedLlmClient for generation and
+// grounding. The network is read-only unless the target is the project's
+// own demo site. The API only starts runs whose origin the origin policy
+// allows (src/safety/origin-policy.ts).
 // ============================================================
 
 const log = getLogger('server-runner');
@@ -59,13 +66,14 @@ interface PageSnapshot {
 export interface PlanDeps {
   library: () => LibraryEntry[];
   createLlmClient: () => LLMClient | null;
-  observePage: (url: string) => Promise<PageSnapshot>;
+  observePage: (url: string, guard?: SafetyGuard) => Promise<PageSnapshot>;
 }
 
-async function observePage(url: string): Promise<PageSnapshot> {
+async function observePage(url: string, guard?: SafetyGuard): Promise<PageSnapshot> {
   const pageManager = new PageManager({ headless: true });
   try {
     const page = await pageManager.launch();
+    if (guard) await guard.attach(page);
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     return await new DomObserver().observeCompact(page);
   } finally {
@@ -81,11 +89,6 @@ const DEFAULT_PLAN_DEPS: PlanDeps = {
 
 function addLog(runId: string, level: string, module: string, event: string, msg: string, extra: object = {}): void {
   logStreamManager.addLog(runId, { time: new Date().toISOString(), level, module, event, msg, ...extra });
-}
-
-function normalizeUrl(url: string): string {
-  const trimmed = url.trim();
-  return /^(https?|file):\/\//.test(trimmed) ? trimmed : `https://${trimmed}`;
 }
 
 async function resetDemoSite(page: Page): Promise<void> {
@@ -106,7 +109,8 @@ export async function planTestCases(
   url: string,
   command: string,
   mode: PlanMode = 'auto',
-  deps: PlanDeps = DEFAULT_PLAN_DEPS
+  deps: PlanDeps = DEFAULT_PLAN_DEPS,
+  guard?: SafetyGuard
 ): Promise<PlannedTests> {
   const plan = planFromLibrary(command, url, deps.library(), { mode });
   addLog(
@@ -133,16 +137,18 @@ export async function planTestCases(
     };
   }
 
-  const llmClient = deps.createLlmClient();
-  if (!llmClient) {
+  const rawLlm = deps.createLlmClient();
+  if (!rawLlm) {
     throw new Error(
       `${plan.reason}, and no LLM is configured to generate tests (GEMINI_API_KEY). ` +
         'Try a command such as "kiểm thử đăng nhập", "đăng nhập sai", "đăng xuất", "counter", "vai trò", "điều hướng" or "toàn bộ".'
     );
   }
 
+  // Generation calls count against the run's LLM budget
+  const llmClient = guard ? new BudgetedLlmClient(rawLlm, guard) : rawLlm;
   addLog(runId, 'info', 'requirement-generator', 'generation_start', `Generating test cases with ${llmClient.getEffectiveModel?.() ?? 'LLM'}`);
-  const observation = await deps.observePage(url);
+  const observation = await deps.observePage(url, guard);
 
   // Labelled so these runs stay apart from the RQ1 records in data/generation-runs
   const generatorOptions = { saveScenarios: false, label: 'dashboard' };
@@ -180,13 +186,13 @@ export async function planTestCases(
 // ----------------------------------------------------------------
 // 2. One test case in a fresh browser
 // ----------------------------------------------------------------
-async function runTestCase(
+export async function runTestCase(
   runId: string,
   testCase: TestCase,
   index: number,
   total: number,
-  source: PlanSource,
-  mode: PlanMode
+  mode: PlanMode,
+  guard: SafetyGuard
 ): Promise<EvaluationResult> {
   const testStart = Date.now();
   const pageManager = new PageManager({ headless: true });
@@ -195,15 +201,16 @@ async function runTestCase(
     addLog(runId, 'info', 'scenario-loader', 'test_start', `Test ${index}/${total}: "${testCase.name}" (${testCase.steps.length} steps)`, {
       scenarioId: testCase.id,
     });
+    // Network guard before the first request, so the page load is covered too
+    await guard.attach(page);
     await page.goto(testCase.startUrl, { waitUntil: 'domcontentloaded' });
     await resetDemoSite(page);
 
-    const guard = source === 'generate' ? new SafetyGuard({ startUrl: testCase.startUrl }) : null;
-    if (guard) await guard.attach(page);
-    const executor = guard ? new GuardedExecutor(guard, EXECUTOR_OPTIONS) : new Executor(EXECUTOR_OPTIONS);
+    const executor = new GuardedExecutor(guard, EXECUTOR_OPTIONS);
     const observer = new Observer();
     // Library-only mode never calls an LLM, grounding fallback included
-    const groundingLlm = mode === 'library' ? null : createDefaultLlmClient();
+    const rawGroundingLlm = mode === 'library' ? null : createDefaultLlmClient();
+    const groundingLlm = rawGroundingLlm ? new BudgetedLlmClient(rawGroundingLlm, guard) : null;
     const groundingEngine = new GroundingEngine({ enableLlmFallback: groundingLlm !== null }, groundingLlm ?? undefined);
 
     const stepResults: ReplayStepResult[] = [];
@@ -273,6 +280,9 @@ async function runTestCase(
     const allStepsPassed = stepResults.every((s) => s.status === 'passed');
     const assertionResults: AssertionResult[] = [];
     if (allStepsPassed && testCase.assertions) {
+      // Assertions check once, without waiting; the network guard's request routing delays rendering
+      // after a navigating click, so let the page finish loading first (no-op when nothing navigated)
+      await page.waitForLoadState('load', { timeout: 10_000 }).catch(() => {});
       for (const assertion of testCase.assertions) {
         assertionResults.push(await evaluateTestAssertion(assertion, page));
       }
@@ -297,7 +307,7 @@ async function runTestCase(
       'test_done',
       `Test ${index}/${total} ${evalResult.status.toUpperCase()}: "${testCase.name}"`
     );
-    if (guard) await guard.detach(page);
+    await guard.detach(page);
     return evalResult;
   } finally {
     await pageManager.close().catch(() => {});
@@ -305,7 +315,23 @@ async function runTestCase(
 }
 
 // ----------------------------------------------------------------
-// 3. Whole run: plan, execute every test case, one report
+// 3. Safety for a run
+// ----------------------------------------------------------------
+/** One guard per run: budgets span the run; writes only on the project's own demo site */
+export function createRunGuard(url: string, policy = loadOriginPolicy()): SafetyGuard {
+  return new SafetyGuard({ startUrl: url, readOnlyNetwork: !isOwnSite(url, policy) });
+}
+
+function describeGuard(guard: SafetyGuard, url: string): string {
+  const { limits } = guard.report();
+  const network = guard.readOnlyNetwork
+    ? 'network read-only (target is not the project demo site)'
+    : 'same-origin writes allowed (project demo site)';
+  return `Safety guard on for ${url}: ${network}; budgets ${limits.maxActions} actions, ${limits.maxLlmCalls} LLM calls, ${Math.round(limits.maxDurationMs / 1000)}s`;
+}
+
+// ----------------------------------------------------------------
+// 4. Whole run: plan, execute every test case, one report
 // ----------------------------------------------------------------
 export async function executeRun(runId: string, url: string, objective: string, mode: PlanMode = 'auto'): Promise<string> {
   const runStart = Date.now();
@@ -316,8 +342,18 @@ export async function executeRun(runId: string, url: string, objective: string, 
     log.info({ event: 'run_executing', runId, url, objective, mode }, `Executing run ${runId}`);
     addLog(runId, 'info', 'dashboard-server', 'run_start', `Test command: "${objective}"`);
 
-    const normalizedUrl = normalizeUrl(url);
-    const { source, testCases, scenarioIds, partial, uncoveredTerms } = await planTestCases(runId, normalizedUrl, objective, mode);
+    const normalizedUrl = normalizeTargetUrl(url);
+    const guard = createRunGuard(normalizedUrl);
+    addLog(runId, 'info', 'safety-guard', 'safety_config', describeGuard(guard, normalizedUrl));
+
+    const { source, testCases, scenarioIds, partial, uncoveredTerms } = await planTestCases(
+      runId,
+      normalizedUrl,
+      objective,
+      mode,
+      DEFAULT_PLAN_DEPS,
+      guard
+    );
     matchedScenarioId = scenarioIds.join(', ');
     setRunPlan(runId, { source, partial, uncoveredTerms });
     addLog(
@@ -331,8 +367,17 @@ export async function executeRun(runId: string, url: string, objective: string, 
 
     const evaluationResults: EvaluationResult[] = [];
     for (let i = 0; i < testCases.length; i++) {
-      evaluationResults.push(await runTestCase(runId, testCases[i], i + 1, testCases.length, source, mode));
+      evaluationResults.push(await runTestCase(runId, testCases[i], i + 1, testCases.length, mode, guard));
     }
+    const safety = guard.report();
+    addLog(
+      runId,
+      safety.violations.length > 0 || safety.halted ? 'warn' : 'info',
+      'safety-guard',
+      'safety_report',
+      `Safety: ${safety.usage.actions} action(s), ${safety.usage.llmCalls} LLM call(s), ${safety.violations.length} blocked` +
+        (safety.halted ? `, halted (${safety.haltReason})` : '')
+    );
 
     const passed = evaluationResults.filter((r) => r.status === 'passed').length;
     addLog(runId, 'info', 'test-evaluator', 'evaluator_complete', `Summary: ${passed}/${evaluationResults.length} test case(s) passed`);
@@ -351,6 +396,7 @@ export async function executeRun(runId: string, url: string, objective: string, 
           partial,
           uncoveredTerms,
           matchedScenario: matchedScenarioId,
+          safety,
         },
         startedAt: new Date(runStart).toISOString(),
         finishedAt: new Date().toISOString(),

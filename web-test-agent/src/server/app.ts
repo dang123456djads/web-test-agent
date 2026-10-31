@@ -9,6 +9,7 @@ import { executeRun } from './runner';
 import { logStreamManager } from './log-stream';
 import { loadLibrary, PLAN_MODES, PlanMode, planFromLibrary } from './command-planner';
 import { createDefaultLlmClient } from '../llm/default-client';
+import { checkTargetUrl, loadOriginPolicy } from '../safety/origin-policy';
 
 // ============================================================
 // Web Dashboard Server – web-test-agent / src/server/app.ts
@@ -46,7 +47,8 @@ app.use('/reports', express.static(reportsDir));
 
 // ------------------------------------------------------------
 // 1. POST /api/runs
-// Trigger a test run with { url, objective, mode? }, return runId immediately.
+// Trigger a test run with { url, objective, mode?, allowExternal? }, return
+// runId immediately. URLs outside the origin allowlist get 403.
 // ------------------------------------------------------------
 app.post('/api/runs', (req: Request, res: Response) => {
   const { url, objective } = req.body ?? {};
@@ -57,20 +59,33 @@ app.post('/api/runs', (req: Request, res: Response) => {
   if (!mode) {
     return res.status(400).json({ error: MODE_ERROR });
   }
+  if (typeof url !== 'string' || typeof objective !== 'string') {
+    return res.status(400).json({ error: 'url and objective must be strings' });
+  }
+
+  // Policy file is read per request so edits apply without a restart
+  const target = checkTargetUrl(url, loadOriginPolicy(), { allowExternal: req.body.allowExternal === true });
+  if (!target.allowed) {
+    log.warn({ event: 'run_rejected_origin', url, origin: target.origin }, target.message);
+    return res.status(403).json({ error: target.message, origin: target.origin });
+  }
+  if (target.viaOverride) {
+    log.warn({ event: 'run_external_override', url, origin: target.origin }, `External origin ${target.origin} allowed by allowExternalOverride`);
+  }
 
   const runId = randomUUID();
-  log.info({ event: 'run_triggered', runId, url, objective, mode }, `Received POST /api/runs for run ${runId}`);
+  log.info({ event: 'run_triggered', runId, url: target.url, objective, mode }, `Received POST /api/runs for run ${runId}`);
 
   createRun({
     id: runId,
-    url,
+    url: target.url,
     objective,
     startedAt: Date.now(),
     mode,
   });
 
   // Kick off asynchronous run (fire-and-forget from HTTP response perspective)
-  executeRun(runId, url, objective, mode).catch((err) => {
+  executeRun(runId, target.url, objective, mode).catch((err) => {
     log.error({ event: 'async_run_error', runId, error: String(err) }, 'Background run failed');
   });
 
@@ -155,7 +170,10 @@ app.post('/api/plan', (req: Request, res: Response) => {
     return res.status(400).json({ error: MODE_ERROR });
   }
   const plan = planFromLibrary(command, url, loadLibrary(), { mode });
+  const target = checkTargetUrl(url, loadOriginPolicy());
   return res.json({
+    originAllowed: target.allowed,
+    originMessage: target.message ?? null,
     source: plan.source,
     mode: plan.mode,
     reason: plan.reason,
