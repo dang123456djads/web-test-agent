@@ -26,6 +26,8 @@ const config: Config = {
     'src/**/*.ts',
     '!src/**/*.d.ts',
   ],
+  // Each test file gets its own temporary SQLite database (never data/agent.db)
+  setupFilesAfterEnv: ['<rootDir>/tests/setup/isolated-db.ts'],
   testTimeout: 60000,  // 60s for Playwright smoke test
   verbose: true,
 };

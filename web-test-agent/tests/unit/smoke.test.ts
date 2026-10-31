@@ -9,6 +9,7 @@
  * 5. Config file is valid JSON and readable
  */
 
+import * as os from 'os';
 import * as path from 'path';
 import * as fs from 'fs';
 
@@ -78,7 +79,8 @@ describe('M0 Smoke: Zod Schemas', () => {
 
 // ─── 2. SQLite Database ───────────────────────────────────────
 describe('M0 Smoke: SQLite Database', () => {
-  const testDbPath = path.resolve(__dirname, '../../data/smoke-test.db');
+  // Per process under the temp dir: a fixed data/ path collides when two test runs overlap
+  const testDbPath = path.join(os.tmpdir(), `smoke-test-${process.pid}.db`);
 
   afterAll(() => {
     // Clean up test DB
