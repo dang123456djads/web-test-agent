@@ -12,6 +12,10 @@ import { normalizeLabel } from '../safety/action-classifier';
 // target URL, selected by topic keywords (VI + EN, diacritics ignored).
 // When the command names no known topic, or the page has no library, the
 // runner falls back to LLM generation (RQ1 requirement generator).
+//
+// Modes: 'auto' (library, else LLM), 'library' (never the LLM) and
+// 'generate' (always the LLM, library ignored) so RQ1 measurements can
+// keep the two paths apart.
 // ============================================================
 
 export type TestTopic = 'login' | 'logout' | 'counter' | 'role' | 'navigation';
@@ -26,11 +30,39 @@ const TOPIC_KEYWORDS: Record<TestTopic, string[]> = {
   navigation: ['nav', 'navigation', 'dieu huong', 'menu', 'about', 'gioi thieu', 'profile', 'ho so', 'settings', 'cai dat'],
 };
 
+export type PlanMode = 'auto' | 'library' | 'generate';
+export const PLAN_MODES: readonly PlanMode[] = ['auto', 'library', 'generate'];
+
+/**
+ * Features a user may name that no hand-written test covers yet. Named in a
+ * command they are reported as uncovered instead of being dropped silently.
+ */
+const OTHER_FEATURE_KEYWORDS: Record<string, string[]> = {
+  register: ['register', 'registration', 'sign up', 'signup', 'dang ky', 'tao tai khoan'],
+  'forgot password': ['forgot password', 'reset password', 'quen mat khau', 'dat lai mat khau'],
+  cart: ['cart', 'basket', 'gio hang'],
+  checkout: ['checkout', 'check out', 'dat hang'],
+  payment: ['payment', 'pay', 'thanh toan'],
+  search: ['search', 'tim kiem'],
+  'contact form': ['contact', 'lien he'],
+  upload: ['upload', 'tai len'],
+};
+
 const VARIANT_KEYWORDS: Record<TestVariant, string[]> = {
   empty: ['empty', 'blank', 'bo trong', 'de trong', 'o trong'],
-  negative: ['negative', 'invalid', 'wrong', 'fail', 'error', 'sai', 'khong hop le', 'that bai', 'loi', 'am tinh'],
-  positive: ['positive', 'valid', 'success', 'happy', 'hop le', 'thanh cong', 'duong tinh'],
+  negative: [
+    'negative', 'invalid', 'wrong', 'incorrect', 'fail', 'error', 'unsuccessful',
+    'sai', 'khong hop le', 'khong dung', 'khong thanh cong', 'that bai', 'loi', 'am tinh',
+  ],
+  // Bare "dung" is not here: without diacritics "đúng" (correct) and "dùng" (use) look alike
+  positive: [
+    'positive', 'valid', 'correct', 'success', 'successful', 'happy', 'hop le', 'thanh cong', 'duong tinh',
+    'tai khoan dung', 'mat khau dung', 'thong tin dung',
+  ],
 };
+
+/** Positive phrases that only count when typed with diacritics ("dùng tài khoản" means "use the account") */
+const POSITIVE_DIACRITIC_PHRASES = ['đúng tài khoản', 'đúng mật khẩu', 'đăng nhập đúng'];
 
 const ALL_KEYWORDS = ['all', 'full', 'everything', 'toan bo', 'tat ca', 'toan trang', 'day du', 'moi chuc nang'];
 
@@ -47,6 +79,8 @@ export const LIBRARY_FILES = [
 export interface ParsedCommand {
   normalized: string;
   topics: TestTopic[];
+  /** Named features outside TestTopic (cart, register, …) */
+  otherFeatures: string[];
   variants: TestVariant[];
   wantsAll: boolean;
 }
@@ -58,9 +92,22 @@ export interface LibraryEntry {
   empty: boolean;
 }
 
-export type TestPlan =
-  | { source: 'library'; command: ParsedCommand; scenarios: ExperimentScenario[]; reason: string }
-  | { source: 'generate'; command: ParsedCommand; scenarios: []; reason: string };
+export interface TestPlan {
+  /** Where the tests come from; a 'library' plan may be empty in library-only mode */
+  source: 'library' | 'generate';
+  mode: PlanMode;
+  command: ParsedCommand;
+  scenarios: ExperimentScenario[];
+  reason: string;
+  /** Features named in the command that the page's library has no test for */
+  uncoveredTerms: string[];
+  /** Library tests run, but some named features (uncoveredTerms) are not tested */
+  partial: boolean;
+}
+
+export interface PlanOptions {
+  mode?: PlanMode;
+}
 
 /** Whole-word / whole-phrase match on normalized text */
 function hasPhrase(text: string, phrase: string): boolean {
@@ -71,20 +118,32 @@ function matchAny(text: string, phrases: string[]): boolean {
   return phrases.some((p) => hasPhrase(text, p));
 }
 
+/** Remove every occurrence of the phrases, so "khong hop le" no longer contains "hop le" */
+function withoutPhrases(text: string, phrases: string[]): string {
+  let out = ` ${text} `;
+  for (const p of phrases) out = out.split(` ${p} `).join(' | ');
+  return out.trim();
+}
+
 export function parseCommand(raw: string): ParsedCommand {
-  const normalized = normalizeLabel(raw);
+  // Punctuation separates words too: "login: tài khoản đúng, sai username"
+  const normalized = normalizeLabel(raw).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const topics = (Object.keys(TOPIC_KEYWORDS) as TestTopic[]).filter((t) => matchAny(normalized, TOPIC_KEYWORDS[t]));
-  // "empty" also counts as negative; "positive" only when no negative wording is present
-  const variants = (Object.keys(VARIANT_KEYWORDS) as TestVariant[]).filter((v) =>
-    matchAny(normalized, VARIANT_KEYWORDS[v])
-  );
-  const hasNegative = variants.includes('negative') || variants.includes('empty');
-  return {
-    normalized,
-    topics,
-    variants: hasNegative ? variants.filter((v) => v !== 'positive') : variants,
-    wantsAll: matchAny(normalized, ALL_KEYWORDS),
-  };
+  const otherFeatures = Object.keys(OTHER_FEATURE_KEYWORDS).filter((f) => matchAny(normalized, OTHER_FEATURE_KEYWORDS[f]));
+
+  const empty = matchAny(normalized, VARIANT_KEYWORDS.empty);
+  const negative = matchAny(normalized, VARIANT_KEYWORDS.negative);
+  // Positive wording counts outside negative phrases; with negative wording too, the plan takes the union
+  const positiveText = withoutPhrases(normalized, [...VARIANT_KEYWORDS.negative, ...VARIANT_KEYWORDS.empty]);
+  const rawLower = raw.normalize('NFC').toLowerCase();
+  const positive =
+    matchAny(positiveText, VARIANT_KEYWORDS.positive) || POSITIVE_DIACRITIC_PHRASES.some((p) => rawLower.includes(p));
+
+  const variants: TestVariant[] = [];
+  if (empty) variants.push('empty');
+  if (negative) variants.push('negative');
+  if (positive) variants.push('positive');
+  return { normalized, topics, otherFeatures, variants, wantsAll: matchAny(normalized, ALL_KEYWORDS) };
 }
 
 /** Comparable key for "same page": file paths case-insensitively, web URLs by origin + path */
@@ -133,48 +192,91 @@ export function loadLibrary(rootDir: string = process.cwd()): LibraryEntry[] {
   return entries;
 }
 
+/** Union of the requested case types; no case type = every test of the topic */
 function variantFilter(entry: LibraryEntry, variants: TestVariant[]): boolean {
   if (variants.length === 0) return true;
-  if (variants.includes('positive')) return !entry.negative;
-  if (variants.includes('empty') && !variants.includes('negative')) return entry.empty;
-  return entry.negative;
+  return (
+    (variants.includes('positive') && !entry.negative) ||
+    (variants.includes('negative') && entry.negative) ||
+    (variants.includes('empty') && entry.empty)
+  );
 }
 
 /**
  * Choose the test cases for a command on a page. Pure (no browser, no LLM),
  * so the dashboard can preview the plan before running.
  */
-export function planFromLibrary(rawCommand: string, url: string, library: LibraryEntry[]): TestPlan {
+export function planFromLibrary(
+  rawCommand: string,
+  url: string,
+  library: LibraryEntry[],
+  options: PlanOptions = {}
+): TestPlan {
+  const mode = options.mode ?? 'auto';
   const command = parseCommand(rawCommand);
+  const plan = (
+    source: TestPlan['source'],
+    reason: string,
+    scenarios: ExperimentScenario[] = [],
+    uncoveredTerms: string[] = []
+  ): TestPlan => ({
+    source,
+    mode,
+    command,
+    scenarios,
+    reason,
+    uncoveredTerms,
+    partial: source === 'library' && scenarios.length > 0 && uncoveredTerms.length > 0,
+  });
+
+  if (mode === 'generate') {
+    return plan('generate', 'Generate mode: the LLM writes the tests, the hand-written library is not used');
+  }
+
+  // Nothing left to try in library-only mode: an empty plan that says why
+  const fallback = (reason: string, uncovered: string[]): TestPlan =>
+    mode === 'library'
+      ? plan('library', `${reason}; library-only mode does not call the LLM`, [], uncovered)
+      : plan('generate', reason, [], uncovered);
+
   const key = pageKey(url);
   const onPage = library.filter((e) => pageKey(e.scenario.testCase.startUrl) === key);
+  const coveredTopics = new Set(onPage.flatMap((e) => e.topics));
+  const uncoveredTerms = [...command.topics.filter((t) => !coveredTopics.has(t)), ...command.otherFeatures];
 
   // Exact scenario id (older dashboard runs sent the id as the objective)
   const exact = onPage.find((e) => e.scenario.id.toLowerCase() === rawCommand.trim().toLowerCase());
   if (exact) {
-    return { source: 'library', command, scenarios: [exact.scenario], reason: `Scenario id "${exact.scenario.id}"` };
+    return plan('library', `Scenario id "${exact.scenario.id}"`, [exact.scenario]);
   }
 
   if (onPage.length === 0) {
-    return { source: 'generate', command, scenarios: [], reason: 'No hand-written tests for this page' };
+    return fallback('No hand-written tests for this page', uncoveredTerms);
   }
 
-  if (command.topics.length === 0 && !command.wantsAll) {
-    return { source: 'generate', command, scenarios: [], reason: 'Command names no known feature of this page' };
+  const topics = command.topics.filter((t) => coveredTopics.has(t));
+  if (topics.length === 0 && !command.wantsAll) {
+    return fallback(
+      uncoveredTerms.length > 0
+        ? `No hand-written test for ${uncoveredTerms.join(', ')} on this page`
+        : 'Command names no known feature of this page',
+      uncoveredTerms
+    );
   }
 
-  const inTopic = command.topics.length === 0 ? onPage : onPage.filter((e) => e.topics.some((t) => command.topics.includes(t)));
+  const inTopic = topics.length === 0 ? onPage : onPage.filter((e) => e.topics.some((t) => topics.includes(t)));
   const selected = inTopic.filter((e) => variantFilter(e, command.variants));
   if (selected.length === 0) {
-    return { source: 'generate', command, scenarios: [], reason: 'No hand-written test matches this feature and case type' };
+    return fallback('No hand-written test matches this feature and case type', uncoveredTerms);
   }
 
-  const what = command.topics.length > 0 ? command.topics.join(', ') : 'all features';
+  const what = topics.length > 0 ? topics.join(', ') : 'all features';
   const variant = command.variants.length > 0 ? ` (${command.variants.join(', ')})` : '';
-  return {
-    source: 'library',
-    command,
-    scenarios: selected.map((e) => e.scenario),
-    reason: `${selected.length} hand-written test(s) for ${what}${variant}`,
-  };
+  const missing = uncoveredTerms.length > 0 ? `; not covered: ${uncoveredTerms.join(', ')}` : '';
+  return plan(
+    'library',
+    `${selected.length} hand-written test(s) for ${what}${variant}${missing}`,
+    selected.map((e) => e.scenario),
+    uncoveredTerms
+  );
 }

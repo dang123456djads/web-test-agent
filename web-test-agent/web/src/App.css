@@ -738,3 +738,70 @@
     white-space: nowrap;
   }
 }
+
+/* ── Test source (library vs AI) ───────────────────────────── */
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.source-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.source-badge:first-child {
+  margin-left: 0;
+}
+
+.source-badge--library {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.source-badge--generate {
+  color: var(--unknown);
+  background: var(--unknown-bg);
+}
+
+.source-badge--partial {
+  color: var(--warn);
+  background: var(--warn-bg);
+}
+
+.mode-note {
+  margin-left: 8px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.partial-warning {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-left: 3px solid var(--warn);
+  border-radius: var(--radius-sm);
+}
+
+.status-row .partial-warning {
+  margin: 0;
+}
+
+.error-text {
+  color: var(--fail);
+  overflow-wrap: anywhere;
+}

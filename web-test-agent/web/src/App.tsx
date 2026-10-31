@@ -9,9 +9,22 @@ interface Scenario {
   description: string
 }
 
+type PlanMode = 'auto' | 'library' | 'generate'
+type RunSource = 'library' | 'generate'
+
+/** Where the tests come from: library first, library only, or always AI */
+const MODE_OPTIONS: { value: PlanMode; label: string }[] = [
+  { value: 'auto', label: 'Tự động' },
+  { value: 'library', label: 'Chỉ thư viện' },
+  { value: 'generate', label: 'AI sinh test' },
+]
+
 interface TestPlanPreview {
-  source: 'library' | 'generate'
+  source: RunSource
+  mode: PlanMode
   reason: string
+  partial: boolean
+  uncoveredTerms: string[]
   topics: string[]
   variants: string[]
   llmAvailable: boolean
@@ -39,6 +52,10 @@ interface RunRecord {
   reportPath: string | null
   matchedScenario: string | null
   error?: string | null
+  mode?: PlanMode
+  source?: RunSource | null
+  partial?: boolean
+  uncoveredTerms?: string[]
 }
 
 interface LogMessage {
@@ -69,11 +86,30 @@ function StatusChip({ status }: { status: string }) {
   )
 }
 
+function SourceBadge({ source }: { source?: RunSource | null }) {
+  if (!source) return null
+  return (
+    <span className={`source-badge source-badge--${source}`}>
+      {source === 'library' ? 'Library' : 'AI-generated'}
+    </span>
+  )
+}
+
+function PartialWarning({ terms }: { terms?: string[] }) {
+  if (!terms || terms.length === 0) return null
+  return (
+    <p className="partial-warning" role="note">
+      Chạy một phần: chưa có test cho <strong>{terms.join(', ')}</strong>, phần này không được kiểm thử.
+    </p>
+  )
+}
+
 function App() {
   const { theme, toggle: toggleTheme } = useTheme()
   const [scenarios, setScenarios] = useState<Scenario[]>([])
   const [url, setUrl] = useState('file:///d:/NCKH_TestWeb/web-test-agent/demo-site/index.html')
   const [command, setCommand] = useState('Kiểm thử trang Login')
+  const [mode, setMode] = useState<PlanMode>('auto')
   const [plan, setPlan] = useState<TestPlanPreview | null>(null)
   const [status, setStatus] = useState<'idle' | 'running' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState('')
@@ -118,7 +154,7 @@ function App() {
       fetch('/api/plan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: url.trim(), command }),
+        body: JSON.stringify({ url: url.trim(), command, mode }),
         signal: controller.signal,
       })
         .then(res => (res.ok ? res.json() : null))
@@ -129,7 +165,7 @@ function App() {
       clearTimeout(timer)
       controller.abort()
     }
-  }, [command, url])
+  }, [command, url, mode])
 
   // Auto-scroll logs
   useEffect(() => {
@@ -152,9 +188,14 @@ function App() {
           return // Just connection ack
         }
 
+        if (data.event === 'scenario_matched') {
+          refreshCurrentRun(currentRun.id) // tests planned: source / partial are known now
+        }
+
         if (data.event === 'run_complete') {
           // Terminal event, update status and close stream
           setCurrentRun(prev => prev ? { ...prev, status: data.status as any, reportPath: data.reportPath || null } : null)
+          refreshCurrentRun(currentRun.id)
           setStatus('idle')
           fetchPastRuns()
           eventSource.close()
@@ -181,6 +222,15 @@ function App() {
       eventSource.close()
     }
   }, [currentRun?.id])
+
+  const refreshCurrentRun = (id: string) => {
+    fetch(`/api/runs/${id}`)
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (data) setCurrentRun(prev => (prev && prev.id === id ? { ...prev, ...data } : prev))
+      })
+      .catch(() => {})
+  }
 
   const fetchPastRuns = () => {
     fetch('/api/runs')
@@ -216,7 +266,7 @@ function App() {
       const res = await fetch('/api/runs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: normalizedUrl, objective })
+        body: JSON.stringify({ url: normalizedUrl, objective, mode })
       })
 
       if (!res.ok) {
@@ -236,7 +286,11 @@ function App() {
         finishedAt: null,
         reportPath: null,
         matchedScenario: plan?.tests.map(t => t.id).join(', ') || null,
-        error: null
+        error: null,
+        mode,
+        source: null,
+        partial: false,
+        uncoveredTerms: []
       }
 
       setCurrentRun(newRun)
@@ -353,9 +407,27 @@ function App() {
                 </div>
               </div>
 
+              <div className="form-group">
+                <span className="form-label" id="mode-label">Test source</span>
+                <div className="command-examples" role="group" aria-labelledby="mode-label">
+                  {MODE_OPTIONS.map(option => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      className="chip-btn"
+                      aria-pressed={mode === option.value}
+                      onClick={() => setMode(option.value)}
+                      disabled={status === 'running'}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <div id="command-plan" className="plan-preview" aria-live="polite">
                 {!plan && <span className="plan-preview__muted">Nhập lệnh để xem các test sẽ chạy.</span>}
-                {plan?.source === 'library' && (
+                {plan?.source === 'library' && plan.tests.length > 0 && (
                   <>
                     <p className="plan-preview__title">
                       Sẽ chạy <strong>{plan.tests.length}</strong> test có sẵn
@@ -365,13 +437,21 @@ function App() {
                         <li key={t.id}>{t.name}</li>
                       ))}
                     </ul>
+                    {plan.partial && <PartialWarning terms={plan.uncoveredTerms} />}
                   </>
+                )}
+                {plan?.source === 'library' && plan.tests.length === 0 && (
+                  <p className="plan-preview__title plan-preview__title--warn">
+                    Không có test sẵn khớp lệnh. Chế độ "Chỉ thư viện" không gọi AI nên sẽ không có test nào để chạy.
+                  </p>
                 )}
                 {plan?.source === 'generate' && (
                   <p className={`plan-preview__title${plan.llmAvailable ? '' : ' plan-preview__title--warn'}`}>
-                    {plan.llmAvailable
-                      ? 'Không có test sẵn khớp lệnh: AI (Gemini) sẽ tự sinh test cho trang này.'
-                      : 'Không có test sẵn khớp lệnh và chưa cấu hình LLM. Thử: đăng nhập, đăng xuất, counter, vai trò, điều hướng, toàn bộ.'}
+                    {!plan.llmAvailable
+                      ? 'Cần AI để sinh test nhưng chưa cấu hình LLM. Thử: đăng nhập, đăng xuất, counter, vai trò, điều hướng, toàn bộ.'
+                      : plan.mode === 'generate'
+                        ? 'Chế độ AI: Gemini sẽ sinh test cho trang này, không dùng thư viện test có sẵn.'
+                        : 'Không có test sẵn khớp lệnh: AI (Gemini) sẽ tự sinh test cho trang này.'}
                   </p>
                 )}
               </div>
@@ -411,9 +491,28 @@ function App() {
                   <dd className="value">{currentRun.objective}</dd>
                 </div>
                 <div className="status-row">
+                  <dt className="label">Source</dt>
+                  <dd className="value">
+                    {currentRun.source ? <SourceBadge source={currentRun.source} /> : <span className="plan-preview__muted">đang lập kế hoạch…</span>}
+                    {currentRun.mode && <span className="mode-note mono">mode: {currentRun.mode}</span>}
+                  </dd>
+                </div>
+                <div className="status-row">
                   <dt className="label">Tests</dt>
                   <dd className="value mono">{currentRun.matchedScenario || '–'}</dd>
                 </div>
+                {currentRun.partial && (
+                  <div className="status-row">
+                    <dt className="label">Coverage</dt>
+                    <dd className="value"><PartialWarning terms={currentRun.uncoveredTerms} /></dd>
+                  </div>
+                )}
+                {currentRun.error && (
+                  <div className="status-row">
+                    <dt className="label">Error</dt>
+                    <dd className="value error-text">{currentRun.error}</dd>
+                  </div>
+                )}
                 {currentRun.reportPath && (
                   <div className="status-row">
                     <dt className="label">Report</dt>
@@ -465,7 +564,10 @@ function App() {
                   {pastRuns.map(run => (
                     <tr key={run.id} className={currentRun?.id === run.id ? 'active-row' : ''}>
                       <td className="mono nowrap">{new Date(run.startedAt).toLocaleString()}</td>
-                      <td title={run.matchedScenario ?? undefined}>{run.objective}</td>
+                      <td title={run.matchedScenario ?? undefined}>
+                        {run.objective} <SourceBadge source={run.source} />
+                        {run.partial && <span className="source-badge source-badge--partial">partial</span>}
+                      </td>
                       <td><StatusChip status={run.status} /></td>
                       <td>
                         {run.reportPath ? (

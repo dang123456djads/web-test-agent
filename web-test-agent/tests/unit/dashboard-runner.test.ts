@@ -1,0 +1,97 @@
+/**
+ * Unit Tests – dashboard runner planning (src/server/runner.ts planTestCases)
+ * Mode handling without a browser or a live LLM: the library, the LLM
+ * factory and the page observer are stubs.
+ */
+
+import * as path from 'path';
+import { loadLibrary } from '../../src/server/command-planner';
+import { planTestCases, PlanDeps } from '../../src/server/runner';
+import { RequirementTestGenerator } from '../../src/generator/requirement-generator';
+import { LLMClient } from '../../src/llm/types';
+
+const ROOT = path.resolve(__dirname, '../..');
+const DEMO_URL = 'file:///d:/NCKH_TestWeb/web-test-agent/demo-site/index.html';
+const library = loadLibrary(ROOT);
+
+function stubDeps() {
+  const llm: LLMClient = {
+    complete: jest.fn(async () => {
+      throw new Error('stub LLM must not be called directly in this test');
+    }),
+    getEffectiveModel: () => 'stub-model',
+  };
+  const deps: PlanDeps = {
+    library: jest.fn(() => library),
+    createLlmClient: jest.fn(() => llm),
+    observePage: jest.fn(async () => ({ title: 'Demo', elements: [], pageSignals: [] })),
+  };
+  return { llm, deps };
+}
+
+/** A generator result built from a library scenario, renamed so it cannot pass as a library test */
+function fakeGeneration() {
+  const base = library.find((e) => e.scenario.id === 'ref-login-valid')!.scenario;
+  const scenario = { ...base, id: 'generated-login-1', testCase: { ...base.testCase, name: 'Generated login' } };
+  return {
+    scenarios: [{ scenario, verdict: { accepted: true, runnable: true } }],
+  } as any;
+}
+
+describe('planTestCases modes', () => {
+  let generateSpy: jest.SpyInstance;
+
+  beforeEach(() => {
+    generateSpy = jest.spyOn(RequirementTestGenerator.prototype, 'generateFromRequirement').mockResolvedValue(fakeGeneration());
+  });
+
+  afterEach(() => {
+    generateSpy.mockRestore();
+  });
+
+  it("mode 'library' never builds or calls an LLM when nothing matches", async () => {
+    const { llm, deps } = stubDeps();
+    await expect(planTestCases('run-lib-empty', DEMO_URL, 'kiểm thử giỏ hàng', 'library', deps)).rejects.toThrow(
+      /No tests to run: .*library-only mode does not call the LLM/
+    );
+    expect(deps.createLlmClient).not.toHaveBeenCalled();
+    expect(llm.complete).not.toHaveBeenCalled();
+    expect(deps.observePage).not.toHaveBeenCalled();
+    expect(generateSpy).not.toHaveBeenCalled();
+  });
+
+  it("mode 'library' runs matching hand-written tests without an LLM", async () => {
+    const { llm, deps } = stubDeps();
+    const planned = await planTestCases('run-lib', DEMO_URL, 'đăng xuất', 'library', deps);
+    expect(planned.source).toBe('library');
+    expect(planned.scenarioIds.sort()).toEqual(['ref-counter-reset-after-logout', 'ref-logout']);
+    expect(planned.testCases.every((t) => t.startUrl === DEMO_URL)).toBe(true);
+    expect(deps.createLlmClient).not.toHaveBeenCalled();
+    expect(llm.complete).not.toHaveBeenCalled();
+  });
+
+  it("mode 'generate' ignores the library and uses the generator", async () => {
+    const { deps } = stubDeps();
+    const planned = await planTestCases('run-gen', DEMO_URL, 'Kiểm thử trang Login', 'generate', deps);
+    expect(planned).toMatchObject({ source: 'generate', scenarioIds: ['generated-login-1'], partial: false, uncoveredTerms: [] });
+    expect(generateSpy).toHaveBeenCalledTimes(1);
+    expect(generateSpy.mock.calls[0][2]).toBe('Kiểm thử trang Login');
+    expect(deps.observePage).toHaveBeenCalledWith(DEMO_URL);
+  });
+
+  it("mode 'auto' uses the library when it matches and reports partial coverage", async () => {
+    const { deps } = stubDeps();
+    const planned = await planTestCases('run-auto', DEMO_URL, 'đăng nhập và giỏ hàng', 'auto', deps);
+    expect(planned).toMatchObject({ source: 'library', partial: true, uncoveredTerms: ['cart'] });
+    expect(planned.testCases).toHaveLength(7);
+    expect(deps.createLlmClient).not.toHaveBeenCalled();
+    expect(generateSpy).not.toHaveBeenCalled();
+  });
+
+  it("mode 'auto' falls back to the generator when nothing matches", async () => {
+    const { deps } = stubDeps();
+    const planned = await planTestCases('run-auto-gen', DEMO_URL, 'kiểm thử giỏ hàng', 'auto', deps);
+    expect(planned.source).toBe('generate');
+    expect(deps.createLlmClient).toHaveBeenCalledTimes(1);
+  });
+});

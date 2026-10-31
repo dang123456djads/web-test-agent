@@ -7,7 +7,7 @@ import { getLogger } from '../logger';
 import { createRun, getRun, listRuns } from './runs-store';
 import { executeRun } from './runner';
 import { logStreamManager } from './log-stream';
-import { loadLibrary, planFromLibrary } from './command-planner';
+import { loadLibrary, PLAN_MODES, PlanMode, planFromLibrary } from './command-planner';
 import { createDefaultLlmClient } from '../llm/default-client';
 
 // ============================================================
@@ -18,6 +18,14 @@ import { createDefaultLlmClient } from '../llm/default-client';
 const log = getLogger('dashboard-server');
 const app = express();
 const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3001;
+
+/** Planner mode from a request body; undefined = 'auto' (older clients send none) */
+function parseMode(value: unknown): PlanMode | null {
+  if (value === undefined || value === null || value === '') return 'auto';
+  return typeof value === 'string' && (PLAN_MODES as readonly string[]).includes(value) ? (value as PlanMode) : null;
+}
+
+const MODE_ERROR = `mode must be one of: ${PLAN_MODES.join(', ')}`;
 
 // Restrict CORS to localhost origins only (Vite dev: 5173, same-origin: 3001)
 app.use(cors({
@@ -38,26 +46,31 @@ app.use('/reports', express.static(reportsDir));
 
 // ------------------------------------------------------------
 // 1. POST /api/runs
-// Trigger a test run with { url, objective }, return runId immediately.
+// Trigger a test run with { url, objective, mode? }, return runId immediately.
 // ------------------------------------------------------------
 app.post('/api/runs', (req: Request, res: Response) => {
-  const { url, objective } = req.body;
+  const { url, objective } = req.body ?? {};
   if (!url || !objective) {
     return res.status(400).json({ error: 'url and objective are required' });
   }
+  const mode = parseMode(req.body.mode);
+  if (!mode) {
+    return res.status(400).json({ error: MODE_ERROR });
+  }
 
   const runId = randomUUID();
-  log.info({ event: 'run_triggered', runId, url, objective }, `Received POST /api/runs for run ${runId}`);
+  log.info({ event: 'run_triggered', runId, url, objective, mode }, `Received POST /api/runs for run ${runId}`);
 
   createRun({
     id: runId,
     url,
     objective,
     startedAt: Date.now(),
+    mode,
   });
 
   // Kick off asynchronous run (fire-and-forget from HTTP response perspective)
-  executeRun(runId, url, objective).catch((err) => {
+  executeRun(runId, url, objective, mode).catch((err) => {
     log.error({ event: 'async_run_error', runId, error: String(err) }, 'Background run failed');
   });
 
@@ -65,6 +78,7 @@ app.post('/api/runs', (req: Request, res: Response) => {
   return res.status(202).json({
     runId,
     status: 'running',
+    mode,
   });
 });
 
@@ -98,6 +112,11 @@ app.get('/api/runs/:id', (req: Request, res: Response) => {
     finishedAt: run.finishedAt,
     reportPath: run.reportPath,
     matchedScenario: run.matchedScenario,
+    error: run.error,
+    mode: run.mode,
+    source: run.source,
+    partial: run.partial,
+    uncoveredTerms: run.uncoveredTerms,
   });
 });
 
@@ -131,10 +150,17 @@ app.post('/api/plan', (req: Request, res: Response) => {
   if (typeof url !== 'string' || typeof command !== 'string' || !command.trim()) {
     return res.status(400).json({ error: 'url and command are required' });
   }
-  const plan = planFromLibrary(command, url, loadLibrary());
+  const mode = parseMode(req.body.mode);
+  if (!mode) {
+    return res.status(400).json({ error: MODE_ERROR });
+  }
+  const plan = planFromLibrary(command, url, loadLibrary(), { mode });
   return res.json({
     source: plan.source,
+    mode: plan.mode,
     reason: plan.reason,
+    partial: plan.partial,
+    uncoveredTerms: plan.uncoveredTerms,
     topics: plan.command.topics,
     variants: plan.command.variants,
     llmAvailable: createDefaultLlmClient() !== null,

@@ -39,8 +39,25 @@ describe('parseCommand', () => {
     expect(parseCommand('dùng tài khoản để đăng nhập').variants).toEqual([]);
   });
 
-  it('drops "positive" when the command also asks for invalid input', () => {
-    expect(parseCommand('đăng nhập hợp lệ và không hợp lệ').variants).toEqual(['negative']);
+  it('keeps "positive" next to negative wording (mixed intent), without reading "không hợp lệ" as positive', () => {
+    expect(parseCommand('đăng nhập hợp lệ và không hợp lệ').variants).toEqual(['negative', 'positive']);
+    expect(parseCommand('test login: tài khoản đúng, sai username, sai password')).toMatchObject({
+      topics: ['login'],
+      variants: ['negative', 'positive'],
+    });
+    expect(parseCommand('đăng nhập không hợp lệ').variants).toEqual(['negative']);
+    expect(parseCommand('tài khoản không đúng').variants).toEqual(['negative']);
+  });
+
+  it('reads "đúng" as positive only in account phrases', () => {
+    expect(parseCommand('đăng nhập đúng tài khoản').variants).toEqual(['positive']);
+    expect(parseCommand('tai khoan dung').variants).toEqual(['positive']);
+    expect(parseCommand('dung tai khoan admin de dang nhap').variants).toEqual([]);
+  });
+
+  it('recognizes features outside the library topics', () => {
+    expect(parseCommand('kiểm thử giỏ hàng và thanh toán').otherFeatures).toEqual(['cart', 'payment']);
+    expect(parseCommand('test register, checkout').otherFeatures).toEqual(['register', 'checkout']);
   });
 });
 
@@ -90,9 +107,77 @@ describe('planFromLibrary', () => {
   });
 
   it('falls back to LLM generation when the command names no known feature', () => {
-    const plan = planFromLibrary('kiểm thử giỏ hàng', DEMO_URL, library);
+    const plan = planFromLibrary('kiểm thử trang này', DEMO_URL, library);
     expect(plan.source).toBe('generate');
     expect(plan.reason).toMatch(/no known feature/);
+    expect(plan.partial).toBe(false);
+  });
+
+  it('mixed intent runs the union: valid account plus wrong username / password', () => {
+    expect(ids('test login: tài khoản đúng, sai username, sai password', PRACTICE_URL)).toEqual([
+      'external-practicetest-valid-001',
+      'external-practicetest-wrong-password-001',
+      'external-practicetest-wrong-username-001',
+    ]);
+    expect(ids('đăng nhập hợp lệ và bỏ trống')).toEqual([
+      'ref-login-empty-both',
+      'ref-login-empty-password',
+      'ref-login-enter-key',
+      'ref-login-valid',
+    ]);
+  });
+});
+
+describe('planFromLibrary modes', () => {
+  it("'library' never falls back to generation: an empty plan with the reason", () => {
+    const plan = planFromLibrary('kiểm thử giỏ hàng', DEMO_URL, library, { mode: 'library' });
+    expect(plan).toMatchObject({ source: 'library', mode: 'library', scenarios: [], partial: false });
+    expect(plan.reason).toMatch(/library-only mode does not call the LLM/);
+    expect(planFromLibrary('login', 'https://example.com/', library, { mode: 'library' }).source).toBe('library');
+  });
+
+  it("'library' still runs matching tests", () => {
+    const plan = planFromLibrary('đăng xuất', DEMO_URL, library, { mode: 'library' });
+    expect(plan.scenarios.map((s) => s.id).sort()).toEqual(['ref-counter-reset-after-logout', 'ref-logout']);
+  });
+
+  it("'generate' ignores the library even when it matches", () => {
+    const plan = planFromLibrary('Kiểm thử trang Login', DEMO_URL, library, { mode: 'generate' });
+    expect(plan).toMatchObject({ source: 'generate', mode: 'generate', scenarios: [], partial: false, uncoveredTerms: [] });
+  });
+
+  it("'auto' is the default", () => {
+    expect(planFromLibrary('đăng xuất', DEMO_URL, library).mode).toBe('auto');
+  });
+});
+
+describe('planFromLibrary partial coverage', () => {
+  it('runs the covered part and lists features the library lacks', () => {
+    const plan = planFromLibrary('kiểm thử đăng nhập và giỏ hàng', DEMO_URL, library);
+    expect(plan.source).toBe('library');
+    expect(plan.scenarios).toHaveLength(7);
+    expect(plan).toMatchObject({ partial: true, uncoveredTerms: ['cart'] });
+    expect(plan.reason).toMatch(/not covered: cart/);
+  });
+
+  it('counts a known topic with no test on this page as uncovered', () => {
+    const plan = planFromLibrary('login và logout', PRACTICE_URL, library);
+    expect(plan.scenarios).toHaveLength(3);
+    expect(plan).toMatchObject({ partial: true, uncoveredTerms: ['logout'] });
+  });
+
+  it('is not partial when every named feature is covered', () => {
+    expect(planFromLibrary('đăng nhập và đăng xuất', DEMO_URL, library)).toMatchObject({ partial: false, uncoveredTerms: [] });
+  });
+
+  it('hands a command with only uncovered features to generation in auto mode', () => {
+    const plan = planFromLibrary('kiểm thử giỏ hàng', DEMO_URL, library);
+    expect(plan).toMatchObject({ source: 'generate', partial: false, uncoveredTerms: ['cart'] });
+  });
+
+  it('marks library-only runs partial too', () => {
+    const plan = planFromLibrary('đăng nhập, thanh toán', DEMO_URL, library, { mode: 'library' });
+    expect(plan).toMatchObject({ source: 'library', partial: true, uncoveredTerms: ['payment'] });
   });
 
   it('still accepts an exact scenario id', () => {

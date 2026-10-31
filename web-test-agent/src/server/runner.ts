@@ -7,7 +7,7 @@ import { GroundingEngine } from '../grounding/grounding-engine';
 import { TestEvaluator } from '../evaluator/evaluator';
 import type { EvaluationResult } from '../evaluator/types';
 import { TestReporter } from '../reporter/reporter';
-import { updateRun } from './runs-store';
+import { setRunPlan, updateRun } from './runs-store';
 import { logStreamManager } from './log-stream';
 import { getLogger } from '../logger';
 import { TestCase, TestReplayResult, ReplayStepResult, AssertionResult } from '../generator/types';
@@ -15,10 +15,12 @@ import { evaluateTestAssertion } from '../generator/replay';
 import { RequirementTestGenerator } from '../generator/requirement-generator';
 import { withStepLocators } from '../experiment/experiment-runner';
 import { createDefaultLlmClient } from '../llm/default-client';
+import { LLMClient } from '../llm/types';
+import { CompactElement, PageSignal } from '../observer/types';
 import { SafetyGuard } from '../safety/safety-guard';
 import { GuardedExecutor } from '../safety/guarded-executor';
 import { TestAction } from '../models/schemas';
-import { loadLibrary, planFromLibrary } from './command-planner';
+import { LibraryEntry, loadLibrary, PlanMode, planFromLibrary } from './command-planner';
 
 // ============================================================
 // Server Runner – web-test-agent / src/server/runner.ts
@@ -27,7 +29,8 @@ import { loadLibrary, planFromLibrary } from './command-planner';
 // The objective is a free-text test command ("kiểm thử trang Login").
 // command-planner picks the matching hand-written scenarios for the page;
 // if none match, the RQ1 requirement generator writes test cases with the
-// LLM. Every test case runs in a fresh browser, and all results go into
+// LLM ('auto'). 'library' mode never calls an LLM, 'generate' mode always
+// does. Every test case runs in a fresh browser, and all results go into
 // one report. LLM-generated tests run under the Phase 3b SafetyGuard
 // because nobody has reviewed them.
 // ============================================================
@@ -36,7 +39,45 @@ const log = getLogger('server-runner');
 
 const EXECUTOR_OPTIONS = { timeoutMs: 15_000, retryCount: 1 };
 
-type PlanSource = 'library' | 'generated';
+type PlanSource = 'library' | 'generate';
+
+export interface PlannedTests {
+  source: PlanSource;
+  testCases: TestCase[];
+  scenarioIds: string[];
+  partial: boolean;
+  uncoveredTerms: string[];
+}
+
+interface PageSnapshot {
+  title: string;
+  elements: CompactElement[];
+  pageSignals: PageSignal[];
+}
+
+/** What planning needs from the outside world; tests replace these with stubs */
+export interface PlanDeps {
+  library: () => LibraryEntry[];
+  createLlmClient: () => LLMClient | null;
+  observePage: (url: string) => Promise<PageSnapshot>;
+}
+
+async function observePage(url: string): Promise<PageSnapshot> {
+  const pageManager = new PageManager({ headless: true });
+  try {
+    const page = await pageManager.launch();
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    return await new DomObserver().observeCompact(page);
+  } finally {
+    await pageManager.close().catch(() => {});
+  }
+}
+
+const DEFAULT_PLAN_DEPS: PlanDeps = {
+  library: () => loadLibrary(),
+  createLlmClient: createDefaultLlmClient,
+  observePage,
+};
 
 function addLog(runId: string, level: string, module: string, event: string, msg: string, extra: object = {}): void {
   logStreamManager.addLog(runId, { time: new Date().toISOString(), level, module, event, msg, ...extra });
@@ -60,23 +101,39 @@ async function resetDemoSite(page: Page): Promise<void> {
 // ----------------------------------------------------------------
 // 1. Command -> test cases
 // ----------------------------------------------------------------
-async function planTestCases(
+export async function planTestCases(
   runId: string,
   url: string,
-  command: string
-): Promise<{ source: PlanSource; testCases: TestCase[]; scenarioIds: string[] }> {
-  const plan = planFromLibrary(command, url, loadLibrary());
-  addLog(runId, 'info', 'command-planner', 'command_parsed', `Command topics: ${plan.command.topics.join(', ') || 'none'}; ${plan.reason}`);
+  command: string,
+  mode: PlanMode = 'auto',
+  deps: PlanDeps = DEFAULT_PLAN_DEPS
+): Promise<PlannedTests> {
+  const plan = planFromLibrary(command, url, deps.library(), { mode });
+  addLog(
+    runId,
+    'info',
+    'command-planner',
+    'command_parsed',
+    `Mode ${mode}; command topics: ${plan.command.topics.join(', ') || 'none'}; ${plan.reason}`
+  );
+  if (plan.partial) {
+    addLog(runId, 'warn', 'command-planner', 'plan_partial', `Partial run: no hand-written test for ${plan.uncoveredTerms.join(', ')}`);
+  }
 
   if (plan.source === 'library') {
+    if (plan.scenarios.length === 0) {
+      throw new Error(`No tests to run: ${plan.reason}`);
+    }
     return {
       source: 'library',
       testCases: plan.scenarios.map((s) => ({ ...JSON.parse(JSON.stringify(s.testCase)), startUrl: url })),
       scenarioIds: plan.scenarios.map((s) => s.id),
+      partial: plan.partial,
+      uncoveredTerms: plan.uncoveredTerms,
     };
   }
 
-  const llmClient = createDefaultLlmClient();
+  const llmClient = deps.createLlmClient();
   if (!llmClient) {
     throw new Error(
       `${plan.reason}, and no LLM is configured to generate tests (GEMINI_API_KEY). ` +
@@ -85,15 +142,7 @@ async function planTestCases(
   }
 
   addLog(runId, 'info', 'requirement-generator', 'generation_start', `Generating test cases with ${llmClient.getEffectiveModel?.() ?? 'LLM'}`);
-  const pageManager = new PageManager({ headless: true });
-  let observation;
-  try {
-    const page = await pageManager.launch();
-    await page.goto(url, { waitUntil: 'domcontentloaded' });
-    observation = await new DomObserver().observeCompact(page);
-  } finally {
-    await pageManager.close().catch(() => {});
-  }
+  const observation = await deps.observePage(url);
 
   // Labelled so these runs stay apart from the RQ1 records in data/generation-runs
   const generatorOptions = { saveScenarios: false, label: 'dashboard' };
@@ -119,9 +168,12 @@ async function planTestCases(
     throw new Error(`The LLM generated ${generation.scenarios.length} test case(s) but none passed validation`);
   }
   return {
-    source: 'generated',
+    source: 'generate',
     testCases: accepted.map((s) => ({ ...withStepLocators(s.scenario).testCase, startUrl: url })),
     scenarioIds: accepted.map((s) => String(s.scenario.id)),
+    // The generator answers the whole command
+    partial: false,
+    uncoveredTerms: [],
   };
 }
 
@@ -133,7 +185,8 @@ async function runTestCase(
   testCase: TestCase,
   index: number,
   total: number,
-  source: PlanSource
+  source: PlanSource,
+  mode: PlanMode
 ): Promise<EvaluationResult> {
   const testStart = Date.now();
   const pageManager = new PageManager({ headless: true });
@@ -145,11 +198,13 @@ async function runTestCase(
     await page.goto(testCase.startUrl, { waitUntil: 'domcontentloaded' });
     await resetDemoSite(page);
 
-    const guard = source === 'generated' ? new SafetyGuard({ startUrl: testCase.startUrl }) : null;
+    const guard = source === 'generate' ? new SafetyGuard({ startUrl: testCase.startUrl }) : null;
     if (guard) await guard.attach(page);
     const executor = guard ? new GuardedExecutor(guard, EXECUTOR_OPTIONS) : new Executor(EXECUTOR_OPTIONS);
     const observer = new Observer();
-    const groundingEngine = new GroundingEngine({ enableLlmFallback: true }, createDefaultLlmClient() ?? undefined);
+    // Library-only mode never calls an LLM, grounding fallback included
+    const groundingLlm = mode === 'library' ? null : createDefaultLlmClient();
+    const groundingEngine = new GroundingEngine({ enableLlmFallback: groundingLlm !== null }, groundingLlm ?? undefined);
 
     const stepResults: ReplayStepResult[] = [];
 
@@ -252,18 +307,19 @@ async function runTestCase(
 // ----------------------------------------------------------------
 // 3. Whole run: plan, execute every test case, one report
 // ----------------------------------------------------------------
-export async function executeRun(runId: string, url: string, objective: string): Promise<string> {
+export async function executeRun(runId: string, url: string, objective: string, mode: PlanMode = 'auto'): Promise<string> {
   const runStart = Date.now();
   let matchedScenarioId: string | null = null;
   logStreamManager.setActiveRun(runId);
 
   try {
-    log.info({ event: 'run_executing', runId, url, objective }, `Executing run ${runId}`);
+    log.info({ event: 'run_executing', runId, url, objective, mode }, `Executing run ${runId}`);
     addLog(runId, 'info', 'dashboard-server', 'run_start', `Test command: "${objective}"`);
 
     const normalizedUrl = normalizeUrl(url);
-    const { source, testCases, scenarioIds } = await planTestCases(runId, normalizedUrl, objective);
+    const { source, testCases, scenarioIds, partial, uncoveredTerms } = await planTestCases(runId, normalizedUrl, objective, mode);
     matchedScenarioId = scenarioIds.join(', ');
+    setRunPlan(runId, { source, partial, uncoveredTerms });
     addLog(
       runId,
       'info',
@@ -275,7 +331,7 @@ export async function executeRun(runId: string, url: string, objective: string):
 
     const evaluationResults: EvaluationResult[] = [];
     for (let i = 0; i < testCases.length; i++) {
-      evaluationResults.push(await runTestCase(runId, testCases[i], i + 1, testCases.length, source));
+      evaluationResults.push(await runTestCase(runId, testCases[i], i + 1, testCases.length, source, mode));
     }
 
     const passed = evaluationResults.filter((r) => r.status === 'passed').length;
@@ -290,7 +346,10 @@ export async function executeRun(runId: string, url: string, objective: string):
           runId,
           objective,
           url: normalizedUrl,
+          mode,
           source,
+          partial,
+          uncoveredTerms,
           matchedScenario: matchedScenarioId,
         },
         startedAt: new Date(runStart).toISOString(),

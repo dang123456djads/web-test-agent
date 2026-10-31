@@ -8,6 +8,9 @@ import { getLogger } from '../logger';
 
 const log = getLogger('runs-store');
 
+export type RunMode = 'auto' | 'library' | 'generate';
+export type RunSource = 'library' | 'generate';
+
 export interface RunRecord {
   id: string;
   url: string;
@@ -18,6 +21,40 @@ export interface RunRecord {
   reportPath: string | null;
   matchedScenario: string | null;
   error: string | null;
+  /** Requested planner mode */
+  mode: RunMode;
+  /** Path that produced the tests; null until planned (or for runs from before this field) */
+  source: RunSource | null;
+  /** Library tests ran but some named features were not covered */
+  partial: boolean;
+  uncoveredTerms: string[];
+}
+
+const RUN_COLUMNS = `id, url, objective, status, started_at, finished_at, report_path, matched_scenario, error,
+  mode, source, partial, uncovered_terms`;
+
+function toRecord(row: any): RunRecord {
+  let uncoveredTerms: string[] = [];
+  try {
+    uncoveredTerms = row.uncovered_terms ? JSON.parse(row.uncovered_terms) : [];
+  } catch {
+    uncoveredTerms = [];
+  }
+  return {
+    id: row.id,
+    url: row.url,
+    objective: row.objective,
+    status: row.status,
+    startedAt: row.started_at,
+    finishedAt: row.finished_at,
+    reportPath: row.report_path,
+    matchedScenario: row.matched_scenario ?? null,
+    error: row.error ?? null,
+    mode: row.mode ?? 'auto',
+    source: row.source ?? null,
+    partial: row.partial === 1,
+    uncoveredTerms,
+  };
 }
 
 /** Ensures the runs table exists (idempotent). */
@@ -49,6 +86,18 @@ export function ensureRunsTable(): void {
   if (!tableInfo.some((col) => col.name === 'error')) {
     db.exec(`ALTER TABLE runs ADD COLUMN error TEXT;`);
   }
+  // Migration: planner mode / source / coverage (dashboard-planner-v1)
+  const planColumns: Array<[string, string]> = [
+    ['mode', `TEXT NOT NULL DEFAULT 'auto'`],
+    ['source', 'TEXT'],
+    ['partial', 'INTEGER NOT NULL DEFAULT 0'],
+    ['uncovered_terms', 'TEXT'],
+  ];
+  for (const [name, type] of planColumns) {
+    if (!tableInfo.some((col) => col.name === name)) {
+      db.exec(`ALTER TABLE runs ADD COLUMN ${name} ${type};`);
+    }
+  }
 
   log.info({ event: 'runs_table_ready' }, 'runs table ensured in SQLite');
 }
@@ -60,14 +109,15 @@ export function createRun(record: {
   objective: string;
   startedAt: number;
   matchedScenario?: string | null;
+  mode?: RunMode;
 }): void {
   ensureRunsTable();
   const db = getDb();
   const stmt = db.prepare(`
-    INSERT INTO runs (id, url, objective, status, started_at, finished_at, report_path, matched_scenario)
-    VALUES (?, ?, ?, 'running', ?, NULL, NULL, ?)
+    INSERT INTO runs (id, url, objective, status, started_at, finished_at, report_path, matched_scenario, mode)
+    VALUES (?, ?, ?, 'running', ?, NULL, NULL, ?, ?)
   `);
-  stmt.run(record.id, record.url, record.objective, record.startedAt, record.matchedScenario ?? null);
+  stmt.run(record.id, record.url, record.objective, record.startedAt, record.matchedScenario ?? null, record.mode ?? 'auto');
   log.info({ event: 'run_created', runId: record.id }, `Run ${record.id} created in DB`);
 }
 
@@ -97,28 +147,33 @@ export function updateRun(
   );
 }
 
+/** Records which path produced the run's tests, once planned. */
+export function setRunPlan(
+  id: string,
+  plan: { source: RunSource; partial: boolean; uncoveredTerms: string[] }
+): void {
+  ensureRunsTable();
+  const db = getDb();
+  db.prepare(`UPDATE runs SET source = ?, partial = ?, uncovered_terms = ? WHERE id = ?`).run(
+    plan.source,
+    plan.partial ? 1 : 0,
+    JSON.stringify(plan.uncoveredTerms),
+    id
+  );
+  log.info({ event: 'run_planned', runId: id, ...plan }, `Run ${id} planned from ${plan.source}`);
+}
+
 /** Retrieves a single run record by ID. */
 export function getRun(id: string): RunRecord | null {
   ensureRunsTable();
   const db = getDb();
   const row = db.prepare(`
-    SELECT id, url, objective, status, started_at, finished_at, report_path, matched_scenario, error
+    SELECT ${RUN_COLUMNS}
     FROM runs
     WHERE id = ?
   `).get(id) as any;
 
-  if (!row) return null;
-  return {
-    id: row.id,
-    url: row.url,
-    objective: row.objective,
-    status: row.status,
-    startedAt: row.started_at,
-    finishedAt: row.finished_at,
-    reportPath: row.report_path,
-    matchedScenario: row.matched_scenario ?? null,
-    error: row.error ?? null,
-  };
+  return row ? toRecord(row) : null;
 }
 
 /** Lists all runs ordered by start time (newest first). */
@@ -126,20 +181,10 @@ export function listRuns(): RunRecord[] {
   ensureRunsTable();
   const db = getDb();
   const rows = db.prepare(`
-    SELECT id, url, objective, status, started_at, finished_at, report_path, matched_scenario, error
+    SELECT ${RUN_COLUMNS}
     FROM runs
     ORDER BY started_at DESC
   `).all() as any[];
 
-  return rows.map((row) => ({
-    id: row.id,
-    url: row.url,
-    objective: row.objective,
-    status: row.status,
-    startedAt: row.started_at,
-    finishedAt: row.finished_at,
-    reportPath: row.report_path,
-    matchedScenario: row.matched_scenario ?? null,
-    error: row.error ?? null,
-  }));
+  return rows.map(toRecord);
 }
