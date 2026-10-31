@@ -33,6 +33,15 @@ import { closeDb } from '../../src/db/db';
 
 const FIXTURE_URL = `file:///${path.resolve(__dirname, '../fixtures/safety-site.html').replace(/\\/g, '/')}`;
 
+/**
+ * Executor timeout for actions a test expects to PASS. Playwright clicks wait for the element
+ * to be visible, enabled and stable (same box over consecutive animation frames); with the
+ * whole suite running Chromium in parallel the renderer can take over 1.5 s to produce those
+ * frames. A successful action returns as soon as it can act, and refused actions never reach
+ * Playwright, so a generous limit costs nothing and asserts the same.
+ */
+const PASSING_ACTION_TIMEOUT_MS = 10_000;
+
 const act = (type: TestAction['type'], target: string, value?: string): TestAction => ({
   id: crypto.randomUUID(),
   type,
@@ -68,6 +77,8 @@ describe('Phase 3b E2E: safety guard', () => {
       net.push(name);
     });
     await page.goto(FIXTURE_URL);
+    // The page is rendering frames before the first action (what Playwright's stability check needs)
+    await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
   });
 
   afterEach(async () => {
@@ -78,7 +89,7 @@ describe('Phase 3b E2E: safety guard', () => {
 
   it('E2E 1: refuses risky clicks, allows safe ones', async () => {
     const guard = new SafetyGuard({ startUrl: FIXTURE_URL });
-    const exec = new GuardedExecutor(guard, { timeoutMs: 1500, retryCount: 1, screenshotOnFailure: false });
+    const exec = new GuardedExecutor(guard, { timeoutMs: PASSING_ACTION_TIMEOUT_MS, retryCount: 1, screenshotOnFailure: false });
 
     expect((await exec.execute(act('click', '#refresh-btn'), page)).status).toBe('passed');
     expect((await exec.execute(act('click', '#section-link'), page)).status).toBe('passed');
@@ -106,7 +117,7 @@ describe('Phase 3b E2E: safety guard', () => {
 
   it('E2E 2: Enter in a form is judged by its submit button', async () => {
     const guard = new SafetyGuard({ startUrl: FIXTURE_URL });
-    const exec = new GuardedExecutor(guard, { timeoutMs: 1500, retryCount: 1, screenshotOnFailure: false });
+    const exec = new GuardedExecutor(guard, { timeoutMs: PASSING_ACTION_TIMEOUT_MS, retryCount: 1, screenshotOnFailure: false });
 
     const comment = await exec.execute(act('press', '#comment-input', 'Enter'), page);
     expect(comment.status).toBe('skipped');
@@ -150,7 +161,7 @@ describe('Phase 3b E2E: safety guard', () => {
   ])('E2E 4: a POST to another origin is aborted (%j)', async (extra, reason) => {
     const guard = new SafetyGuard({ startUrl: FIXTURE_URL, ...extra });
     await guard.attach(page);
-    const exec = new GuardedExecutor(guard, { timeoutMs: 1500, retryCount: 1, screenshotOnFailure: false });
+    const exec = new GuardedExecutor(guard, { timeoutMs: PASSING_ACTION_TIMEOUT_MS, retryCount: 1, screenshotOnFailure: false });
 
     // The button label is harmless, so the click itself is allowed…
     expect((await exec.execute(act('click', '#save-btn'), page)).status).toBe('passed');
@@ -166,7 +177,7 @@ describe('Phase 3b E2E: safety guard', () => {
 
   it('E2E 5: action budget halts the executor', async () => {
     const guard = new SafetyGuard({ startUrl: FIXTURE_URL, maxActions: 2 });
-    const exec = new GuardedExecutor(guard, { timeoutMs: 1500, retryCount: 1, screenshotOnFailure: false });
+    const exec = new GuardedExecutor(guard, { timeoutMs: PASSING_ACTION_TIMEOUT_MS, retryCount: 1, screenshotOnFailure: false });
     for (let i = 0; i < 2; i++) expect((await exec.execute(act('click', '#refresh-btn'), page)).status).toBe('passed');
     const third = await exec.execute(act('click', '#refresh-btn'), page);
     expect(third.status).toBe('skipped');
