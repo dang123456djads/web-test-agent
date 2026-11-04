@@ -15,8 +15,11 @@ const log = getLogger('scenario-loader');
 export class ScenarioLoader {
   /**
    * Load scenarios from a specific JSON file or directory.
+   * recursive: also load the subfolders of a directory (e.g. the
+   * experiments/generated-rq3/<specVersion>/<specId>/r<n>/ layout),
+   * skipping unfinished "<name>.partial" folders.
    */
-  static loadFromPath(targetPath: string): ExperimentScenario[] {
+  static loadFromPath(targetPath: string, options: { recursive?: boolean } = {}): ExperimentScenario[] {
     const resolvedPath = path.resolve(targetPath);
     if (!fs.existsSync(resolvedPath)) {
       throw new Error(`Scenario path does not exist: ${resolvedPath}`);
@@ -31,6 +34,15 @@ export class ScenarioLoader {
       const allScenarios: ExperimentScenario[] = [];
       for (const file of files) {
         allScenarios.push(...this.loadFile(path.join(resolvedPath, file)));
+      }
+      if (options.recursive) {
+        const subdirs = fs
+          .readdirSync(resolvedPath, { withFileTypes: true })
+          .filter((d) => d.isDirectory() && !d.name.endsWith('.partial'))
+          .map((d) => d.name);
+        for (const dir of subdirs) {
+          allScenarios.push(...this.loadFromPath(path.join(resolvedPath, dir), options));
+        }
       }
       return allScenarios;
     }

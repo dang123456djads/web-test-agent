@@ -13,6 +13,7 @@ import { TrackingLlmClient } from '../llm/tracking-client';
 //
 //   npm run defects                                   # reference suite, baseline, all defects
 //   npm run defects -- --scenarios experiments/generated --config baseline
+//   npm run defects -- --scenarios experiments/generated-rq3/demo-site-v1   # nested RQ3 layout
 //   npm run defects -- --defects empty_accepted,logout_noop --repeat 2
 //   npm run defects -- --category validation
 //   npm run defects -- --list                         # print the catalog
@@ -102,6 +103,14 @@ function printCatalog(): void {
   console.log('');
 }
 
+/**
+ * Scenarios for a defect run: a file, a flat folder (RQ3 pilot) or a nested
+ * generation folder such as experiments/generated-rq3/<specVersion>.
+ */
+export function loadDefectScenarios(scenariosPath: string) {
+  return ScenarioLoader.loadFromPath(scenariosPath, { recursive: true });
+}
+
 export async function runDefectCli(rawArgs: string[] = process.argv.slice(2)) {
   const args = parseDefectArgs(rawArgs);
   if (args.list) {
@@ -113,7 +122,7 @@ export async function runDefectCli(rawArgs: string[] = process.argv.slice(2)) {
   const scenariosPath = args.scenariosPath ?? path.resolve(process.cwd(), 'experiments/defects/reference-suite.json');
   const outputDir = args.outputDir ?? path.resolve(process.cwd(), 'reports/defects');
   const defects = selectDefects(args.defectIds, args.categories);
-  const scenarios = ScenarioLoader.loadFromPath(scenariosPath);
+  const scenarios = loadDefectScenarios(scenariosPath);
   const scenarioIds = scenarios.map((s) => s.id);
 
   const mutated = scenarios.filter((s) => s.mutation !== null);
