@@ -1,0 +1,7 @@
+{
+  "specVersion": "demo-site-vague-v1",
+  "id": "logout",
+  "requirement": "Kiểm thử chức năng đăng xuất.",
+  "testData": "valid: admin@example.com / password123",
+  "expectedOutcomes": ""
+}

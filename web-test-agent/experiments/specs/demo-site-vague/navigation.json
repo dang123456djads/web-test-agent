@@ -1,0 +1,7 @@
+{
+  "specVersion": "demo-site-vague-v1",
+  "id": "navigation",
+  "requirement": "Kiểm thử chức năng điều hướng giữa các trang.",
+  "testData": "valid: admin@example.com / password123",
+  "expectedOutcomes": ""
+}

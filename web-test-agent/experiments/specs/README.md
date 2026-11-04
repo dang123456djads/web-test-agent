@@ -42,3 +42,9 @@ from the agent and not from how the requirement was worded.
 | specVersion | Date | Reason |
 |---|---|---|
 | demo-site-v1 | 2026-11-04 | First version: login, logout, counter, role selection, navigation; checked against the clean build (see CHECK.md) |
+| demo-site-vague-v1 | 2026-11-04 | Separate set (folder `demo-site-vague/`), not a change of demo-site-v1: the same five features as one generic sentence each, testData only, `expectedOutcomes: ""`. Measures the generator without detailed outcomes; checked only for testData (the account logs in) |
+
+A spec file of a minimal set may leave out `feature`, `startUrl` and `verification`; the
+start page then defaults to `{{DEMO_SITE}}/index.html`. `npm run rq3:generate -- --spec-set
+detailed|vague|both` chooses the set (default `detailed`). See PROVENANCE.md for who wrote
+each set and what the author had seen.

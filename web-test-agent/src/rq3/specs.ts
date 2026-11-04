@@ -34,14 +34,25 @@ export interface SpecVerification {
 export interface TestSpec {
   specVersion: string;
   id: string;
-  feature: string;
+  /** Optional in minimal sets (e.g. the vague set) */
+  feature?: string;
+  /** Filled with the set's default start page when a file has none */
   startUrl: string;
   requirement: string;
   testData: string;
+  /** Lines of EXPECTED OUTCOMES; a file may give "" (none), loaded as [] */
   expectedOutcomes: string[];
   notes?: string;
   verification?: SpecVerification[];
 }
+
+export type SpecSetName = 'detailed' | 'vague';
+
+/** The spec sets of the demo site; each one is a folder with a single specVersion */
+export const SPEC_SETS: Readonly<Record<SpecSetName, string>> = {
+  detailed: path.join(PROJECT_ROOT, 'experiments', 'specs', 'demo-site'),
+  vague: path.join(PROJECT_ROOT, 'experiments', 'specs', 'demo-site-vague'),
+};
 
 export interface LoadedSpec {
   spec: TestSpec;
@@ -57,14 +68,23 @@ export function specHash(content: string): string {
 
 export const DEFAULT_SPEC_DIR = path.join(PROJECT_ROOT, 'experiments', 'specs', 'demo-site');
 
-function assertSpec(s: any, file: string): asserts s is TestSpec {
-  const need = ['specVersion', 'id', 'feature', 'startUrl', 'requirement', 'testData'];
-  for (const k of need) {
+/** Default start page of a spec file without startUrl */
+export const DEFAULT_START_URL = '{{DEMO_SITE}}/index.html';
+
+function normalizeSpec(s: any, file: string): TestSpec {
+  for (const k of ['specVersion', 'id', 'requirement']) {
     if (typeof s?.[k] !== 'string' || s[k].trim() === '') throw new Error(`${file}: missing or empty "${k}"`);
   }
-  if (!Array.isArray(s.expectedOutcomes) || s.expectedOutcomes.length === 0 || !s.expectedOutcomes.every((o: unknown) => typeof o === 'string')) {
-    throw new Error(`${file}: "expectedOutcomes" must be a non-empty list of strings`);
+  if (s.testData !== undefined && typeof s.testData !== 'string') throw new Error(`${file}: "testData" must be a string`);
+  for (const k of ['feature', 'startUrl']) {
+    if (s[k] !== undefined && (typeof s[k] !== 'string' || s[k].trim() === '')) throw new Error(`${file}: "${k}" must be a non-empty string when given`);
   }
+  const eo = s.expectedOutcomes;
+  let expectedOutcomes: string[];
+  if (eo === '') expectedOutcomes = [];
+  else if (Array.isArray(eo) && eo.length > 0 && eo.every((o: unknown) => typeof o === 'string' && o.trim() !== '')) expectedOutcomes = eo;
+  else throw new Error(`${file}: "expectedOutcomes" must be "" (none) or a non-empty list of strings`);
+  return { ...s, startUrl: s.startUrl ?? DEFAULT_START_URL, testData: s.testData ?? '', expectedOutcomes };
 }
 
 /** All specs of a folder, sorted by id; every file must share one specVersion */
@@ -76,8 +96,7 @@ export function loadSpecs(dir: string = DEFAULT_SPEC_DIR): LoadedSpec[] {
   const specs = files.map((f) => {
     const file = path.join(dir, f);
     const content = fs.readFileSync(file, 'utf-8');
-    const spec = resolveScenarioPlaceholders(JSON.parse(content));
-    assertSpec(spec, file);
+    const spec = resolveScenarioPlaceholders(normalizeSpec(JSON.parse(content), file));
     return { spec, file, hash: specHash(content) };
   });
   const versions = new Set(specs.map((s) => s.spec.specVersion));
@@ -90,6 +109,15 @@ export function loadSpecs(dir: string = DEFAULT_SPEC_DIR): LoadedSpec[] {
 /** The text block the generator receives as EXPECTED OUTCOMES */
 export function expectedOutcomesText(spec: TestSpec): string {
   return spec.expectedOutcomes.join('\n');
+}
+
+/** Credentials of the "valid: <email> / <password>" entry, or null when testData has none */
+export function maybeCredentials(testData: string): { email: string; password: string } | null {
+  try {
+    return validCredentials(testData);
+  } catch {
+    return null;
+  }
 }
 
 /** "valid: user / pass" -> credentials, for the checker's login step */

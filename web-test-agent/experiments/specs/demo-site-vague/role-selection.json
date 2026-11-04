@@ -1,0 +1,7 @@
+{
+  "specVersion": "demo-site-vague-v1",
+  "id": "role-selection",
+  "requirement": "Kiểm thử chức năng chọn vai trò.",
+  "testData": "valid: admin@example.com / password123",
+  "expectedOutcomes": ""
+}

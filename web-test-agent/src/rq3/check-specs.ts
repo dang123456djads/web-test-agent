@@ -2,7 +2,7 @@ import { execSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import { chromium, Page } from 'playwright';
-import { DEFAULT_SPEC_DIR, loadSpecs, SpecAction, SpecCheck, validCredentials } from './specs';
+import { loadSpecs, maybeCredentials, SPEC_SETS, SpecAction, SpecCheck, TestSpec } from './specs';
 import { PROJECT_ROOT } from '../experiment/project-paths';
 
 // ============================================================
@@ -11,8 +11,13 @@ import { PROJECT_ROOT } from '../experiment/project-paths';
 // every spec and prints PASS/FAIL per check with the observed value. It
 // validates the expected outcomes (the oracle), not the generator.
 //
-//   npm run specs:check                          # experiments/specs/demo-site
-//   npm run specs:check -- --dir <folder> --md experiments/specs/CHECK.md
+// A spec without a verification block and without expected outcomes
+// (the vague set) has nothing to verify except its testData: the checker
+// logs in with the valid account and checks that the dashboard opens.
+//
+//   npm run specs:check                                  # every spec set
+//   npm run specs:check -- --dir <folder> [--dir <folder>]
+//   npm run specs:check -- --md experiments/specs/CHECK.md
 // Exit code 1 when any check fails.
 // ============================================================
 
@@ -24,6 +29,23 @@ interface CheckResult {
   pass: boolean;
   observed: string;
 }
+
+interface SpecHash {
+  id: string;
+  file: string;
+  hash: string;
+}
+
+export interface SetCheck {
+  dir: string;
+  specVersion: string;
+  results: CheckResult[];
+  uncovered: string[];
+  hashes: SpecHash[];
+}
+
+/** Label of the testData check, used as the "expected outcome" of specs that have none */
+export const TESTDATA_CHECK = 'testData: đăng nhập bằng tài khoản hợp lệ mở được Dashboard';
 
 async function act(page: Page, a: SpecAction): Promise<void> {
   if ('fill' in a) await page.fill(a.fill, a.value, { timeout: 3000 });
@@ -66,6 +88,15 @@ async function evaluate(page: Page, c: SpecCheck): Promise<{ label: string; pass
   }
 }
 
+/** The valid testData account opens the dashboard (the only check of a spec without outcomes) */
+const TESTDATA_CASE = {
+  checks: [
+    { type: 'hash', expected: '#dashboard' },
+    { type: 'visible', target: '#dashboard-page' },
+    { type: 'hidden', target: '#error-message' },
+  ] as SpecCheck[],
+};
+
 function headCommit(): string {
   try {
     return execSync('git rev-parse HEAD', { cwd: PROJECT_ROOT, encoding: 'utf-8' }).trim();
@@ -83,85 +114,109 @@ function specsCommitted(dir: string): string {
   }
 }
 
-interface SpecHash {
-  id: string;
-  file: string;
-  hash: string;
-}
+const rel = (p: string) => path.relative(PROJECT_ROOT, p).replace(/\\/g, '/');
 
-function toMarkdown(results: CheckResult[], specVersion: string, dir: string, uncovered: string[], hashes: SpecHash[]): string {
+function setMarkdown(set: SetCheck): string[] {
   const lines: string[] = [];
   const outcomes = new Map<string, CheckResult[]>();
-  for (const r of results) {
+  for (const r of set.results) {
     const k = `${r.specId}#${r.outcome}`;
     outcomes.set(k, [...(outcomes.get(k) ?? []), r]);
   }
-  const failed = results.filter((r) => !r.pass).length;
-  lines.push(`# Spec check: ${specVersion} against the clean demo-site`);
-  lines.push('');
-  lines.push(`- Date: ${new Date().toISOString()}`);
-  lines.push(`- HEAD: \`${headCommit()}\` · spec files ${specsCommitted(dir)}`);
-  lines.push(`- Specs: \`${path.relative(PROJECT_ROOT, dir).replace(/\\/g, '/')}\` · command: \`npm run specs:check -- --md experiments/specs/CHECK.md\``);
-  lines.push(`- Build: demo-site/index.html with no defect applied (fresh page per case)`);
-  lines.push(`- Result: ${results.length - failed}/${results.length} checks PASS, ${outcomes.size} expected outcomes checked${uncovered.length ? `, not checkable: ${uncovered.join(', ')}` : ''}`);
+  const failed = set.results.filter((r) => !r.pass).length;
+  lines.push(`## ${set.specVersion} (\`${rel(set.dir)}\`)`, '');
+  lines.push(`- Spec files ${specsCommitted(set.dir)}`);
+  lines.push(
+    `- Result: ${set.results.length - failed}/${set.results.length} checks PASS, ${outcomes.size} outcome(s) checked` +
+      (set.uncovered.length ? `, not checkable: ${set.uncovered.join(', ')}` : '')
+  );
   lines.push('');
   lines.push('| Spec | File | sha256 |', '|---|---|---|');
-  for (const h of hashes) lines.push(`| ${h.id} | \`${path.basename(h.file)}\` | \`${h.hash}\` |`);
+  for (const h of set.hashes) lines.push(`| ${h.id} | \`${path.basename(h.file)}\` | \`${h.hash}\` |`);
   lines.push('');
+  const keys = [...outcomes.keys()];
   let current = '';
-  for (const [k, rs] of outcomes) {
+  keys.forEach((k, i) => {
+    const rs = outcomes.get(k)!;
     const [specId] = k.split('#');
     if (specId !== current) {
       current = specId;
-      lines.push(`## ${specId}`, '', '| # | Expected outcome | Result | Checks (observed) |', '|---|---|---|---|');
+      lines.push(`### ${specId}`, '', '| # | Expected outcome | Result | Checks (observed) |', '|---|---|---|---|');
     }
     const ok = rs.every((r) => r.pass);
     const checks = rs.map((r) => `${r.pass ? '✓' : '✗'} ${r.check} (${r.observed})`).join('<br>').replace(/\|/g, '\\|');
-    lines.push(`| ${rs[0].outcome + 1} | ${rs[0].outcomeText.replace(/\|/g, '\\|')} | ${ok ? 'PASS' : '**FAIL**'} | ${checks} |`);
-    const next = [...outcomes.keys()][[...outcomes.keys()].indexOf(k) + 1];
-    if (!next || next.split('#')[0] !== specId) lines.push('');
-  }
+    const num = rs[0].outcome < 0 ? '–' : String(rs[0].outcome + 1);
+    lines.push(`| ${num} | ${rs[0].outcomeText.replace(/\|/g, '\\|')} | ${ok ? 'PASS' : '**FAIL**'} | ${checks} |`);
+    if (i === keys.length - 1 || keys[i + 1].split('#')[0] !== specId) lines.push('');
+  });
+  return lines;
+}
+
+function toMarkdown(sets: SetCheck[]): string {
+  const total = sets.reduce((n, s) => n + s.results.length, 0);
+  const failed = sets.reduce((n, s) => n + s.results.filter((r) => !r.pass).length, 0);
+  const lines: string[] = [];
+  lines.push(`# Spec check against the clean demo-site`);
+  lines.push('');
+  lines.push(`- Date: ${new Date().toISOString()}`);
+  lines.push(`- HEAD: \`${headCommit()}\``);
+  lines.push(`- Command: \`npm run specs:check -- --md experiments/specs/CHECK.md\``);
+  lines.push(`- Build: demo-site/index.html with no defect applied (fresh page per case)`);
+  lines.push(`- Sets: ${sets.map((s) => s.specVersion).join(', ')} · result ${total - failed}/${total} checks PASS`);
+  lines.push(
+    `- A spec without expected outcomes is only checked for its testData: the valid account logs in and the dashboard opens.`
+  );
+  lines.push('');
+  for (const s of sets) lines.push(...setMarkdown(s));
   return lines.join('\n');
 }
 
-export async function checkSpecs(
-  dir: string = DEFAULT_SPEC_DIR
-): Promise<{ results: CheckResult[]; uncovered: string[]; specVersion: string; hashes: SpecHash[] }> {
+async function caseResults(page: Page, spec: TestSpec, outcome: number, outcomeText: string, checks: SpecCheck[]): Promise<CheckResult[]> {
+  const out: CheckResult[] = [];
+  for (const c of checks) {
+    const r = await evaluate(page, c);
+    out.push({ specId: spec.id, outcome, outcomeText, check: r.label, pass: r.pass, observed: r.observed });
+  }
+  return out;
+}
+
+export async function checkSpecs(dir: string): Promise<SetCheck> {
   const specs = loadSpecs(dir);
   const results: CheckResult[] = [];
   const uncovered: string[] = [];
   const browser = await chromium.launch({ headless: true });
   try {
     for (const { spec } of specs) {
+      const credentials = maybeCredentials(spec.testData);
       const checked = new Set((spec.verification ?? []).map((v) => v.outcome));
       spec.expectedOutcomes.forEach((_, i) => {
         if (!checked.has(i)) uncovered.push(`${spec.id}#${i + 1}`);
       });
-      for (const v of spec.verification ?? []) {
+
+      // Specs with outcomes: every verification case; specs without: their testData only
+      const cases =
+        spec.verification && spec.verification.length > 0
+          ? spec.verification.map((v) => ({ outcome: v.outcome, text: spec.expectedOutcomes[v.outcome], login: !!v.login, actions: v.actions, checks: v.checks }))
+          : spec.expectedOutcomes.length === 0 && credentials
+            ? [{ outcome: -1, text: TESTDATA_CHECK, login: true, actions: [] as SpecAction[], checks: TESTDATA_CASE.checks }]
+            : [];
+      if (cases.length === 0 && spec.expectedOutcomes.length === 0) uncovered.push(`${spec.id} (no outcomes, no valid testData)`);
+
+      for (const c of cases) {
         const context = await browser.newContext();
         const page = await context.newPage();
         try {
           await page.goto(spec.startUrl, { waitUntil: 'load' });
-          if (v.login) {
-            const { email, password } = validCredentials(spec.testData);
-            await act(page, { fill: '#email', value: email });
-            await act(page, { fill: '#password', value: password });
+          if (c.login) {
+            if (!credentials) throw new Error('testData has no valid credentials');
+            await act(page, { fill: '#email', value: credentials.email });
+            await act(page, { fill: '#password', value: credentials.password });
             await act(page, { click: '#login-btn' });
           }
-          for (const a of v.actions) await act(page, a);
-          for (const c of v.checks) {
-            const r = await evaluate(page, c);
-            results.push({ specId: spec.id, outcome: v.outcome, outcomeText: spec.expectedOutcomes[v.outcome], check: r.label, pass: r.pass, observed: r.observed });
-          }
+          for (const a of c.actions) await act(page, a);
+          results.push(...(await caseResults(page, spec, c.outcome, c.text, c.checks)));
         } catch (err) {
-          results.push({
-            specId: spec.id,
-            outcome: v.outcome,
-            outcomeText: spec.expectedOutcomes[v.outcome],
-            check: 'actions',
-            pass: false,
-            observed: `ERROR ${String(err).split('\n')[0]}`,
-          });
+          results.push({ specId: spec.id, outcome: c.outcome, outcomeText: c.text, check: 'actions', pass: false, observed: `ERROR ${String(err).split('\n')[0]}` });
         } finally {
           await context.close();
         }
@@ -171,42 +226,53 @@ export async function checkSpecs(
     await browser.close();
   }
   return {
+    dir,
+    specVersion: specs[0]?.spec.specVersion ?? 'none',
     results,
     uncovered,
-    specVersion: specs[0]?.spec.specVersion ?? 'none',
     hashes: specs.map((s) => ({ id: s.spec.id, file: s.file, hash: s.hash })),
   };
 }
 
 if (require.main === module) {
   const argv = process.argv.slice(2);
-  const arg = (name: string) => {
-    const i = argv.indexOf(name);
-    return i >= 0 ? argv[i + 1] : undefined;
-  };
-  const dir = path.resolve(arg('--dir') ?? DEFAULT_SPEC_DIR);
-  const md = arg('--md');
-  checkSpecs(dir)
-    .then(({ results, uncovered, specVersion, hashes }) => {
+  const dirs: string[] = [];
+  let md: string | undefined;
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--dir') dirs.push(path.resolve(argv[++i]));
+    else if (argv[i] === '--md') md = argv[++i];
+    else {
+      console.error(`Unknown argument: ${argv[i]}`);
+      process.exit(2);
+    }
+  }
+  const targets = dirs.length > 0 ? dirs : Object.values(SPEC_SETS).filter((d) => fs.existsSync(d));
+  (async () => {
+    const sets: SetCheck[] = [];
+    for (const d of targets) sets.push(await checkSpecs(d));
+    let failed = 0;
+    for (const set of sets) {
+      console.log(`\n===== ${set.specVersion} (${rel(set.dir)})`);
       let last = '';
-      for (const r of results) {
-        const head = `${r.specId} #${r.outcome + 1}`;
+      for (const r of set.results) {
+        const head = `${r.specId} #${r.outcome < 0 ? '–' : r.outcome + 1}`;
         if (head !== last) {
           console.log(`\n${head}: ${r.outcomeText}`);
           last = head;
         }
         console.log(`  ${r.pass ? 'PASS' : 'FAIL'}  ${r.check}  observed=${r.observed}`);
       }
-      const failed = results.filter((r) => !r.pass).length;
-      console.log(`\n${specVersion}: ${results.length - failed}/${results.length} checks PASS` + (uncovered.length ? `; not checkable: ${uncovered.join(', ')}` : ''));
-      if (md) {
-        fs.writeFileSync(path.resolve(md), toMarkdown(results, specVersion, dir, uncovered, hashes) + '\n');
-        console.log(`Wrote ${md}`);
-      }
-      process.exit(failed > 0 ? 1 : 0);
-    })
-    .catch((err) => {
-      console.error('check-specs failed:', err);
-      process.exit(2);
-    });
+      const f = set.results.filter((r) => !r.pass).length;
+      failed += f;
+      console.log(`\n${set.specVersion}: ${set.results.length - f}/${set.results.length} checks PASS` + (set.uncovered.length ? `; not checkable: ${set.uncovered.join(', ')}` : ''));
+    }
+    if (md) {
+      fs.writeFileSync(path.resolve(md), toMarkdown(sets) + '\n');
+      console.log(`Wrote ${md}`);
+    }
+    process.exit(failed > 0 ? 1 : 0);
+  })().catch((err) => {
+    console.error('check-specs failed:', err);
+    process.exit(2);
+  });
 }

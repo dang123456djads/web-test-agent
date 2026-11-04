@@ -12,6 +12,7 @@ import { PROMPT_VERSION } from '../../src/generator/requirement-generator';
 import { uniqueTempDir } from '../helpers/temp-dir';
 
 const SPECS = path.resolve(__dirname, '../../experiments/specs/demo-site');
+const VAGUE_SPECS = path.resolve(__dirname, '../../experiments/specs/demo-site-vague');
 
 const SCENARIO_JSON = JSON.stringify({
   scenarios: [
@@ -57,7 +58,7 @@ class StubLlm implements LLMClient {
 function setup(extra: string[] = [], behaviour?: (call: number) => 'ok' | '429' | 'bad-json') {
   const out = uniqueTempDir('rq3-out');
   const runs = uniqueTempDir('rq3-runs');
-  const args: GenerateArgs = parseGenerateArgs(['--specs', SPECS, '--out', out, '--runs-dir', runs, ...extra]);
+  const args: GenerateArgs = parseGenerateArgs(['--specs', SPECS, '--vague-specs', VAGUE_SPECS, '--out', out, '--runs-dir', runs, ...extra]);
   const llm = new StubLlm(behaviour);
   const observe = jest.fn(async () => ({
     title: 'Demo Site – Web Test Agent',
@@ -79,9 +80,9 @@ function setup(extra: string[] = [], behaviour?: (call: number) => 'ok' | '429' 
   return { out, runs, args, llm, observe, createLlmClient, deps, lines, cleanup };
 }
 
-const runsLog = (out: string) =>
+const runsLog = (out: string, version = 'demo-site-v1') =>
   fs
-    .readFileSync(path.join(out, 'demo-site-v1', '_runs.jsonl'), 'utf-8')
+    .readFileSync(path.join(out, version, '_runs.jsonl'), 'utf-8')
     .trim()
     .split('\n')
     .map((l) => JSON.parse(l));
@@ -261,3 +262,70 @@ describe('rq3:generate records', () => {
     }
   });
 });
+
+describe('rq3:generate --spec-set', () => {
+  it('defaults to the detailed set (unchanged behaviour) and rejects unknown sets', () => {
+    expect(parseGenerateArgs([]).specSet).toBe('detailed');
+    expect(() => parseGenerateArgs(['--spec-set', 'all'])).toThrow('--spec-set must be detailed | vague | both, got "all"');
+  });
+
+  it('dry run with both: a plan per set and the totals', async () => {
+    const t = setup(['--dry-run', '--spec-set', 'both']);
+    try {
+      const s = await runGenerate(t.args, t.deps);
+      expect(s.plans.map((p) => [p.specSet, p.specVersion, p.units.length, p.expectedCalls, p.worstCaseHttpRequests])).toEqual([
+        ['detailed', 'demo-site-v1', 15, 15, 45],
+        ['vague', 'demo-site-vague-v1', 15, 15, 45],
+      ]);
+      expect(s.plan).toMatchObject({ specSet: 'both', expectedCalls: 30, worstCaseHttpRequests: 90, runnableUnits: 20 });
+      const text = t.lines.join('\n');
+      expect(text).toMatch(/\[detailed\] spec version demo-site-v1/);
+      expect(text).toMatch(/\[vague\] spec version demo-site-vague-v1/);
+      expect(text).toMatch(/Total\s+: 30 unit\(s\), 30 LLM call\(s\) expected, 90 HTTP requests worst case/);
+      expect(text).toMatch(/WOULD STOP after 20 unit\(s\)/);
+      expect(t.createLlmClient).not.toHaveBeenCalled();
+      expect(fs.existsSync(t.out)).toBe(false);
+    } finally {
+      t.cleanup();
+    }
+  });
+
+  it('vague: own output folder, set and version in the run meta, sidecars and durable record, no expected outcomes sent', async () => {
+    const t = setup(['--spec-set', 'vague', '--only', 'counter', '--repeats', '1']);
+    try {
+      const s = await runGenerate(t.args, t.deps);
+      expect(s.attempted).toEqual([expect.objectContaining({ specSet: 'vague', specId: 'counter', status: 'completed' })]);
+      const unit = path.join(t.out, 'demo-site-vague-v1', 'counter', 'r1');
+      expect(fs.existsSync(path.join(t.out, 'demo-site-v1'))).toBe(false);
+      const meta = JSON.parse(fs.readFileSync(path.join(unit, '_run.meta.json'), 'utf-8'));
+      expect(meta).toMatchObject({ specSet: 'vague', specVersion: 'demo-site-vague-v1', specId: 'counter' });
+      expect(meta.label).toMatch(/^rq3_vague_demo-site-vague-v1_counter_r1_/);
+      const sidecar = fs.readdirSync(unit).find((f) => f.endsWith('.meta.json') && f !== '_run.meta.json')!;
+      expect(JSON.parse(fs.readFileSync(path.join(unit, sidecar), 'utf-8')).rq3).toMatchObject({
+        specSet: 'vague',
+        specVersion: 'demo-site-vague-v1',
+        specId: 'counter',
+        repeat: 1,
+      });
+      const record = JSON.parse(fs.readFileSync(meta.runRecordFile, 'utf-8'));
+      expect(record.rq3).toMatchObject({ specSet: 'vague', specVersion: 'demo-site-vague-v1' });
+      expect(record.expectedOutcomes).toBe('');
+      expect(runsLog(t.out, 'demo-site-vague-v1')).toEqual([expect.objectContaining({ specSet: 'vague', status: 'completed' })]);
+    } finally {
+      t.cleanup();
+    }
+  });
+
+  it('both: one budget for the whole run, detailed units first', async () => {
+    const t = setup(['--spec-set', 'both', '--only', 'login', '--repeats', '1', '--max-calls', '1']);
+    try {
+      const s = await runGenerate(t.args, t.deps);
+      expect(s.attempted.map((a) => `${a.specSet}/${a.specId}`)).toEqual(['detailed/login']);
+      expect(s.stoppedBy).toBe('budget');
+      expect(t.llm.calls).toBe(1);
+    } finally {
+      t.cleanup();
+    }
+  });
+});
+

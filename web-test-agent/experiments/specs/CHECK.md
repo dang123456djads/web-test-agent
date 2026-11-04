@@ -1,10 +1,16 @@
-# Spec check: demo-site-v1 against the clean demo-site
+# Spec check against the clean demo-site
 
-- Date: 2026-11-04T06:00:35.902Z
-- HEAD: `8313a3402409e13621870afe76fa136309db669e` · spec files not yet committed at HEAD (pinned by the hashes below)
-- Specs: `experiments/specs/demo-site` · command: `npm run specs:check -- --md experiments/specs/CHECK.md`
+- Date: 2026-11-04T07:12:24.632Z
+- HEAD: `0747cff30ef4531ddf5628d1f51a2c6c06e5dda8`
+- Command: `npm run specs:check -- --md experiments/specs/CHECK.md`
 - Build: demo-site/index.html with no defect applied (fresh page per case)
-- Result: 64/64 checks PASS, 29 expected outcomes checked
+- Sets: demo-site-v1, demo-site-vague-v1 · result 79/79 checks PASS
+- A spec without expected outcomes is only checked for its testData: the valid account logs in and the dashboard opens.
+
+## demo-site-v1 (`experiments/specs/demo-site`)
+
+- Spec files committed at HEAD
+- Result: 64/64 checks PASS, 29 outcome(s) checked
 
 | Spec | File | sha256 |
 |---|---|---|
@@ -14,7 +20,7 @@
 | navigation | `navigation.json` | `d6e61e1ed6d5d2aaec0df71661eac8c41cc1db4363e6526dcd22ff9aae13f2ca` |
 | role-selection | `role-selection.json` | `f058797bf161936595d10cac51f9ea6d8839e8445368769b8389ad62d303de0d` |
 
-## counter
+### counter
 
 | # | Expected outcome | Result | Checks (observed) |
 |---|---|---|---|
@@ -25,7 +31,7 @@
 | 5 | Bấm − một lần từ 0 -> bộ đếm hiển thị -1 | PASS | ✓ #counter-value = "-1" ("-1") |
 | 6 | Bấm + hai lần, mở About rồi bấm Quay lại Dashboard -> bộ đếm vẫn hiển thị 2 | PASS | ✓ hash = #dashboard ("#dashboard")<br>✓ #counter-value = "2" ("2") |
 
-## login
+### login
 
 | # | Expected outcome | Result | Checks (observed) |
 |---|---|---|---|
@@ -37,7 +43,7 @@
 | 6 | Bỏ trống mật khẩu -> vẫn ở trang đăng nhập, hiển thị thông báo "Vui lòng nhập đầy đủ email và mật khẩu." | PASS | ✓ #login-page visible (visible)<br>✓ #error-message = "Vui lòng nhập đầy đủ email và mật khẩu." ("Vui lòng nhập đầy đủ email và mật khẩu.") |
 | 7 | Bỏ trống email -> vẫn ở trang đăng nhập, hiển thị thông báo "Vui lòng nhập đầy đủ email và mật khẩu." | PASS | ✓ #login-page visible (visible)<br>✓ #error-message = "Vui lòng nhập đầy đủ email và mật khẩu." ("Vui lòng nhập đầy đủ email và mật khẩu.") |
 
-## logout
+### logout
 
 | # | Expected outcome | Result | Checks (observed) |
 |---|---|---|---|
@@ -46,7 +52,7 @@
 | 3 | Đăng nhập lại sau khi đăng xuất -> URL chứa #dashboard, hiển thị "Xin chào, Admin!" | PASS | ✓ hash = #dashboard ("#dashboard")<br>✓ #dashboard-page ∋ "Xin chào, Admin!" ("🎉 Dashboard Xin chào, Admin! Bạn đã đăng nhập thành công. Counter (để test click) − 0 + C…") |
 | 4 | Tăng bộ đếm rồi đăng xuất và đăng nhập lại -> bộ đếm hiển thị 0 | PASS | ✓ #counter-value = "0" ("0") |
 
-## navigation
+### navigation
 
 | # | Expected outcome | Result | Checks (observed) |
 |---|---|---|---|
@@ -57,7 +63,7 @@
 | 5 | Trên trang Profile bấm Quay lại Settings -> URL chứa #settings, hiển thị "Cài đặt hệ thống", dòng trạng thái "Trang hiện tại: settings" | PASS | ✓ hash = #settings ("#settings")<br>✓ #settings-section ∋ "Cài đặt hệ thống" ("Cài đặt hệ thống Xem thông tin Profile Quay lại Dashboard")<br>✓ #page-indicator = "Trang hiện tại: settings" ("Trang hiện tại: settings") |
 | 6 | Trên trang Settings bấm Quay lại Dashboard -> URL chứa #dashboard, dòng trạng thái "Trang hiện tại: dashboard", phần Settings không còn hiển thị | PASS | ✓ hash = #dashboard ("#dashboard")<br>✓ #page-indicator = "Trang hiện tại: dashboard" ("Trang hiện tại: dashboard")<br>✓ #settings-section hidden (hidden) |
 
-## role-selection
+### role-selection
 
 | # | Expected outcome | Result | Checks (observed) |
 |---|---|---|---|
@@ -67,4 +73,47 @@
 | 4 | Chọn Viewer -> hiển thị "Đã chọn vai trò: viewer" | PASS | ✓ #role-message = "Đã chọn vai trò: viewer" ("Đã chọn vai trò: viewer") |
 | 5 | Chọn Admin rồi đổi sang Viewer -> hiển thị "Đã chọn vai trò: viewer" | PASS | ✓ #role-message = "Đã chọn vai trò: viewer" ("Đã chọn vai trò: viewer") |
 | 6 | Chọn Tester, mở About rồi bấm Quay lại Dashboard -> vẫn hiển thị "Đã chọn vai trò: tester" | PASS | ✓ hash = #dashboard ("#dashboard")<br>✓ #role-message = "Đã chọn vai trò: tester" ("Đã chọn vai trò: tester") |
+
+## demo-site-vague-v1 (`experiments/specs/demo-site-vague`)
+
+- Spec files not yet committed at HEAD (pinned by the hashes below)
+- Result: 15/15 checks PASS, 5 outcome(s) checked
+
+| Spec | File | sha256 |
+|---|---|---|
+| counter | `counter.json` | `24055660dbf075e9a86ece901f7d1a64d58333147489d2538593232db8d37040` |
+| login | `login.json` | `9eda875e6cff30266685e58850f6ee0992520d8a5267c38bed7df39fece7bb4f` |
+| logout | `logout.json` | `bb6b0b934b81546a8a15bc6943f11388ff696c6aa4f5c9a3af297b530949d1da` |
+| navigation | `navigation.json` | `9bf9bb84699199034e53e6f3d9143ee289a0d95ff71cfd0c4f1e8667f100c106` |
+| role-selection | `role-selection.json` | `ec8cb2dd604c95ec7bfa86334a4e20a6886b4cfa18e2ea188da6722e14829dc3` |
+
+### counter
+
+| # | Expected outcome | Result | Checks (observed) |
+|---|---|---|---|
+| – | testData: đăng nhập bằng tài khoản hợp lệ mở được Dashboard | PASS | ✓ hash = #dashboard ("#dashboard")<br>✓ #dashboard-page visible (visible)<br>✓ #error-message hidden (hidden) |
+
+### login
+
+| # | Expected outcome | Result | Checks (observed) |
+|---|---|---|---|
+| – | testData: đăng nhập bằng tài khoản hợp lệ mở được Dashboard | PASS | ✓ hash = #dashboard ("#dashboard")<br>✓ #dashboard-page visible (visible)<br>✓ #error-message hidden (hidden) |
+
+### logout
+
+| # | Expected outcome | Result | Checks (observed) |
+|---|---|---|---|
+| – | testData: đăng nhập bằng tài khoản hợp lệ mở được Dashboard | PASS | ✓ hash = #dashboard ("#dashboard")<br>✓ #dashboard-page visible (visible)<br>✓ #error-message hidden (hidden) |
+
+### navigation
+
+| # | Expected outcome | Result | Checks (observed) |
+|---|---|---|---|
+| – | testData: đăng nhập bằng tài khoản hợp lệ mở được Dashboard | PASS | ✓ hash = #dashboard ("#dashboard")<br>✓ #dashboard-page visible (visible)<br>✓ #error-message hidden (hidden) |
+
+### role-selection
+
+| # | Expected outcome | Result | Checks (observed) |
+|---|---|---|---|
+| – | testData: đăng nhập bằng tài khoản hợp lệ mở được Dashboard | PASS | ✓ hash = #dashboard ("#dashboard")<br>✓ #dashboard-page visible (visible)<br>✓ #error-message hidden (hidden) |
 

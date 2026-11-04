@@ -6,7 +6,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import { expectedOutcomesText, loadSpecs, specHash, validCredentials } from '../../src/rq3/specs';
+import { expectedOutcomesText, loadSpecs, SPEC_SETS, specHash, validCredentials } from '../../src/rq3/specs';
 import { DEMO_SITE_URL } from '../../src/experiment/project-paths';
 import { SEEDED_DEFECTS } from '../../src/defects/catalog';
 
@@ -64,3 +64,46 @@ describe('demo-site-v1 specifications', () => {
     expect(specs.every((s) => /^[0-9a-f]{64}$/.test(s.hash))).toBe(true);
   });
 });
+
+describe('demo-site-vague-v1 specifications', () => {
+  const VAGUE = path.resolve(__dirname, '../../experiments/specs/demo-site-vague');
+  const vague = loadSpecs(VAGUE);
+
+  it('covers the same five features as the detailed set, in its own version', () => {
+    expect(SPEC_SETS.vague).toBe(VAGUE);
+    expect(vague.map((s) => s.spec.id)).toEqual(specs.map((s) => s.spec.id));
+    expect(new Set(vague.map((s) => s.spec.specVersion))).toEqual(new Set(['demo-site-vague-v1']));
+  });
+
+  it('has only id, a one-sentence requirement, testData and empty expectedOutcomes', () => {
+    for (const file of fs.readdirSync(VAGUE)) {
+      const raw = JSON.parse(fs.readFileSync(path.join(VAGUE, file), 'utf-8'));
+      expect(Object.keys(raw).sort()).toEqual(['expectedOutcomes', 'id', 'requirement', 'specVersion', 'testData']);
+      expect(raw.expectedOutcomes).toBe('');
+      expect(raw.requirement.trim().split(/[.!?]\s/).length).toBe(1);
+      expect(validCredentials(raw.testData)).toEqual({ email: 'admin@example.com', password: 'password123' });
+    }
+    for (const { spec } of vague) {
+      expect(spec.expectedOutcomes).toEqual([]);
+      expect(expectedOutcomesText(spec)).toBe('');
+      expect(spec.startUrl).toBe(DEMO_SITE_URL);
+    }
+  });
+
+  it('copies no outcome wording from the detailed specs', () => {
+    const quoted = specs.flatMap(({ spec }) => spec.expectedOutcomes.flatMap((o) => [...o.matchAll(/"([^"]+)"/g)].map((m) => m[1])));
+    expect(quoted.length).toBeGreaterThan(10);
+    for (const file of fs.readdirSync(VAGUE)) {
+      const raw = fs.readFileSync(path.join(VAGUE, file), 'utf-8');
+      for (const q of quoted) expect(raw).not.toContain(q);
+    }
+  });
+
+  it('never names a seeded defect', () => {
+    for (const file of fs.readdirSync(VAGUE)) {
+      const raw = fs.readFileSync(path.join(VAGUE, file), 'utf-8');
+      for (const d of SEEDED_DEFECTS) expect(raw).not.toContain(d.id);
+    }
+  });
+});
+

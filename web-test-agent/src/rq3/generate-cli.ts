@@ -8,7 +8,7 @@ import { TrackingLlmClient } from '../llm/tracking-client';
 import { LLMClient, LLMError, LLMRequest, LLMResponse, RateLimitError } from '../llm/types';
 import { BudgetedLlmClient, BudgetExceededError } from '../safety/budgeted-llm-client';
 import { SafetyGuard } from '../safety/safety-guard';
-import { DEFAULT_SPEC_DIR, expectedOutcomesText, LoadedSpec, loadSpecs, validCredentials } from './specs';
+import { expectedOutcomesText, LoadedSpec, loadSpecs, maybeCredentials, SPEC_SETS, SpecSetName } from './specs';
 import { ObservedPage, ObserveMode, observeStates } from './observe-states';
 
 // ============================================================
@@ -24,6 +24,7 @@ import { ObservedPage, ObserveMode, observeStates } from './observe-states';
 //   npm run rq3:generate -- --dry-run                      plan only, calls nothing
 //   npm run rq3:generate -- --repeats 3 --max-calls 20     live (needs GEMINI_API_KEY)
 //   npm run rq3:generate -- --resume                       skip completed spec/repeats
+//   npm run rq3:generate -- --spec-set vague|both          other spec sets (default: detailed)
 //
 // Safeguards: --max-calls is a hard budget on LLM calls (checked before
 // every call, enforced again by BudgetedLlmClient); HTTP 429 / quota ends
@@ -36,8 +37,13 @@ export const DEFAULT_RUNS_DIR = path.join(PROJECT_ROOT, 'data', 'generation-runs
 /** GeminiClient retries 429 / 503 twice: one logical call can cost up to 3 HTTP requests */
 export const HTTP_ATTEMPTS_PER_CALL = 3;
 
+export type SpecSetChoice = SpecSetName | 'both';
+
 export interface GenerateArgs {
-  specsDir: string;
+  /** Which spec sets to generate from (default "detailed": the RQ3 pilot behaviour) */
+  specSet: SpecSetChoice;
+  /** Folder of each spec set (--specs overrides "detailed", --vague-specs overrides "vague") */
+  specDirs: Record<SpecSetName, string>;
   repeats: number;
   maxCalls: number;
   dryRun: boolean;
@@ -51,7 +57,8 @@ export interface GenerateArgs {
 
 export function parseGenerateArgs(argv: string[]): GenerateArgs {
   const args: GenerateArgs = {
-    specsDir: DEFAULT_SPEC_DIR,
+    specSet: 'detailed',
+    specDirs: { ...SPEC_SETS },
     repeats: 3,
     maxCalls: 20,
     dryRun: false,
@@ -75,7 +82,13 @@ export function parseGenerateArgs(argv: string[]): GenerateArgs {
     else if (a === '--resume') args.resume = true;
     else if (a === '--repeats') args.repeats = positiveInt(next(), '--repeats');
     else if (a === '--max-calls') args.maxCalls = positiveInt(next(), '--max-calls');
-    else if (a === '--specs') args.specsDir = path.resolve(next());
+    else if (a === '--specs') args.specDirs.detailed = path.resolve(next());
+    else if (a === '--vague-specs') args.specDirs.vague = path.resolve(next());
+    else if (a === '--spec-set') {
+      const v = next();
+      if (v !== 'detailed' && v !== 'vague' && v !== 'both') throw new Error(`--spec-set must be detailed | vague | both, got "${v}"`);
+      args.specSet = v;
+    }
     else if (a === '--only') args.only = next().split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--out') args.outRoot = path.resolve(next());
     else if (a === '--runs-dir') args.runsDir = path.resolve(next());
@@ -92,6 +105,7 @@ export function parseGenerateArgs(argv: string[]): GenerateArgs {
 // ─── Plan ──────────────────────────────────────────────────────
 
 export interface PlanUnit {
+  specSet: SpecSetName;
   specId: string;
   specVersion: string;
   specHash: string;
@@ -101,6 +115,7 @@ export interface PlanUnit {
 }
 
 export interface GenerationPlan {
+  specSet: SpecSetName | 'both';
   specVersion: string;
   specs: Array<{ id: string; file: string; hash: string }>;
   repeats: number;
@@ -132,7 +147,11 @@ export function isUnitDone(unitDir: string): boolean {
   }
 }
 
-export function buildPlan(args: GenerateArgs, loaded: LoadedSpec[]): GenerationPlan {
+export function specSetsOf(choice: SpecSetChoice): SpecSetName[] {
+  return choice === 'both' ? ['detailed', 'vague'] : [choice];
+}
+
+export function buildPlan(args: GenerateArgs, loaded: LoadedSpec[], specSet: SpecSetName = 'detailed'): GenerationPlan {
   const specs = args.only ? loaded.filter((s) => args.only!.includes(s.spec.id)) : loaded;
   if (args.only) {
     const unknown = args.only.filter((id) => !loaded.some((s) => s.spec.id === id));
@@ -143,6 +162,7 @@ export function buildPlan(args: GenerateArgs, loaded: LoadedSpec[]): GenerationP
     for (const s of specs) {
       const unitDir = unitDirOf(args.outRoot, s.spec.specVersion, s.spec.id, repeat);
       units.push({
+        specSet,
         specId: s.spec.id,
         specVersion: s.spec.specVersion,
         specHash: s.hash,
@@ -154,6 +174,7 @@ export function buildPlan(args: GenerateArgs, loaded: LoadedSpec[]): GenerationP
   }
   const todo = units.filter((u) => !u.done);
   return {
+    specSet,
     specVersion: specs[0]?.spec.specVersion ?? 'none',
     specs: specs.map((s) => ({ id: s.spec.id, file: path.relative(PROJECT_ROOT, s.file).replace(/\\/g, '/'), hash: s.hash })),
     repeats: args.repeats,
@@ -166,26 +187,50 @@ export function buildPlan(args: GenerateArgs, loaded: LoadedSpec[]): GenerationP
   };
 }
 
-export function describePlan(plan: GenerationPlan, args: GenerateArgs): string {
+/** All sets as one plan (units in set order); the budget applies to the whole run */
+export function combinePlans(plans: GenerationPlan[], maxCalls: number): GenerationPlan {
+  if (plans.length === 1) return plans[0];
+  const todo = plans.flatMap((p) => p.todo);
+  return {
+    specSet: 'both',
+    specVersion: plans.map((p) => p.specVersion).join(' + '),
+    specs: plans.flatMap((p) => p.specs),
+    repeats: plans[0]?.repeats ?? 0,
+    units: plans.flatMap((p) => p.units),
+    todo,
+    expectedCalls: todo.length,
+    worstCaseHttpRequests: todo.length * HTTP_ATTEMPTS_PER_CALL,
+    maxCalls,
+    runnableUnits: Math.min(todo.length, maxCalls),
+  };
+}
+
+function describeSet(plan: GenerationPlan, args: GenerateArgs): string[] {
+  const lines: string[] = [];
+  lines.push(`  [${plan.specSet}] spec version ${plan.specVersion} (${path.relative(PROJECT_ROOT, args.specDirs[plan.specSet as SpecSetName]).replace(/\\/g, '/')})`);
+  for (const s of plan.specs) lines.push(`    ${s.id.padEnd(15)} ${s.file}  sha256 ${s.hash.slice(0, 16)}…`);
+  lines.push(`    Units          : ${plan.units.length} (spec × ${plan.repeats} repeat(s))`);
+  if (args.resume) lines.push(`    Resume         : ${plan.units.length - plan.todo.length} already completed, ${plan.todo.length} to do`);
+  lines.push(`    To do          : ${plan.todo.map((u) => `${u.specId}/r${u.repeat}`).join(', ') || 'nothing'}`);
+  lines.push(`    LLM calls      : ${plan.expectedCalls} expected (1 per unit)`);
+  lines.push(`    Worst case     : ${plan.worstCaseHttpRequests} HTTP requests (each call retried up to ${HTTP_ATTEMPTS_PER_CALL - 1}× on 429/503)`);
+  lines.push(`    Output         : ${path.relative(PROJECT_ROOT, path.join(args.outRoot, plan.specVersion)).replace(/\\/g, '/')}/<specId>/r<repeat>/`);
+  return lines;
+}
+
+export function describePlan(plans: GenerationPlan[], args: GenerateArgs): string {
+  const total = combinePlans(plans, args.maxCalls);
   const lines: string[] = [];
   lines.push(`RQ3 generation plan (${args.dryRun ? 'DRY RUN: nothing is called or written' : 'live'})`);
-  lines.push(`  Spec version   : ${plan.specVersion} (${path.relative(PROJECT_ROOT, args.specsDir).replace(/\\/g, '/')})`);
-  for (const s of plan.specs) lines.push(`    ${s.id.padEnd(15)} ${s.file}  sha256 ${s.hash.slice(0, 16)}…`);
+  lines.push(`  Spec set(s)    : ${args.specSet}`);
   lines.push(`  Generator      : prompt ${PROMPT_VERSION}, current validator, observation "${args.observe}"`);
-  lines.push(`  Repeats        : ${plan.repeats}  ->  ${plan.units.length} unit(s) (spec × repeat)`);
-  const done = plan.units.length - plan.todo.length;
-  if (args.resume) lines.push(`  Resume         : ${done} already completed, ${plan.todo.length} to do`);
-  lines.push(`  To do          : ${plan.todo.map((u) => `${u.specId}/r${u.repeat}`).join(', ') || 'nothing'}`);
-  lines.push(`  LLM calls      : ${plan.expectedCalls} expected (1 per unit)`);
-  lines.push(`  Worst case     : ${plan.worstCaseHttpRequests} HTTP requests (each call retried up to ${HTTP_ATTEMPTS_PER_CALL - 1}× on 429/503)`);
+  for (const p of plans) lines.push(...describeSet(p, args));
+  lines.push(`  Total          : ${total.units.length} unit(s), ${total.expectedCalls} LLM call(s) expected, ${total.worstCaseHttpRequests} HTTP requests worst case`);
   lines.push(
-    `  Budget         : --max-calls ${plan.maxCalls}` +
-      (plan.expectedCalls > plan.maxCalls
-        ? `  ->  WOULD STOP after ${plan.runnableUnits} unit(s); continue later with --resume`
-        : '  ->  fits')
+    `  Budget         : --max-calls ${total.maxCalls}` +
+      (total.expectedCalls > total.maxCalls ? `  ->  WOULD STOP after ${total.runnableUnits} unit(s); continue later with --resume` : '  ->  fits')
   );
-  lines.push(`  Output         : ${path.relative(PROJECT_ROOT, path.join(args.outRoot, plan.specVersion)).replace(/\\/g, '/')}/<specId>/r<repeat>/`);
-  lines.push(`  Run records    : ${path.relative(PROJECT_ROOT, args.runsDir).replace(/\\/g, '/')}/<ts>_${PROMPT_VERSION}_rq3_<spec>_r<n>_<stamp>.json`);
+  lines.push(`  Run records    : ${path.relative(PROJECT_ROOT, args.runsDir).replace(/\\/g, '/')}/<ts>_${PROMPT_VERSION}_rq3_<set>_<specVersion>_<spec>_r<n>_<stamp>.json`);
   return lines.join('\n');
 }
 
@@ -223,8 +268,11 @@ export const DEFAULT_GENERATE_DEPS: GenerateDeps = {
 export type UnitStatus = 'completed' | 'generation_error' | 'invalid_quota' | 'invalid_api';
 
 export interface GenerateSummary {
+  /** All selected sets together */
   plan: GenerationPlan;
-  attempted: Array<{ specId: string; repeat: number; status: UnitStatus; detail?: string }>;
+  /** One plan per spec set */
+  plans: GenerationPlan[];
+  attempted: Array<{ specSet: SpecSetName; specId: string; repeat: number; status: UnitStatus; detail?: string }>;
   stoppedBy: 'finished' | 'budget' | 'quota' | 'api_error' | 'dry_run';
   llmCalls: number;
 }
@@ -240,6 +288,16 @@ function sha256(s: string): string {
   return createHash('sha256').update(s, 'utf-8').digest('hex');
 }
 
+/** Add the RQ3 identity (set, version, spec, repeat) to a JSON file written by the generator */
+function tagJsonFile(file: string, rq3: object): void {
+  try {
+    const data = JSON.parse(fs.readFileSync(file, 'utf-8'));
+    fs.writeFileSync(file, JSON.stringify({ ...data, rq3 }, null, 2), 'utf-8');
+  } catch {
+    // not a generator file we can read: leave it as it is
+  }
+}
+
 function findRunRecord(runsDir: string, label: string): string | null {
   try {
     const f = fs.readdirSync(runsDir).find((n) => n.endsWith(`_${label}.json`));
@@ -250,17 +308,18 @@ function findRunRecord(runsDir: string, label: string): string | null {
 }
 
 export async function runGenerate(args: GenerateArgs, deps: GenerateDeps = DEFAULT_GENERATE_DEPS): Promise<GenerateSummary> {
-  const loaded = loadSpecs(args.specsDir);
-  const plan = buildPlan(args, loaded);
-  deps.log(describePlan(plan, args));
+  const sets = specSetsOf(args.specSet).map((name) => ({ name, loaded: loadSpecs(args.specDirs[name]) }));
+  const plans = sets.map((s) => buildPlan(args, s.loaded, s.name));
+  const plan = combinePlans(plans, args.maxCalls);
+  deps.log(describePlan(plans, args));
 
   if (args.dryRun) {
     if (args.planFile) {
       fs.mkdirSync(path.dirname(args.planFile), { recursive: true });
-      fs.writeFileSync(args.planFile, JSON.stringify({ ...plan, generatedAt: new Date().toISOString() }, null, 2));
+      fs.writeFileSync(args.planFile, JSON.stringify({ ...plan, plans, generatedAt: new Date().toISOString() }, null, 2));
       deps.log(`Plan written to ${args.planFile}`);
     }
-    return { plan, attempted: [], stoppedBy: 'dry_run', llmCalls: 0 };
+    return { plan, plans, attempted: [], stoppedBy: 'dry_run', llmCalls: 0 };
   }
 
   const key = deps.env['GEMINI_API_KEY'];
@@ -275,11 +334,14 @@ export async function runGenerate(args: GenerateArgs, deps: GenerateDeps = DEFAU
   const requestedModel = llm.getEffectiveModel();
   const systemPromptHash = sha256(RequirementTestGenerator.getSystemPrompt());
 
-  const logDir = path.join(args.outRoot, plan.specVersion);
-  fs.mkdirSync(logDir, { recursive: true });
-  const logLine = (entry: object) =>
+  // One run log per spec version, next to its unit folders
+  const logLine = (entry: { specVersion: string } & Record<string, unknown>) => {
+    const logDir = path.join(args.outRoot, entry.specVersion);
+    fs.mkdirSync(logDir, { recursive: true });
     fs.appendFileSync(path.join(logDir, RUNS_LOG), JSON.stringify({ at: new Date().toISOString(), ...entry }) + '\n');
+  };
 
+  // The page is the same for every spec, so it is observed once per start URL
   const observations = new Map<string, ObservedPage>();
   const attempted: GenerateSummary['attempted'] = [];
   let stoppedBy: GenerateSummary['stoppedBy'] = 'finished';
@@ -291,27 +353,23 @@ export async function runGenerate(args: GenerateArgs, deps: GenerateDeps = DEFAU
       deps.log(`STOP: --max-calls ${args.maxCalls} reached after ${used} call(s); ${plan.todo.length - attempted.length} unit(s) left, continue with --resume`);
       break;
     }
-    const { spec, file: specFile } = loaded.find((s) => s.spec.id === unit.specId)!;
-    const credentials = (() => {
-      try {
-        return validCredentials(spec.testData);
-      } catch {
-        return null;
-      }
-    })();
-    if (!observations.has(spec.id)) observations.set(spec.id, await deps.observe(spec.startUrl, credentials, args.observe));
-    const observed = observations.get(spec.id)!;
+    const { spec, file: specFile } = sets.find((s) => s.name === unit.specSet)!.loaded.find((s) => s.spec.id === unit.specId)!;
+    const credentials = maybeCredentials(spec.testData);
+    const obsKey = `${spec.startUrl}|${credentials?.email ?? ''}|${args.observe}`;
+    if (!observations.has(obsKey)) observations.set(obsKey, await deps.observe(spec.startUrl, credentials, args.observe));
+    const observed = observations.get(obsKey)!;
 
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-    const label = `rq3_${unit.specVersion}_${unit.specId}_r${unit.repeat}_${stamp}`;
+    const label = `rq3_${unit.specSet}_${unit.specVersion}_${unit.specId}_r${unit.repeat}_${stamp}`;
     const partial = `${unit.unitDir}.partial`;
     fs.rmSync(partial, { recursive: true, force: true });
     tracker.take();
     const startedAt = new Date().toISOString();
     const t0 = Date.now();
-    deps.log(`→ ${unit.specId}/r${unit.repeat} (call ${used + 1}/${args.maxCalls})`);
+    deps.log(`→ [${unit.specSet}] ${unit.specId}/r${unit.repeat} (call ${used + 1}/${args.maxCalls})`);
 
     const base = {
+      specSet: unit.specSet,
       specVersion: unit.specVersion,
       specId: unit.specId,
       repeat: unit.repeat,
@@ -372,12 +430,16 @@ export async function runGenerate(args: GenerateArgs, deps: GenerateDeps = DEFAU
         runRecordFile: findRunRecord(args.runsDir, label),
         runRecordError: result.runRecordError ?? null,
       };
+      // Every file of the unit names its spec set and version: sidecars and the durable run record
+      const identity = { specSet: unit.specSet, specVersion: unit.specVersion, specId: unit.specId, repeat: unit.repeat, specHash: unit.specHash };
       fs.mkdirSync(partial, { recursive: true });
+      for (const f of fs.readdirSync(partial)) if (f.endsWith('.meta.json')) tagJsonFile(path.join(partial, f), identity);
+      if (meta.runRecordFile) tagJsonFile(meta.runRecordFile, identity);
       fs.writeFileSync(path.join(partial, RUN_META), JSON.stringify(meta, null, 2));
       fs.rmSync(unit.unitDir, { recursive: true, force: true }); // only an unfinished earlier attempt can be here
       fs.mkdirSync(path.dirname(unit.unitDir), { recursive: true });
       fs.renameSync(partial, unit.unitDir);
-      attempted.push({ specId: unit.specId, repeat: unit.repeat, status: 'completed' });
+      attempted.push({ specSet: unit.specSet, specId: unit.specId, repeat: unit.repeat, status: 'completed' });
       logLine({ ...base, status: 'completed', accepted: meta.verdicts.filter((v) => v.accepted).length, generated: meta.verdicts.length });
       deps.log(`  completed: ${meta.verdicts.length} generated, ${meta.verdicts.filter((v) => v.accepted).length} accepted`);
     } catch (err) {
@@ -393,19 +455,21 @@ export async function runGenerate(args: GenerateArgs, deps: GenerateDeps = DEFAU
       if (stats.rateLimited || isQuotaError(err)) {
         // Throttled: the attempt says nothing about the generator, so it is not a result
         stoppedBy = 'quota';
-        attempted.push({ specId: unit.specId, repeat: unit.repeat, status: 'invalid_quota', detail: message });
+        attempted.push({ specSet: unit.specSet, specId: unit.specId, repeat: unit.repeat, status: 'invalid_quota', detail: message });
         logLine({ ...base, status: 'invalid_quota', error: message, runRecordFile: findRunRecord(args.runsDir, label) });
-        deps.log(`STOP: HTTP 429 / quota on ${unit.specId}/r${unit.repeat}; recorded as invalid_quota (not a generation failure). Continue later with --resume.`);
+        deps.log(`STOP: HTTP 429 / quota on [${unit.specSet}] ${unit.specId}/r${unit.repeat}; recorded as invalid_quota (not a generation failure). Continue later with --resume.`);
         break;
       }
       if (err instanceof LLMError) {
         stoppedBy = 'api_error';
-        attempted.push({ specId: unit.specId, repeat: unit.repeat, status: 'invalid_api', detail: message });
+        attempted.push({ specSet: unit.specSet, specId: unit.specId, repeat: unit.repeat, status: 'invalid_api', detail: message });
         logLine({ ...base, status: 'invalid_api', error: message, runRecordFile: findRunRecord(args.runsDir, label) });
         deps.log(`STOP: LLM API error on ${unit.specId}/r${unit.repeat}: ${message}`);
         break;
       }
       // The generator ran but its output was unusable (e.g. invalid JSON): a real result
+      const errorRecord = findRunRecord(args.runsDir, label);
+      if (errorRecord) tagJsonFile(errorRecord, { specSet: unit.specSet, specVersion: unit.specVersion, specId: unit.specId, repeat: unit.repeat, specHash: unit.specHash });
       const meta = {
         ...base,
         status: 'generation_error' as UnitStatus,
@@ -419,7 +483,7 @@ export async function runGenerate(args: GenerateArgs, deps: GenerateDeps = DEFAU
       };
       fs.mkdirSync(unit.unitDir, { recursive: true });
       fs.writeFileSync(path.join(unit.unitDir, RUN_META), JSON.stringify(meta, null, 2));
-      attempted.push({ specId: unit.specId, repeat: unit.repeat, status: 'generation_error', detail: message });
+      attempted.push({ specSet: unit.specSet, specId: unit.specId, repeat: unit.repeat, status: 'generation_error', detail: message });
       logLine({ ...base, status: 'generation_error', error: message });
       deps.log(`  generation_error: ${message}`);
     }
@@ -427,7 +491,7 @@ export async function runGenerate(args: GenerateArgs, deps: GenerateDeps = DEFAU
 
   const llmCalls = guard.report().usage.llmCalls;
   deps.log(`Done: ${attempted.filter((a) => a.status === 'completed').length} completed, ${llmCalls} LLM call(s), stopped by ${stoppedBy}`);
-  return { plan, attempted, stoppedBy, llmCalls };
+  return { plan, plans, attempted, stoppedBy, llmCalls };
 }
 
 if (require.main === module) {

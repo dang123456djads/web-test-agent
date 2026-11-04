@@ -1,0 +1,7 @@
+{
+  "specVersion": "demo-site-vague-v1",
+  "id": "counter",
+  "requirement": "Kiểm thử chức năng bộ đếm.",
+  "testData": "valid: admin@example.com / password123",
+  "expectedOutcomes": ""
+}
