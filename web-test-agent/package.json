@@ -31,6 +31,7 @@
     "mutations": "ts-node -r ./src/experiment/setenv.js src/mutations/cli.ts",
     "mutations:build": "ts-node src/mutations/suite-builder.ts",
     "specs:check": "ts-node src/rq3/check-specs.ts",
+    "rq3:generate": "ts-node src/rq3/generate-cli.ts",
     "test:defects": "jest tests/unit/defect-catalog.test.ts tests/unit/defect-metrics.test.ts tests/e2e/defect-e2e.test.ts --verbose",
     "test:mutations": "jest tests/unit/mutation-catalog.test.ts tests/unit/mutation-metrics.test.ts tests/e2e/mutation-e2e.test.ts --verbose",
     "test:safety": "jest tests/unit/safety.test.ts tests/e2e/safety-e2e.test.ts --verbose",

@@ -36,6 +36,10 @@ export const PROMPT_VERSION = 'rq1-slice1-v1.4';
 export interface RequirementGeneratorOptions {
   outputDir?: string;
   saveScenarios?: boolean;
+  /** Label in the run record file name (default: "live") */
+  label?: string;
+  /** Folder of the durable run records (default: <cwd>/data/generation-runs) */
+  runsDir?: string;
 }
 
 
@@ -324,8 +328,8 @@ Respond ONLY with a valid JSON object matching the schema below:
           rawResponse: null,
           cleanedResponse: null,
           error: (err as any)?.message ?? String(err),
-          label: (options as any).label,
-        });
+          label: options.label,
+        }, options.runsDir);
       } catch (recordErr) {
         console.error('Failed to record error generation run:', (recordErr as any)?.message ?? String(recordErr));
       }
@@ -363,8 +367,8 @@ Respond ONLY with a valid JSON object matching the schema below:
         rawResponse,
         cleanedResponse: rawContent,
         error: null,
-        label: (options as any).label,
-      });
+        label: options.label,
+      }, options.runsDir);
     } catch (recordErr) {
       runRecordError = (recordErr as any)?.message ?? String(recordErr);
       console.error('Failed to record successful generation run:', runRecordError);
@@ -539,8 +543,8 @@ Respond ONLY with a valid JSON object matching the schema below:
   /**
    * Save durable record of generation run (success or failure) to data/generation-runs/
    */
-  private recordGenerationRun(data: GenerationRunRecord): void {
-    const runsDir = path.resolve(process.cwd(), 'data/generation-runs');
+  private recordGenerationRun(data: GenerationRunRecord, runsDirOverride?: string): void {
+    const runsDir = runsDirOverride ? path.resolve(runsDirOverride) : path.resolve(process.cwd(), 'data/generation-runs');
     if (!fs.existsSync(runsDir)) {
       fs.mkdirSync(runsDir, { recursive: true });
     }
