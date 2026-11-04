@@ -1,0 +1,65 @@
+{
+  "specVersion": "demo-site-v1",
+  "id": "logout",
+  "feature": "Đăng xuất",
+  "startUrl": "{{DEMO_SITE}}/index.html",
+  "requirement": "Kiểm thử chức năng đăng xuất: sau khi đăng nhập bằng tài khoản hợp lệ, người dùng bấm Đăng xuất để quay về trang đăng nhập; sau khi đăng xuất có thể đăng nhập lại; dữ liệu phiên trước (ô nhập, bộ đếm) không còn sau khi đăng xuất.",
+  "testData": "valid: admin@example.com / password123",
+  "expectedOutcomes": [
+    "Bấm Đăng xuất -> quay về trang đăng nhập (\"Demo Site – Login\"), dòng trạng thái hiển thị \"Trang hiện tại: login\", URL không còn chứa #dashboard",
+    "Sau khi đăng xuất, ô Email và ô Password đều trống",
+    "Đăng nhập lại sau khi đăng xuất -> URL chứa #dashboard, hiển thị \"Xin chào, Admin!\"",
+    "Tăng bộ đếm rồi đăng xuất và đăng nhập lại -> bộ đếm hiển thị 0"
+  ],
+  "notes": "Observed on the clean build. After logout the hash is empty and no error message is shown. Not specified on purpose: the role message after logging in again (on the clean build the message of a role chosen before logout can still be shown while the select is reset), because it is unclear whether that is intended.",
+  "verification": [
+    {
+      "outcome": 0,
+      "login": true,
+      "actions": [{ "click": "#logout-btn" }],
+      "checks": [
+        { "type": "visible", "target": "#login-page" },
+        { "type": "hidden", "target": "#dashboard-page" },
+        { "type": "text_contains", "target": "#login-page", "expected": "Demo Site – Login" },
+        { "type": "text", "target": "#page-indicator", "expected": "Trang hiện tại: login" },
+        { "type": "hash_not", "expected": "#dashboard" }
+      ]
+    },
+    {
+      "outcome": 1,
+      "login": true,
+      "actions": [{ "click": "#logout-btn" }],
+      "checks": [
+        { "type": "value", "target": "#email", "expected": "" },
+        { "type": "value", "target": "#password", "expected": "" }
+      ]
+    },
+    {
+      "outcome": 2,
+      "login": true,
+      "actions": [
+        { "click": "#logout-btn" },
+        { "fill": "#email", "value": "admin@example.com" },
+        { "fill": "#password", "value": "password123" },
+        { "click": "#login-btn" }
+      ],
+      "checks": [
+        { "type": "hash", "expected": "#dashboard" },
+        { "type": "text_contains", "target": "#dashboard-page", "expected": "Xin chào, Admin!" }
+      ]
+    },
+    {
+      "outcome": 3,
+      "login": true,
+      "actions": [
+        { "click": "#increment-btn" },
+        { "click": "#increment-btn" },
+        { "click": "#logout-btn" },
+        { "fill": "#email", "value": "admin@example.com" },
+        { "fill": "#password", "value": "password123" },
+        { "click": "#login-btn" }
+      ],
+      "checks": [{ "type": "text", "target": "#counter-value", "expected": "0" }]
+    }
+  ]
+}

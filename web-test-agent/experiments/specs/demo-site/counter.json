@@ -1,0 +1,68 @@
+{
+  "specVersion": "demo-site-v1",
+  "id": "counter",
+  "feature": "Bộ đếm",
+  "startUrl": "{{DEMO_SITE}}/index.html",
+  "requirement": "Kiểm thử bộ đếm trên Dashboard sau khi đăng nhập bằng tài khoản hợp lệ: kiểm tra giá trị ban đầu, bấm nút + để tăng (một lần và nhiều lần), bấm nút − để giảm, giảm xuống dưới 0, và giá trị vẫn giữ khi rời Dashboard sang trang About rồi quay lại.",
+  "testData": "valid: admin@example.com / password123",
+  "expectedOutcomes": [
+    "Ngay sau khi đăng nhập, bộ đếm hiển thị 0",
+    "Bấm + một lần từ 0 -> bộ đếm hiển thị 1",
+    "Bấm + ba lần từ 0 -> bộ đếm hiển thị 3",
+    "Bấm + ba lần rồi bấm − một lần -> bộ đếm hiển thị 2",
+    "Bấm − một lần từ 0 -> bộ đếm hiển thị -1",
+    "Bấm + hai lần, mở About rồi bấm Quay lại Dashboard -> bộ đếm vẫn hiển thị 2"
+  ],
+  "notes": "Observed on the clean build: each click on + adds 1, each click on − subtracts 1, and the value can go below zero. The counter value is a plain number without label.",
+  "verification": [
+    {
+      "outcome": 0,
+      "login": true,
+      "actions": [],
+      "checks": [{ "type": "text", "target": "#counter-value", "expected": "0" }]
+    },
+    {
+      "outcome": 1,
+      "login": true,
+      "actions": [{ "click": "#increment-btn" }],
+      "checks": [{ "type": "text", "target": "#counter-value", "expected": "1" }]
+    },
+    {
+      "outcome": 2,
+      "login": true,
+      "actions": [{ "click": "#increment-btn" }, { "click": "#increment-btn" }, { "click": "#increment-btn" }],
+      "checks": [{ "type": "text", "target": "#counter-value", "expected": "3" }]
+    },
+    {
+      "outcome": 3,
+      "login": true,
+      "actions": [
+        { "click": "#increment-btn" },
+        { "click": "#increment-btn" },
+        { "click": "#increment-btn" },
+        { "click": "#decrement-btn" }
+      ],
+      "checks": [{ "type": "text", "target": "#counter-value", "expected": "2" }]
+    },
+    {
+      "outcome": 4,
+      "login": true,
+      "actions": [{ "click": "#decrement-btn" }],
+      "checks": [{ "type": "text", "target": "#counter-value", "expected": "-1" }]
+    },
+    {
+      "outcome": 5,
+      "login": true,
+      "actions": [
+        { "click": "#increment-btn" },
+        { "click": "#increment-btn" },
+        { "click": "#about-link" },
+        { "click": "#about-back-btn" }
+      ],
+      "checks": [
+        { "type": "hash", "expected": "#dashboard" },
+        { "type": "text", "target": "#counter-value", "expected": "2" }
+      ]
+    }
+  ]
+}

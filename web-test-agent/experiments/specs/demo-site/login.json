@@ -1,0 +1,101 @@
+{
+  "specVersion": "demo-site-v1",
+  "id": "login",
+  "feature": "Đăng nhập",
+  "startUrl": "{{DEMO_SITE}}/index.html",
+  "requirement": "Kiểm thử chức năng đăng nhập: đăng nhập thành công với tài khoản hợp lệ (bấm nút Đăng nhập hoặc nhấn Enter ở ô mật khẩu); đăng nhập thất bại khi sai email hoặc sai mật khẩu; đăng nhập thất bại khi bỏ trống email, bỏ trống mật khẩu hoặc bỏ trống cả hai.",
+  "testData": "valid: admin@example.com / password123",
+  "expectedOutcomes": [
+    "Đăng nhập hợp lệ bằng nút Đăng nhập -> URL chứa #dashboard, hiển thị \"Xin chào, Admin!\" và \"Bạn đã đăng nhập thành công.\"",
+    "Đăng nhập hợp lệ bằng phím Enter ở ô mật khẩu -> URL chứa #dashboard, hiển thị \"Xin chào, Admin!\"",
+    "Sai mật khẩu -> vẫn ở trang đăng nhập, hiển thị thông báo \"Email hoặc mật khẩu không đúng.\"",
+    "Sai email -> vẫn ở trang đăng nhập, hiển thị thông báo \"Email hoặc mật khẩu không đúng.\"",
+    "Bỏ trống cả email và mật khẩu -> vẫn ở trang đăng nhập, hiển thị thông báo \"Vui lòng nhập đầy đủ email và mật khẩu.\"",
+    "Bỏ trống mật khẩu -> vẫn ở trang đăng nhập, hiển thị thông báo \"Vui lòng nhập đầy đủ email và mật khẩu.\"",
+    "Bỏ trống email -> vẫn ở trang đăng nhập, hiển thị thông báo \"Vui lòng nhập đầy đủ email và mật khẩu.\""
+  ],
+  "notes": "Observed on the clean build (no defect flag) in the project's Playwright. The page shows no credentials; the valid account is the project's test account from the RQ1 pilot test data. The login page shows the status line \"Trang hiện tại: login\" before and after a failed login. Only requirement, testData and expectedOutcomes (joined with new lines) go to the generator; the verification block is for scripts/check-specs.ts only.",
+  "verification": [
+    {
+      "outcome": 0,
+      "actions": [
+        { "fill": "#email", "value": "admin@example.com" },
+        { "fill": "#password", "value": "password123" },
+        { "click": "#login-btn" }
+      ],
+      "checks": [
+        { "type": "hash", "expected": "#dashboard" },
+        { "type": "text_contains", "target": "#dashboard-page", "expected": "Xin chào, Admin!" },
+        { "type": "text_contains", "target": "#dashboard-page", "expected": "Bạn đã đăng nhập thành công." }
+      ]
+    },
+    {
+      "outcome": 1,
+      "actions": [
+        { "fill": "#email", "value": "admin@example.com" },
+        { "fill": "#password", "value": "password123" },
+        { "press": "#password", "key": "Enter" }
+      ],
+      "checks": [
+        { "type": "hash", "expected": "#dashboard" },
+        { "type": "text_contains", "target": "#dashboard-page", "expected": "Xin chào, Admin!" }
+      ]
+    },
+    {
+      "outcome": 2,
+      "actions": [
+        { "fill": "#email", "value": "admin@example.com" },
+        { "fill": "#password", "value": "wrongpassword" },
+        { "click": "#login-btn" }
+      ],
+      "checks": [
+        { "type": "visible", "target": "#login-page" },
+        { "type": "hidden", "target": "#dashboard-page" },
+        { "type": "text", "target": "#error-message", "expected": "Email hoặc mật khẩu không đúng." }
+      ]
+    },
+    {
+      "outcome": 3,
+      "actions": [
+        { "fill": "#email", "value": "invalid_user@example.test" },
+        { "fill": "#password", "value": "password123" },
+        { "click": "#login-btn" }
+      ],
+      "checks": [
+        { "type": "visible", "target": "#login-page" },
+        { "type": "hidden", "target": "#dashboard-page" },
+        { "type": "text", "target": "#error-message", "expected": "Email hoặc mật khẩu không đúng." }
+      ]
+    },
+    {
+      "outcome": 4,
+      "actions": [{ "click": "#login-btn" }],
+      "checks": [
+        { "type": "visible", "target": "#login-page" },
+        { "type": "text", "target": "#error-message", "expected": "Vui lòng nhập đầy đủ email và mật khẩu." }
+      ]
+    },
+    {
+      "outcome": 5,
+      "actions": [
+        { "fill": "#email", "value": "admin@example.com" },
+        { "click": "#login-btn" }
+      ],
+      "checks": [
+        { "type": "visible", "target": "#login-page" },
+        { "type": "text", "target": "#error-message", "expected": "Vui lòng nhập đầy đủ email và mật khẩu." }
+      ]
+    },
+    {
+      "outcome": 6,
+      "actions": [
+        { "fill": "#password", "value": "password123" },
+        { "click": "#login-btn" }
+      ],
+      "checks": [
+        { "type": "visible", "target": "#login-page" },
+        { "type": "text", "target": "#error-message", "expected": "Vui lòng nhập đầy đủ email và mật khẩu." }
+      ]
+    }
+  ]
+}

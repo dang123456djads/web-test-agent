@@ -1,0 +1,84 @@
+{
+  "specVersion": "demo-site-v1",
+  "id": "navigation",
+  "feature": "Điều hướng (About, Settings, Profile và quay lại)",
+  "startUrl": "{{DEMO_SITE}}/index.html",
+  "requirement": "Kiểm thử điều hướng sau khi đăng nhập bằng tài khoản hợp lệ: mở trang About và trang Settings từ Dashboard, mở trang Profile từ Settings, và dùng các nút quay lại để trở về trang trước.",
+  "testData": "valid: admin@example.com / password123",
+  "expectedOutcomes": [
+    "Bấm About -> URL chứa #about, hiển thị \"Về chúng tôi\" và \"Hệ thống AI Agent hỗ trợ kiểm thử ứng dụng Web.\", dòng trạng thái \"Trang hiện tại: about\"",
+    "Trên trang About bấm Quay lại Dashboard -> URL chứa #dashboard, dòng trạng thái \"Trang hiện tại: dashboard\", phần About không còn hiển thị",
+    "Bấm Settings -> URL chứa #settings, hiển thị \"Cài đặt hệ thống\", dòng trạng thái \"Trang hiện tại: settings\"",
+    "Trên trang Settings bấm Xem thông tin Profile -> URL chứa #profile, hiển thị \"Thông tin Profile\" và \"User: admin@example.com (Administrator)\", dòng trạng thái \"Trang hiện tại: profile\"",
+    "Trên trang Profile bấm Quay lại Settings -> URL chứa #settings, hiển thị \"Cài đặt hệ thống\", dòng trạng thái \"Trang hiện tại: settings\"",
+    "Trên trang Settings bấm Quay lại Dashboard -> URL chứa #dashboard, dòng trạng thái \"Trang hiện tại: dashboard\", phần Settings không còn hiển thị"
+  ],
+  "notes": "Observed on the clean build: About, Settings and Profile open as sections below the Dashboard content (the greeting, counter and role select stay visible); the line \"Đang ở section: <name>\" and the status line \"Trang hiện tại: <name>\" follow the open section.",
+  "verification": [
+    {
+      "outcome": 0,
+      "login": true,
+      "actions": [{ "click": "#about-link" }],
+      "checks": [
+        { "type": "hash", "expected": "#about" },
+        { "type": "visible", "target": "#about-section" },
+        { "type": "text_contains", "target": "#about-section", "expected": "Về chúng tôi" },
+        { "type": "text_contains", "target": "#about-section", "expected": "Hệ thống AI Agent hỗ trợ kiểm thử ứng dụng Web." },
+        { "type": "text", "target": "#page-indicator", "expected": "Trang hiện tại: about" }
+      ]
+    },
+    {
+      "outcome": 1,
+      "login": true,
+      "actions": [{ "click": "#about-link" }, { "click": "#about-back-btn" }],
+      "checks": [
+        { "type": "hash", "expected": "#dashboard" },
+        { "type": "text", "target": "#page-indicator", "expected": "Trang hiện tại: dashboard" },
+        { "type": "hidden", "target": "#about-section" }
+      ]
+    },
+    {
+      "outcome": 2,
+      "login": true,
+      "actions": [{ "click": "#settings-link" }],
+      "checks": [
+        { "type": "hash", "expected": "#settings" },
+        { "type": "visible", "target": "#settings-section" },
+        { "type": "text_contains", "target": "#settings-section", "expected": "Cài đặt hệ thống" },
+        { "type": "text", "target": "#page-indicator", "expected": "Trang hiện tại: settings" }
+      ]
+    },
+    {
+      "outcome": 3,
+      "login": true,
+      "actions": [{ "click": "#settings-link" }, { "click": "#profile-link" }],
+      "checks": [
+        { "type": "hash", "expected": "#profile" },
+        { "type": "visible", "target": "#profile-section" },
+        { "type": "text_contains", "target": "#profile-section", "expected": "Thông tin Profile" },
+        { "type": "text_contains", "target": "#profile-section", "expected": "User: admin@example.com (Administrator)" },
+        { "type": "text", "target": "#page-indicator", "expected": "Trang hiện tại: profile" }
+      ]
+    },
+    {
+      "outcome": 4,
+      "login": true,
+      "actions": [{ "click": "#settings-link" }, { "click": "#profile-link" }, { "click": "#profile-back-btn" }],
+      "checks": [
+        { "type": "hash", "expected": "#settings" },
+        { "type": "text_contains", "target": "#settings-section", "expected": "Cài đặt hệ thống" },
+        { "type": "text", "target": "#page-indicator", "expected": "Trang hiện tại: settings" }
+      ]
+    },
+    {
+      "outcome": 5,
+      "login": true,
+      "actions": [{ "click": "#settings-link" }, { "click": "#settings-back-btn" }],
+      "checks": [
+        { "type": "hash", "expected": "#dashboard" },
+        { "type": "text", "target": "#page-indicator", "expected": "Trang hiện tại: dashboard" },
+        { "type": "hidden", "target": "#settings-section" }
+      ]
+    }
+  ]
+}

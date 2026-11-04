@@ -1,0 +1,65 @@
+{
+  "specVersion": "demo-site-v1",
+  "id": "role-selection",
+  "feature": "Chọn vai trò",
+  "startUrl": "{{DEMO_SITE}}/index.html",
+  "requirement": "Kiểm thử ô Chọn vai trò trên Dashboard sau khi đăng nhập bằng tài khoản hợp lệ: chọn lần lượt từng vai trò Admin, Tester, Viewer; đổi sang vai trò khác sau khi đã chọn; và vai trò đã chọn vẫn hiển thị khi rời Dashboard sang trang About rồi quay lại.",
+  "testData": "valid: admin@example.com / password123",
+  "expectedOutcomes": [
+    "Chưa chọn vai trò -> không có thông báo vai trò",
+    "Chọn Admin -> hiển thị \"Đã chọn vai trò: admin\"",
+    "Chọn Tester -> hiển thị \"Đã chọn vai trò: tester\"",
+    "Chọn Viewer -> hiển thị \"Đã chọn vai trò: viewer\"",
+    "Chọn Admin rồi đổi sang Viewer -> hiển thị \"Đã chọn vai trò: viewer\"",
+    "Chọn Tester, mở About rồi bấm Quay lại Dashboard -> vẫn hiển thị \"Đã chọn vai trò: tester\""
+  ],
+  "notes": "Observed on the clean build: the options are \"-- Chọn --\", Admin, Tester, Viewer; the message names the role in lower case (the option value), not the option label.",
+  "verification": [
+    {
+      "outcome": 0,
+      "login": true,
+      "actions": [],
+      "checks": [{ "type": "hidden", "target": "#role-message" }]
+    },
+    {
+      "outcome": 1,
+      "login": true,
+      "actions": [{ "select": "#role-select", "value": "admin" }],
+      "checks": [{ "type": "text", "target": "#role-message", "expected": "Đã chọn vai trò: admin" }]
+    },
+    {
+      "outcome": 2,
+      "login": true,
+      "actions": [{ "select": "#role-select", "value": "tester" }],
+      "checks": [{ "type": "text", "target": "#role-message", "expected": "Đã chọn vai trò: tester" }]
+    },
+    {
+      "outcome": 3,
+      "login": true,
+      "actions": [{ "select": "#role-select", "value": "viewer" }],
+      "checks": [{ "type": "text", "target": "#role-message", "expected": "Đã chọn vai trò: viewer" }]
+    },
+    {
+      "outcome": 4,
+      "login": true,
+      "actions": [
+        { "select": "#role-select", "value": "admin" },
+        { "select": "#role-select", "value": "viewer" }
+      ],
+      "checks": [{ "type": "text", "target": "#role-message", "expected": "Đã chọn vai trò: viewer" }]
+    },
+    {
+      "outcome": 5,
+      "login": true,
+      "actions": [
+        { "select": "#role-select", "value": "tester" },
+        { "click": "#about-link" },
+        { "click": "#about-back-btn" }
+      ],
+      "checks": [
+        { "type": "hash", "expected": "#dashboard" },
+        { "type": "text", "target": "#role-message", "expected": "Đã chọn vai trò: tester" }
+      ]
+    }
+  ]
+}
