@@ -30,10 +30,14 @@ export interface RankingResult {
 export class CandidateRanker {
   private readonly ambiguityThreshold: number;
   private readonly maxCandidates: number;
+  private readonly matchWeight: number;
+  private readonly stabilityWeight: number;
 
   constructor(config: GroundingConfig = {}) {
     this.ambiguityThreshold = config.ambiguityThreshold ?? 0.15;
     this.maxCandidates = config.maxCandidates ?? 10;
+    this.matchWeight = config.matchWeight ?? 0.7;
+    this.stabilityWeight = config.stabilityWeight ?? 0.3;
   }
 
   /**
@@ -48,7 +52,7 @@ export class CandidateRanker {
     const scoredCandidates: GroundingCandidateWithEvidence[] = applyWeights ? candidates.map((c) => {
       const strategyWeight = STRATEGY_STABILITY_WEIGHTS[c.strategy] ?? 0.5;
       // Formula: 70% relevance match + 30% strategy stability
-      const finalScore = Math.min(1.0, c.score * 0.7 + strategyWeight * 0.3);
+      const finalScore = Math.min(1.0, c.score * this.matchWeight + strategyWeight * this.stabilityWeight);
       const roundedScore = Math.round(finalScore * 1000) / 1000;
 
       return {

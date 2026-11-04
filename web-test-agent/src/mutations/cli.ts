@@ -5,6 +5,15 @@ import { ExperimentConfiguration } from '../experiment/types';
 import { MutationKind, MutationKindSchema, UI_MUTATIONS, getMutation } from './catalog';
 import { computeMutationMetrics, MutationRunRecord, toMutationRecord } from './mutation-metrics';
 import { writeMutationReport } from './mutation-report';
+import {
+  describeConstants,
+  effectiveConstants,
+  GROUNDING_OVERRIDE_FLAGS,
+  GroundingConstants,
+  GroundingOverrides,
+  overridesFromEnv,
+  parseConstant,
+} from '../experiment/grounding-constants';
 import { createDefaultLlmClient, describeLlmClient } from '../llm/default-client';
 import { LlmQuotaExhaustedError, TrackingLlmClient } from '../llm/tracking-client';
 
@@ -17,6 +26,11 @@ import { LlmQuotaExhaustedError, TrackingLlmClient } from '../llm/tracking-clien
 //   npm run mutations -- --mutations btn_id_renamed,inputs_reordered
 //   npm run mutations -- --list
 //   npm run mutations -- --config all --no-llm          # deterministic grounding/healing only
+//
+// Sensitivity analysis only (defaults = the RQ2 official setting when none is given):
+//   --threshold N  --ambiguity-gap N  --unique-bonus-grounding N  --unique-bonus-healing N  --match-weight N
+//   or WTA_GROUNDING_THRESHOLD, WTA_AMBIGUITY_GAP, WTA_UNIQUE_BONUS_GROUNDING, WTA_UNIQUE_BONUS_HEALING,
+//   WTA_WEIGHT_MATCH (flags win). The effective values are written into the report header.
 // ============================================================
 
 const CONFIGS: ExperimentConfiguration[] = ['baseline', 'grounding-only', 'full-agent'];
@@ -31,6 +45,8 @@ export interface MutationCliArgs {
   outputDir?: string;
   list: boolean;
   noLlm: boolean;
+  /** Sensitivity analysis: constants set by flags (--threshold, --ambiguity-gap, …); WTA_* env vars fill the rest */
+  groundingOverrides: GroundingOverrides;
 }
 
 /**
@@ -50,7 +66,14 @@ export function resolveLlm(configs: ExperimentConfiguration[], noLlm: boolean) {
 }
 
 export function parseMutationArgs(argv: string[]): MutationCliArgs {
-  const args: MutationCliArgs = { configs: ['baseline'], repeat: 1, timeoutMs: 3000, list: false, noLlm: false };
+  const args: MutationCliArgs = {
+    configs: ['baseline'],
+    repeat: 1,
+    timeoutMs: 3000,
+    list: false,
+    noLlm: false,
+    groundingOverrides: {},
+  };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     const next = () => {
@@ -86,6 +109,8 @@ export function parseMutationArgs(argv: string[]): MutationCliArgs {
       if (!Number.isInteger(args.timeoutMs) || args.timeoutMs < 100) throw new Error('--timeout must be >= 100 (ms)');
     } else if (arg === '--output') {
       args.outputDir = next();
+    } else if (arg in GROUNDING_OVERRIDE_FLAGS) {
+      args.groundingOverrides[GROUNDING_OVERRIDE_FLAGS[arg]] = parseConstant(next(), arg);
     } else {
       throw new Error(`Unknown argument: ${arg}`);
     }
@@ -139,10 +164,13 @@ export async function runMutationCli(rawArgs: string[] = process.argv.slice(2)) 
   console.log(`Action timeout : ${args.timeoutMs}ms`);
   console.log(`Total runs     : ${total}`);
   console.log(`LLM fallback   : ${llmModel ?? 'disabled'}`);
+  // Flags win over WTA_* variables; nothing set = the engines' own defaults
+  const groundingOverrides: GroundingOverrides = { ...overridesFromEnv(process.env), ...args.groundingOverrides };
+  console.log(`Constants      : ${describeConstants(groundingOverrides)}`);
   console.log('');
 
   const tracker = llmClient ? new TrackingLlmClient(llmClient) : null;
-  const runner = new ExperimentRunner({ timeoutMs: args.timeoutMs, llmClient: tracker });
+  const runner = new ExperimentRunner({ timeoutMs: args.timeoutMs, llmClient: tracker, groundingOverrides });
   const records: MutationRunRecord[] = [];
   for (let repeat = 1; repeat <= args.repeat; repeat++) {
     for (const scenario of scenarios) {
@@ -174,6 +202,10 @@ export async function runMutationCli(rawArgs: string[] = process.argv.slice(2)) 
       llmModel,
       llmRequestedModel: llmModel,
       llmServedModels: tracker?.servedModels ?? [],
+      groundingConstants: {
+        effective: effectiveConstants(groundingOverrides),
+        overridden: Object.keys(groundingOverrides) as Array<keyof GroundingConstants>,
+      },
       catalog: selected,
       records,
       metrics,

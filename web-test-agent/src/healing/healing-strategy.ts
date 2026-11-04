@@ -44,11 +44,16 @@ export class HealingStrategyResolver {
       enableMemory: config.enableMemory ?? true,
       enableSemantic: config.enableSemantic ?? true,
       enableLlmFallback: config.enableLlmFallback ?? true,
+      uniqueBonus: config.uniqueBonus ?? 0.1,
+      matchWeight: config.matchWeight ?? 0.7,
+      stabilityWeight: config.stabilityWeight ?? 0.3,
     };
     this.ranker = new CandidateRanker({
       confidenceThreshold: this.config.confidenceThreshold,
       ambiguityThreshold: this.config.ambiguityThreshold,
       maxCandidates: 10,
+      matchWeight: this.config.matchWeight,
+      stabilityWeight: this.config.stabilityWeight,
     });
 
     if (llmClient) {
@@ -126,7 +131,7 @@ export class HealingStrategyResolver {
 
       let adjustedScore = c.score;
       if (validation.isUnique) {
-        adjustedScore = Math.min(1.0, c.score + 0.1);
+        adjustedScore = Math.min(1.0, c.score + this.config.uniqueBonus);
       } else if (validation.matchingElementCount === 0) {
         adjustedScore = 0;
       } else {

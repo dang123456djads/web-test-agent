@@ -33,6 +33,9 @@ const DEFAULT_CONFIG: Required<GroundingConfig> = {
   maxCandidates: 10,
   enableLlmFallback: true,
   enableMemory: true,
+  uniqueBonus: 0.05,
+  matchWeight: 0.7,
+  stabilityWeight: 0.3,
 };
 
 export class GroundingEngine {
@@ -158,7 +161,7 @@ export class GroundingEngine {
             c.score = 0;
             c.evidence.push('Live validation: 0 matching elements in DOM (rejected)');
           } else if (count === 1) {
-            c.score = Math.min(1.0, c.score + 0.05);
+            c.score = Math.min(1.0, c.score + this.config.uniqueBonus);
             c.evidence.push('Live validation: unique matching element in DOM');
             validationPassed = true;
           } else {

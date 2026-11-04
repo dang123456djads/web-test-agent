@@ -33,6 +33,9 @@ const DEFAULT_CONFIG: Required<SelfHealingConfig> = {
   enableMemory: true,
   enableSemantic: true,
   enableLlmFallback: true,
+  uniqueBonus: 0.1,
+  matchWeight: 0.7,
+  stabilityWeight: 0.3,
 };
 
 export class SelfHealingEngine {

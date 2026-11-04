@@ -12,6 +12,7 @@ import { TestAction } from '../models/schemas';
 import { TestReplayResult, ReplayStepResult, AssertionResult } from '../generator/types';
 import { HealingResult } from '../healing/types';
 import { getDb } from '../db/db';
+import { GroundingOverrides, groundingConfigFrom, healingConfigFrom } from './grounding-constants';
 import { LLMClient } from '../llm/types';
 import { createDefaultLlmClient, describeLlmClient } from '../llm/default-client';
 import {
@@ -63,6 +64,11 @@ export interface RunnerOptions {
    * undefined = Gemini if GEMINI_API_KEY is set; null = deterministic only.
    */
   llmClient?: LLMClient | null;
+  /**
+   * Sensitivity analysis only: override grounding / healing constants.
+   * Undefined or empty = the engines' own defaults (RQ2 official setting).
+   */
+  groundingOverrides?: GroundingOverrides;
 }
 
 /** Per-run context beyond the scenario itself (Phase 5 seeded defects). */
@@ -71,7 +77,7 @@ export interface RunContext {
   defect?: string | null;
 }
 
-const DEFAULT_OPTIONS: Required<Omit<RunnerOptions, 'llmClient'>> = {
+const DEFAULT_OPTIONS: Required<Omit<RunnerOptions, 'llmClient' | 'groundingOverrides'>> = {
   timeoutMs: 30_000,
   stepDelayMs: 150,
   headless: true,
@@ -79,13 +85,15 @@ const DEFAULT_OPTIONS: Required<Omit<RunnerOptions, 'llmClient'>> = {
 };
 
 export class ExperimentRunner {
-  private readonly options: Required<Omit<RunnerOptions, 'llmClient'>>;
+  private readonly options: Required<Omit<RunnerOptions, 'llmClient' | 'groundingOverrides'>>;
+  private readonly groundingOverrides: GroundingOverrides;
   private readonly evaluator: TestEvaluator;
   private readonly llmClient: LLMClient | null;
 
   constructor(options: RunnerOptions = {}) {
-    const { llmClient, ...rest } = options;
+    const { llmClient, groundingOverrides, ...rest } = options;
     this.options = { ...DEFAULT_OPTIONS, ...rest };
+    this.groundingOverrides = groundingOverrides ?? {};
     this.evaluator = new TestEvaluator({ includeEvidence: true });
     this.llmClient = llmClient === undefined ? createDefaultLlmClient() : llmClient;
   }
@@ -240,7 +248,7 @@ export class ExperimentRunner {
     const executor = new Executor({ timeoutMs: this.options.timeoutMs, retryCount: this.options.retryCount });
     const observer = new Observer();
     const groundingEngine = new GroundingEngine(
-      { enableLlmFallback: true, enableMemory: false },
+      { enableLlmFallback: true, enableMemory: false, ...groundingConfigFrom(this.groundingOverrides) },
       this.llmClient ?? undefined
     );
     const replayer = new TestCaseReplayer(executor, observer, groundingEngine);
@@ -263,7 +271,7 @@ export class ExperimentRunner {
     const executor = new Executor({ timeoutMs: this.options.timeoutMs, retryCount: this.options.retryCount });
     const observer = new Observer();
     const healingEngine = new SelfHealingEngine(
-      { enableMemory: true, enableSemantic: true, enableLlmFallback: true },
+      { enableMemory: true, enableSemantic: true, enableLlmFallback: true, ...healingConfigFrom(this.groundingOverrides) },
       observer,
       undefined,
       this.llmClient ?? undefined

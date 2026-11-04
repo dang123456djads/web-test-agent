@@ -113,4 +113,7 @@ export interface SelfHealingConfig {
   enableMemory?: boolean;       // default: true
   enableSemantic?: boolean;     // default: true
   enableLlmFallback?: boolean;  // default: true
+  uniqueBonus?: number;         // default: 0.1, added to a candidate matching exactly one element
+  matchWeight?: number;         // default: 0.7, description match in the ranking score
+  stabilityWeight?: number;     // default: 0.3, strategy stability in the ranking score
 }

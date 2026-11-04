@@ -43,6 +43,12 @@ export interface GroundingConfig {
   enableLlmFallback?: boolean;
   /** Whether to use SQLite memory to retrieve previously successful locators (default: true) */
   enableMemory?: boolean;
+  /** Added to a candidate whose locator matches exactly one element on the page (default: 0.05) */
+  uniqueBonus?: number;
+  /** Weight of the description-match score in the ranking score (default: 0.7) */
+  matchWeight?: number;
+  /** Weight of the strategy's stability in the ranking score (default: 0.3) */
+  stabilityWeight?: number;
 }
 
 // ─── LLM Fallback Contract ────────────────────────────────────

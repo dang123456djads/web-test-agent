@@ -2,6 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { UiMutation } from './catalog';
 import { MutationMetrics, MutationOutcome, MutationRunRecord, RecoveryBucket } from './mutation-metrics';
+import { describeConstants, GroundingConstants } from '../experiment/grounding-constants';
 
 // ============================================================
 // Mutation Report – web-test-agent / src/mutations/mutation-report.ts
@@ -18,6 +19,8 @@ export interface MutationReportInput {
   llmRequestedModel?: string | null;
   /** Model versions the API reported serving, de-duplicated; null entry = not reported */
   llmServedModels?: Array<string | null>;
+  /** Grounding / healing constants in effect and which ones were overridden (sensitivity runs) */
+  groundingConstants?: { effective: GroundingConstants; overridden: Array<keyof GroundingConstants> };
   catalog: readonly UiMutation[];
   records: MutationRunRecord[];
   metrics: MutationMetrics[];
@@ -51,6 +54,10 @@ export function buildMutationMarkdown(input: MutationReportInput): string {
   lines.push(`- Scenarios: \`${input.scenariosPath}\``);
   lines.push(`- Mutations: ${input.catalog.length} · Repeats: ${input.repeat}`);
   lines.push(`- LLM fallback: ${input.llmModel ?? 'disabled (deterministic grounding/healing only)'}`);
+  if (input.groundingConstants) {
+    const { effective, overridden } = input.groundingConstants;
+    lines.push(`- Grounding constants: ${describeConstants(Object.fromEntries(overridden.map((k) => [k, effective[k]])))}`);
+  }
   if (input.llmServedModels && input.llmServedModels.length > 0) {
     lines.push(`- LLM served model versions: ${input.llmServedModels.map((v) => v ?? 'not reported').join(', ')}`);
   }
