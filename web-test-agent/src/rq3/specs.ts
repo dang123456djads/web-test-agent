@@ -44,15 +44,47 @@ export interface TestSpec {
   expectedOutcomes: string[];
   notes?: string;
   verification?: SpecVerification[];
+  /** Required in the independent set */
+  authorship?: SpecAuthorship;
 }
 
-export type SpecSetName = 'detailed' | 'vague';
+export type SpecSetName = 'detailed' | 'vague' | 'independent';
 
-/** The spec sets of the demo site; each one is a folder with a single specVersion */
+/** Root of the spec set folders */
+export const SPECS_ROOT = path.join(PROJECT_ROOT, 'experiments', 'specs');
+
+/** The spec sets of the demo site; each one is a folder with a single specVersion (independent: not written yet) */
 export const SPEC_SETS: Readonly<Record<SpecSetName, string>> = {
-  detailed: path.join(PROJECT_ROOT, 'experiments', 'specs', 'demo-site'),
-  vague: path.join(PROJECT_ROOT, 'experiments', 'specs', 'demo-site-vague'),
+  detailed: path.join(SPECS_ROOT, 'demo-site'),
+  vague: path.join(SPECS_ROOT, 'demo-site-vague'),
+  independent: path.join(SPECS_ROOT, 'demo-site-independent'),
 };
+
+/** Who wrote a spec and what they had seen (required in the independent set, INDEPENDENT-SPEC-TEMPLATE.md) */
+export interface SpecAuthorship {
+  author: string;
+  date: string;
+  hasSeenDefectCatalog: boolean;
+  hasSeenReferenceSuite?: boolean;
+  hasSeenOtherSpecSets?: boolean;
+  howTheSiteWasUsed?: string;
+}
+
+/** Throws unless the spec carries authorship.author, authorship.date and authorship.hasSeenDefectCatalog */
+export function assertAuthorship(spec: TestSpec, file: string): void {
+  const a = spec.authorship as Partial<SpecAuthorship> | undefined;
+  const missing = [
+    typeof a?.author === 'string' && a.author.trim() !== '' ? null : 'author',
+    typeof a?.date === 'string' && a.date.trim() !== '' ? null : 'date',
+    typeof a?.hasSeenDefectCatalog === 'boolean' ? null : 'hasSeenDefectCatalog',
+  ].filter(Boolean);
+  if (missing.length > 0) {
+    throw new Error(
+      `${file}: missing authorship field(s) ${missing.join(', ')}; every file of the independent set needs ` +
+        `"authorship": { "author", "date", "hasSeenDefectCatalog" } (see experiments/specs/INDEPENDENT-SPEC-TEMPLATE.md)`
+    );
+  }
+}
 
 export interface LoadedSpec {
   spec: TestSpec;

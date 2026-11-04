@@ -8,7 +8,7 @@ import { TrackingLlmClient } from '../llm/tracking-client';
 import { LLMClient, LLMError, LLMRequest, LLMResponse, RateLimitError } from '../llm/types';
 import { BudgetedLlmClient, BudgetExceededError } from '../safety/budgeted-llm-client';
 import { SafetyGuard } from '../safety/safety-guard';
-import { expectedOutcomesText, LoadedSpec, loadSpecs, maybeCredentials, SPEC_SETS, SpecSetName } from './specs';
+import { assertAuthorship, expectedOutcomesText, LoadedSpec, loadSpecs, maybeCredentials, SPECS_ROOT } from './specs';
 import { ObservedPage, ObserveMode, observeStates } from './observe-states';
 
 // ============================================================
@@ -25,6 +25,9 @@ import { ObservedPage, ObserveMode, observeStates } from './observe-states';
 //   npm run rq3:generate -- --repeats 3 --max-calls 20     live (needs GEMINI_API_KEY)
 //   npm run rq3:generate -- --resume                       skip completed spec/repeats
 //   npm run rq3:generate -- --spec-set vague|both          other spec sets (default: detailed)
+//   npm run rq3:generate -- --spec-set detailed,vague,independent   any list of sets; "all" = every folder
+//   npm run rq3:generate -- --order set-first              old order (default repeat-first: r1 of every
+//                                                          set, then r2, … so an interrupted run stays balanced)
 //
 // Safeguards: --max-calls is a hard budget on LLM calls (checked before
 // every call, enforced again by BudgetedLlmClient); HTTP 429 / quota ends
@@ -37,13 +40,32 @@ export const DEFAULT_RUNS_DIR = path.join(PROJECT_ROOT, 'data', 'generation-runs
 /** GeminiClient retries 429 / 503 twice: one logical call can cost up to 3 HTTP requests */
 export const HTTP_ATTEMPTS_PER_CALL = 3;
 
-export type SpecSetChoice = SpecSetName | 'both';
+/** Short names of the spec sets; any other name is a folder under experiments/specs/ */
+export const SPEC_SET_ALIASES: Readonly<Record<string, string>> = {
+  detailed: 'demo-site',
+  vague: 'demo-site-vague',
+  independent: 'demo-site-independent',
+};
+
+/** Sets whose files must carry authorship fields */
+const AUTHORED_SETS = new Set(['independent', 'demo-site-independent']);
+
+export type RunOrder = 'repeat-first' | 'set-first';
+
+export interface SpecSetRef {
+  name: string;
+  dir: string;
+}
 
 export interface GenerateArgs {
-  /** Which spec sets to generate from (default "detailed": the RQ3 pilot behaviour) */
-  specSet: SpecSetChoice;
-  /** Folder of each spec set (--specs overrides "detailed", --vague-specs overrides "vague") */
-  specDirs: Record<SpecSetName, string>;
+  /** Comma-separated spec sets (default "detailed": the RQ3 pilot behaviour); "both" = detailed,vague; "all" = every folder */
+  specSet: string;
+  /** Folder overrides per set name (--specs: detailed, --vague-specs: vague, --independent-specs: independent) */
+  specDirs: Record<string, string>;
+  /** Root of the spec set folders (for "all" and plain folder names) */
+  specsRoot: string;
+  /** repeat-first: repeat 1 of every set, then repeat 2, …; set-first: all repeats of one set, then the next */
+  order: RunOrder;
   repeats: number;
   maxCalls: number;
   dryRun: boolean;
@@ -58,7 +80,9 @@ export interface GenerateArgs {
 export function parseGenerateArgs(argv: string[]): GenerateArgs {
   const args: GenerateArgs = {
     specSet: 'detailed',
-    specDirs: { ...SPEC_SETS },
+    specDirs: {},
+    specsRoot: SPECS_ROOT,
+    order: 'repeat-first',
     repeats: 3,
     maxCalls: 20,
     dryRun: false,
@@ -84,10 +108,20 @@ export function parseGenerateArgs(argv: string[]): GenerateArgs {
     else if (a === '--max-calls') args.maxCalls = positiveInt(next(), '--max-calls');
     else if (a === '--specs') args.specDirs.detailed = path.resolve(next());
     else if (a === '--vague-specs') args.specDirs.vague = path.resolve(next());
+    else if (a === '--independent-specs') args.specDirs.independent = path.resolve(next());
+    else if (a === '--specs-root') args.specsRoot = path.resolve(next());
     else if (a === '--spec-set') {
       const v = next();
-      if (v !== 'detailed' && v !== 'vague' && v !== 'both') throw new Error(`--spec-set must be detailed | vague | both, got "${v}"`);
-      args.specSet = v;
+      const names = v.split(',').map((x) => x.trim()).filter(Boolean);
+      const bad = names.filter((n) => !/^[a-z0-9][a-z0-9-]*$/.test(n));
+      if (names.length === 0 || bad.length > 0) {
+        throw new Error(`--spec-set takes detailed | vague | independent | both | all or folder names under experiments/specs (comma-separated), got "${v}"`);
+      }
+      args.specSet = names.join(',');
+    } else if (a === '--order') {
+      const v = next();
+      if (v !== 'repeat-first' && v !== 'set-first') throw new Error(`--order must be repeat-first | set-first, got "${v}"`);
+      args.order = v;
     }
     else if (a === '--only') args.only = next().split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--out') args.outRoot = path.resolve(next());
@@ -105,7 +139,7 @@ export function parseGenerateArgs(argv: string[]): GenerateArgs {
 // ─── Plan ──────────────────────────────────────────────────────
 
 export interface PlanUnit {
-  specSet: SpecSetName;
+  specSet: string;
   specId: string;
   specVersion: string;
   specHash: string;
@@ -115,7 +149,10 @@ export interface PlanUnit {
 }
 
 export interface GenerationPlan {
-  specSet: SpecSetName | 'both';
+  /** Set name, or the comma-separated names of a combined plan */
+  specSet: string;
+  /** Folder of the set (combined plans: the folders joined with ", ") */
+  specDir: string;
   specVersion: string;
   specs: Array<{ id: string; file: string; hash: string }>;
   repeats: number;
@@ -147,11 +184,47 @@ export function isUnitDone(unitDir: string): boolean {
   }
 }
 
-export function specSetsOf(choice: SpecSetChoice): SpecSetName[] {
-  return choice === 'both' ? ['detailed', 'vague'] : [choice];
+/** Folder → set name, so "all" reports detailed / vague / independent instead of folder names */
+function nameOfFolder(folder: string): string {
+  return Object.entries(SPEC_SET_ALIASES).find(([, f]) => f === folder)?.[0] ?? folder;
 }
 
-export function buildPlan(args: GenerateArgs, loaded: LoadedSpec[], specSet: SpecSetName = 'detailed'): GenerationPlan {
+/** The spec sets a --spec-set value selects, in the given order, without duplicates */
+export function resolveSpecSets(choice: string, overrides: Record<string, string> = {}, specsRoot: string = SPECS_ROOT): SpecSetRef[] {
+  const names: string[] = [];
+  for (const token of choice.split(',').map((x) => x.trim()).filter(Boolean)) {
+    if (token === 'both') names.push('detailed', 'vague');
+    else if (token === 'all') {
+      const folders = fs.existsSync(specsRoot)
+        ? fs
+            .readdirSync(specsRoot, { withFileTypes: true })
+            .filter((d) => d.isDirectory() && fs.readdirSync(path.join(specsRoot, d.name)).some((f) => f.endsWith('.json')))
+            .map((d) => d.name)
+            .sort()
+        : [];
+      names.push(...folders.map(nameOfFolder));
+    } else names.push(token);
+  }
+  return [...new Set(names)].map((name) => ({ name, dir: overrides[name] ?? path.join(specsRoot, SPEC_SET_ALIASES[name] ?? name) }));
+}
+
+/** Load one set; the independent set must exist and carry authorship fields in every file */
+export function loadSpecSet(ref: SpecSetRef): LoadedSpec[] {
+  const shown = path.relative(PROJECT_ROOT, ref.dir).replace(/\\/g, '/') || ref.dir;
+  const authored = AUTHORED_SETS.has(ref.name) || AUTHORED_SETS.has(path.basename(ref.dir));
+  if (!fs.existsSync(ref.dir) || !fs.statSync(ref.dir).isDirectory()) {
+    throw new Error(
+      `Spec set "${ref.name}" not found: ${shown}/ does not exist.` +
+        (authored ? ' The independent set is written by a person who has not seen the defect catalog, from experiments/specs/INDEPENDENT-SPEC-TEMPLATE.md.' : '')
+    );
+  }
+  const loaded = loadSpecs(ref.dir);
+  if (loaded.length === 0) throw new Error(`Spec set "${ref.name}" has no spec files in ${shown}/`);
+  if (authored) for (const s of loaded) assertAuthorship(s.spec, s.file);
+  return loaded;
+}
+
+export function buildPlan(args: GenerateArgs, loaded: LoadedSpec[], specSet: string = 'detailed', specDir: string = ''): GenerationPlan {
   const specs = args.only ? loaded.filter((s) => args.only!.includes(s.spec.id)) : loaded;
   if (args.only) {
     const unknown = args.only.filter((id) => !loaded.some((s) => s.spec.id === id));
@@ -175,6 +248,7 @@ export function buildPlan(args: GenerateArgs, loaded: LoadedSpec[], specSet: Spe
   const todo = units.filter((u) => !u.done);
   return {
     specSet,
+    specDir,
     specVersion: specs[0]?.spec.specVersion ?? 'none',
     specs: specs.map((s) => ({ id: s.spec.id, file: path.relative(PROJECT_ROOT, s.file).replace(/\\/g, '/'), hash: s.hash })),
     repeats: args.repeats,
@@ -187,16 +261,28 @@ export function buildPlan(args: GenerateArgs, loaded: LoadedSpec[], specSet: Spe
   };
 }
 
-/** All sets as one plan (units in set order); the budget applies to the whole run */
-export function combinePlans(plans: GenerationPlan[], maxCalls: number): GenerationPlan {
+/**
+ * All sets as one plan; the budget applies to the whole run. repeat-first runs repeat 1 of
+ * every spec of every set, then repeat 2, …; set-first runs one set after the other.
+ * Within a set the order is always repeat, then spec.
+ */
+export function combinePlans(plans: GenerationPlan[], maxCalls: number, order: RunOrder = 'repeat-first', label?: string): GenerationPlan {
   if (plans.length === 1) return plans[0];
-  const todo = plans.flatMap((p) => p.todo);
+  const ordered = (units: PlanUnit[][]) =>
+    order === 'set-first'
+      ? units.flat()
+      : units
+          .flatMap((us, setIndex) => us.map((u, i) => ({ u, setIndex, i })))
+          .sort((a, b) => a.u.repeat - b.u.repeat || a.setIndex - b.setIndex || a.i - b.i)
+          .map((x) => x.u);
+  const todo = ordered(plans.map((p) => p.todo));
   return {
-    specSet: 'both',
+    specSet: label ?? plans.map((p) => p.specSet).join(','),
+    specDir: plans.map((p) => p.specDir).join(', '),
     specVersion: plans.map((p) => p.specVersion).join(' + '),
     specs: plans.flatMap((p) => p.specs),
     repeats: plans[0]?.repeats ?? 0,
-    units: plans.flatMap((p) => p.units),
+    units: ordered(plans.map((p) => p.units)),
     todo,
     expectedCalls: todo.length,
     worstCaseHttpRequests: todo.length * HTTP_ATTEMPTS_PER_CALL,
@@ -207,7 +293,7 @@ export function combinePlans(plans: GenerationPlan[], maxCalls: number): Generat
 
 function describeSet(plan: GenerationPlan, args: GenerateArgs): string[] {
   const lines: string[] = [];
-  lines.push(`  [${plan.specSet}] spec version ${plan.specVersion} (${path.relative(PROJECT_ROOT, args.specDirs[plan.specSet as SpecSetName]).replace(/\\/g, '/')})`);
+  lines.push(`  [${plan.specSet}] spec version ${plan.specVersion} (${path.relative(PROJECT_ROOT, plan.specDir).replace(/\\/g, '/')})`);
   for (const s of plan.specs) lines.push(`    ${s.id.padEnd(15)} ${s.file}  sha256 ${s.hash.slice(0, 16)}…`);
   lines.push(`    Units          : ${plan.units.length} (spec × ${plan.repeats} repeat(s))`);
   if (args.resume) lines.push(`    Resume         : ${plan.units.length - plan.todo.length} already completed, ${plan.todo.length} to do`);
@@ -218,13 +304,20 @@ function describeSet(plan: GenerationPlan, args: GenerateArgs): string[] {
   return lines;
 }
 
-export function describePlan(plans: GenerationPlan[], args: GenerateArgs): string {
-  const total = combinePlans(plans, args.maxCalls);
+export function describePlan(plans: GenerationPlan[], args: GenerateArgs, authorship: Record<string, string> = {}): string {
+  const total = combinePlans(plans, args.maxCalls, args.order, args.specSet);
   const lines: string[] = [];
   lines.push(`RQ3 generation plan (${args.dryRun ? 'DRY RUN: nothing is called or written' : 'live'})`);
   lines.push(`  Spec set(s)    : ${args.specSet}`);
   lines.push(`  Generator      : prompt ${PROMPT_VERSION}, current validator, observation "${args.observe}"`);
-  for (const p of plans) lines.push(...describeSet(p, args));
+  for (const p of plans) {
+    lines.push(...describeSet(p, args));
+    if (authorship[p.specSet]) lines.push(`    Authorship     : ${authorship[p.specSet]}`);
+  }
+  if (plans.length > 1) {
+    const first = total.todo.slice(0, 6).map((u) => `${u.specSet}/${u.specId}/r${u.repeat}`);
+    lines.push(`  Order          : ${args.order}  ->  ${first.join(', ')}${total.todo.length > 6 ? ', …' : ''}`);
+  }
   lines.push(`  Total          : ${total.units.length} unit(s), ${total.expectedCalls} LLM call(s) expected, ${total.worstCaseHttpRequests} HTTP requests worst case`);
   lines.push(
     `  Budget         : --max-calls ${total.maxCalls}` +
@@ -272,7 +365,7 @@ export interface GenerateSummary {
   plan: GenerationPlan;
   /** One plan per spec set */
   plans: GenerationPlan[];
-  attempted: Array<{ specSet: SpecSetName; specId: string; repeat: number; status: UnitStatus; detail?: string }>;
+  attempted: Array<{ specSet: string; specId: string; repeat: number; status: UnitStatus; detail?: string }>;
   stoppedBy: 'finished' | 'budget' | 'quota' | 'api_error' | 'dry_run';
   llmCalls: number;
 }
@@ -308,10 +401,15 @@ function findRunRecord(runsDir: string, label: string): string | null {
 }
 
 export async function runGenerate(args: GenerateArgs, deps: GenerateDeps = DEFAULT_GENERATE_DEPS): Promise<GenerateSummary> {
-  const sets = specSetsOf(args.specSet).map((name) => ({ name, loaded: loadSpecs(args.specDirs[name]) }));
-  const plans = sets.map((s) => buildPlan(args, s.loaded, s.name));
-  const plan = combinePlans(plans, args.maxCalls);
-  deps.log(describePlan(plans, args));
+  const sets = resolveSpecSets(args.specSet, args.specDirs, args.specsRoot).map((ref) => ({ ...ref, loaded: loadSpecSet(ref) }));
+  const plans = sets.map((s) => buildPlan(args, s.loaded, s.name, s.dir));
+  const plan = combinePlans(plans, args.maxCalls, args.order, args.specSet);
+  const authorshipLines: Record<string, string> = {};
+  for (const s of sets) {
+    const authors = [...new Set(s.loaded.map((l) => l.spec.authorship).filter(Boolean).map((a) => `${a!.author}, ${a!.date}, has seen the defect catalog: ${a!.hasSeenDefectCatalog ? 'YES' : 'no'}`))];
+    if (authors.length > 0) authorshipLines[s.name] = authors.join(' | ');
+  }
+  deps.log(describePlan(plans, args, authorshipLines));
 
   if (args.dryRun) {
     if (args.planFile) {
@@ -375,6 +473,7 @@ export async function runGenerate(args: GenerateArgs, deps: GenerateDeps = DEFAU
       repeat: unit.repeat,
       specFile: path.relative(PROJECT_ROOT, specFile).replace(/\\/g, '/'),
       specHash: unit.specHash,
+      authorship: spec.authorship ?? null,
       promptVersion: PROMPT_VERSION,
       systemPromptHash,
       requestedModel,
@@ -431,7 +530,14 @@ export async function runGenerate(args: GenerateArgs, deps: GenerateDeps = DEFAU
         runRecordError: result.runRecordError ?? null,
       };
       // Every file of the unit names its spec set and version: sidecars and the durable run record
-      const identity = { specSet: unit.specSet, specVersion: unit.specVersion, specId: unit.specId, repeat: unit.repeat, specHash: unit.specHash };
+      const identity = {
+        specSet: unit.specSet,
+        specVersion: unit.specVersion,
+        specId: unit.specId,
+        repeat: unit.repeat,
+        specHash: unit.specHash,
+        authorship: spec.authorship ?? null,
+      };
       fs.mkdirSync(partial, { recursive: true });
       for (const f of fs.readdirSync(partial)) if (f.endsWith('.meta.json')) tagJsonFile(path.join(partial, f), identity);
       if (meta.runRecordFile) tagJsonFile(meta.runRecordFile, identity);
@@ -469,7 +575,16 @@ export async function runGenerate(args: GenerateArgs, deps: GenerateDeps = DEFAU
       }
       // The generator ran but its output was unusable (e.g. invalid JSON): a real result
       const errorRecord = findRunRecord(args.runsDir, label);
-      if (errorRecord) tagJsonFile(errorRecord, { specSet: unit.specSet, specVersion: unit.specVersion, specId: unit.specId, repeat: unit.repeat, specHash: unit.specHash });
+      if (errorRecord) {
+        tagJsonFile(errorRecord, {
+          specSet: unit.specSet,
+          specVersion: unit.specVersion,
+          specId: unit.specId,
+          repeat: unit.repeat,
+          specHash: unit.specHash,
+          authorship: spec.authorship ?? null,
+        });
+      }
       const meta = {
         ...base,
         status: 'generation_error' as UnitStatus,

@@ -14,7 +14,27 @@
   `experiments/specs/README.md`.
 - When finished, the files are converted to JSON under `experiments/specs/demo-site-independent/`
   (one file per feature, `specVersion: "demo-site-independent-v1"`) and checked with
-  `npm run specs:check`.
+  `npm run specs:check`. Every file must carry the authorship block below;
+  `npm run rq3:generate -- --spec-set independent` refuses a file without `author`, `date` or
+  `hasSeenDefectCatalog`.
+
+```json
+{
+  "specVersion": "demo-site-independent-v1",
+  "id": "login",
+  "requirement": "…",
+  "testData": "valid: <email> / <password>",
+  "expectedOutcomes": ["…", "…"],
+  "authorship": {
+    "author": "<name>",
+    "date": "YYYY-MM-DD",
+    "hasSeenDefectCatalog": false,
+    "hasSeenReferenceSuite": false,
+    "hasSeenOtherSpecSets": false,
+    "howTheSiteWasUsed": "<browser, how long>"
+  }
+}
+```
 
 ## Authorship (fill in once for the whole set)
 

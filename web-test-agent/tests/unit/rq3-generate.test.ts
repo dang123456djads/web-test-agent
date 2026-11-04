@@ -6,7 +6,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import { GenerateArgs, GenerateDeps, parseGenerateArgs, runGenerate } from '../../src/rq3/generate-cli';
+import { GenerateArgs, GenerateDeps, parseGenerateArgs, resolveSpecSets, runGenerate } from '../../src/rq3/generate-cli';
 import { LLMClient, LLMRequest, LLMResponse, RateLimitError } from '../../src/llm/types';
 import { PROMPT_VERSION } from '../../src/generator/requirement-generator';
 import { uniqueTempDir } from '../helpers/temp-dir';
@@ -266,7 +266,7 @@ describe('rq3:generate records', () => {
 describe('rq3:generate --spec-set', () => {
   it('defaults to the detailed set (unchanged behaviour) and rejects unknown sets', () => {
     expect(parseGenerateArgs([]).specSet).toBe('detailed');
-    expect(() => parseGenerateArgs(['--spec-set', 'all'])).toThrow('--spec-set must be detailed | vague | both, got "all"');
+    expect(() => parseGenerateArgs(['--spec-set', 'Not A Set!'])).toThrow(/--spec-set takes detailed \| vague \| independent \| both \| all .*got "Not A Set!"/);
   });
 
   it('dry run with both: a plan per set and the totals', async () => {
@@ -323,6 +323,157 @@ describe('rq3:generate --spec-set', () => {
       expect(s.attempted.map((a) => `${a.specSet}/${a.specId}`)).toEqual(['detailed/login']);
       expect(s.stoppedBy).toBe('budget');
       expect(t.llm.calls).toBe(1);
+    } finally {
+      t.cleanup();
+    }
+  });
+});
+
+/** A temporary independent set: the vague login/counter specs plus authorship (or not) */
+function writeIndependentSet(withAuthorship: boolean | 'partial'): string {
+  const dir = uniqueTempDir('rq3-independent');
+  fs.mkdirSync(dir, { recursive: true });
+  for (const id of ['counter', 'login']) {
+    const spec: any = {
+      specVersion: 'demo-site-independent-v1',
+      id,
+      requirement: `Người dùng kiểm tra ${id}.`,
+      testData: 'valid: admin@example.com / password123',
+      expectedOutcomes: ['Sau khi thao tác, trang hiển thị kết quả tương ứng'],
+    };
+    if (withAuthorship === true) spec.authorship = { author: 'Test Author', date: '2026-11-05', hasSeenDefectCatalog: false };
+    if (withAuthorship === 'partial') spec.authorship = { author: 'Test Author' };
+    fs.writeFileSync(path.join(dir, `${id}.json`), JSON.stringify(spec, null, 2));
+  }
+  return dir;
+}
+
+describe('rq3:generate spec set selection', () => {
+  it('accepts comma-separated sets, keeps "both", expands "all" to every set folder', () => {
+    expect(parseGenerateArgs(['--spec-set', 'detailed, vague']).specSet).toBe('detailed,vague');
+    expect(resolveSpecSets('both').map((r) => r.name)).toEqual(['detailed', 'vague']);
+    expect(resolveSpecSets('vague,detailed,vague').map((r) => r.name)).toEqual(['vague', 'detailed']);
+    const all = resolveSpecSets('all').map((r) => r.name);
+    expect(all).toEqual(expect.arrayContaining(['detailed', 'vague']));
+    expect(resolveSpecSets('independent')[0].dir).toBe(path.resolve(__dirname, '../../experiments/specs/demo-site-independent'));
+    expect(resolveSpecSets('demo-site-vague')[0].dir).toBe(VAGUE_SPECS);
+  });
+
+  it('fails clearly when the independent set does not exist (dry run too)', async () => {
+    const missing = path.join(uniqueTempDir('rq3-none'), 'demo-site-independent');
+    const t = setup(['--dry-run', '--spec-set', 'detailed,independent', '--independent-specs', missing]);
+    try {
+      await expect(runGenerate(t.args, t.deps)).rejects.toThrow(
+        /Spec set "independent" not found: .*demo-site-independent\/ does not exist\. The independent set is written by a person who has not seen the defect catalog/
+      );
+      expect(t.createLlmClient).not.toHaveBeenCalled();
+    } finally {
+      t.cleanup();
+    }
+  });
+
+  it('rejects an independent spec without the authorship fields', async () => {
+    for (const variant of [false, 'partial'] as const) {
+      const dir = writeIndependentSet(variant);
+      const t = setup(['--dry-run', '--spec-set', 'independent', '--independent-specs', dir]);
+      try {
+        await expect(runGenerate(t.args, t.deps)).rejects.toThrow(
+          variant === false
+            ? /counter\.json: missing authorship field\(s\) author, date, hasSeenDefectCatalog/
+            : /counter\.json: missing authorship field\(s\) date, hasSeenDefectCatalog/
+        );
+      } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+        t.cleanup();
+      }
+    }
+  });
+
+  it('records the independent authorship in the run meta, sidecars and durable record', async () => {
+    const dir = writeIndependentSet(true);
+    const t = setup(['--spec-set', 'independent', '--independent-specs', dir, '--only', 'login', '--repeats', '1']);
+    try {
+      await runGenerate(t.args, t.deps);
+      expect(t.lines.join('\n')).toMatch(/Authorship\s+: Test Author, 2026-11-05, has seen the defect catalog: no/);
+      const unit = path.join(t.out, 'demo-site-independent-v1', 'login', 'r1');
+      const meta = JSON.parse(fs.readFileSync(path.join(unit, '_run.meta.json'), 'utf-8'));
+      const authorship = { author: 'Test Author', date: '2026-11-05', hasSeenDefectCatalog: false };
+      expect(meta).toMatchObject({ specSet: 'independent', specVersion: 'demo-site-independent-v1', authorship });
+      const sidecar = fs.readdirSync(unit).find((f) => f.endsWith('.meta.json') && f !== '_run.meta.json')!;
+      expect(JSON.parse(fs.readFileSync(path.join(unit, sidecar), 'utf-8')).rq3).toMatchObject({ specSet: 'independent', authorship });
+      expect(JSON.parse(fs.readFileSync(meta.runRecordFile, 'utf-8')).rq3).toMatchObject({ specSet: 'independent', authorship });
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+      t.cleanup();
+    }
+  });
+
+  it('records authorship as null for sets without it', async () => {
+    const t = setup(['--only', 'login', '--repeats', '1']);
+    try {
+      await runGenerate(t.args, t.deps);
+      const meta = JSON.parse(fs.readFileSync(path.join(t.out, 'demo-site-v1', 'login', 'r1', '_run.meta.json'), 'utf-8'));
+      expect(meta.authorship).toBeNull();
+    } finally {
+      t.cleanup();
+    }
+  });
+});
+
+describe('rq3:generate ordering', () => {
+  const order = (s: { plan: { todo: Array<{ specSet: string; specId: string; repeat: number }> } }) =>
+    s.plan.todo.map((u) => `${u.specSet[0]}:${u.specId}:r${u.repeat}`);
+
+  it('repeat-first (default): repeat 1 of every spec of every set, then repeat 2, …', async () => {
+    const t = setup(['--dry-run', '--spec-set', 'detailed,vague', '--only', 'counter,login', '--repeats', '2']);
+    try {
+      expect(t.args.order).toBe('repeat-first');
+      expect(order(await runGenerate(t.args, t.deps))).toEqual([
+        'd:counter:r1', 'd:login:r1', 'v:counter:r1', 'v:login:r1',
+        'd:counter:r2', 'd:login:r2', 'v:counter:r2', 'v:login:r2',
+      ]);
+      expect(t.lines.join('\n')).toMatch(/Order\s+: repeat-first\s+->\s+detailed\/counter\/r1, detailed\/login\/r1, vague\/counter\/r1/);
+    } finally {
+      t.cleanup();
+    }
+  });
+
+  it('--order set-first keeps the old order (one set after the other)', async () => {
+    const t = setup(['--dry-run', '--spec-set', 'both', '--only', 'counter,login', '--repeats', '2', '--order', 'set-first']);
+    try {
+      expect(order(await runGenerate(t.args, t.deps))).toEqual([
+        'd:counter:r1', 'd:login:r1', 'd:counter:r2', 'd:login:r2',
+        'v:counter:r1', 'v:login:r1', 'v:counter:r2', 'v:login:r2',
+      ]);
+    } finally {
+      t.cleanup();
+    }
+  });
+
+  it('a budget stop under repeat-first leaves balanced data across sets', async () => {
+    const t = setup(['--spec-set', 'both', '--only', 'counter,login', '--repeats', '3', '--max-calls', '4']);
+    try {
+      const s = await runGenerate(t.args, t.deps);
+      expect(s.attempted.map((a) => `${a.specSet[0]}:${a.specId}:r${a.repeat}`)).toEqual(['d:counter:r1', 'd:login:r1', 'v:counter:r1', 'v:login:r1']);
+      expect(s.stoppedBy).toBe('budget');
+    } finally {
+      t.cleanup();
+    }
+  });
+
+  it('--resume continues in repeat-first order after a stop', async () => {
+    const t = setup(['--spec-set', 'both', '--only', 'counter,login', '--repeats', '2', '--max-calls', '3']);
+    try {
+      await runGenerate(t.args, t.deps);
+      const resumeArgs = parseGenerateArgs([
+        '--specs', SPECS, '--vague-specs', VAGUE_SPECS, '--out', t.out, '--runs-dir', t.runs,
+        '--spec-set', 'both', '--only', 'counter,login', '--repeats', '2', '--resume',
+      ]);
+      const s = await runGenerate(resumeArgs, t.deps);
+      expect(order(s)).toEqual(['v:login:r1', 'd:counter:r2', 'd:login:r2', 'v:counter:r2', 'v:login:r2']);
+      expect(s.attempted.map((a) => a.status)).toEqual(['completed', 'completed', 'completed', 'completed', 'completed']);
+      const again = await runGenerate(resumeArgs, t.deps);
+      expect(again.plan.todo).toEqual([]);
     } finally {
       t.cleanup();
     }
