@@ -1,5 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
+import { uniqueTempDir } from '../helpers/temp-dir';
 import { TestCaseStorage } from '../../src/generator/storage';
 
 describe('TestCaseStorage Path Guard (Deletion Protection)', () => {
@@ -7,7 +8,7 @@ describe('TestCaseStorage Path Guard (Deletion Protection)', () => {
 
   // (1) Unlink in a normal temporary directory still works
   it('(1) unlink in normal temporary directory succeeds', async () => {
-    const tempDir = path.resolve(process.cwd(), 'scratch/test-temp-storage');
+    const tempDir = uniqueTempDir('storage');
     if (!fs.existsSync(tempDir)) {
       fs.mkdirSync(tempDir, { recursive: true });
     }

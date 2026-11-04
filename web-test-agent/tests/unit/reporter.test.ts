@@ -1,5 +1,6 @@
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
+import { uniqueTempDir } from '../helpers/temp-dir';
 import { JsonReporter } from '../../src/reporter/json-reporter';
 import { ConsoleReporter } from '../../src/reporter/console-reporter';
 import { TestReporter } from '../../src/reporter/reporter';
@@ -8,7 +9,7 @@ import { Report, ReportSchema } from '../../src/reporter/types';
 import { EvaluationResult, FlakinessReport } from '../../src/evaluator/types';
 
 describe('M8 Unit: JSON Reporter, Console Reporter & Facade', () => {
-  const tmpReportsDir = path.resolve(__dirname, '../../scratch/test-reports-unit');
+  const tmpReportsDir = uniqueTempDir('reporter-unit');
 
   const makeSampleReport = (): Report => {
     return ReportBuilder.build({

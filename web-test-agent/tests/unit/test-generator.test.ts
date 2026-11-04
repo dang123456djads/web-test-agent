@@ -19,6 +19,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
+import { uniqueTempDir } from '../helpers/temp-dir';
 import { TestGenerator, TestGenerationError } from '../../src/generator/test-generator';
 import { normalizeTestCase } from '../../src/generator/normalizer';
 import { TestCaseStorage } from '../../src/generator/storage';
@@ -300,7 +301,7 @@ describe('M6 Unit: TestGenerator', () => {
     const generator = new TestGenerator();
     const tc = await generator.generate(makeSuccessfulLoginRun());
 
-    const testDir = path.resolve(__dirname, '../../reports/test-cases/test-temp');
+    const testDir = uniqueTempDir('test-generator');
     const storage = new TestCaseStorage(testDir);
 
     const savedPath = await storage.save(tc);

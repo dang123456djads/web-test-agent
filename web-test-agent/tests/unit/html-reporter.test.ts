@@ -1,10 +1,11 @@
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
+import { uniqueTempDir } from '../helpers/temp-dir';
 import { HtmlReporter, escapeHtml } from '../../src/reporter/html-reporter';
 import { ReportBuilder } from '../../src/reporter/report-builder';
 
 describe('M8 Unit: HtmlReporter & HTML Escaping', () => {
-  const tmpReportsDir = path.resolve(__dirname, '../../scratch/test-reports-html');
+  const tmpReportsDir = uniqueTempDir('html-reporter');
 
   afterAll(async () => {
     try {

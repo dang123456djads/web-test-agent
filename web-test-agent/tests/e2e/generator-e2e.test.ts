@@ -12,6 +12,7 @@
 
 import * as path from 'path';
 import * as fs from 'fs';
+import { uniqueTempDir } from '../helpers/temp-dir';
 import { PageManager } from '../../src/executor/page-manager';
 import { Executor } from '../../src/executor/executor';
 import { Observer } from '../../src/observer/observer';
@@ -78,7 +79,7 @@ describe('M6 E2E: Test Generator & Replay on Demo Site (Real Chromium)', () => {
   let groundingEngine: GroundingEngine;
   let generator: TestGenerator;
   let replayer: TestCaseReplayer;
-  const tempDir = path.resolve(__dirname, '../../reports/test-cases/e2e-temp');
+  const tempDir = uniqueTempDir('generator-e2e');
 
   beforeAll(async () => {
     expect(fs.existsSync(DEMO_SITE_PATH)).toBe(true);

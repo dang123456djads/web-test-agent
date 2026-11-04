@@ -14,6 +14,7 @@
 
 import * as path from 'path';
 import * as fs from 'fs/promises';
+import { uniqueTempDir } from '../helpers/temp-dir';
 import { PageManager } from '../../src/executor/page-manager';
 import { Executor } from '../../src/executor/executor';
 import { Observer } from '../../src/observer/observer';
@@ -27,7 +28,7 @@ import { ReportSchema } from '../../src/reporter/types';
 
 const DEMO_SITE_PATH = path.resolve(__dirname, '../../demo-site/index.html');
 const DEMO_URL = `file:///${DEMO_SITE_PATH.replace(/\\/g, '/')}`;
-const E2E_REPORTS_DIR = path.resolve(__dirname, '../../reports/e2e-test-output');
+const E2E_REPORTS_DIR = uniqueTempDir('reporter-e2e');
 
 // ─── Test Case Helpers ───────────────────────────────────────────────────
 
