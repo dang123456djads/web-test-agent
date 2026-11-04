@@ -60,9 +60,13 @@ describe('M1 E2E: Executor on Demo Site', () => {
     await pageManager.launch();
   }, 30_000);
 
+  // One browser, one context, one page, all closed and awaited here (no leak: close() takes ~50 ms
+  // and leaves no Chromium process when the machine is idle). Under a loaded machine (the whole suite,
+  // or two jest runs, each starting Chromium in parallel) shutting the browser down took over 15 s,
+  // so the hook gets room instead of failing the suite after every test passed.
   afterAll(async () => {
     await pageManager.close();
-  }, 15_000);
+  }, 60_000);
 
   // ── 1. Navigate to demo site ────────────────────────────────
   it('1. navigate: opens demo site successfully', async () => {
