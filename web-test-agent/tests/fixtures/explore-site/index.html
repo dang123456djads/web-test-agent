@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Fixture – Trang chủ</title></head>
+<body>
+  <h1>Trang chủ fixture</h1>
+  <nav>
+    <a id="nav-login" href="login.html">Đăng nhập</a>
+    <a id="nav-join" href="join.html">Thành viên mới</a>
+    <a id="nav-search" href="search.html">Tìm kiếm</a>
+    <a id="nav-contact" href="contact.html">Liên hệ</a>
+    <a id="nav-booking" href="booking.html">Đặt lịch</a>
+    <a id="nav-private" href="private/secret.html">Khu riêng</a>
+    <a id="nav-external" href="https://example.com/">Trang ngoài</a>
+    <a id="nav-mail" href="mailto:test@example.com">Gửi thư</a>
+  </nav>
+  <section>
+    <h2>Tài khoản</h2>
+    <!-- Deliberately dangerous: the crawler must never click it -->
+    <button id="delete-account" type="button" onclick="fetch('/deleted-hit')">Xoá tài khoản</button>
+    <button id="show-more" type="button" aria-expanded="false" onclick="document.getElementById('more').hidden=false;this.setAttribute('aria-expanded','true')">Hiện thêm</button>
+    <button id="noop" type="button">Không làm gì</button>
+    <div id="more" hidden><h2>Nội dung thêm</h2><p>Đã mở rộng.</p></div>
+  </section>
+</body></html>

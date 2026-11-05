@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Fixture – Đặt lịch</title></head>
+<body>
+  <h1>Đặt lịch hẹn</h1>
+  <form id="booking-form" action="/booking-submit" method="post">
+    <label for="people">Số người</label><input id="people" name="people" type="number" min="1" max="10" required>
+    <label for="room">Phòng</label><select id="room" name="room"><option value="">-- chọn --</option><option value="a">Phòng A</option><option value="b">Phòng B</option></select>
+    <label><input type="checkbox" name="agree" value="yes"> Đồng ý điều khoản</label>
+    <button type="submit">Xác nhận</button>
+  </form>
+</body></html>
