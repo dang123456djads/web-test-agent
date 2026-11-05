@@ -11,6 +11,8 @@ import { loadLibrary, PLAN_MODES, PlanMode, planFromLibrary } from './command-pl
 import { createDefaultLlmClient } from '../llm/default-client';
 import { checkTargetUrl, loadOriginPolicy } from '../safety/origin-policy';
 import { DEMO_SITE_URL } from '../experiment/project-paths';
+import { loadReportV2 } from '../report-v2/writer';
+import { compareWithPrevious } from '../report-v2/compare';
 
 // ============================================================
 // Web Dashboard Server – web-test-agent / src/server/app.ts
@@ -134,6 +136,41 @@ app.get('/api/runs/:id', (req: Request, res: Response) => {
     partial: run.partial,
     uncoveredTerms: run.uncoveredTerms,
   });
+});
+
+// ------------------------------------------------------------
+// 3a. GET /api/runs/:id/report  – detailed report v2 (404 for runs without one)
+//     GET /api/runs/:id/compare – each test vs. its previous run (verdict, time, healing)
+// Files: /reports/<runId>/report.json | report.html | junit.xml
+// ------------------------------------------------------------
+app.get('/api/runs/:id/report', (req: Request, res: Response) => {
+  const id = req.params['id'] as string;
+  const report = loadReportV2(id);
+  if (!report) {
+    return res.status(404).json({ error: `No detailed report for run ${id}` });
+  }
+  return res.json({
+    report,
+    files: {
+      json: `/reports/${id}/${report.files.json}`,
+      html: `/reports/${id}/${report.files.html}`,
+      junit: `/reports/${id}/${report.files.junit}`,
+      base: `/reports/${id}/`,
+    },
+  });
+});
+
+app.get('/api/runs/:id/compare', (req: Request, res: Response) => {
+  const id = req.params['id'] as string;
+  const current = loadReportV2(id);
+  if (!current) {
+    return res.status(404).json({ error: `No detailed report for run ${id}` });
+  }
+  const others = listRuns()
+    .filter((r) => r.id !== id)
+    .map((r) => loadReportV2(r.id))
+    .filter((r): r is NonNullable<typeof r> => r !== null);
+  return res.json({ runId: id, tests: compareWithPrevious(current, others) });
 });
 
 // ------------------------------------------------------------

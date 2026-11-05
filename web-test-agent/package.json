@@ -38,6 +38,7 @@
     "test:mutations": "jest tests/unit/mutation-catalog.test.ts tests/unit/mutation-metrics.test.ts tests/e2e/mutation-e2e.test.ts --verbose",
     "test:safety": "jest tests/unit/safety.test.ts tests/e2e/safety-e2e.test.ts --verbose",
     "dashboard": "ts-node src/server/app.ts",
+    "run:command": "ts-node src/server/run-cli.ts",
     "web": "npm run dev --prefix web",
     "web:build": "npm run build --prefix web",
     "clean": "rimraf dist"

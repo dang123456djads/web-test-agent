@@ -22,6 +22,14 @@ import { BudgetedLlmClient } from '../safety/budgeted-llm-client';
 import { isOwnSite, loadOriginPolicy, normalizeTargetUrl } from '../safety/origin-policy';
 import { TestAction } from '../models/schemas';
 import { LibraryEntry, loadLibrary, PlanMode, planFromLibrary } from './command-planner';
+import { execSync } from 'child_process';
+import * as path from 'path';
+import { PROJECT_ROOT } from '../experiment/project-paths';
+import { GroundingResult } from '../models/schemas';
+import { buildReportV2, CollectedTest, shortError } from '../report-v2/builder';
+import { EvidenceBudget, EvidenceOptions, EvidenceRecorder } from '../report-v2/evidence';
+import { LlmUsageRecorder } from '../report-v2/llm-usage';
+import { DEFAULT_REPORTS_ROOT, reportDirOf, writeReportV2 } from '../report-v2/writer';
 
 // ============================================================
 // Server Runner – web-test-agent / src/server/runner.ts
@@ -33,6 +41,10 @@ import { LibraryEntry, loadLibrary, PlanMode, planFromLibrary } from './command-
 // LLM ('auto'). 'library' mode never calls an LLM, 'generate' mode always
 // does. Every test case runs in a fresh browser, and all results go into
 // one report.
+//
+// Report v2 (src/report-v2): every dashboard run also writes
+// reports/<runId>/{report.json, report.html, junit.xml, screenshots/} with
+// per-step evidence, healing and safety events; the v1 files stay as they were.
 //
 // Every run, library or generated, goes through the Phase 3b safety layer:
 // one SafetyGuard per run (action / LLM / time budgets, network guard),
@@ -186,37 +198,98 @@ export async function planTestCases(
 // ----------------------------------------------------------------
 // 2. One test case in a fresh browser
 // ----------------------------------------------------------------
+
+/** Report v2 collection for one run (shared by its test cases) */
+export interface RunReportCollector {
+  /** Evidence capture (screenshots, DOM snippet, console, network); null = steps and timings only */
+  evidence: EvidenceOptions | null;
+  budget: EvidenceBudget;
+  tests: CollectedTest[];
+  browserVersion: string | null;
+  llmUsage: LlmUsageRecorder;
+}
+
+export interface RunTestCaseOptions {
+  /** Collect report v2 details into this collector (dashboard runs); omitted = unchanged behaviour */
+  report?: RunReportCollector;
+  /** Reset the demo site after load (window.applyMutation('reset')). Default true; false keeps ?defect= / ?mutation= */
+  resetSite?: boolean;
+}
+
+export function createRunCollector(evidence: EvidenceOptions | null): RunReportCollector {
+  return {
+    evidence,
+    budget: new EvidenceBudget(evidence?.maxTotalScreenshotBytes ?? 4 * 1024 * 1024),
+    tests: [],
+    browserVersion: null,
+    llmUsage: new LlmUsageRecorder(),
+  };
+}
+
+function topCandidates(result: GroundingResult | undefined): Array<{ locator: string; strategy: string; score: number }> {
+  return [...(result?.candidates ?? [])]
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((c) => ({ locator: c.locator, strategy: c.strategy, score: Math.round(c.score * 1000) / 1000 }));
+}
+
 export async function runTestCase(
   runId: string,
   testCase: TestCase,
   index: number,
   total: number,
   mode: PlanMode,
-  guard: SafetyGuard
+  guard: SafetyGuard,
+  options: RunTestCaseOptions = {}
 ): Promise<EvaluationResult> {
   const testStart = Date.now();
   const pageManager = new PageManager({ headless: true });
+  const collector = options.report;
+  const collected: CollectedTest | null = collector
+    ? {
+        testCaseId: testCase.id,
+        name: testCase.name,
+        startUrl: testCase.startUrl,
+        durationMs: 0,
+        steps: [],
+        assertions: [],
+        healing: [],
+        finalScreenshot: null,
+        runError: null,
+        failureKind: null,
+      }
+    : null;
+  let recorder: EvidenceRecorder | null = null;
   try {
     const page = await pageManager.launch();
+    if (collector) {
+      collector.browserVersion ??= page.context().browser()?.version() ?? null;
+      if (collector.evidence) {
+        recorder = new EvidenceRecorder(page, `t${index}`, collector.evidence, collector.budget);
+        recorder.attach();
+      }
+    }
     addLog(runId, 'info', 'scenario-loader', 'test_start', `Test ${index}/${total}: "${testCase.name}" (${testCase.steps.length} steps)`, {
       scenarioId: testCase.id,
     });
     // Network guard before the first request, so the page load is covered too
     await guard.attach(page);
     await page.goto(testCase.startUrl, { waitUntil: 'domcontentloaded' });
-    await resetDemoSite(page);
+    if (options.resetSite !== false) await resetDemoSite(page);
 
     const executor = new GuardedExecutor(guard, EXECUTOR_OPTIONS);
     const observer = new Observer();
     // Library-only mode never calls an LLM, grounding fallback included
     const rawGroundingLlm = mode === 'library' ? null : createDefaultLlmClient();
-    const groundingLlm = rawGroundingLlm ? new BudgetedLlmClient(rawGroundingLlm, guard) : null;
+    const usageGroundingLlm = rawGroundingLlm && collector ? collector.llmUsage.wrap(rawGroundingLlm) : rawGroundingLlm;
+    const groundingLlm = usageGroundingLlm ? new BudgetedLlmClient(usageGroundingLlm, guard) : null;
     const groundingEngine = new GroundingEngine({ enableLlmFallback: groundingLlm !== null }, groundingLlm ?? undefined);
 
     const stepResults: ReplayStepResult[] = [];
 
     for (const step of testCase.steps) {
       const stepStart = Date.now();
+      const mark = recorder?.beginStep() ?? { startedAt: new Date(stepStart).toISOString(), urlBefore: collected ? page.url() : null };
       const locatorDesc = step.locator ?? step.targetDescription ?? step.action.target_description;
       addLog(runId, 'info', 'executor', 'action_start', `Step ${step.order}: Executing ${step.action.type} on "${locatorDesc}"`, {
         actionId: step.action.id,
@@ -232,6 +305,8 @@ export async function runTestCase(
       let stepPassed = false;
       let usedLocator = step.locator;
       let stepErrorMessage: string | undefined;
+      let blocked = false;
+      let healed = false;
 
       const res = await executor.execute(action, page, runId);
       if (res.status === 'passed') {
@@ -240,26 +315,71 @@ export async function runTestCase(
       } else if (res.status !== 'skipped' && step.targetDescription) {
         // Fallback to GroundingEngine (never for actions the safety guard refused)
         addLog(runId, 'warn', 'grounding', 'grounding_fallback', `Direct locator failed, attempting grounding fallback for "${step.targetDescription}"`);
+        const oldLocator = action.target_description;
         try {
           const obs = await observer.observe(page);
           const grounded = await groundingEngine.groundAction({ ...action, target_description: step.targetDescription }, obs, page);
+          const selected = grounded.result?.selected ?? null;
           if (grounded.success && grounded.action) {
             usedLocator = grounded.action.target_description;
             const retryRes = await executor.execute(grounded.action, page, runId);
             if (retryRes.status === 'passed') {
               stepPassed = true;
+              healed = true;
               addLog(runId, 'info', 'grounding', 'grounding_success', `Step ${step.order} recovered via GroundingEngine -> "${usedLocator}"`);
             } else {
               stepErrorMessage = retryRes.error_message;
+              if (retryRes.status === 'skipped') blocked = true;
             }
+            collected?.healing.push({
+              stepOrder: step.order,
+              oldLocator,
+              newLocator: usedLocator ?? null,
+              strategy: selected?.strategy ?? null,
+              confidence: selected ? Math.round(selected.score * 1000) / 1000 : null,
+              topCandidates: topCandidates(grounded.result),
+              accepted: stepPassed,
+              reason: stepPassed
+                ? `Ứng viên "${usedLocator}" (${selected?.strategy ?? '?'}, điểm ${selected?.score.toFixed(2) ?? '?'}) vượt ngưỡng tin cậy và bước chạy lại thành công.`
+                : `Đã chọn "${usedLocator}" nhưng chạy lại vẫn lỗi: ${shortError(retryRes.error_message, 160)}`,
+              usedLlm: grounded.result?.used_llm_fallback ?? false,
+            });
           } else {
             stepErrorMessage = 'Grounding fallback failed to resolve locator';
+            const top = topCandidates(grounded.result);
+            collected?.healing.push({
+              stepOrder: step.order,
+              oldLocator,
+              newLocator: null,
+              strategy: null,
+              confidence: top[0]?.score ?? null,
+              topCandidates: top,
+              accepted: false,
+              reason: !top.length
+                ? `Không tìm được ứng viên nào cho mô tả "${step.targetDescription}".`
+                : grounded.result?.ambiguous
+                  ? 'Các ứng viên đầu có điểm quá sát nhau (mơ hồ), nên không chọn để tránh bấm nhầm.'
+                  : `Không ứng viên nào đạt ngưỡng tin cậy (cao nhất ${top[0].score.toFixed(2)}).`,
+              usedLlm: grounded.result?.used_llm_fallback ?? false,
+            });
           }
         } catch (err) {
           stepErrorMessage = String(err);
+          collected?.healing.push({
+            stepOrder: step.order,
+            oldLocator,
+            newLocator: null,
+            strategy: null,
+            confidence: null,
+            topCandidates: [],
+            accepted: false,
+            reason: `Tìm lại phần tử gặp lỗi: ${shortError(String(err), 160)}`,
+            usedLlm: false,
+          });
         }
       } else {
         stepErrorMessage = res.error_message;
+        if (res.status === 'skipped') blocked = true;
       }
 
       if (!stepPassed) {
@@ -274,7 +394,46 @@ export async function runTestCase(
         error: stepErrorMessage,
       });
 
+      if (collected) {
+        const ev = recorder ? await recorder.endStep(step.order, stepPassed, usedLocator ?? action.target_description) : null;
+        collected.steps.push({
+          order: step.order,
+          action: step.action.type,
+          target: step.targetDescription ?? step.action.target_description,
+          locator: usedLocator ?? action.target_description ?? null,
+          value: action.value ?? null,
+          outcome: stepPassed ? 'passed' : blocked ? 'blocked' : 'failed',
+          startedAt: mark.startedAt,
+          durationMs: Date.now() - stepStart,
+          urlBefore: mark.urlBefore,
+          urlAfter: ev?.urlAfter ?? page.url(),
+          error: stepErrorMessage ? shortError(stepErrorMessage, 400) : null,
+          healed,
+          evidence: ev?.evidence ?? null,
+        });
+      }
+
       if (!stepPassed) break;
+    }
+
+    if (collected) {
+      for (const step of testCase.steps.slice(stepResults.length)) {
+        collected.steps.push({
+          order: step.order,
+          action: step.action.type,
+          target: step.targetDescription ?? step.action.target_description,
+          locator: step.locator ?? null,
+          value: step.value ?? step.action.value ?? null,
+          outcome: 'not_run',
+          startedAt: null,
+          durationMs: 0,
+          urlBefore: null,
+          urlAfter: null,
+          error: null,
+          healed: false,
+          evidence: null,
+        });
+      }
     }
 
     const allStepsPassed = stepResults.every((s) => s.status === 'passed');
@@ -307,9 +466,33 @@ export async function runTestCase(
       'test_done',
       `Test ${index}/${total} ${evalResult.status.toUpperCase()}: "${testCase.name}"`
     );
+    if (collected && collector) {
+      collected.assertions = assertionResults.map((a) => ({
+        type: a.assertion.type,
+        description: a.assertion.description,
+        target: a.assertion.target,
+        expected: a.assertion.expected,
+        actual: a.actual,
+        passed: a.passed,
+        error: a.error,
+      }));
+      collected.finalScreenshot = recorder ? await recorder.finalScreenshot() : null;
+      collected.failureKind = evalResult.failureClassifications[0] ?? null;
+      collected.durationMs = Date.now() - testStart;
+      collector.tests.push(collected);
+    }
     await guard.detach(page);
     return evalResult;
+  } catch (err) {
+    if (collected && collector) {
+      collected.runError = String((err as Error)?.message ?? err);
+      collected.durationMs = Date.now() - testStart;
+      collected.finalScreenshot = recorder ? await recorder.finalScreenshot().catch(() => null) : null;
+      collector.tests.push(collected);
+    }
+    throw err;
   } finally {
+    recorder?.detach();
     await pageManager.close().catch(() => {});
   }
 }
@@ -333,10 +516,45 @@ function describeGuard(guard: SafetyGuard, url: string): string {
 // ----------------------------------------------------------------
 // 4. Whole run: plan, execute every test case, one report
 // ----------------------------------------------------------------
-export async function executeRun(runId: string, url: string, objective: string, mode: PlanMode = 'auto'): Promise<string> {
+
+export interface ExecuteRunOptions {
+  /** Evidence capture settings (defaults: screenshots for failed steps and after the last step); null = off */
+  evidence?: Omit<EvidenceOptions, 'reportDir'> | null;
+  /** Root of the report folders (default <cwd>/reports) */
+  reportsRoot?: string;
+  /** Reset the demo site after load. Default true */
+  resetSite?: boolean;
+  /** Planning dependencies (tests); default: library on disk, Gemini when configured */
+  planDeps?: PlanDeps;
+}
+
+let cachedCommit: string | null | undefined;
+/** HEAD of the checkout the dashboard runs from, or null outside git */
+export function currentCommitHash(): string | null {
+  if (cachedCommit !== undefined) return cachedCommit;
+  try {
+    cachedCommit = execSync('git rev-parse HEAD', { cwd: PROJECT_ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || null;
+  } catch {
+    cachedCommit = null;
+  }
+  return cachedCommit;
+}
+
+export async function executeRun(runId: string, url: string, objective: string, mode: PlanMode = 'auto', runOptions: ExecuteRunOptions = {}): Promise<string> {
   const runStart = Date.now();
   let matchedScenarioId: string | null = null;
   logStreamManager.setActiveRun(runId);
+  const reportsRoot = runOptions.reportsRoot ?? DEFAULT_REPORTS_ROOT;
+  const evidence = runOptions.evidence === null ? null : { ...(runOptions.evidence ?? {}), reportDir: reportDirOf(runId, reportsRoot) };
+  const collector = createRunCollector(evidence);
+  const baseDeps = runOptions.planDeps ?? DEFAULT_PLAN_DEPS;
+  const planDeps: PlanDeps = {
+    ...baseDeps,
+    createLlmClient: () => {
+      const llm = baseDeps.createLlmClient();
+      return llm ? collector.llmUsage.wrap(llm) : null;
+    },
+  };
 
   try {
     log.info({ event: 'run_executing', runId, url, objective, mode }, `Executing run ${runId}`);
@@ -351,7 +569,7 @@ export async function executeRun(runId: string, url: string, objective: string, 
       normalizedUrl,
       objective,
       mode,
-      DEFAULT_PLAN_DEPS,
+      planDeps,
       guard
     );
     matchedScenarioId = scenarioIds.join(', ');
@@ -367,7 +585,14 @@ export async function executeRun(runId: string, url: string, objective: string, 
 
     const evaluationResults: EvaluationResult[] = [];
     for (let i = 0; i < testCases.length; i++) {
-      evaluationResults.push(await runTestCase(runId, testCases[i], i + 1, testCases.length, mode, guard));
+      try {
+        evaluationResults.push(
+          await runTestCase(runId, testCases[i], i + 1, testCases.length, mode, guard, { report: collector, resetSite: runOptions.resetSite })
+        );
+      } catch (err) {
+        // One test that cannot start no longer aborts the run: it is reported as UNKNOWN with its error
+        addLog(runId, 'error', 'runner', 'test_error', `Test ${i + 1}/${testCases.length} could not run: ${shortError(String(err))}`);
+      }
     }
     const safety = guard.report();
     addLog(
@@ -380,9 +605,10 @@ export async function executeRun(runId: string, url: string, objective: string, 
     );
 
     const passed = evaluationResults.filter((r) => r.status === 'passed').length;
-    addLog(runId, 'info', 'test-evaluator', 'evaluator_complete', `Summary: ${passed}/${evaluationResults.length} test case(s) passed`);
+    addLog(runId, 'info', 'test-evaluator', 'evaluator_complete', `Summary: ${passed}/${testCases.length} test case(s) passed`);
 
     addLog(runId, 'info', 'test-reporter', 'report_generating', 'Generating HTML and JSON execution reports');
+    const finishedAt = new Date().toISOString();
     const exportResult = await new TestReporter().generateAndExportAll(
       {
         projectName: 'Web Test Agent Dashboard Run',
@@ -399,7 +625,7 @@ export async function executeRun(runId: string, url: string, objective: string, 
           safety,
         },
         startedAt: new Date(runStart).toISOString(),
-        finishedAt: new Date().toISOString(),
+        finishedAt,
       },
       {
         htmlFilename: `run-${runId}.html`,
@@ -409,7 +635,31 @@ export async function executeRun(runId: string, url: string, objective: string, 
     );
     addLog(runId, 'info', 'test-reporter', 'report_ready', `Report generated: ${exportResult.htmlPath}`);
 
-    const finalStatus = passed === evaluationResults.length ? 'completed' : 'failed';
+    // Report v2 next to the v1 files; a failure here never fails the run
+    try {
+      const v2 = buildReportV2({
+        runId,
+        command: objective,
+        source,
+        mode,
+        url: normalizedUrl,
+        startedAt: new Date(runStart).toISOString(),
+        finishedAt,
+        commitHash: currentCommitHash(),
+        browserVersion: collector.browserVersion,
+        tests: collector.tests,
+        safety,
+        readOnlyNetwork: guard.readOnlyNetwork,
+        llm: collector.llmUsage.snapshot(),
+        legacyHtml: path.basename(exportResult.htmlPath),
+      });
+      const written = writeReportV2(v2, reportsRoot);
+      addLog(runId, 'info', 'test-reporter', 'report_v2_ready', `Detailed report: ${written.html} (JSON, JUnit XML in the same folder)`);
+    } catch (err) {
+      addLog(runId, 'warn', 'test-reporter', 'report_v2_failed', `Detailed report could not be written: ${shortError(String(err))}`);
+    }
+
+    const finalStatus = passed === testCases.length ? 'completed' : 'failed';
     updateRun(runId, {
       status: finalStatus,
       finishedAt: Date.now(),
@@ -418,7 +668,7 @@ export async function executeRun(runId: string, url: string, objective: string, 
     });
     log.info(
       { event: 'run_completed', runId, status: finalStatus, reportPath: exportResult.htmlPath, matchedScenario: matchedScenarioId },
-      `Run ${runId} finished with status: ${finalStatus} (${passed}/${evaluationResults.length} passed)`
+      `Run ${runId} finished with status: ${finalStatus} (${passed}/${testCases.length} passed)`
     );
     logStreamManager.completeRun(runId, finalStatus, exportResult.htmlPath);
     return exportResult.htmlPath;

@@ -37,6 +37,8 @@ reports/*.json
 reports/*.xml
 reports/screenshots/
 reports/videos/
+# Report v2 folders of dashboard runs: reports/<runId>/{report.json,report.html,junit.xml,screenshots/}
+reports/*-*-*-*-*/
 
 # ===========================
 # Playwright
