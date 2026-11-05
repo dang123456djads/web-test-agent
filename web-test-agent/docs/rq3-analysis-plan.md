@@ -1,10 +1,40 @@
-# RQ3 – Kế hoạch phân tích đăng ký trước (pre-registration) · v1.1
+# RQ3 – Kế hoạch phân tích đăng ký trước (pre-registration) · v1.2
 
 Tài liệu này được viết **trước khi có bất kỳ kết quả sinh test (generation) nào của RQ3**: v1 tại
 commit `0166a098d01098991dde05733c480e360fb75897` (2026-11-04, tag `rq3-prereg-v1`), v1.1 ngày
-2026-11-05 sau khi viết và kiểm tra code phân tích trên dữ liệu pilot. Mục đích: cố định đơn vị, chỉ
+2026-11-05 sau khi viết và kiểm tra code phân tích trên dữ liệu pilot, v1.2 cùng ngày sau khi audit
+bằng tay trên pilot cho thấy M5 gộp hai nguyên nhân khác nhau. Mục đích: cố định đơn vị, chỉ
 số, quy tắc loại trừ và cách phân loại lỗi bỏ sót, để kết quả không thể ảnh hưởng ngược lại cách đo.
 Tài liệu chỉ **mô tả**; không có giả thuyết định hướng (không có "sẽ vượt X%").
+
+## Amendments (v1.1 → v1.2, 2026-11-05)
+
+**Chưa có lượt sinh test RQ3 thật nào** khi sửa đổi. Bằng chứng (lệnh chạy ngày 2026-11-05, trước và
+sau khi viết code của v1.2):
+
+```
+$ ls data/generation-runs
+2026-10-22T03-28-19.392Z_rq1-slice1-v1.2_call1.json
+2026-10-22T03-28-45.192Z_rq1-slice1-v1.2_call2.json
+2026-10-22T03-29-10.310Z_rq1-slice1-v1.2_call3.json
+2026-10-22T03-38-25.696Z_rq1-slice1-v1.2_call4.json
+2026-10-22T07-49-52.096Z_rq1-slice1-v1.3_callA.json
+2026-10-22T07-50-18.472Z_rq1-slice1-v1.3_callB.json
+$ ls experiments/generated-rq3
+ls: cannot access 'experiments/generated-rq3': No such file or directory
+```
+
+| # | Thay đổi | Lý do |
+|---|---|---|
+| **A8** | **Tách M5** thành M5a, M5b, M5? (quy tắc ở mục 4). Thứ tự áp dụng giữ nguyên: M1, M3, M4, M2, rồi M5a / M5b / M5?. Quy tắc chỉ dùng dữ liệu đã lưu (trigger, loại và đích của các bước trong các scenario valid còn sống), không dùng id của lỗi. | Audit bằng tay trên pilot (`reports/rq3-analysis-validation/AUDIT.md`) cho thấy M5 gộp hai nguyên nhân: oracle lệch mục tiêu (`wrong_error_text`) và thiếu phủ dưới mức chức năng (`empty_password_accepted`, `enter_key_ignored`, `password_prefix_match`). Thay A3 (chỉ ghi nhận) bằng một quy tắc. |
+| **A9** | **Audit bằng tay cho M5?** (quy trình ở mục 4): code ghi file `manual-audit-<set>.template.json`; người audit điền `decision` (M5a/M5b), `rationale`, `auditor`, `date`; file đã điền được nạp lại bằng `--audit`, nhãn đổi thành M5a/M5b kèm tên người và ngày, nhãn tự động vẫn được giữ. | Dữ liệu đã lưu không đủ để quyết định trong một số trường hợp (A2); không đoán. |
+| **A10** | Phân tích phụ A6 có code: `npm run rq3:secondary` (mục 10). | Code được viết và kiểm tra bằng fixture trước khi có bất kỳ defect matrix full-agent nào. |
+| **A11** | Mục 8 cập nhật hash của code phân tích đã đổi, thêm code phân tích phụ, và hash của bản v1.1; hash của v1 (spec, catalog, prompt, generator, validator, cách tính kill) được kiểm tra lại và không đổi. | Cố định code cùng kế hoạch. |
+
+Áp lại quy tắc mới lên pilot **không chỉnh quy tắc theo kết quả** (`reports/rq3-analysis-validation-v1.2/`):
+`enter_key_ignored` → M5b (khớp audit bằng tay); `wrong_error_text`, `empty_password_accepted`,
+`password_prefix_match` → M5? (dữ liệu đã lưu không quyết định được; không có trường hợp nào bị quyết
+định ngược với audit bằng tay).
 
 ## Amendments (v1 → v1.1, 2026-11-05)
 
@@ -112,14 +142,36 @@ và category khớp T; **A** = E ∩ accepted; **V** = A ∩ valid.
 | **M3 rejected or invalid** | E không rỗng nhưng V rỗng. Ghi thêm M3a nếu A rỗng (validator từ chối hết), M3b nếu A không rỗng (accepted nhưng không valid trên bản sạch) | `verdicts[].accepted`, `scenarios[].valid` |
 | **M4 execution error** | V không rỗng và **không** scenario nào trong V có ô `survived` với `d`: mọi ô là `flaky`, `llm_error` hoặc `not_run` | `matrix[d][scenarioId]` |
 | **M2 weak oracle** | Có scenario trong V với ô `survived`, và **mọi** scenario như vậy có oracle yếu: chỉ có assertion `no_error` (kể cả không có assertion nào, A4), hoặc có cờ `outcome_unobservable` / `weak_oracle`, hoặc `oracleConfidence = low` | file scenario (`assertions`), `verdicts[].validationFlags`, `oracleConfidence` |
-| **M5 off-target oracle** | Còn lại: ít nhất một scenario trong V với ô `survived` có oracle không yếu, nhưng không kiểm tra đúng hiệu ứng của lỗi | như trên |
+| **M5** (còn lại, tách ở v1.2, A8) | Ít nhất một scenario trong V với ô `survived` có oracle không yếu. Gọi **S** = các scenario valid, chạm F, còn sống với `d`; tách theo bảng dưới | bước và assertion của các scenario trong S |
 
-M5 được thêm để các nhãn bao phủ hết mọi trường hợp. Với `specific_data`, `alternate_path` và
-`multi_step`, việc có scenario nào dùng đúng giá trị / đường thao tác / chuỗi cần thiết hay không được
-**kiểm tra bằng tay** trong bản audit, vì catalog không lưu chúng ở dạng máy đọc được (A2). Điều này
-không đổi nhãn. Giới hạn đã biết (A3): vì M1 xét ở mức chức năng, M5 cũng gồm các lần thiếu phủ dưới
-mức chức năng (đúng chức năng nhưng sai input / đường / giá trị); bản báo cáo ghi kết luận audit kèm
-mỗi nhãn M5.
+Định nghĩa chung (v1.2):
+- **M5a off-target oracle:** một scenario valid có thực hiện điều kiện kích hoạt lỗi, oracle không yếu,
+  nhưng không kiểm tra hiệu ứng quan sát được của lỗi.
+- **M5b sub-feature coverage gap:** các scenario chạm phần tử của chức năng nhưng không scenario nào
+  thực hiện điều kiện làm lộ lỗi (một giá trị cụ thể, một thao tác khác mặc định như phím Enter, một tổ
+  hợp, một đường thao tác nhiều bước).
+- **M5?:** dữ liệu đã lưu không đủ để quyết định giữa M5a và M5b → audit bằng tay (A9).
+
+| Trigger của lỗi | Quy tắc trên S (chỉ dữ liệu đã lưu, không dùng id lỗi) | Nhãn |
+|---|---|---|
+| `happy_path` | E chỉ gồm scenario `positive` chạm F, nên một scenario trong S đã chạy luồng chính | **M5a** |
+| `alternate_path` | Không scenario nào trong S có bước kiểu khác `fill` / `click` / `select` (ví dụ `press`) | **M5b**; nếu có thì **M5?** (thao tác cần thiết không được lưu) |
+| `multi_step` | Không scenario nào trong S có từ 2 bước trở lên chạm các chức năng khác login | **M5b**; nếu có thì **M5?** (chuỗi cần thiết không được lưu) |
+| `specific_data` | Không scenario nào trong S có bước `fill` / `select` chạm F | **M5b**; nếu có thì **M5?** (giá trị cần thiết không được lưu, A2) |
+| `negative_input` | E chỉ gồm scenario negative, nhưng input cụ thể làm lộ lỗi không được lưu | **M5?** |
+
+**Quy trình audit M5? (A9).** `npm run rq3:analyze` ghi `manual-audit-<set>.template.json` vào thư mục
+kết quả, mỗi nhãn M5? (cho toàn bộ và cho từng generation) là một mục gồm: hành vi đúng và hành vi lỗi
+của lỗi (văn xuôi trong catalog), các bước (kèm giá trị) và assertion của từng scenario trong S. Người
+audit đọc các mục đó và trả lời: *có ít nhất một scenario trong S thực hiện điều kiện làm lộ lỗi không?*
+Có → **M5a**; không → **M5b**. Người audit điền `decision`, `rationale`, `auditor` (tên), `date`
+(YYYY-MM-DD), lưu thành file mới trong thư mục kết quả, rồi chạy lại với `--audit <file>`. Code từ chối
+quyết định thiếu trường, sai định dạng, hoặc không khớp một nhãn M5?; nhãn mới hiển thị kèm tên và ngày,
+nhãn tự động M5? vẫn được giữ trong kết quả. Người audit không được thấy kết quả của bộ khác trước khi
+quyết định cho một bộ, và mọi quyết định đều được báo cáo.
+
+Giới hạn đã biết (A3, vẫn đúng ở v1.2): M1 xét ở mức chức năng; các trường hợp thiếu phủ dưới mức chức
+năng giờ được tách thành M5b khi dữ liệu đã lưu cho phép, còn lại qua audit bằng tay.
 
 Cũng báo cáo bảng nhãn này cho từng generation (thay "bộ" bằng "generation r").
 
@@ -169,8 +221,11 @@ tồn tại và đã chạy cùng quy trình.**
   repeat-first ordering"). Tag **`rq3-prereg-v1`** trỏ tới commit thêm bản v1 của tài liệu này; commit đó
   không đổi code so với `0166a09`.
 - **Code phân tích (v1.1):** commit `d170f87` ("RQ3: analysis code (metrics and M1-M5 labels)"),
-  kiểm tra trên pilot ở `45af6ec`. Tag **`rq3-analysis-v1`** trỏ tới commit thêm bản v1.1 này. Mọi
-  hash của v1 ở bảng dưới đã được kiểm tra lại ngày 2026-11-05 và không đổi.
+  kiểm tra trên pilot ở `45af6ec`. Tag **`rq3-analysis-v1`** trỏ tới commit thêm bản v1.1.
+- **Code phân tích (v1.2):** commit `5c469da` (tách M5, audit bằng tay) và `64b17a9` (phân tích phụ).
+  Tag **`rq3-analysis-v2`** trỏ tới commit thêm bản v1.2 này. Mọi hash của v1 ở bảng dưới (spec,
+  catalog, prompt, generator, validator, cách tính kill) đã được kiểm tra lại ngày 2026-11-05 ở v1.2 và
+  không đổi. Các dòng code phân tích v1.1 được giữ để tra cứu; dòng v1.2 là bản có hiệu lực.
 - **Hash:** SHA-256 của nội dung file sau khi đổi xuống dòng về LF (cùng quy tắc với hash spec trong
   `CHECK.md`, nên giống nhau ở mọi bản checkout):
 
@@ -197,6 +252,12 @@ tồn tại và đã chạy cùng quy trình.**
 | `src/rq3/analyze-load.ts` (v1.1, đọc dữ liệu đã lưu) | `5c3c7424ba39241759ed4b4b7cab8f28b5a5b48a607b7541c947e83a1f3d74dc` |
 | `src/rq3/analyze-cli.ts` (v1.1, `npm run rq3:analyze`) | `8271ab5e9dd05a3e579da1318475220cefaf7b6ccace3c09a2728b223b2117be` |
 | `docs/rq3-analysis-plan.md` bản **v1** (tại `7ec3b5f`) | `836503b7060594e63c2dc44e30d9b876cfbd386163a86a037358576946a412fd` |
+| `src/rq3/analyze.ts` (**v1.2**, có hiệu lực) | `f4e15dad7d17facfc32c23a267fa80aceb99cabb3c43aba23228c547304406fe` |
+| `src/rq3/analyze-load.ts` (**v1.2**) | `e0b3cb01ebcf8a1b786cfd384d820b3e89b73e5e534b1c835370eaf29bca0f79` |
+| `src/rq3/analyze-cli.ts` (**v1.2**, `npm run rq3:analyze`, `--audit`) | `5846185980918256d12b67561aeb9bc91df8c13097e9ceadfaedcff0efd51439` |
+| `src/rq3/secondary.ts` (**v1.2**, phân tích phụ A6) | `12f747500ebc61bdde871272f6a570ac55c7686a2f653617e3d28f495feb255b` |
+| `src/rq3/secondary-cli.ts` (**v1.2**, `npm run rq3:secondary`) | `0059b8df61ea0457677c07fd9d40895269e846ceb54f3fbe88cf6363f2ded6a6` |
+| `docs/rq3-analysis-plan.md` bản **v1.1** (tại `5f4a442`) | `0ef9d9d3d75ccc5697b2d29e7f32e72c6fa14678dc158a574050934470a45a27` |
 
 Trước mỗi lượt sinh test và mỗi lượt defect run, các hash trên được kiểm tra lại; nếu khác, lượt đó
 không thuộc kế hoạch này.
@@ -212,8 +273,8 @@ không thuộc kế hoạch này.
    `npm run defects -- --scenarios experiments/generated-rq3/<specVersion> --config baseline --no-llm --repeat 3`.
 3. Tính các chỉ số ở mục 3 và nhãn ở mục 4 bằng code đã cố định:
    `npm run rq3:analyze -- --matrix <defect-matrix.json> [--matrix …] --scenarios experiments/generated-rq3 --out <thư mục mới>`;
-   audit bằng tay các nhãn M5 và các trigger `specific_data` / `alternate_path` / `multi_step` (A2, A3);
-   báo cáo đầy đủ theo mục 7.
+   audit bằng tay mọi nhãn M5? theo quy trình ở mục 4 (A9) và chạy lại với `--audit <file>`;
+   báo cáo đầy đủ theo mục 7, kèm cả nhãn tự động lẫn quyết định audit.
 
 ## 10. Phân tích phụ: self-healing che lỗi (secondary, descriptive)
 
@@ -230,3 +291,8 @@ chỉ số chính nào ở mục 3.
 - **Báo cáo:** số cặp bị che và số lỗi bị che; với các cặp bị che, kill kind ở baseline (`step` hay
   `assertion`; lỗi kill bằng `step` là nơi healing có thể vượt qua bước hỏng); cùng với số cặp kill ở
   baseline mà full-agent cũng kill. Không suy ra kết luận nhân quả từ phân tích này.
+- **Lệnh (v1.2, A10):**
+  `npm run rq3:secondary -- --baseline <defect-matrix baseline.json> --full-agent <defect-matrix full-agent.json> --out <thư mục mới>`.
+  Chỉ so các scenario có trong cả hai matrix. Ngoài "bị che" và "ngược lại" (full-agent kill, baseline
+  sống), một cặp có kill ở một bên nhưng bên kia là `flaky` / `invalid_scenario` / `llm_error` / `not_run`
+  được ghi là **không so được** và không tính là bị che.
