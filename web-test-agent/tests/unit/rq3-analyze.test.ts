@@ -7,7 +7,10 @@ import * as fs from 'fs';
 import * as path from 'path';
 import {
   analyzeSet,
+  applyManualAudit,
   CatalogDefect,
+  classifyM5,
+  manualAuditTemplate,
   GeneratedScenario,
   GenerationUnit,
   labelMiss,
@@ -80,7 +83,7 @@ const D = (id: string, feature: string, trigger: string): CatalogDefect => ({ id
 
 // ─── Labels M1..M5 ───────────────────────────────────────────
 
-describe('miss labels (plan section 4, order M1, M3, M4, M2, M5)', () => {
+describe('miss labels (plan section 4, order M1, M3, M4, M2, then M5a / M5b / M5?)', () => {
   const posLogin = sc('pos-login', { category: 'positive', targets: ['#email', '#password', '#login-btn'] });
   const negWeak = sc('neg-weak', { category: 'negative_invalid_input', targets: ['#email', '#login-btn'], assertions: [{ type: 'no_error' }] });
   const rejectedRole = sc('rej-role', { accepted: false, category: 'positive', targets: ['#login-btn', '#role-select'] });
@@ -147,9 +150,10 @@ describe('miss labels (plan section 4, order M1, M3, M4, M2, M5)', () => {
     expect(m.evidence.survivedOracles).toEqual([expect.objectContaining({ scenarioId: 'neg-weak', weak: true, weakReasons: ['only no_error assertions'] })]);
   });
 
-  it('M5: a surviving valid touching scenario has a non-weak oracle (one weak and one non-weak survivor is M5, not M2)', () => {
+  it('M5a (happy_path): a surviving valid touching scenario has a non-weak oracle (one weak and one non-weak survivor is M5a, not M2)', () => {
     const m = label('off_miss')!;
-    expect(m.label).toBe('M5');
+    expect(m.label).toBe('M5a');
+    expect(m.evidence.m5?.rule).toMatch(/^happy_path:/);
     expect(m.evidence.survivedOracles).toEqual([
       expect.objectContaining({ scenarioId: 'pos-login', weak: false, assertions: [{ type: 'element_visible', target: '#dashboard-page' }] }),
       expect.objectContaining({ scenarioId: 'flaky-nav', weak: true }),
@@ -332,3 +336,92 @@ describe('loading stored scenario folders', () => {
     }
   });
 });
+
+// ─── M5 split (plan v1.2) ─────────────────────────────────────
+
+describe('M5 split: M5a / M5b / M5? from stored data only', () => {
+  const step = (type: string, target: string, value?: string) => ({ type, target, value });
+  const survivor = (key: string, category: string, steps: Array<{ type: string; target: string; value?: string }>) => ({
+    ...sc(key, { category, targets: [] }),
+    steps: steps.map((s, i) => ({ order: i + 1, ...s })),
+  });
+  const login = [step('fill', '#email', 'admin@example.com'), step('fill', '#password', 'x'), step('click', '#login-btn')];
+
+  it('alternate_path: M5b when no survivor uses a non-default action, M5? when one does', () => {
+    const d = D('alt', 'login', 'alternate_path');
+    expect(classifyM5(d, [survivor('s1', 'positive', login)]).label).toBe('M5b');
+    const withPress = classifyM5(d, [survivor('s1', 'positive', [...login.slice(0, 2), step('press', '#password', 'Enter')])]);
+    expect(withPress).toMatchObject({ label: 'M5?', survivors: [{ nonDefaultActions: ['press'] }] });
+  });
+
+  it('multi_step: M5b when every survivor has fewer than 2 steps on non-login features, M5? otherwise', () => {
+    const d = D('multi', 'navigation', 'multi_step');
+    expect(classifyM5(d, [survivor('s1', 'positive', [...login, step('click', '#about-link')])]).label).toBe('M5b');
+    const path = classifyM5(d, [survivor('s1', 'positive', [...login, step('click', '#settings-link'), step('click', '#settings-back-btn')])]);
+    expect(path).toMatchObject({ label: 'M5?', survivors: [{ nonLoginFeatureSteps: 2 }] });
+  });
+
+  it('specific_data: M5b when no survivor enters data on the feature, M5? when one does', () => {
+    const d = D('data', 'role', 'specific_data');
+    expect(classifyM5(d, [survivor('s1', 'positive', [...login, step('click', '#role-select')])]).label).toBe('M5b');
+    expect(classifyM5(d, [survivor('s1', 'positive', [...login, step('select', '#role-select', 'tester')])]).label).toBe('M5?');
+  });
+
+  it('negative_input: always M5? (the input that exposes the defect is not stored)', () => {
+    const r = classifyM5(D('neg', 'login', 'negative_input'), [survivor('s1', 'negative_invalid_input', login)]);
+    expect(r.label).toBe('M5?');
+    expect(r.rule).toMatch(/needed input is not stored/);
+  });
+
+  it('happy_path: M5a', () => {
+    expect(classifyM5(D('hp', 'login', 'happy_path'), [survivor('s1', 'positive', login)]).label).toBe('M5a');
+  });
+
+  it('does not use the defect id: same feature and trigger, different ids, same label', () => {
+    const s = [survivor('s1', 'positive', login)];
+    expect(classifyM5(D('enter_key_ignored', 'login', 'alternate_path'), s).label).toBe(classifyM5(D('anything_else', 'login', 'alternate_path'), s).label);
+  });
+
+  it('order: the split only applies after M2 (all-weak survivors stay M2, never M5b)', () => {
+    const weak = { ...survivor('w1', 'positive', login), assertions: [{ type: 'no_error' }] };
+    const recs = [...clean('w1', ['PASS']), ...under('w1', 'alt', ['PASS'])];
+    const validity = new Map([['w1', validityOf(recs, 'w1')]]);
+    expect(labelMiss(D('alt', 'login', 'alternate_path'), [weak], validity, recs).label).toBe('M2');
+    const strong = survivor('s1', 'positive', login);
+    const recs2 = [...clean('s1', ['PASS']), ...under('s1', 'alt', ['PASS'])];
+    expect(labelMiss(D('alt', 'login', 'alternate_path'), [strong], new Map([['s1', validityOf(recs2, 's1')]]), recs2).label).toBe('M5b');
+  });
+});
+
+describe('manual audit of M5? labels', () => {
+  const neg = { ...sc('neg-1', { category: 'negative_invalid_input', targets: ['#email', '#password', '#login-btn'] }) };
+  const catalog = [{ ...D('neg_miss', 'login', 'negative_input'), title: 'T', expectedBehavior: 'E', defectiveBehavior: 'X' }];
+  const records = [...clean('neg-1', ['PASS']), ...under('neg-1', 'neg_miss', ['PASS'])];
+  const build = () => analyzeSet(set([unit('login', 1, [neg])], ['login']), matrix(catalog, records));
+
+  it('writes a template entry per M5? label with the defect prose and the survivors', () => {
+    const a = build();
+    expect(a.union.misses[0].label).toBe('M5?');
+    const tpl = manualAuditTemplate(a, catalog, new Map([['neg-1', neg]]));
+    expect(tpl.entries.map((e) => [e.scope, e.defectId, e.decision])).toEqual([
+      ['union', 'neg_miss', null],
+      ['generation 1', 'neg_miss', null],
+    ]);
+    expect(tpl.entries[0]).toMatchObject({ defect: { expectedBehavior: 'E', defectiveBehavior: 'X' }, survivors: [{ scenarioId: 'neg-1' }] });
+  });
+
+  it('applies a decision and records the auditor; the automatic label is kept', () => {
+    const a = applyManualAudit(build(), [{ scope: 'union', defectId: 'neg_miss', decision: 'M5b', rationale: 'no scenario leaves the password empty', auditor: 'Reviewer A', date: '2026-11-06' }]);
+    expect(a.union.misses[0]).toMatchObject({ label: 'M5b', autoLabel: 'M5?', manual: { auditor: 'Reviewer A', date: '2026-11-06' } });
+    expect(a.perGeneration[0].misses[0].label).toBe('M5?');
+  });
+
+  it('rejects incomplete or mismatched decisions', () => {
+    const ok = { scope: 'union', defectId: 'neg_miss', decision: 'M5a' as const, rationale: 'r', auditor: 'A', date: '2026-11-06' };
+    expect(() => applyManualAudit(build(), [{ ...ok, auditor: ' ' }])).toThrow(/auditor is required/);
+    expect(() => applyManualAudit(build(), [{ ...ok, date: '6/11/2026' }])).toThrow(/date must be YYYY-MM-DD/);
+    expect(() => applyManualAudit(build(), [{ ...ok, decision: 'M5' as any }])).toThrow(/decision must be M5a or M5b/);
+    expect(() => applyManualAudit(build(), [{ ...ok, defectId: 'other' }])).toThrow(/there is no M5\? label/);
+  });
+});
+

@@ -29,7 +29,15 @@ export function loadMatrix(file: string, configuration = 'baseline'): MatrixData
   if (!Array.isArray(m.records) || !Array.isArray(m.catalog) || !Array.isArray(m.scenarioIds)) {
     throw new Error(`${file}: not a defect-matrix JSON (records, catalog and scenarioIds expected)`);
   }
-  const catalog: CatalogDefect[] = m.catalog.map((d: any) => ({ id: d.id, feature: d.feature, trigger: d.trigger, category: d.category, title: d.title }));
+  const catalog: CatalogDefect[] = m.catalog.map((d: any) => ({
+    id: d.id,
+    feature: d.feature,
+    trigger: d.trigger,
+    category: d.category,
+    title: d.title,
+    expectedBehavior: d.expectedBehavior,
+    defectiveBehavior: d.defectiveBehavior,
+  }));
   const records: RunRecord[] = m.records.map((r: any) => ({
     scenarioId: r.scenarioId,
     defectId: r.defectId ?? null,
@@ -51,6 +59,7 @@ function stepsOf(raw: any[] | undefined, preferLocator: boolean): StepRef[] {
     actionId: s.action?.id,
     type: s.action?.type ?? '?',
     target: String((preferLocator ? s.locator : undefined) ?? s.action?.target_description ?? ''),
+    ...(s.value ?? s.action?.value) !== undefined ? { value: String(s.value ?? s.action?.value) } : {},
   }));
 }
 

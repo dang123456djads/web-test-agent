@@ -1,0 +1,1776 @@
+{
+  "set": "flat:generated",
+  "instructions": "For each entry read the defect (expected vs defective behaviour) and the steps and assertions of the surviving scenarios. Decide M5a if at least one surviving scenario performs the condition that exposes the defect (its oracle then misses the effect); decide M5b if none does. Fill decision, rationale, auditor and date (YYYY-MM-DD), save as a new file, and pass it with --audit.",
+  "entries": [
+    {
+      "scope": "union",
+      "defectId": "empty_password_accepted",
+      "autoLabel": "M5?",
+      "whyUndecided": "surviving scenarios are negative cases on the feature, but which invalid / empty input exposes the defect is not stored",
+      "defect": {
+        "feature": "login",
+        "trigger": "negative_input",
+        "title": "Chấp nhận email đúng với mật khẩu trống",
+        "expectedBehavior": "Mật khẩu trống thì hiện lỗi yêu cầu nhập đầy đủ",
+        "defectiveBehavior": "Email đúng + mật khẩu trống vẫn vào Dashboard"
+      },
+      "survivors": [
+        {
+          "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+          "name": "Đăng nhập thất bại do sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "b1feb80e-97ed-4bb0-9442-c0a3ac3b4b72",
+              "type": "fill",
+              "target": "#email",
+              "value": "wrong_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "97f5a582-731a-43a7-aff1-b576b1506467",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "fa6ecea1-cbf2-41d7-aa23-d058539ea5d5",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+          "name": "Đăng nhập thất bại do sai mật khẩu",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "e29f1069-0853-4711-857a-4bb53845422e",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "2ab879c9-22b4-445f-8f92-a1ece29892f3",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "cdf78b83-1454-46f2-b426-24e262ab3355",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+          "name": "Đăng nhập thất bại do bỏ trống ô nhập liệu",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "04d86c4b-12eb-41ac-a14b-4e08ac188f01",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+          "name": "Đăng nhập thất bại khi sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "8f0d2fce-7f95-44c5-91a6-cfe485bd4bf7",
+              "type": "fill",
+              "target": "#email",
+              "value": "invalid_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "6058d684-7ce1-4cf8-bbd7-8f56a991789a",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "9dae37a9-8d43-44e0-94aa-1d574ab463d1",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+          "name": "Đăng nhập thất bại khi sai password",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "5f166f13-1b16-4b70-93d1-9a264446ae1f",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "6f12478a-1b21-4ad1-af0b-d46e392b7f39",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "c40109bf-4d66-45e8-a4d5-096430272825",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+          "name": "Đăng nhập thất bại khi bỏ trống ô nhập",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "af461313-0cc4-4bc7-9147-a779e88ea46b",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+          "name": "Đăng nhập thất bại do sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "19a25f83-ea41-4550-ab89-fdfe10be5736",
+              "type": "fill",
+              "target": "#email",
+              "value": "wrong_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "714ef07c-4be7-42d2-bda4-c37e80a98bf7",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "71a75946-1128-4875-b436-103c2f525b81",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+          "name": "Đăng nhập thất bại do sai password",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "9963b02b-6eaa-412c-a359-d9402db2657d",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "3241d50b-c834-4262-821f-0f96c0d3ab02",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "e00d7735-0be6-4759-9a9f-9d8ab1f0c7b6",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+          "name": "Đăng nhập thất bại khi bỏ trống ô nhập",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "0b75ef12-970f-4aa5-a042-a2a3343cf0a1",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        }
+      ],
+      "question": "Does at least one surviving scenario perform the condition that exposes this defect? yes = M5a, no = M5b",
+      "decision": null,
+      "rationale": "",
+      "auditor": "",
+      "date": ""
+    },
+    {
+      "scope": "union",
+      "defectId": "password_prefix_match",
+      "autoLabel": "M5?",
+      "whyUndecided": "surviving scenarios enter data on the feature, but the value that exposes the defect is not stored",
+      "defect": {
+        "feature": "login",
+        "trigger": "specific_data",
+        "title": "So khớp mật khẩu theo tiền tố",
+        "expectedBehavior": "Chỉ đúng mật khẩu \"password123\" mới đăng nhập được",
+        "defectiveBehavior": "Mật khẩu là tiền tố của mật khẩu đúng (vd. \"password\") cũng được chấp nhận"
+      },
+      "survivors": [
+        {
+          "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+          "name": "Đăng nhập thất bại do sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "b1feb80e-97ed-4bb0-9442-c0a3ac3b4b72",
+              "type": "fill",
+              "target": "#email",
+              "value": "wrong_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "97f5a582-731a-43a7-aff1-b576b1506467",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "fa6ecea1-cbf2-41d7-aa23-d058539ea5d5",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+          "name": "Đăng nhập thất bại do sai mật khẩu",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "e29f1069-0853-4711-857a-4bb53845422e",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "2ab879c9-22b4-445f-8f92-a1ece29892f3",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "cdf78b83-1454-46f2-b426-24e262ab3355",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+          "name": "Đăng nhập thất bại do bỏ trống ô nhập liệu",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "04d86c4b-12eb-41ac-a14b-4e08ac188f01",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+          "name": "Đăng nhập thất bại khi sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "8f0d2fce-7f95-44c5-91a6-cfe485bd4bf7",
+              "type": "fill",
+              "target": "#email",
+              "value": "invalid_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "6058d684-7ce1-4cf8-bbd7-8f56a991789a",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "9dae37a9-8d43-44e0-94aa-1d574ab463d1",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+          "name": "Đăng nhập thất bại khi sai password",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "5f166f13-1b16-4b70-93d1-9a264446ae1f",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "6f12478a-1b21-4ad1-af0b-d46e392b7f39",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "c40109bf-4d66-45e8-a4d5-096430272825",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+          "name": "Đăng nhập thất bại khi bỏ trống ô nhập",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "af461313-0cc4-4bc7-9147-a779e88ea46b",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+          "name": "Đăng nhập thất bại do sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "19a25f83-ea41-4550-ab89-fdfe10be5736",
+              "type": "fill",
+              "target": "#email",
+              "value": "wrong_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "714ef07c-4be7-42d2-bda4-c37e80a98bf7",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "71a75946-1128-4875-b436-103c2f525b81",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+          "name": "Đăng nhập thất bại do sai password",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "9963b02b-6eaa-412c-a359-d9402db2657d",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "3241d50b-c834-4262-821f-0f96c0d3ab02",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "e00d7735-0be6-4759-9a9f-9d8ab1f0c7b6",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+          "name": "Đăng nhập thất bại khi bỏ trống ô nhập",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "0b75ef12-970f-4aa5-a042-a2a3343cf0a1",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        }
+      ],
+      "question": "Does at least one surviving scenario perform the condition that exposes this defect? yes = M5a, no = M5b",
+      "decision": null,
+      "rationale": "",
+      "auditor": "",
+      "date": ""
+    },
+    {
+      "scope": "union",
+      "defectId": "wrong_error_text",
+      "autoLabel": "M5?",
+      "whyUndecided": "surviving scenarios are negative cases on the feature, but which invalid / empty input exposes the defect is not stored",
+      "defect": {
+        "feature": "login",
+        "trigger": "negative_input",
+        "title": "Sai nội dung thông báo lỗi",
+        "expectedBehavior": "Sai mật khẩu thì hiện \"Email hoặc mật khẩu không đúng.\"",
+        "defectiveBehavior": "Hiện nhầm \"Vui lòng nhập đầy đủ email và mật khẩu.\""
+      },
+      "survivors": [
+        {
+          "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+          "name": "Đăng nhập thất bại do sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "b1feb80e-97ed-4bb0-9442-c0a3ac3b4b72",
+              "type": "fill",
+              "target": "#email",
+              "value": "wrong_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "97f5a582-731a-43a7-aff1-b576b1506467",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "fa6ecea1-cbf2-41d7-aa23-d058539ea5d5",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+          "name": "Đăng nhập thất bại do sai mật khẩu",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "e29f1069-0853-4711-857a-4bb53845422e",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "2ab879c9-22b4-445f-8f92-a1ece29892f3",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "cdf78b83-1454-46f2-b426-24e262ab3355",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+          "name": "Đăng nhập thất bại do bỏ trống ô nhập liệu",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "04d86c4b-12eb-41ac-a14b-4e08ac188f01",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+          "name": "Đăng nhập thất bại khi sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "8f0d2fce-7f95-44c5-91a6-cfe485bd4bf7",
+              "type": "fill",
+              "target": "#email",
+              "value": "invalid_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "6058d684-7ce1-4cf8-bbd7-8f56a991789a",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "9dae37a9-8d43-44e0-94aa-1d574ab463d1",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+          "name": "Đăng nhập thất bại khi sai password",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "5f166f13-1b16-4b70-93d1-9a264446ae1f",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "6f12478a-1b21-4ad1-af0b-d46e392b7f39",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "c40109bf-4d66-45e8-a4d5-096430272825",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+          "name": "Đăng nhập thất bại khi bỏ trống ô nhập",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "af461313-0cc4-4bc7-9147-a779e88ea46b",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+          "name": "Đăng nhập thất bại do sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "19a25f83-ea41-4550-ab89-fdfe10be5736",
+              "type": "fill",
+              "target": "#email",
+              "value": "wrong_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "714ef07c-4be7-42d2-bda4-c37e80a98bf7",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "71a75946-1128-4875-b436-103c2f525b81",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+          "name": "Đăng nhập thất bại do sai password",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "9963b02b-6eaa-412c-a359-d9402db2657d",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "3241d50b-c834-4262-821f-0f96c0d3ab02",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "e00d7735-0be6-4759-9a9f-9d8ab1f0c7b6",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+          "name": "Đăng nhập thất bại khi bỏ trống ô nhập",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "0b75ef12-970f-4aa5-a042-a2a3343cf0a1",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        }
+      ],
+      "question": "Does at least one surviving scenario perform the condition that exposes this defect? yes = M5a, no = M5b",
+      "decision": null,
+      "rationale": "",
+      "auditor": "",
+      "date": ""
+    },
+    {
+      "scope": "generation 1",
+      "defectId": "empty_password_accepted",
+      "autoLabel": "M5?",
+      "whyUndecided": "surviving scenarios are negative cases on the feature, but which invalid / empty input exposes the defect is not stored",
+      "defect": {
+        "feature": "login",
+        "trigger": "negative_input",
+        "title": "Chấp nhận email đúng với mật khẩu trống",
+        "expectedBehavior": "Mật khẩu trống thì hiện lỗi yêu cầu nhập đầy đủ",
+        "defectiveBehavior": "Email đúng + mật khẩu trống vẫn vào Dashboard"
+      },
+      "survivors": [
+        {
+          "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+          "name": "Đăng nhập thất bại do sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "b1feb80e-97ed-4bb0-9442-c0a3ac3b4b72",
+              "type": "fill",
+              "target": "#email",
+              "value": "wrong_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "97f5a582-731a-43a7-aff1-b576b1506467",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "fa6ecea1-cbf2-41d7-aa23-d058539ea5d5",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+          "name": "Đăng nhập thất bại do sai mật khẩu",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "e29f1069-0853-4711-857a-4bb53845422e",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "2ab879c9-22b4-445f-8f92-a1ece29892f3",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "cdf78b83-1454-46f2-b426-24e262ab3355",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+          "name": "Đăng nhập thất bại do bỏ trống ô nhập liệu",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "04d86c4b-12eb-41ac-a14b-4e08ac188f01",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        }
+      ],
+      "question": "Does at least one surviving scenario perform the condition that exposes this defect? yes = M5a, no = M5b",
+      "decision": null,
+      "rationale": "",
+      "auditor": "",
+      "date": ""
+    },
+    {
+      "scope": "generation 1",
+      "defectId": "password_prefix_match",
+      "autoLabel": "M5?",
+      "whyUndecided": "surviving scenarios enter data on the feature, but the value that exposes the defect is not stored",
+      "defect": {
+        "feature": "login",
+        "trigger": "specific_data",
+        "title": "So khớp mật khẩu theo tiền tố",
+        "expectedBehavior": "Chỉ đúng mật khẩu \"password123\" mới đăng nhập được",
+        "defectiveBehavior": "Mật khẩu là tiền tố của mật khẩu đúng (vd. \"password\") cũng được chấp nhận"
+      },
+      "survivors": [
+        {
+          "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+          "name": "Đăng nhập thất bại do sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "b1feb80e-97ed-4bb0-9442-c0a3ac3b4b72",
+              "type": "fill",
+              "target": "#email",
+              "value": "wrong_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "97f5a582-731a-43a7-aff1-b576b1506467",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "fa6ecea1-cbf2-41d7-aa23-d058539ea5d5",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+          "name": "Đăng nhập thất bại do sai mật khẩu",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "e29f1069-0853-4711-857a-4bb53845422e",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "2ab879c9-22b4-445f-8f92-a1ece29892f3",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "cdf78b83-1454-46f2-b426-24e262ab3355",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+          "name": "Đăng nhập thất bại do bỏ trống ô nhập liệu",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "04d86c4b-12eb-41ac-a14b-4e08ac188f01",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        }
+      ],
+      "question": "Does at least one surviving scenario perform the condition that exposes this defect? yes = M5a, no = M5b",
+      "decision": null,
+      "rationale": "",
+      "auditor": "",
+      "date": ""
+    },
+    {
+      "scope": "generation 1",
+      "defectId": "wrong_error_text",
+      "autoLabel": "M5?",
+      "whyUndecided": "surviving scenarios are negative cases on the feature, but which invalid / empty input exposes the defect is not stored",
+      "defect": {
+        "feature": "login",
+        "trigger": "negative_input",
+        "title": "Sai nội dung thông báo lỗi",
+        "expectedBehavior": "Sai mật khẩu thì hiện \"Email hoặc mật khẩu không đúng.\"",
+        "defectiveBehavior": "Hiện nhầm \"Vui lòng nhập đầy đủ email và mật khẩu.\""
+      },
+      "survivors": [
+        {
+          "scenarioId": "28edd35d-43e1-427d-93af-6821d2313b7c",
+          "name": "Đăng nhập thất bại do sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "b1feb80e-97ed-4bb0-9442-c0a3ac3b4b72",
+              "type": "fill",
+              "target": "#email",
+              "value": "wrong_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "97f5a582-731a-43a7-aff1-b576b1506467",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "fa6ecea1-cbf2-41d7-aa23-d058539ea5d5",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "6484165e-806f-47c8-b556-8b7dd8524de7",
+          "name": "Đăng nhập thất bại do sai mật khẩu",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "e29f1069-0853-4711-857a-4bb53845422e",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "2ab879c9-22b4-445f-8f92-a1ece29892f3",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "cdf78b83-1454-46f2-b426-24e262ab3355",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "b17576dc-b858-405c-8c27-e296c4522cbe",
+          "name": "Đăng nhập thất bại do bỏ trống ô nhập liệu",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "04d86c4b-12eb-41ac-a14b-4e08ac188f01",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        }
+      ],
+      "question": "Does at least one surviving scenario perform the condition that exposes this defect? yes = M5a, no = M5b",
+      "decision": null,
+      "rationale": "",
+      "auditor": "",
+      "date": ""
+    },
+    {
+      "scope": "generation 2",
+      "defectId": "empty_password_accepted",
+      "autoLabel": "M5?",
+      "whyUndecided": "surviving scenarios are negative cases on the feature, but which invalid / empty input exposes the defect is not stored",
+      "defect": {
+        "feature": "login",
+        "trigger": "negative_input",
+        "title": "Chấp nhận email đúng với mật khẩu trống",
+        "expectedBehavior": "Mật khẩu trống thì hiện lỗi yêu cầu nhập đầy đủ",
+        "defectiveBehavior": "Email đúng + mật khẩu trống vẫn vào Dashboard"
+      },
+      "survivors": [
+        {
+          "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+          "name": "Đăng nhập thất bại khi sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "8f0d2fce-7f95-44c5-91a6-cfe485bd4bf7",
+              "type": "fill",
+              "target": "#email",
+              "value": "invalid_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "6058d684-7ce1-4cf8-bbd7-8f56a991789a",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "9dae37a9-8d43-44e0-94aa-1d574ab463d1",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+          "name": "Đăng nhập thất bại khi sai password",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "5f166f13-1b16-4b70-93d1-9a264446ae1f",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "6f12478a-1b21-4ad1-af0b-d46e392b7f39",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "c40109bf-4d66-45e8-a4d5-096430272825",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+          "name": "Đăng nhập thất bại khi bỏ trống ô nhập",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "af461313-0cc4-4bc7-9147-a779e88ea46b",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        }
+      ],
+      "question": "Does at least one surviving scenario perform the condition that exposes this defect? yes = M5a, no = M5b",
+      "decision": null,
+      "rationale": "",
+      "auditor": "",
+      "date": ""
+    },
+    {
+      "scope": "generation 2",
+      "defectId": "password_prefix_match",
+      "autoLabel": "M5?",
+      "whyUndecided": "surviving scenarios enter data on the feature, but the value that exposes the defect is not stored",
+      "defect": {
+        "feature": "login",
+        "trigger": "specific_data",
+        "title": "So khớp mật khẩu theo tiền tố",
+        "expectedBehavior": "Chỉ đúng mật khẩu \"password123\" mới đăng nhập được",
+        "defectiveBehavior": "Mật khẩu là tiền tố của mật khẩu đúng (vd. \"password\") cũng được chấp nhận"
+      },
+      "survivors": [
+        {
+          "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+          "name": "Đăng nhập thất bại khi sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "8f0d2fce-7f95-44c5-91a6-cfe485bd4bf7",
+              "type": "fill",
+              "target": "#email",
+              "value": "invalid_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "6058d684-7ce1-4cf8-bbd7-8f56a991789a",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "9dae37a9-8d43-44e0-94aa-1d574ab463d1",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+          "name": "Đăng nhập thất bại khi sai password",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "5f166f13-1b16-4b70-93d1-9a264446ae1f",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "6f12478a-1b21-4ad1-af0b-d46e392b7f39",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "c40109bf-4d66-45e8-a4d5-096430272825",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+          "name": "Đăng nhập thất bại khi bỏ trống ô nhập",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "af461313-0cc4-4bc7-9147-a779e88ea46b",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        }
+      ],
+      "question": "Does at least one surviving scenario perform the condition that exposes this defect? yes = M5a, no = M5b",
+      "decision": null,
+      "rationale": "",
+      "auditor": "",
+      "date": ""
+    },
+    {
+      "scope": "generation 2",
+      "defectId": "wrong_error_text",
+      "autoLabel": "M5?",
+      "whyUndecided": "surviving scenarios are negative cases on the feature, but which invalid / empty input exposes the defect is not stored",
+      "defect": {
+        "feature": "login",
+        "trigger": "negative_input",
+        "title": "Sai nội dung thông báo lỗi",
+        "expectedBehavior": "Sai mật khẩu thì hiện \"Email hoặc mật khẩu không đúng.\"",
+        "defectiveBehavior": "Hiện nhầm \"Vui lòng nhập đầy đủ email và mật khẩu.\""
+      },
+      "survivors": [
+        {
+          "scenarioId": "7d8d9ed5-edaf-404c-8b65-161263d13583",
+          "name": "Đăng nhập thất bại khi sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "8f0d2fce-7f95-44c5-91a6-cfe485bd4bf7",
+              "type": "fill",
+              "target": "#email",
+              "value": "invalid_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "6058d684-7ce1-4cf8-bbd7-8f56a991789a",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "9dae37a9-8d43-44e0-94aa-1d574ab463d1",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "ebead270-5d1e-4a74-bee6-7573e4bb1505",
+          "name": "Đăng nhập thất bại khi sai password",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "5f166f13-1b16-4b70-93d1-9a264446ae1f",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "6f12478a-1b21-4ad1-af0b-d46e392b7f39",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "c40109bf-4d66-45e8-a4d5-096430272825",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "806ffecb-5c3b-47f4-afe7-197759156e9b",
+          "name": "Đăng nhập thất bại khi bỏ trống ô nhập",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "af461313-0cc4-4bc7-9147-a779e88ea46b",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        }
+      ],
+      "question": "Does at least one surviving scenario perform the condition that exposes this defect? yes = M5a, no = M5b",
+      "decision": null,
+      "rationale": "",
+      "auditor": "",
+      "date": ""
+    },
+    {
+      "scope": "generation 3",
+      "defectId": "empty_password_accepted",
+      "autoLabel": "M5?",
+      "whyUndecided": "surviving scenarios are negative cases on the feature, but which invalid / empty input exposes the defect is not stored",
+      "defect": {
+        "feature": "login",
+        "trigger": "negative_input",
+        "title": "Chấp nhận email đúng với mật khẩu trống",
+        "expectedBehavior": "Mật khẩu trống thì hiện lỗi yêu cầu nhập đầy đủ",
+        "defectiveBehavior": "Email đúng + mật khẩu trống vẫn vào Dashboard"
+      },
+      "survivors": [
+        {
+          "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+          "name": "Đăng nhập thất bại do sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "19a25f83-ea41-4550-ab89-fdfe10be5736",
+              "type": "fill",
+              "target": "#email",
+              "value": "wrong_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "714ef07c-4be7-42d2-bda4-c37e80a98bf7",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "71a75946-1128-4875-b436-103c2f525b81",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+          "name": "Đăng nhập thất bại do sai password",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "9963b02b-6eaa-412c-a359-d9402db2657d",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "3241d50b-c834-4262-821f-0f96c0d3ab02",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "e00d7735-0be6-4759-9a9f-9d8ab1f0c7b6",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+          "name": "Đăng nhập thất bại khi bỏ trống ô nhập",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "0b75ef12-970f-4aa5-a042-a2a3343cf0a1",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        }
+      ],
+      "question": "Does at least one surviving scenario perform the condition that exposes this defect? yes = M5a, no = M5b",
+      "decision": null,
+      "rationale": "",
+      "auditor": "",
+      "date": ""
+    },
+    {
+      "scope": "generation 3",
+      "defectId": "password_prefix_match",
+      "autoLabel": "M5?",
+      "whyUndecided": "surviving scenarios enter data on the feature, but the value that exposes the defect is not stored",
+      "defect": {
+        "feature": "login",
+        "trigger": "specific_data",
+        "title": "So khớp mật khẩu theo tiền tố",
+        "expectedBehavior": "Chỉ đúng mật khẩu \"password123\" mới đăng nhập được",
+        "defectiveBehavior": "Mật khẩu là tiền tố của mật khẩu đúng (vd. \"password\") cũng được chấp nhận"
+      },
+      "survivors": [
+        {
+          "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+          "name": "Đăng nhập thất bại do sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "19a25f83-ea41-4550-ab89-fdfe10be5736",
+              "type": "fill",
+              "target": "#email",
+              "value": "wrong_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "714ef07c-4be7-42d2-bda4-c37e80a98bf7",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "71a75946-1128-4875-b436-103c2f525b81",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+          "name": "Đăng nhập thất bại do sai password",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "9963b02b-6eaa-412c-a359-d9402db2657d",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "3241d50b-c834-4262-821f-0f96c0d3ab02",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "e00d7735-0be6-4759-9a9f-9d8ab1f0c7b6",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+          "name": "Đăng nhập thất bại khi bỏ trống ô nhập",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "0b75ef12-970f-4aa5-a042-a2a3343cf0a1",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        }
+      ],
+      "question": "Does at least one surviving scenario perform the condition that exposes this defect? yes = M5a, no = M5b",
+      "decision": null,
+      "rationale": "",
+      "auditor": "",
+      "date": ""
+    },
+    {
+      "scope": "generation 3",
+      "defectId": "wrong_error_text",
+      "autoLabel": "M5?",
+      "whyUndecided": "surviving scenarios are negative cases on the feature, but which invalid / empty input exposes the defect is not stored",
+      "defect": {
+        "feature": "login",
+        "trigger": "negative_input",
+        "title": "Sai nội dung thông báo lỗi",
+        "expectedBehavior": "Sai mật khẩu thì hiện \"Email hoặc mật khẩu không đúng.\"",
+        "defectiveBehavior": "Hiện nhầm \"Vui lòng nhập đầy đủ email và mật khẩu.\""
+      },
+      "survivors": [
+        {
+          "scenarioId": "8a34b481-1932-43d8-9ae7-6fc28d1b2fec",
+          "name": "Đăng nhập thất bại do sai username",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "19a25f83-ea41-4550-ab89-fdfe10be5736",
+              "type": "fill",
+              "target": "#email",
+              "value": "wrong_user@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "714ef07c-4be7-42d2-bda4-c37e80a98bf7",
+              "type": "fill",
+              "target": "#password",
+              "value": "password123"
+            },
+            {
+              "order": 3,
+              "actionId": "71a75946-1128-4875-b436-103c2f525b81",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "463f9084-994d-4be5-bcb2-cb8f4d075c0a",
+          "name": "Đăng nhập thất bại do sai password",
+          "category": "negative_invalid_input",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "9963b02b-6eaa-412c-a359-d9402db2657d",
+              "type": "fill",
+              "target": "#email",
+              "value": "admin@example.com"
+            },
+            {
+              "order": 2,
+              "actionId": "3241d50b-c834-4262-821f-0f96c0d3ab02",
+              "type": "fill",
+              "target": "#password",
+              "value": "wrongpassword"
+            },
+            {
+              "order": 3,
+              "actionId": "e00d7735-0be6-4759-9a9f-9d8ab1f0c7b6",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        },
+        {
+          "scenarioId": "95231ed1-aafc-467b-8471-90ea7084490d",
+          "name": "Đăng nhập thất bại khi bỏ trống ô nhập",
+          "category": "negative_empty",
+          "steps": [
+            {
+              "order": 1,
+              "actionId": "0b75ef12-970f-4aa5-a042-a2a3343cf0a1",
+              "type": "click",
+              "target": "#login-btn"
+            }
+          ],
+          "assertions": [
+            {
+              "type": "element_visible",
+              "target": "#error-message"
+            }
+          ]
+        }
+      ],
+      "question": "Does at least one surviving scenario perform the condition that exposes this defect? yes = M5a, no = M5b",
+      "decision": null,
+      "rationale": "",
+      "auditor": "",
+      "date": ""
+    }
+  ]
+}

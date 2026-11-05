@@ -10,7 +10,8 @@
 export type Verdict = 'PASS' | 'FAIL' | 'UNKNOWN';
 export type FailureKind = 'step' | 'assertion';
 export type Cell = 'killed' | 'survived' | 'flaky' | 'invalid_scenario' | 'llm_error' | 'not_run';
-export type MissLabel = 'M1' | 'M2' | 'M3' | 'M4' | 'M5';
+export type MissLabel = 'M1' | 'M2' | 'M3' | 'M4' | 'M5a' | 'M5b' | 'M5?';
+export const MISS_LABELS: readonly MissLabel[] = ['M1', 'M2', 'M3', 'M4', 'M5a', 'M5b', 'M5?'];
 
 export interface CatalogDefect {
   id: string;
@@ -18,6 +19,9 @@ export interface CatalogDefect {
   trigger: string;
   category?: string;
   title?: string;
+  /** Prose from the catalog, shown to the manual auditor of an M5? label; never used by a rule */
+  expectedBehavior?: string;
+  defectiveBehavior?: string;
 }
 
 export interface RunRecord {
@@ -47,6 +51,8 @@ export interface StepRef {
   type: string;
   /** step.locator, else action.target_description (plan, section 4) */
   target: string;
+  /** Value typed or selected, when the step has one (shown to auditors) */
+  value?: string;
 }
 
 export interface AssertionRef {
@@ -213,6 +219,18 @@ export interface MissEvidence {
   sub?: 'M3a' | 'M3b';
   /** specific_data only: descriptive, never changes the label */
   note?: string;
+  /** M5 split (plan v1.2): which stored-data test decided M5a / M5b, or why it could not (M5?) */
+  m5?: { rule: string; survivors: Array<{ scenarioId: string; nonDefaultActions: string[]; nonLoginFeatureSteps: number; inputStepsOnFeature: number }> };
+}
+
+/** A decision recorded by a human auditor for an M5? label (plan v1.2) */
+export interface ManualDecision {
+  scope: string;
+  defectId: string;
+  decision: 'M5a' | 'M5b';
+  rationale: string;
+  auditor: string;
+  date: string;
 }
 
 export interface Miss {
@@ -220,6 +238,9 @@ export interface Miss {
   label: MissLabel;
   reason: string;
   evidence: MissEvidence;
+  /** Set when a manual audit turned an M5? into M5a / M5b; the automatic label stays in autoLabel */
+  autoLabel?: MissLabel;
+  manual?: ManualDecision;
 }
 
 export interface DefectResult {
@@ -337,7 +358,118 @@ export function labelMiss(
   if (evidence.survivedOracles.every((o) => o.weak)) {
     return { defectId: defect.id, label: 'M2', reason: 'every surviving valid touching scenario has a weak oracle', evidence };
   }
-  return { defectId: defect.id, label: 'M5', reason: 'a surviving valid touching scenario has a non-weak oracle that does not check the defect', evidence };
+  const survivors = survived.map((v) => scenarios.find((x) => x.scenarioId === v.scenarioId)!);
+  const m5 = classifyM5(defect, survivors);
+  evidence.m5 = { rule: m5.rule, survivors: m5.survivors };
+  return { defectId: defect.id, label: m5.label, reason: m5.reason, evidence };
+}
+
+/** Step types of the default interaction; anything else (press, hover, …) is a non-default action */
+export const DEFAULT_ACTIONS: readonly string[] = ['fill', 'click', 'select'];
+
+/**
+ * Plan v1.2: split M5 using stored data only (trigger, step types and targets of the surviving valid
+ * touching scenarios; never the defect id).
+ *  M5a off-target oracle: a surviving scenario exercises the trigger condition, its oracle is not weak.
+ *  M5b sub-feature coverage gap: the scenarios touch the feature but none can exercise the condition.
+ *  M5? the stored data cannot decide (the needed value / input / action / sequence is not stored):
+ *      manual audit.
+ */
+export function classifyM5(
+  defect: CatalogDefect,
+  survivors: GeneratedScenario[]
+): { label: 'M5a' | 'M5b' | 'M5?'; reason: string; rule: string; survivors: NonNullable<MissEvidence['m5']>['survivors'] } {
+  const facts = survivors.map((s) => ({
+    scenarioId: s.scenarioId ?? s.key,
+    nonDefaultActions: [...new Set(s.steps.filter((st) => !DEFAULT_ACTIONS.includes(st.type)).map((st) => st.type))],
+    nonLoginFeatureSteps: s.steps.filter((st) => Object.keys(FEATURE_TARGETS).some((f) => f !== 'login' && touchedBy(st, f))).length,
+    inputStepsOnFeature: s.steps.filter((st) => (st.type === 'fill' || st.type === 'select') && touchedBy(st, defect.feature)).length,
+  }));
+  const out = (label: 'M5a' | 'M5b' | 'M5?', reason: string, rule: string) => ({ label, reason, rule, survivors: facts });
+  switch (defect.trigger) {
+    case 'happy_path':
+      return out(
+        'M5a',
+        'a surviving valid scenario runs the main (positive) flow of the feature, its oracle is not weak, and it does not catch the defect',
+        'happy_path: E holds only positive scenarios touching the feature, so a survivor exercised the trigger condition'
+      );
+    case 'alternate_path':
+      return facts.every((f) => f.nonDefaultActions.length === 0)
+        ? out('M5b', 'no surviving scenario uses any non-default action (only fill / click / select): the alternate path is never exercised', 'alternate_path: no step type outside fill/click/select')
+        : out('M5?', 'a surviving scenario uses a non-default action, but whether it is the one that exposes the defect is not stored', 'alternate_path: non-default action present; which one is needed is not stored');
+    case 'multi_step':
+      return facts.every((f) => f.nonLoginFeatureSteps < 2)
+        ? out('M5b', 'no surviving scenario has two or more steps on non-login features: no multi-step path is possible', 'multi_step: fewer than 2 steps on non-login features in every survivor')
+        : out('M5?', 'a surviving scenario has a multi-step path, but the sequence that exposes the defect is not stored', 'multi_step: multi-step path present; needed sequence not stored');
+    case 'specific_data':
+      return facts.every((f) => f.inputStepsOnFeature === 0)
+        ? out('M5b', 'no surviving scenario enters any data (fill / select) on the feature: the needed value cannot have been used', 'specific_data: no fill/select step on the feature')
+        : out('M5?', 'surviving scenarios enter data on the feature, but the value that exposes the defect is not stored', 'specific_data: data entered; needed value not stored (plan A2)');
+    case 'negative_input':
+      return out(
+        'M5?',
+        'surviving scenarios are negative cases on the feature, but which invalid / empty input exposes the defect is not stored',
+        'negative_input: E holds only negative scenarios; the needed input is not stored (plan A2)'
+      );
+    default:
+      throw new Error(`Defect ${defect.id}: trigger "${defect.trigger}" has no M5 rule`);
+  }
+}
+
+/** Template entries for every M5? label of an analysis, for the manual audit (plan v1.2) */
+export function manualAuditTemplate(a: SetAnalysis, catalog: CatalogDefect[], scenarioIndex: Map<string, GeneratedScenario>) {
+  const scopes = [a.union, ...a.perGeneration];
+  return {
+    set: a.set,
+    instructions:
+      'For each entry read the defect (expected vs defective behaviour) and the steps and assertions of the surviving scenarios. ' +
+      'Decide M5a if at least one surviving scenario performs the condition that exposes the defect (its oracle then misses the effect); ' +
+      'decide M5b if none does. Fill decision, rationale, auditor and date (YYYY-MM-DD), save as a new file, and pass it with --audit.',
+    entries: scopes.flatMap((p) =>
+      p.misses
+        .filter((m) => m.label === 'M5?' || m.autoLabel === 'M5?')
+        .map((m) => {
+          const d = catalog.find((c) => c.id === m.defectId)!;
+          return {
+            scope: p.scope,
+            defectId: m.defectId,
+            autoLabel: 'M5?',
+            whyUndecided: m.reason,
+            defect: { feature: d.feature, trigger: d.trigger, title: d.title ?? null, expectedBehavior: d.expectedBehavior ?? null, defectiveBehavior: d.defectiveBehavior ?? null },
+            survivors: m.evidence.survivedOracles.map((o) => {
+              const s = scenarioIndex.get(o.scenarioId);
+              return { scenarioId: o.scenarioId, name: s?.name ?? null, category: s?.category ?? null, steps: s?.steps ?? [], assertions: o.assertions };
+            }),
+            question: 'Does at least one surviving scenario perform the condition that exposes this defect? yes = M5a, no = M5b',
+            decision: null as 'M5a' | 'M5b' | null,
+            rationale: '',
+            auditor: '',
+            date: '',
+          };
+        })
+    ),
+  };
+}
+
+/** Apply recorded manual decisions to M5? labels; every decision must match an M5? label of this set */
+export function applyManualAudit(a: SetAnalysis, decisions: ManualDecision[]): SetAnalysis {
+  const scopes = [a.union, ...a.perGeneration];
+  for (const d of decisions) {
+    if (d.decision !== 'M5a' && d.decision !== 'M5b') throw new Error(`Manual audit ${d.scope}/${d.defectId}: decision must be M5a or M5b, got ${JSON.stringify(d.decision)}`);
+    if (!d.auditor || !d.auditor.trim()) throw new Error(`Manual audit ${d.scope}/${d.defectId}: auditor is required`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date ?? '')) throw new Error(`Manual audit ${d.scope}/${d.defectId}: date must be YYYY-MM-DD`);
+    if (!d.rationale || !d.rationale.trim()) throw new Error(`Manual audit ${d.scope}/${d.defectId}: rationale is required`);
+    const scope = scopes.find((p) => p.scope === d.scope);
+    const miss = scope?.misses.find((m) => m.defectId === d.defectId);
+    if (!miss || (miss.label !== 'M5?' && miss.autoLabel !== 'M5?')) {
+      throw new Error(`Manual audit ${d.scope}/${d.defectId}: there is no M5? label for this defect in scope "${d.scope}" of ${a.set}`);
+    }
+    miss.autoLabel = 'M5?';
+    miss.label = d.decision;
+    miss.manual = { ...d };
+    miss.reason = `manual audit by ${d.auditor} on ${d.date}: ${d.rationale}`;
+  }
+  return a;
 }
 
 function analyzeScope(
@@ -502,8 +634,20 @@ function evidenceLine(m: Miss): string {
         ` · flags [${o.validationFlags.join(', ')}] · confidence ${o.oracleConfidence ?? '-'} · ${o.weak ? `weak (${o.weakReasons.join('; ')})` : 'not weak'}`
     );
   }
+  if (e.m5) {
+    parts.push(`M5 rule: ${e.m5.rule}`);
+    for (const f of e.m5.survivors) {
+      parts.push(`survivor ${f.scenarioId.slice(0, 8)}: non-default actions [${f.nonDefaultActions.join(', ')}] · steps on non-login features ${f.nonLoginFeatureSteps} · fill/select on feature ${f.inputStepsOnFeature}`);
+    }
+  }
   if (e.note) parts.push(`note: ${e.note}`);
   return parts.join('<br>').replace(/\|/g, '\\|');
+}
+
+export function labelText(m: Miss): string {
+  const sub = m.evidence.sub ? ` (${m.evidence.sub})` : '';
+  const manual = m.manual ? ` (manual, ${m.manual.auditor} ${m.manual.date}; auto M5?)` : '';
+  return `${m.label}${sub}${manual}`;
 }
 
 export function renderMarkdown(a: SetAnalysis): string {
@@ -511,7 +655,7 @@ export function renderMarkdown(a: SetAnalysis): string {
   L.push(`# RQ3 analysis: ${a.set}`, '');
   L.push(`- Layout: ${a.layout} · matrix \`${a.matrixFile}\` · configuration ${a.configuration}`);
   L.push(`- Repeats present: clean ${a.repeatsPresent.clean.join(', ') || 'none'} · defect ${a.repeatsPresent.defect.join(', ') || 'none'}`);
-  L.push(`- Rules: docs/rq3-analysis-plan.md (sections 2–4; labels applied in the order M1, M3, M4, M2, M5)`);
+  L.push(`- Rules: docs/rq3-analysis-plan.md v1.2 (sections 2–4; labels applied in the order M1, M3, M4, M2, then M5a / M5b / M5?)`);
   for (const n of a.notes) L.push(`- Note: ${n}`);
   if (a.invalidUnits.length) L.push(`- Excluded units (invalid, rerun with --resume): ${a.invalidUnits.map((u) => `${u.specId}/r${u.repeat} ${u.status}`).join(', ')}`);
   L.push('');
@@ -541,15 +685,15 @@ export function renderMarkdown(a: SetAnalysis): string {
   for (const d of a.union.defects) {
     const m = a.union.misses.find((x) => x.defectId === d.defectId);
     L.push(
-      `| ${d.defectId} | ${d.feature} | ${d.trigger} | ${d.detected ? 'yes' : 'no'} | ${d.killedBy.map((k) => k.slice(0, 8)).join(', ') || '–'} | step ${d.killKinds.step} / assertion ${d.killKinds.assertion} | ${m ? `${m.label}${m.evidence.sub ? ` (${m.evidence.sub})` : ''}` : '–'} |`
+      `| ${d.defectId} | ${d.feature} | ${d.trigger} | ${d.detected ? 'yes' : 'no'} | ${d.killedBy.map((k) => k.slice(0, 8)).join(', ') || '–'} | step ${d.killKinds.step} / assertion ${d.killKinds.assertion} | ${m ? labelText(m) : '–'} |`
     );
   }
   L.push('');
   L.push('## Miss labels with evidence (union)', '', '| Defect | Label | Reason | Evidence |', '|---|---|---|---|');
-  for (const m of a.union.misses) L.push(`| ${m.defectId} | ${m.label}${m.evidence.sub ? ` (${m.evidence.sub})` : ''} | ${m.reason} | ${evidenceLine(m)} |`);
+  for (const m of a.union.misses) L.push(`| ${m.defectId} | ${labelText(m)} | ${m.reason.replace(/\|/g, '\\|')} | ${evidenceLine(m)} |`);
   L.push('');
   for (const p of a.perGeneration) {
-    const counts = ['M1', 'M2', 'M3', 'M4', 'M5'].map((l) => `${l} ${p.misses.filter((m) => m.label === l).length}`).join(', ');
+    const counts = MISS_LABELS.map((l) => `${l} ${p.misses.filter((m) => m.label === l).length}`).join(', ');
     L.push(`- ${p.scope}: ${p.detected}/${p.total} detected; misses ${counts}`);
   }
   L.push('');
