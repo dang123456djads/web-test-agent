@@ -40,7 +40,12 @@ export interface RequirementGeneratorOptions {
   label?: string;
   /** Folder of the durable run records (default: <cwd>/data/generation-runs) */
   runsDir?: string;
+  /** Output token budget of the LLM call, thinking included (default 4096, unchanged for RQ1) */
+  maxTokens?: number;
 }
+
+/** Output budget used when no maxTokens option is given (the RQ1 setting) */
+export const DEFAULT_GENERATOR_MAX_TOKENS = 4096;
 
 
 export const GEMINI_SCENARIOS_RESPONSE_SCHEMA = {
@@ -290,7 +295,7 @@ Respond ONLY with a valid JSON object matching the schema below:
       systemPrompt,
       userPrompt,
       temperature: 0.0,
-      maxTokens: 4096,
+      maxTokens: options.maxTokens ?? DEFAULT_GENERATOR_MAX_TOKENS,
       responseSchema: GEMINI_SCENARIOS_RESPONSE_SCHEMA,
     };
 

@@ -15,10 +15,12 @@ import { ObservedPage, ObserveMode, observeStates } from './observe-states';
 // RQ3 generation driver – web-test-agent / src/rq3/generate-cli.ts
 // For every frozen spec × N repeats, calls the EXISTING requirement
 // generator (prompt v1.4, current validator) once and stores:
-//   experiments/generated-rq3/<specVersion>/<specId>/r<repeat>/
+//   experiments/generated-rq3-v1.3/<specVersion>/<specId>/r<repeat>/
 //     <scenarioId>.json + <scenarioId>.meta.json   accepted scenarios (generator format)
 //     _run.meta.json                               everything about the call
-//   experiments/generated-rq3/<specVersion>/_runs.jsonl   one line per attempt
+//   experiments/generated-rq3-v1.3/<specVersion>/_runs.jsonl   one line per attempt
+// (experiments/generated-rq3/ holds the aborted plan v1.2 smoke attempt and
+// is never written again; see plan amendment A12.)
 //   data/generation-runs/<ts>_<promptVersion>_<label>.json  durable run record
 //
 //   npm run rq3:generate -- --dry-run                      plan only, calls nothing
@@ -32,10 +34,17 @@ import { ObservedPage, ObserveMode, observeStates } from './observe-states';
 // Safeguards: --max-calls is a hard budget on LLM calls (checked before
 // every call, enforced again by BudgetedLlmClient); HTTP 429 / quota ends
 // the run and the attempt is recorded as "invalid_quota", never as a
+// generation failure; an answer cut off at the output token limit
+// (finishReason MAX_TOKENS) ends the run as "invalid_truncated", never as a
 // generation failure; a unit folder appears only when its call finished.
 // ============================================================
 
-export const DEFAULT_OUT_ROOT = path.join(PROJECT_ROOT, 'experiments', 'generated-rq3');
+/** Generator settings of plan v1.3 (amendment A12), recorded in every run meta */
+export const RQ3_GENERATOR_CONFIG_VERSION = 'rq3-gen-v1.3';
+/** Output budget of one call, thinking included; 4096 truncated the v1.2 smoke call */
+export const RQ3_MAX_OUTPUT_TOKENS = 32768;
+
+export const DEFAULT_OUT_ROOT = path.join(PROJECT_ROOT, 'experiments', 'generated-rq3-v1.3');
 export const DEFAULT_RUNS_DIR = path.join(PROJECT_ROOT, 'data', 'generation-runs');
 /** GeminiClient retries 429 / 503 twice: one logical call can cost up to 3 HTTP requests */
 export const HTTP_ATTEMPTS_PER_CALL = 3;
@@ -358,7 +367,21 @@ export const DEFAULT_GENERATE_DEPS: GenerateDeps = {
   log: (line) => console.log(line),
 };
 
-export type UnitStatus = 'completed' | 'generation_error' | 'invalid_quota' | 'invalid_api';
+export type UnitStatus = 'completed' | 'generation_error' | 'invalid_quota' | 'invalid_api' | 'invalid_truncated';
+
+/** The model stopped at the output token limit, so the answer is incomplete */
+export function isTruncatedResponse(response: LLMResponse | null | undefined): boolean {
+  return /^max_tokens$/i.test(String(response?.stopReason ?? ''));
+}
+
+class TruncatedResponseError extends Error {
+  constructor(response: LLMResponse) {
+    super(
+      `response cut off at the output token limit (finishReason ${response.stopReason}; output ${response.usage?.outputTokens ?? '?'} tokens, ` +
+        `thinking ${response.usage?.thinkingTokens ?? '?'}, limit ${RQ3_MAX_OUTPUT_TOKENS})`
+    );
+  }
+}
 
 export interface GenerateSummary {
   /** All selected sets together */
@@ -366,7 +389,7 @@ export interface GenerateSummary {
   /** One plan per spec set */
   plans: GenerationPlan[];
   attempted: Array<{ specSet: string; specId: string; repeat: number; status: UnitStatus; detail?: string }>;
-  stoppedBy: 'finished' | 'budget' | 'quota' | 'api_error' | 'dry_run';
+  stoppedBy: 'finished' | 'budget' | 'quota' | 'api_error' | 'truncated' | 'dry_run';
   llmCalls: number;
 }
 
@@ -477,6 +500,7 @@ export async function runGenerate(args: GenerateArgs, deps: GenerateDeps = DEFAU
       promptVersion: PROMPT_VERSION,
       systemPromptHash,
       requestedModel,
+      generatorConfig: { version: RQ3_GENERATOR_CONFIG_VERSION, maxOutputTokens: RQ3_MAX_OUTPUT_TOKENS },
       observation: {
         mode: args.observe,
         states: observed.states,
@@ -497,9 +521,11 @@ export async function runGenerate(args: GenerateArgs, deps: GenerateDeps = DEFAU
         observed.pageSignals,
         spec.testData,
         expectedOutcomesText(spec),
-        { outputDir: partial, saveScenarios: true, label, runsDir: args.runsDir }
+        { outputDir: partial, saveScenarios: true, label, runsDir: args.runsDir, maxTokens: RQ3_MAX_OUTPUT_TOKENS }
       );
       const response = recorder.last;
+      // An answer cut off at the token limit is never a result, even if it happened to parse
+      if (response && isTruncatedResponse(response)) throw new TruncatedResponseError(response);
       const meta = {
         ...base,
         status: 'completed' as UnitStatus,
@@ -564,6 +590,30 @@ export async function runGenerate(args: GenerateArgs, deps: GenerateDeps = DEFAU
         attempted.push({ specSet: unit.specSet, specId: unit.specId, repeat: unit.repeat, status: 'invalid_quota', detail: message });
         logLine({ ...base, status: 'invalid_quota', error: message, runRecordFile: findRunRecord(args.runsDir, label) });
         deps.log(`STOP: HTTP 429 / quota on [${unit.specSet}] ${unit.specId}/r${unit.repeat}; recorded as invalid_quota (not a generation failure). Continue later with --resume.`);
+        break;
+      }
+      if (err instanceof TruncatedResponseError || isTruncatedResponse(recorder.last)) {
+        // The token limit cut the answer: says nothing about the generator, so it is not a result
+        stoppedBy = 'truncated';
+        const detail = err instanceof TruncatedResponseError ? message : `${new TruncatedResponseError(recorder.last as LLMResponse).message}; ${message}`;
+        const truncatedRecord = findRunRecord(args.runsDir, label);
+        if (truncatedRecord) {
+          tagJsonFile(truncatedRecord, {
+            specSet: unit.specSet,
+            specVersion: unit.specVersion,
+            specId: unit.specId,
+            repeat: unit.repeat,
+            specHash: unit.specHash,
+            authorship: spec.authorship ?? null,
+            invalid: 'invalid_truncated',
+          });
+        }
+        attempted.push({ specSet: unit.specSet, specId: unit.specId, repeat: unit.repeat, status: 'invalid_truncated', detail });
+        logLine({ ...base, status: 'invalid_truncated', error: detail, runRecordFile: truncatedRecord });
+        deps.log(
+          `STOP: answer cut off at the output token limit on [${unit.specSet}] ${unit.specId}/r${unit.repeat}; recorded as invalid_truncated ` +
+            `(not a generation failure). A --resume at the same limit will likely be cut off again; raising the limit is a new plan version.`
+        );
         break;
       }
       if (err instanceof LLMError) {

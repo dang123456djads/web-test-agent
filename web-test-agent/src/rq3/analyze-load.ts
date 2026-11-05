@@ -23,6 +23,8 @@ import {
 
 const readJson = (file: string): any => JSON.parse(fs.readFileSync(file, 'utf-8'));
 const isDir = (p: string) => fs.existsSync(p) && fs.statSync(p).isDirectory();
+/** _runs.jsonl statuses of attempts that are not results (plan A5, A12): excluded and listed */
+export const INVALID_STATUSES = new Set(['invalid_quota', 'invalid_api', 'invalid_truncated']);
 
 export function loadMatrix(file: string, configuration = 'baseline'): MatrixData {
   const m = readJson(file);
@@ -260,14 +262,14 @@ export function loadRq3Set(versionDir: string, specsRoot?: string): ScenarioSet 
       });
     }
   }
-  // Invalid attempts (quota / API) without a finished unit for the same spec and repeat
+  // Invalid attempts (quota / API / truncated answer) without a finished unit for the same spec and repeat
   const invalidUnits: InvalidUnit[] = [];
   const log = path.join(versionDir, '_runs.jsonl');
   if (fs.existsSync(log)) {
     for (const line of fs.readFileSync(log, 'utf-8').split('\n').filter(Boolean)) {
       try {
         const e = JSON.parse(line);
-        if ((e.status === 'invalid_quota' || e.status === 'invalid_api') && !units.some((u) => u.specId === e.specId && u.generation === e.repeat)) {
+        if (INVALID_STATUSES.has(e.status) && !units.some((u) => u.specId === e.specId && u.generation === e.repeat)) {
           invalidUnits.push({ specId: e.specId, repeat: e.repeat, status: e.status, error: e.error, at: e.at });
         }
       } catch {

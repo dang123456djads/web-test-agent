@@ -6,9 +6,19 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import { GenerateArgs, GenerateDeps, parseGenerateArgs, resolveSpecSets, runGenerate } from '../../src/rq3/generate-cli';
+import {
+  DEFAULT_OUT_ROOT,
+  GenerateArgs,
+  GenerateDeps,
+  isTruncatedResponse,
+  parseGenerateArgs,
+  resolveSpecSets,
+  RQ3_GENERATOR_CONFIG_VERSION,
+  RQ3_MAX_OUTPUT_TOKENS,
+  runGenerate,
+} from '../../src/rq3/generate-cli';
 import { LLMClient, LLMRequest, LLMResponse, RateLimitError } from '../../src/llm/types';
-import { PROMPT_VERSION } from '../../src/generator/requirement-generator';
+import { DEFAULT_GENERATOR_MAX_TOKENS, PROMPT_VERSION, RequirementTestGenerator } from '../../src/generator/requirement-generator';
 import { uniqueTempDir } from '../helpers/temp-dir';
 
 const SPECS = path.resolve(__dirname, '../../experiments/specs/demo-site');
@@ -35,19 +45,24 @@ const SCENARIO_JSON = JSON.stringify({
   ],
 });
 
+type Behaviour = 'ok' | '429' | 'bad-json' | 'truncated' | 'truncated-parses';
+
 class StubLlm implements LLMClient {
   calls = 0;
-  constructor(private readonly behaviour: (call: number) => 'ok' | '429' | 'bad-json' = () => 'ok') {}
-  async complete(_request: LLMRequest): Promise<LLMResponse> {
+  requests: LLMRequest[] = [];
+  constructor(private readonly behaviour: (call: number) => Behaviour = () => 'ok') {}
+  async complete(request: LLMRequest): Promise<LLMResponse> {
     this.calls++;
+    this.requests.push(request);
     const b = this.behaviour(this.calls);
     if (b === '429') throw new RateLimitError('[429 Too Many Requests] quota exceeded');
     return {
-      content: b === 'bad-json' ? 'not json at all' : SCENARIO_JSON,
+      content: b === 'bad-json' ? 'not json at all' : b === 'truncated' ? SCENARIO_JSON.slice(0, 120) : SCENARIO_JSON,
       model: 'stub-model-001',
       requestedModel: 'stub-model',
       servedModelVersion: 'stub-model-001',
       usage: { inputTokens: 100, outputTokens: 50, totalTokens: 150 },
+      ...(b === 'truncated' || b === 'truncated-parses' ? { stopReason: 'MAX_TOKENS' } : {}),
     } as LLMResponse;
   }
   getEffectiveModel(): string {
@@ -55,7 +70,7 @@ class StubLlm implements LLMClient {
   }
 }
 
-function setup(extra: string[] = [], behaviour?: (call: number) => 'ok' | '429' | 'bad-json') {
+function setup(extra: string[] = [], behaviour?: (call: number) => Behaviour) {
   const out = uniqueTempDir('rq3-out');
   const runs = uniqueTempDir('rq3-runs');
   const args: GenerateArgs = parseGenerateArgs(['--specs', SPECS, '--vague-specs', VAGUE_SPECS, '--out', out, '--runs-dir', runs, ...extra]);
@@ -480,3 +495,96 @@ describe('rq3:generate ordering', () => {
   });
 });
 
+
+describe('rq3:generate plan v1.3 (A12): output budget and truncated answers', () => {
+  it('asks the generator for the v1.3 output budget and records the generator config in the run meta', async () => {
+    const t = setup(['--only', 'login', '--repeats', '1']);
+    try {
+      await runGenerate(t.args, t.deps);
+      expect(t.llm.requests.map((r) => r.maxTokens)).toEqual([RQ3_MAX_OUTPUT_TOKENS]);
+      expect(RQ3_MAX_OUTPUT_TOKENS).toBe(32768);
+      const meta = JSON.parse(fs.readFileSync(path.join(t.out, 'demo-site-v1', 'login', 'r1', '_run.meta.json'), 'utf-8'));
+      expect(meta.generatorConfig).toEqual({ version: 'rq3-gen-v1.3', maxOutputTokens: 32768 });
+      expect(RQ3_GENERATOR_CONFIG_VERSION).toBe('rq3-gen-v1.3');
+    } finally {
+      t.cleanup();
+    }
+  });
+
+  it('writes to experiments/generated-rq3-v1.3 by default, never to the v1.2 folder', () => {
+    const a = parseGenerateArgs([]);
+    expect(path.relative(path.resolve(__dirname, '../..'), a.outRoot).split(path.sep).join('/')).toBe('experiments/generated-rq3-v1.3');
+    expect(DEFAULT_OUT_ROOT).toBe(a.outRoot);
+  });
+
+  it('an answer cut off at MAX_TOKENS is invalid_truncated (not generation_error), leaves no unit and stops the run', async () => {
+    const t = setup(['--only', 'counter,login', '--repeats', '1'], () => 'truncated');
+    try {
+      const s = await runGenerate(t.args, t.deps);
+      expect(s.stoppedBy).toBe('truncated');
+      expect(s.attempted).toEqual([expect.objectContaining({ specId: 'counter', repeat: 1, status: 'invalid_truncated' })]);
+      expect(s.attempted[0].detail).toMatch(/finishReason MAX_TOKENS.*limit 32768.*not valid JSON/);
+      expect(t.llm.calls).toBe(1);
+      expect(fs.existsSync(path.join(t.out, 'demo-site-v1', 'counter', 'r1'))).toBe(false);
+      const log = runsLog(t.out);
+      expect(log).toEqual([expect.objectContaining({ specId: 'counter', status: 'invalid_truncated' })]);
+      // The durable record is kept and marked
+      const files = fs.readdirSync(t.runs);
+      expect(files).toHaveLength(1);
+      const record = JSON.parse(fs.readFileSync(path.join(t.runs, files[0]), 'utf-8'));
+      expect(record.rq3).toMatchObject({ specId: 'counter', repeat: 1, invalid: 'invalid_truncated' });
+      expect(t.lines.join('\n')).toMatch(/STOP: answer cut off at the output token limit/);
+    } finally {
+      t.cleanup();
+    }
+  });
+
+  it('a truncated answer that still parses is not a result either (no scenarios kept)', async () => {
+    const t = setup(['--only', 'login', '--repeats', '1'], () => 'truncated-parses');
+    try {
+      const s = await runGenerate(t.args, t.deps);
+      expect(s.attempted).toEqual([expect.objectContaining({ status: 'invalid_truncated' })]);
+      expect(fs.existsSync(path.join(t.out, 'demo-site-v1', 'login', 'r1'))).toBe(false);
+    } finally {
+      t.cleanup();
+    }
+  });
+
+  it('--resume retries an invalid_truncated unit (it is not done)', async () => {
+    const t = setup(['--only', 'login', '--repeats', '1'], () => 'truncated');
+    try {
+      await runGenerate(t.args, t.deps);
+      const again = await runGenerate(parseGenerateArgs(['--specs', SPECS, '--out', t.out, '--runs-dir', t.runs, '--only', 'login', '--repeats', '1', '--resume']), {
+        ...t.deps,
+        createLlmClient: () => new StubLlm(),
+      });
+      expect(again.plan.todo.map((u) => u.specId)).toEqual(['login']);
+      expect(again.attempted).toEqual([expect.objectContaining({ status: 'completed' })]);
+    } finally {
+      t.cleanup();
+    }
+  });
+
+  it('isTruncatedResponse reads the finish reason in either spelling', () => {
+    expect(isTruncatedResponse({ stopReason: 'MAX_TOKENS' } as LLMResponse)).toBe(true);
+    expect(isTruncatedResponse({ stopReason: 'max_tokens' } as LLMResponse)).toBe(true);
+    expect(isTruncatedResponse({ stopReason: 'STOP' } as LLMResponse)).toBe(false);
+    expect(isTruncatedResponse(null)).toBe(false);
+  });
+});
+
+describe('requirement generator output budget', () => {
+  it('keeps 4096 when no maxTokens option is given (RQ1 unchanged) and uses the option when given', async () => {
+    const runs = uniqueTempDir('gen-runs');
+    try {
+      const llm = new StubLlm();
+      const gen = new RequirementTestGenerator(llm);
+      await gen.generateFromRequirement('http://x/', 't', 'req', [], [], undefined, undefined, { runsDir: runs });
+      await gen.generateFromRequirement('http://x/', 't', 'req', [], [], undefined, undefined, { runsDir: runs, maxTokens: 9000 });
+      expect(DEFAULT_GENERATOR_MAX_TOKENS).toBe(4096);
+      expect(llm.requests.map((r) => r.maxTokens)).toEqual([4096, 9000]);
+    } finally {
+      fs.rmSync(runs, { recursive: true, force: true });
+    }
+  });
+});

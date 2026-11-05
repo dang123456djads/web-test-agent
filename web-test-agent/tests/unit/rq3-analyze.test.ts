@@ -317,6 +317,7 @@ describe('loading stored scenario folders', () => {
         [
           JSON.stringify({ specId: 'login', repeat: 1, status: 'completed' }),
           JSON.stringify({ specId: 'counter', repeat: 1, status: 'invalid_quota', error: '429' }),
+          JSON.stringify({ specId: 'register', repeat: 1, status: 'invalid_truncated', error: 'MAX_TOKENS' }),
         ].join('\n') + '\n'
       );
       const { sets, messages } = loadScenarioSets(root, path.join(root, 'no-specs'));
@@ -327,7 +328,10 @@ describe('loading stored scenario folders', () => {
         ['sid-1', true, 'positive', 'high'],
         ['demo-site-v1/login/r1#1', false, 'negative_empty', 'low'],
       ]);
-      expect(s.invalidUnits).toEqual([expect.objectContaining({ specId: 'counter', repeat: 1, status: 'invalid_quota' })]);
+      expect(s.invalidUnits).toEqual([
+        expect.objectContaining({ specId: 'counter', repeat: 1, status: 'invalid_quota' }),
+        expect.objectContaining({ specId: 'register', repeat: 1, status: 'invalid_truncated' }), // plan A12
+      ]);
       expect(messages).toEqual(
         expect.arrayContaining([expect.stringMatching(/demo-site-independent-v1 is absent .*skipped \(the independent set has not been written yet\)/)])
       );
