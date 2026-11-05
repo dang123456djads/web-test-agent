@@ -1,9 +1,28 @@
-# RQ3 – Kế hoạch phân tích đăng ký trước (pre-registration)
+# RQ3 – Kế hoạch phân tích đăng ký trước (pre-registration) · v1.1
 
-Tài liệu này được viết **trước khi có bất kỳ kết quả sinh test (generation) nào của RQ3**, tại
-commit `0166a098d01098991dde05733c480e360fb75897` (2026-11-04). Mục đích: cố định đơn vị, chỉ số,
-quy tắc loại trừ và cách phân loại lỗi bỏ sót, để kết quả không thể ảnh hưởng ngược lại cách đo.
+Tài liệu này được viết **trước khi có bất kỳ kết quả sinh test (generation) nào của RQ3**: v1 tại
+commit `0166a098d01098991dde05733c480e360fb75897` (2026-11-04, tag `rq3-prereg-v1`), v1.1 ngày
+2026-11-05 sau khi viết và kiểm tra code phân tích trên dữ liệu pilot. Mục đích: cố định đơn vị, chỉ
+số, quy tắc loại trừ và cách phân loại lỗi bỏ sót, để kết quả không thể ảnh hưởng ngược lại cách đo.
 Tài liệu chỉ **mô tả**; không có giả thuyết định hướng (không có "sẽ vượt X%").
+
+## Amendments (v1 → v1.1, 2026-11-05)
+
+**Chưa có lượt sinh test RQ3 thật nào** khi sửa đổi: `data/generation-runs` chỉ có 6 bản ghi pilot
+ngày 2026-10-22 (`call1`–`call4` của v1.2, `callA`, `callB` của v1.3) và thư mục
+`experiments/generated-rq3` không tồn tại. Các sửa đổi dưới đây đến từ việc viết code phân tích
+(`src/rq3/analyze.ts`) và kiểm tra nó trên dữ liệu pilot RQ3 (login-only, không phải lượt RQ3);
+chi tiết ở `reports/rq3-analysis-validation/AUDIT.md`.
+
+| # | Thay đổi | Lý do |
+|---|---|---|
+| **A1** | Bảng trigger ở mục 4 thêm `alternate_path` và `multi_step`, cả hai khớp **mọi category** (như `specific_data`). | Catalog có 5 trigger, v1 chỉ định nghĩa 3: 4/25 lỗi (`enter_key_ignored`; `counter_not_reset_on_logout`, `settings_back_noop`, `profile_link_dead`) không áp được quy tắc M1 (lần chạy đầu dừng với lỗi). Category positive/negative không diễn tả được phím Enter hay chuỗi thao tác nhiều chức năng, nên chọn cách hẹp nhất: không lọc theo category. Trigger lạ khác vẫn làm phân tích dừng. |
+| **A2** | Việc "báo cáo thêm, chỉ để mô tả" cho `specific_data` (và nay cho `alternate_path`, `multi_step`) **không do code tính**: code ghi chú trong evidence, còn việc kịch bản có dùng đúng giá trị / đường thao tác / chuỗi hay không được kiểm tra **bằng tay** trong bản audit. | Catalog không lưu giá trị, đường thao tác hay chuỗi ở dạng máy đọc được (chỉ có mô tả văn xuôi), nên không tính khách quan từ dữ liệu đã lưu được. |
+| **A3** | Ghi nhận giới hạn, **không đổi quy tắc**: M5 cũng chứa các trường hợp thiếu phủ dưới mức chức năng (kịch bản chạm chức năng nhưng không dùng đúng input / đường / giá trị, dù oracle đủ mạnh). | M1 xét ở mức chức năng. Trên pilot, 3/4 nhãn M5 là loại này (`empty_password_accepted`, `enter_key_ignored`, `password_prefix_match`). Khi báo cáo, các nhãn M5 sẽ kèm kết luận audit bằng tay theo A2. |
+| **A4** | Làm rõ: kịch bản **không có assertion nào** được tính là oracle yếu (như "chỉ có no_error"). | V1 không nói rõ trường hợp rỗng; code dùng cách đọc theo nghĩa đen (rỗng thì "chỉ có no_error" đúng). |
+| **A5** | Làm rõ: generation thiếu spec bị loại khỏi **mọi** chỉ số, kể cả DDR_union (không chỉ DDR_per_generation). | Mục 7 nói generation chỉ được phân tích khi đủ spec; mục 3 nói DDR_union tính trên "bất kỳ generation nào". V1.1 thống nhất theo mục 7; generation bị loại vẫn được liệt kê. |
+| **A6** | Thêm phân tích phụ (mục 10): chạy lại cùng các kịch bản với `--config full-agent --no-llm --repeat 2` để đo self-healing che lỗi. | Ghi lại trước khi có kết quả; chỉ mô tả, không thay đổi phân tích chính. |
+| **A7** | Mục 8 thêm hash SHA-256 của code phân tích và của chính bản v1. | Cố định code tính chỉ số cùng với kế hoạch. |
 
 Mục lục
 
@@ -16,6 +35,7 @@ Mục lục
 7. Quy tắc loại trừ và chạy lại (exclusion and rerun rules)
 8. Phiên bản được cố định (frozen versions and hashes)
 9. Quy trình chạy (procedure)
+10. Phân tích phụ: self-healing che lỗi (secondary, descriptive)
 
 ---
 
@@ -48,7 +68,7 @@ Mọi chỉ số được tính **riêng cho từng spec set**, không gộp cá
 
 | Metric | Định nghĩa | Tính từ |
 |---|---|---|
-| **DDR_union** | Số lỗi bị kill bởi ít nhất một valid scenario của **bất kỳ** generation nào trong bộ, chia 25 | `detectedDefects / totalDefects` của defect matrix chạy trên `generated-rq3/<specVersion>` |
+| **DDR_union** | Số lỗi bị kill bởi ít nhất một valid scenario của **bất kỳ** generation **đủ spec** nào trong bộ, chia 25 (generation thiếu spec bị loại, A5) | `detectedDefects / totalDefects` của defect matrix chạy trên `generated-rq3/<specVersion>` |
 | **DDR_per_generation** | Với mỗi generation r ∈ {1,2,3}: số lỗi bị kill bởi valid scenarios **chỉ của generation r**, chia 25. Báo cáo **mean, min, max** qua 3 generation | cùng ma trận, lọc `scenarioId` theo thư mục `r<r>` |
 | **False-alarm rate** | (accepted scenarios không valid) / (accepted scenarios đã chạy) | `scenarios[].valid` |
 | **Valid-scenario rate** | valid / accepted đã chạy; báo cáo kèm accepted / generated (tỉ lệ validator chấp nhận) | `scenarios[].valid`; `verdicts[].accepted` trong `_run.meta.json` |
@@ -80,7 +100,8 @@ bảng của F (lấy từ bản sạch):
 | navigation | `about-link`, `settings-link`, `profile-link`, `about-back-btn`, `settings-back-btn`, `profile-back-btn` | "About", "Settings", "Xem thông tin Profile", "Quay lại Dashboard", "Quay lại Settings" |
 
 **Kịch bản khớp trigger:** `happy_path` → category `positive`; `negative_input` → `negative_invalid_input`
-hoặc `negative_empty`; `specific_data` → mọi category.
+hoặc `negative_empty`; `specific_data`, `alternate_path`, `multi_step` → mọi category (hai trigger
+sau thêm ở v1.1, A1). Trigger không có trong bảng này làm phân tích dừng.
 
 Với lỗi `d` (feature F, trigger T), gọi **E** = các *generated* scenario của bộ có ít nhất một bước chạm F
 và category khớp T; **A** = E ∩ accepted; **V** = A ∩ valid.
@@ -90,11 +111,15 @@ và category khớp T; **A** = E ∩ accepted; **V** = A ∩ valid.
 | **M1 coverage** | E rỗng: không scenario nào (kể cả bị từ chối) chạm chức năng của lỗi với loại kịch bản phù hợp | `cleanedResponse` của mọi bản ghi lượt chạy trong bộ |
 | **M3 rejected or invalid** | E không rỗng nhưng V rỗng. Ghi thêm M3a nếu A rỗng (validator từ chối hết), M3b nếu A không rỗng (accepted nhưng không valid trên bản sạch) | `verdicts[].accepted`, `scenarios[].valid` |
 | **M4 execution error** | V không rỗng và **không** scenario nào trong V có ô `survived` với `d`: mọi ô là `flaky`, `llm_error` hoặc `not_run` | `matrix[d][scenarioId]` |
-| **M2 weak oracle** | Có scenario trong V với ô `survived`, và **mọi** scenario như vậy có oracle yếu: chỉ có assertion `no_error`, hoặc có cờ `outcome_unobservable` / `weak_oracle`, hoặc `oracleConfidence = low` | file scenario (`assertions`), `verdicts[].validationFlags`, `oracleConfidence` |
+| **M2 weak oracle** | Có scenario trong V với ô `survived`, và **mọi** scenario như vậy có oracle yếu: chỉ có assertion `no_error` (kể cả không có assertion nào, A4), hoặc có cờ `outcome_unobservable` / `weak_oracle`, hoặc `oracleConfidence = low` | file scenario (`assertions`), `verdicts[].validationFlags`, `oracleConfidence` |
 | **M5 off-target oracle** | Còn lại: ít nhất một scenario trong V với ô `survived` có oracle không yếu, nhưng không kiểm tra đúng hiệu ứng của lỗi | như trên |
 
-M5 được thêm để các nhãn bao phủ hết mọi trường hợp. Với `specific_data`, báo cáo thêm, chỉ để mô tả,
-liệu có scenario nào dùng đúng giá trị cần thiết hay không. Điều này không đổi nhãn.
+M5 được thêm để các nhãn bao phủ hết mọi trường hợp. Với `specific_data`, `alternate_path` và
+`multi_step`, việc có scenario nào dùng đúng giá trị / đường thao tác / chuỗi cần thiết hay không được
+**kiểm tra bằng tay** trong bản audit, vì catalog không lưu chúng ở dạng máy đọc được (A2). Điều này
+không đổi nhãn. Giới hạn đã biết (A3): vì M1 xét ở mức chức năng, M5 cũng gồm các lần thiếu phủ dưới
+mức chức năng (đúng chức năng nhưng sai input / đường / giá trị); bản báo cáo ghi kết luận audit kèm
+mỗi nhãn M5.
 
 Cũng báo cáo bảng nhãn này cho từng generation (thay "bộ" bằng "generation r").
 
@@ -140,9 +165,12 @@ tồn tại và đã chạy cùng quy trình.**
 
 ## 8. Phiên bản được cố định (frozen versions and hashes)
 
-- **Code:** commit `0166a098d01098991dde05733c480e360fb75897` ("RQ3: driver supports any spec set and
-  repeat-first ordering"). Tag **`rq3-prereg-v1`** trỏ tới commit thêm tài liệu này; commit đó không đổi
-  code so với `0166a09`.
+- **Code (v1):** commit `0166a098d01098991dde05733c480e360fb75897` ("RQ3: driver supports any spec set and
+  repeat-first ordering"). Tag **`rq3-prereg-v1`** trỏ tới commit thêm bản v1 của tài liệu này; commit đó
+  không đổi code so với `0166a09`.
+- **Code phân tích (v1.1):** commit `d170f87` ("RQ3: analysis code (metrics and M1-M5 labels)"),
+  kiểm tra trên pilot ở `45af6ec`. Tag **`rq3-analysis-v1`** trỏ tới commit thêm bản v1.1 này. Mọi
+  hash của v1 ở bảng dưới đã được kiểm tra lại ngày 2026-11-05 và không đổi.
 - **Hash:** SHA-256 của nội dung file sau khi đổi xuống dòng về LF (cùng quy tắc với hash spec trong
   `CHECK.md`, nên giống nhau ở mọi bản checkout):
 
@@ -165,6 +193,10 @@ tồn tại và đã chạy cùng quy trình.**
 | `experiments/specs/demo-site-vague/navigation.json` | `9bf9bb84699199034e53e6f3d9143ee289a0d95ff71cfd0c4f1e8667f100c106` |
 | `experiments/specs/demo-site-vague/role-selection.json` | `ec8cb2dd604c95ec7bfa86334a4e20a6886b4cfa18e2ea188da6722e14829dc3` |
 | `experiments/specs/demo-site-independent/*` | chưa tồn tại; hash được ghi khi bộ này được viết và cố định, trước lượt sinh test đầu tiên của nó |
+| `src/rq3/analyze.ts` (v1.1, quy tắc mục 2–4) | `13374c8b9b8fa1e67f821997f7c5d43a92dc3196fec5e87febf70f945f42d35e` |
+| `src/rq3/analyze-load.ts` (v1.1, đọc dữ liệu đã lưu) | `5c3c7424ba39241759ed4b4b7cab8f28b5a5b48a607b7541c947e83a1f3d74dc` |
+| `src/rq3/analyze-cli.ts` (v1.1, `npm run rq3:analyze`) | `8271ab5e9dd05a3e579da1318475220cefaf7b6ccace3c09a2728b223b2117be` |
+| `docs/rq3-analysis-plan.md` bản **v1** (tại `7ec3b5f`) | `836503b7060594e63c2dc44e30d9b876cfbd386163a86a037358576946a412fd` |
 
 Trước mỗi lượt sinh test và mỗi lượt defect run, các hash trên được kiểm tra lại; nếu khác, lượt đó
 không thuộc kế hoạch này.
@@ -178,4 +210,23 @@ không thuộc kế hoạch này.
 2. Defect matrix cho từng bộ, **không gọi LLM** (thực thi lại thuần, không grounding hay
    self-healing, để healing không che lỗi):
    `npm run defects -- --scenarios experiments/generated-rq3/<specVersion> --config baseline --no-llm --repeat 3`.
-3. Tính các chỉ số ở mục 3 và nhãn ở mục 4 từ các file kết quả; báo cáo đầy đủ theo mục 7.
+3. Tính các chỉ số ở mục 3 và nhãn ở mục 4 bằng code đã cố định:
+   `npm run rq3:analyze -- --matrix <defect-matrix.json> [--matrix …] --scenarios experiments/generated-rq3 --out <thư mục mới>`;
+   audit bằng tay các nhãn M5 và các trigger `specific_data` / `alternate_path` / `multi_step` (A2, A3);
+   báo cáo đầy đủ theo mục 7.
+
+## 10. Phân tích phụ: self-healing che lỗi (secondary, descriptive)
+
+Đăng ký ở v1.1, trước mọi kết quả. Đây là phân tích **phụ và chỉ mô tả**; nó không thay đổi bất kỳ
+chỉ số chính nào ở mục 3.
+
+- **Chạy:** cùng các accepted scenarios của mỗi spec set, thêm một defect matrix với
+  `npm run defects -- --scenarios experiments/generated-rq3/<specVersion> --config full-agent --no-llm --repeat 2`
+  (self-healing bằng heuristic, không gọi LLM).
+- **Validity và kill** tính như mục 2 nhưng trên 2 repeat của lượt full-agent, độc lập với lượt baseline.
+- **Masking:** một cặp (lỗi `d`, scenario `s`) bị **che** khi `s` kill `d` ở baseline (`killed`) nhưng
+  ở full-agent `s` valid và ô của `d` là `survived`. Lỗi `d` bị che ở mức bộ khi `d` detected ở baseline
+  nhưng không detected ở full-agent.
+- **Báo cáo:** số cặp bị che và số lỗi bị che; với các cặp bị che, kill kind ở baseline (`step` hay
+  `assertion`; lỗi kill bằng `step` là nơi healing có thể vượt qua bước hỏng); cùng với số cặp kill ở
+  baseline mà full-agent cũng kill. Không suy ra kết luận nhân quả từ phân tích này.
