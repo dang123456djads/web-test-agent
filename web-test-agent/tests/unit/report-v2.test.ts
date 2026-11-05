@@ -151,6 +151,8 @@ describe('buildReportV2', () => {
       expect.objectContaining({ kind: 'blocked_action', rule: 'action-classifier:destructive', detail: 'destructive action (Xoá)' }),
     ]);
     expect(r.reproduce.command).toBe('npm run run:command -- --url "http://x/" --command "Kiểm thử trang Login" --mode library');
+    const d = buildReportV2(input([test()], { url: 'file:///d/index.html?defect=counter_increment_by_two' }));
+    expect(d.reproduce.command).toMatch(/--mode library --keep-site-state$/);
   });
 
   it('source "generate" is reported as ai-generated, with LLM usage', () => {
@@ -260,7 +262,8 @@ describe('small helpers', () => {
   });
 
   it('run-cli arguments', () => {
-    expect(parseRunArgs(['--url', 'http://x/', '--command', 'Đăng xuất', '--mode', 'library'])).toEqual({ url: 'http://x/', command: 'Đăng xuất', mode: 'library' });
+    expect(parseRunArgs(['--url', 'http://x/', '--command', 'Đăng xuất', '--mode', 'library'])).toEqual({ url: 'http://x/', command: 'Đăng xuất', mode: 'library', keepSiteState: false });
+    expect(parseRunArgs(['--url', 'u', '--command', 'c', '--keep-site-state'])).toMatchObject({ keepSiteState: true });
     expect(parseRunArgs(['--url', 'http://x/', '--command', 'a'])).toMatchObject({ mode: 'auto' });
     expect(() => parseRunArgs(['--url', 'http://x/'])).toThrow(/Usage/);
     expect(() => parseRunArgs(['--url', 'u', '--command', 'c', '--mode', 'x'])).toThrow(/--mode must be one of/);

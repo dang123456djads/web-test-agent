@@ -1,0 +1,167 @@
+/* eslint-disable no-console */
+// ============================================================
+// UI screenshots – web-test-agent / scripts/ui-screenshots.ts
+//   npm run web:build && npx ts-node scripts/ui-screenshots.ts report|explore|generate
+// Starts the dashboard API in-process (temporary SQLite database, so
+// data/*.db is never touched) with the built React app at "/", produces
+// real runs on the project demo site (library tests only, no LLM), and
+// saves real Playwright screenshots to docs/ui/. Prints the page width
+// check for the 390 px layout.
+// ============================================================
+
+import * as fs from 'fs';
+import * as os from 'os';
+import * as path from 'path';
+import type { AddressInfo } from 'net';
+import type { Server } from 'http';
+import { pathToFileURL } from 'url';
+import { chromium, Page } from 'playwright';
+
+const ROOT = path.resolve(__dirname, '..');
+const OUT = path.join(ROOT, 'docs', 'ui');
+const DIST = path.join(ROOT, 'src', 'server', 'public', 'dist');
+const DEMO_URL = pathToFileURL(path.join(ROOT, 'demo-site', 'index.html')).href;
+
+process.env['DB_PATH'] = path.join(os.tmpdir(), `ui-shots-${process.pid}.db`);
+
+export interface Ctx {
+  base: string;
+  page: (width: number, theme: 'light' | 'dark') => Promise<Page>;
+  shot: (page: Page, name: string, opts?: { fullPage?: boolean; element?: string }) => Promise<void>;
+  widthCheck: (page: Page, name: string) => Promise<void>;
+}
+
+async function reportShots(ctx: Ctx): Promise<void> {
+  const { executeRun } = require('../src/server/runner');
+  const { createRun } = require('../src/server/runs-store');
+  const { loadLibrary } = require('../src/server/command-planner');
+
+  // 1. Clean run of the counter tests, then the same tests with a seeded defect (?defect=)
+  const clean = 'ui-shot-0001-counter-clean';
+  const broken = 'ui-shot-0002-counter-defect';
+  createRun({ id: clean, url: DEMO_URL, objective: 'Counter tăng', startedAt: Date.now(), mode: 'library' });
+  await executeRun(clean, DEMO_URL, 'Counter tăng', 'library').catch(() => {});
+  const defectUrl = `${DEMO_URL}?defect=counter_increment_by_two`;
+  createRun({ id: broken, url: defectUrl, objective: 'Counter tăng', startedAt: Date.now(), mode: 'library' });
+  await executeRun(broken, defectUrl, 'Counter tăng', 'library', { resetSite: false }).catch(() => {});
+
+  // 2. A login test whose email locator no longer exists: healed by grounding (no LLM in library mode)
+  const healed = 'ui-shot-0003-login-healed';
+  const entry = loadLibrary(ROOT).find((e: any) => e.scenario.id === 'ref-login-valid');
+  const scenario = JSON.parse(JSON.stringify(entry.scenario));
+  scenario.testCase.steps[0] = {
+    ...scenario.testCase.steps[0],
+    locator: '#email-old',
+    action: { ...scenario.testCase.steps[0].action, target_description: '#email-old' },
+    targetDescription: 'Email',
+  };
+  createRun({ id: healed, url: DEMO_URL, objective: 'Kiểm thử trang Login', startedAt: Date.now(), mode: 'library' });
+  await executeRun(healed, DEMO_URL, 'Kiểm thử trang Login', 'library', {
+    planDeps: { library: () => [{ ...entry, scenario }], createLlmClient: () => null, observePage: async () => { throw new Error('not used'); } },
+  }).catch(() => {});
+
+  // HTML report of the failed run: summary at the top
+  let p = await ctx.page(1280, 'light');
+  await p.goto(`${ctx.base}/reports/${broken}/report.html`);
+  await ctx.shot(p, 'report-summary');
+  await p.close();
+
+  // Dashboard: failed run details with evidence
+  p = await ctx.page(1280, 'light');
+  await p.goto(ctx.base + '/');
+  await p.locator('tr', { hasText: 'Counter tăng' }).nth(0).getByRole('button', { name: 'Xem chi tiết' }).click();
+  await p.locator('.run-details .rd-test--FAIL').first().waitFor();
+  await p.locator('.run-details .rd-test--FAIL img').first().waitFor();
+  await ctx.shot(p, 'report-failed-evidence', { element: '.current-run-panel' });
+  await p.close();
+
+  // Dashboard: healed run
+  p = await ctx.page(1280, 'dark');
+  await p.goto(ctx.base + '/');
+  await p.locator('tr', { hasText: 'Kiểm thử trang Login' }).getByRole('button', { name: 'Xem chi tiết' }).click();
+  await p.locator('.run-details .rd-test--PASS').first().waitFor();
+  await p.locator('.run-details .rd-test--PASS > summary').first().click();
+  await p.locator('.rd-heal-tag').first().waitFor();
+  await ctx.shot(p, 'report-healed', { element: '.current-run-panel' });
+  await p.close();
+
+  // 390 px, both themes
+  for (const theme of ['light', 'dark'] as const) {
+    p = await ctx.page(390, theme);
+    await p.goto(ctx.base + '/');
+    await p.locator('tr', { hasText: 'Counter tăng' }).nth(0).getByRole('button', { name: 'Xem chi tiết' }).click();
+    await p.locator('.run-details .rd-test--FAIL').first().waitFor();
+    await ctx.widthCheck(p, `report-390-${theme}`);
+    await ctx.shot(p, `report-390-${theme}`, { element: '.current-run-panel' });
+    await p.close();
+  }
+}
+
+const PHASES: Record<string, (ctx: Ctx) => Promise<void>> = { report: reportShots };
+
+export function registerPhase(name: string, fn: (ctx: Ctx) => Promise<void>): void {
+  PHASES[name] = fn;
+}
+
+async function main(): Promise<void> {
+  const which = process.argv.slice(2);
+  if (!which.length || which.some((w) => !PHASES[w] && !fs.existsSync(path.join(__dirname, `ui-shots-${w}.ts`)))) {
+    throw new Error(`Usage: ui-screenshots.ts ${Object.keys(PHASES).join('|')}`);
+  }
+  for (const w of which) if (!PHASES[w]) require(`./ui-shots-${w}`);
+  if (!fs.existsSync(path.join(DIST, 'index.html'))) throw new Error('Build the web app first: npm run web:build');
+  fs.mkdirSync(OUT, { recursive: true });
+
+  const express = require('express');
+  const { app } = require('../src/server/app');
+  const host = express();
+  host.use(express.static(DIST));
+  host.use(app);
+  const server: Server = host.listen(0, '127.0.0.1');
+  await new Promise((r) => server.once('listening', r));
+  const base = `http://localhost:${(server.address() as AddressInfo).port}`;
+  const browser = await chromium.launch();
+  const ctx: Ctx = {
+    base,
+    page: async (width, theme) => {
+      const context = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 900 }, colorScheme: theme, deviceScaleFactor: 1 });
+      await context.addInitScript((t) => {
+        try {
+          localStorage.setItem('wta-theme', t);
+        } catch {
+          /* ignore */
+        }
+      }, theme);
+      return context.newPage();
+    },
+    shot: async (page, name, opts = {}) => {
+      const file = path.join(OUT, `${name}.png`);
+      if (opts.element) await page.locator(opts.element).first().screenshot({ path: file });
+      else await page.screenshot({ path: file, fullPage: opts.fullPage ?? false });
+      console.log(`saved docs/ui/${name}.png (${fs.statSync(file).size} bytes)`);
+    },
+    widthCheck: async (page, name) => {
+      const w = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+      console.log(`${name}: scrollWidth ${w.scroll}, clientWidth ${w.client} -> ${w.scroll <= w.client ? 'no horizontal page scroll' : 'HORIZONTAL OVERFLOW'}`);
+    },
+  };
+  try {
+    for (const w of which) await PHASES[w](ctx);
+  } finally {
+    await browser.close();
+    await new Promise((r) => server.close(r));
+    try {
+      require('../src/db/db').closeDb();
+    } catch {
+      /* ignore */
+    }
+    for (const s of ['', '-wal', '-shm']) fs.rmSync(process.env['DB_PATH'] + s, { force: true });
+  }
+}
+
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

@@ -8,15 +8,18 @@ import { reportDirOf } from '../report-v2/writer';
 
 // ============================================================
 // Run a dashboard test command from the terminal – src/server/run-cli.ts
-//   npm run run:command -- --url <url> --command "<lệnh>" [--mode auto|library|generate]
+//   npm run run:command -- --url <url> --command "<lệnh>" [--mode auto|library|generate] [--keep-site-state]
+// --keep-site-state skips the demo-site reset after load, so ?defect=<id> /
+// ?mutation=<id> in the URL stay active (the dashboard API always resets).
 // Same path as POST /api/runs (origin allowlist, SafetyGuard, budgets,
 // read-only network on sites that are not the project's own), recorded in
 // the runs table like a dashboard run; prints the report paths. This is
 // the "reproduce" command written in every report v2.
 // ============================================================
 
-export function parseRunArgs(argv: string[]): { url: string; command: string; mode: PlanMode } {
+export function parseRunArgs(argv: string[]): { url: string; command: string; mode: PlanMode; keepSiteState: boolean } {
   let url = '';
+  let keepSiteState = false;
   let command = '';
   let mode: PlanMode = 'auto';
   for (let i = 0; i < argv.length; i++) {
@@ -26,6 +29,7 @@ export function parseRunArgs(argv: string[]): { url: string; command: string; mo
       return argv[++i];
     };
     if (k === '--url') url = next();
+    else if (k === '--keep-site-state') keepSiteState = true;
     else if (k === '--command') command = next();
     else if (k === '--mode') {
       const m = next();
@@ -33,8 +37,8 @@ export function parseRunArgs(argv: string[]): { url: string; command: string; mo
       mode = m as PlanMode;
     } else throw new Error(`Unknown argument: ${k}`);
   }
-  if (!url || !command.trim()) throw new Error('Usage: --url <url> --command "<lệnh>" [--mode auto|library|generate]');
-  return { url, command, mode };
+  if (!url || !command.trim()) throw new Error('Usage: --url <url> --command "<lệnh>" [--mode auto|library|generate] [--keep-site-state]');
+  return { url, command, mode, keepSiteState };
 }
 
 async function main(): Promise<void> {
@@ -44,7 +48,7 @@ async function main(): Promise<void> {
   const runId = randomUUID();
   createRun({ id: runId, url: target.url, objective: args.command, startedAt: Date.now(), mode: args.mode });
   try {
-    await executeRun(runId, target.url, args.command, args.mode);
+    await executeRun(runId, target.url, args.command, args.mode, { resetSite: !args.keepSiteState });
   } catch {
     // recorded in the runs table; the report paths below say what exists
   }

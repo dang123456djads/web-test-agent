@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import './App.css'
 import LampSwitch from './components/LampSwitch'
+import RunDetails from './components/RunDetails'
 import { useTheme } from './theme'
 
 interface Scenario {
@@ -534,6 +535,8 @@ function App() {
                 )}
               </dl>
 
+              <RunDetails runId={currentRun.id} finished={currentRun.status !== 'running'} />
+
               <h3 className="panel__sublabel">Live Logs</h3>
               <div className="logs-container" role="log" aria-live="polite">
                 {logs.length === 0 && <div className="log-empty">Waiting for logs...</div>}
@@ -586,7 +589,7 @@ function App() {
                         )}
                       </td>
                       <td>
-                        <button className="btn btn--secondary btn--sm" onClick={() => viewRunDetail(run)}>View Logs</button>
+                        <button className="btn btn--secondary btn--sm" onClick={() => viewRunDetail(run)}>Xem chi tiết</button>
                       </td>
                     </tr>
                   ))}
