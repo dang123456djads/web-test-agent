@@ -157,7 +157,7 @@ export function renderReportV2Html(r: ReportV2): string {
 <body><main>
 <header><div><h1>Báo cáo kiểm thử</h1><div class="muted">Web Test Agent · Smart Lab · ${htmlEscape(r.schemaVersion)}</div></div><button id="theme" type="button">Sáng / tối</button></header>
 <section class="meta" aria-label="Thông tin lượt chạy">
-<div><span>Lệnh:</span> ${htmlEscape(h.command)}</div><div><span>Nguồn test:</span> ${h.source === 'library' ? 'thư viện có sẵn' : 'AI sinh'} (chế độ ${htmlEscape(h.mode)})</div>
+<div><span>Lệnh:</span> ${htmlEscape(h.command)}</div><div><span>Nguồn test:</span> ${h.source === 'library' ? 'thư viện có sẵn' : h.source === 'heuristic-generated' ? 'tự sinh (heuristic, không AI)' : 'AI sinh'} (chế độ ${htmlEscape(h.mode)})</div>
 <div><span>URL:</span> <code>${htmlEscape(h.url)}</code></div><div><span>Bắt đầu:</span> ${htmlEscape(h.startedAt)}</div><div><span>Kết thúc:</span> ${htmlEscape(h.finishedAt)}</div>
 <div><span>Run ID:</span> <code>${htmlEscape(h.runId)}</code></div><div><span>Commit:</span> <code>${htmlEscape(h.commitHash ?? '–')}</code></div><div><span>Trình duyệt:</span> ${htmlEscape(h.browserVersion ?? '–')}</div>
 </section>

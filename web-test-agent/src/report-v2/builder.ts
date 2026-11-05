@@ -55,7 +55,7 @@ export interface ReportV2Input {
   runId: string;
   reportId?: string;
   command: string;
-  source: 'library' | 'generate';
+  source: 'library' | 'generate' | 'heuristic';
   mode: string;
   url: string;
   startedAt: string;
@@ -67,6 +67,8 @@ export interface ReportV2Input {
   readOnlyNetwork: boolean;
   llm: LlmUsage;
   legacyHtml?: string | null;
+  /** Overrides the default reproduce command (e.g. replay of saved generated cases) */
+  reproduce?: { command: string; note: string };
 }
 
 export const EMPTY_LLM_USAGE: LlmUsage = { calls: 0, inputTokens: 0, outputTokens: 0, totalTokens: 0, requestedModels: [], servedModels: [] };
@@ -263,7 +265,7 @@ export function buildReportV2(input: ReportV2Input): ReportV2 {
       runId: input.runId,
       reportId: input.reportId ?? randomUUID(),
       command: input.command,
-      source: input.source === 'library' ? 'library' : 'ai-generated',
+      source: input.source === 'library' ? 'library' : input.source === 'heuristic' ? 'heuristic-generated' : 'ai-generated',
       mode: input.mode,
       url: input.url,
       startedAt: input.startedAt,
@@ -293,7 +295,7 @@ export function buildReportV2(input: ReportV2Input): ReportV2 {
       readOnlyNetwork: input.readOnlyNetwork,
     },
     llm: input.llm,
-    reproduce: reproduceCommand(input.url, input.command, input.mode),
+    reproduce: input.reproduce ?? reproduceCommand(input.url, input.command, input.mode),
     files: { json: 'report.json', html: 'report.html', junit: 'junit.xml', legacyHtml: input.legacyHtml ?? null },
   };
   return ReportV2Schema.parse(report);

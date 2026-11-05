@@ -262,7 +262,8 @@ describe('small helpers', () => {
   });
 
   it('run-cli arguments', () => {
-    expect(parseRunArgs(['--url', 'http://x/', '--command', 'Đăng xuất', '--mode', 'library'])).toEqual({ url: 'http://x/', command: 'Đăng xuất', mode: 'library', keepSiteState: false });
+    expect(parseRunArgs(['--url', 'http://x/', '--command', 'Đăng xuất', '--mode', 'library'])).toEqual({ url: 'http://x/', command: 'Đăng xuất', mode: 'library', keepSiteState: false, scenarios: null });
+    expect(parseRunArgs(['--url', 'u', '--scenarios', 'experiments/generated-product/x/run1/scenarios'])).toMatchObject({ mode: 'library', command: 'Phát lại các ca đã lưu (run1)', scenarios: 'experiments/generated-product/x/run1/scenarios' });
     expect(parseRunArgs(['--url', 'u', '--command', 'c', '--keep-site-state'])).toMatchObject({ keepSiteState: true });
     expect(parseRunArgs(['--url', 'http://x/', '--command', 'a'])).toMatchObject({ mode: 'auto' });
     expect(() => parseRunArgs(['--url', 'http://x/'])).toThrow(/Usage/);

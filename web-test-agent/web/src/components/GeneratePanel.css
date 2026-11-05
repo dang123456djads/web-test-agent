@@ -1,0 +1,125 @@
+/* Review panel of generated tests (Smart Lab tokens, both themes, 390 px) */
+
+.gen-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gen-muted {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.gen-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+}
+
+.gen-cases {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.gen-case {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  margin: 6px 0;
+  background: var(--bg-elev);
+  min-width: 0;
+}
+
+.gen-case--off {
+  opacity: 0.7;
+}
+
+.gen-case label {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.gen-case input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+
+.gen-case__name {
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.gen-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0 0 22px;
+}
+
+.gen-conf,
+.gen-tag {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0 7px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--unknown-bg);
+  color: var(--unknown);
+}
+
+.gen-conf--high { background: var(--pass-bg); color: var(--pass); }
+.gen-conf--medium { background: var(--warn-bg); color: var(--warn); }
+.gen-conf--low { background: var(--fail-bg); color: var(--fail); }
+.gen-tag--ai { background: var(--accent-soft); color: var(--accent); }
+.gen-tag--bad { background: var(--fail-bg); color: var(--fail); }
+
+.gen-case details {
+  margin: 4px 0 0 22px;
+  font-size: 12px;
+}
+
+.gen-case summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.gen-steps,
+.gen-asserts {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+
+.gen-case code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.gen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gen-actions .btn {
+  flex: 1 1 140px;
+}
+
+.gen-ok {
+  margin: 0;
+  font-size: 13px;
+  color: var(--pass);
+}

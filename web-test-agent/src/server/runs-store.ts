@@ -9,7 +9,8 @@ import { getLogger } from '../logger';
 const log = getLogger('runs-store');
 
 export type RunMode = 'auto' | 'library' | 'generate';
-export type RunSource = 'library' | 'generate';
+/** 'heuristic' = tests designed by src/product-gen without any LLM */
+export type RunSource = 'library' | 'generate' | 'heuristic';
 
 export interface RunRecord {
   id: string;

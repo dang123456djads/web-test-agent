@@ -91,9 +91,10 @@ function contextFor(map: SiteMap, form: FormInfo | undefined, opts: ProductGenOp
   };
 }
 
-function withLocators(tc: TestCase | undefined, startUrl: string): TestCase | null {
+/** Every step gets a locator: the real selector from the design's map, else the target itself */
+function withLocators(tc: TestCase | undefined, startUrl: string, map: Record<number, string> = {}): TestCase | null {
   if (!tc) return null;
-  return { ...tc, startUrl, steps: tc.steps.map((s) => (s.locator ? s : { ...s, locator: s.action.target_description })) };
+  return { ...tc, startUrl, steps: tc.steps.map((s) => (s.locator ? s : { ...s, locator: map[s.order] ?? s.action.target_description })) };
 }
 
 // ─── Near-duplicate detection ─────────────────────────────────
@@ -170,7 +171,10 @@ export async function generateProductTests(map: SiteMap, opts: ProductGenOptions
     verdicts.set(key, [...prev, v]);
     return v;
   };
-  const toCase = (d: { caseId: string; formId: string | null; technique: string; rationale: string; raw: RawGeneratedScenario }, origin: ProductCase['origin']): ProductCase => {
+  const toCase = (
+    d: { caseId: string; formId: string | null; technique: string; rationale: string; raw: RawGeneratedScenario; locators?: Record<number, string> },
+    origin: ProductCase['origin']
+  ): ProductCase => {
     const v = validate(d.raw, d.formId);
     const form = formOf(map, d.formId);
     return {
@@ -190,7 +194,7 @@ export async function generateProductTests(map: SiteMap, opts: ProductGenOptions
         groundedStepRatio: v.groundedStepRatio,
         isPositive: v.isPositive,
       },
-      testCase: v.accepted ? withLocators(v.testCase, (form?.url ?? map.startUrl).split('#')[0]) : null,
+      testCase: v.accepted ? withLocators(v.testCase, (form?.url ?? map.startUrl).split('#')[0], d.locators) : null,
       mergedFrom: [],
     };
   };

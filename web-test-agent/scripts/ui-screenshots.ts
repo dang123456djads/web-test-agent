@@ -2,6 +2,7 @@
 // ============================================================
 // UI screenshots – web-test-agent / scripts/ui-screenshots.ts
 //   npm run web:build && npx ts-node scripts/ui-screenshots.ts report|explore|generate
+// (generate never starts "AI sinh nâng cao": that would call the real LLM)
 // Starts the dashboard API in-process (temporary SQLite database, so
 // data/*.db is never touched) with the built React app at "/", produces
 // real runs on the project demo site (library tests only, no LLM), and
@@ -160,7 +161,68 @@ async function exploreShots(ctx: Ctx): Promise<void> {
   }
 }
 
-const PHASES: Record<string, (ctx: Ctx) => Promise<void>> = { report: reportShots, explore: exploreShots };
+async function generateShots(ctx: Ctx): Promise<void> {
+  // Fixture booking form (rich constraints) over local HTTP; the demo site for Save & Run
+  const http = require('http');
+  const site = path.join(ROOT, 'tests', 'fixtures', 'explore-site');
+  const srv = http.createServer((req: any, res: any) => {
+    const p = new URL(req.url, 'http://x').pathname;
+    const file = path.join(site, p === '/' ? 'index.html' : decodeURIComponent(p));
+    if (!file.startsWith(site) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+      res.writeHead(404);
+      res.end();
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': file.endsWith('.txt') ? 'text/plain' : 'text/html; charset=utf-8' });
+    res.end(fs.readFileSync(file));
+  });
+  srv.listen(0, '127.0.0.1');
+  await new Promise((r) => srv.once('listening', r));
+  const booking = `http://127.0.0.1:${srv.address().port}/booking.html`;
+  const generate = async (page: Page, url: string) => {
+    await page.goto(ctx.base + '/');
+    await page.locator('#url-input').fill(url);
+    await page.getByRole('button', { name: 'Tự sinh (heuristic, không cần AI)' }).click();
+    await page.getByRole('button', { name: 'SINH TEST', exact: true }).click();
+    await page.locator('.gen-case').first().waitFor({ timeout: 120_000 });
+  };
+  try {
+    let p = await ctx.page(1280, 'light');
+    await generate(p, booking);
+    await p.locator('.gen-case details').nth(1).locator('summary').click();
+    await ctx.shot(p, 'generate-heuristic-review', { element: '.new-run-panel' });
+    await p.close();
+
+    // AI option selected (not started: that would call the real LLM)
+    p = await ctx.page(1280, 'dark');
+    await p.goto(ctx.base + '/');
+    await p.getByRole('button', { name: 'AI sinh nâng cao' }).click();
+    await ctx.shot(p, 'generate-ai-option', { element: '.new-run-panel' });
+    await p.close();
+
+    // Save & Run on the demo site, then the run details
+    p = await ctx.page(1280, 'light');
+    await generate(p, DEMO_URL);
+    await p.getByRole('button', { name: /^Lưu \(/ }).click();
+    await p.locator('.gen-ok').waitFor();
+    await p.getByRole('button', { name: /Lưu & chạy/ }).click();
+    await p.locator('.run-details').waitFor({ timeout: 180_000 });
+    await ctx.shot(p, 'generate-save-and-run', { element: '.main-layout' });
+    await p.close();
+
+    for (const theme of ['light', 'dark'] as const) {
+      p = await ctx.page(390, theme);
+      await generate(p, booking);
+      await ctx.widthCheck(p, `generate-390-${theme}`);
+      await ctx.shot(p, `generate-390-${theme}`, { element: '.new-run-panel' });
+      await p.close();
+    }
+  } finally {
+    await new Promise((r) => srv.close(r));
+  }
+}
+
+const PHASES: Record<string, (ctx: Ctx) => Promise<void>> = { report: reportShots, explore: exploreShots, generate: generateShots };
 
 export function registerPhase(name: string, fn: (ctx: Ctx) => Promise<void>): void {
   PHASES[name] = fn;

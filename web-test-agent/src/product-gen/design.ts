@@ -63,6 +63,11 @@ export interface DesignedCase {
   /** Plain Vietnamese: what this case checks and why the oracle is what it is */
   rationale: string;
   raw: RawGeneratedScenario;
+  /**
+   * Real selector per step order, where the step's target_description is a
+   * description the validator can ground (name / label / button text) instead of the selector
+   */
+  locators: Record<number, string>;
 }
 
 export interface SkippedDesign {
@@ -159,13 +164,26 @@ function violatesPattern(pattern: string): string | null {
   return null;
 }
 
+/**
+ * What a step names as its target: the selector when it is an id (the validator grounds ids),
+ * otherwise something the validator grounds (name attribute, label, button text); the real
+ * selector then becomes the step's locator
+ */
+export function groundableTarget(selector: string, name: string | null, label: string | null): { target: string; locator: string | null } {
+  if (/^#[A-Za-z0-9_-]+$/.test(selector)) return { target: selector, locator: null };
+  if (name) return { target: `[name="${name}"]`, locator: selector };
+  if (label) return { target: label, locator: selector };
+  return { target: selector, locator: null };
+}
+
 function stepFor(f: FieldInfo, value: string, order: number): RawGeneratedStep | null {
+  const t = groundableTarget(f.selector, f.name, f.label || f.placeholder).target;
   if (f.type === 'checkbox' || f.type === 'radio') {
     if (value !== 'checked') return null;
-    return { order, action: { type: 'click', target_description: f.selector }, targetDescription: `Chọn "${labelOf(f)}"` };
+    return { order, action: { type: 'click', target_description: t }, targetDescription: `Chọn "${labelOf(f)}"` };
   }
-  if (f.type === 'select') return { order, action: { type: 'select', target_description: f.selector, value }, targetDescription: `Chọn "${labelOf(f)}"` };
-  return { order, action: { type: 'fill', target_description: f.selector, value }, targetDescription: `Nhập "${labelOf(f)}"` };
+  if (f.type === 'select') return { order, action: { type: 'select', target_description: t, value }, targetDescription: `Chọn "${labelOf(f)}"` };
+  return { order, action: { type: 'fill', target_description: t, value }, targetDescription: `Nhập "${labelOf(f)}"` };
 }
 
 interface Oracle {
@@ -264,6 +282,7 @@ export function designForForm(map: SiteMap, form: FormInfo, opts: DesignOptions 
     rationale: string
   ) => {
     const steps: RawGeneratedStep[] = [];
+    const locators: Record<number, string> = {};
     for (const f of fields) {
       const v = values.get(f);
       if (v === null || v === undefined) {
@@ -271,13 +290,23 @@ export function designForForm(map: SiteMap, form: FormInfo, opts: DesignOptions 
         continue;
       }
       if (v === '' && f.type !== 'checkbox' && f.type !== 'radio' && f.type !== 'select') {
-        if (category === 'negative_empty') steps.push({ order: steps.length + 1, action: { type: 'fill', target_description: f.selector, value: '' }, targetDescription: `Để trống "${labelOf(f)}"` });
+        if (category === 'negative_empty') {
+          const g = groundableTarget(f.selector, f.name, f.label || f.placeholder);
+          if (g.locator) locators[steps.length + 1] = g.locator;
+          steps.push({ order: steps.length + 1, action: { type: 'fill', target_description: g.target, value: '' }, targetDescription: `Để trống "${labelOf(f)}"` });
+        }
         continue;
       }
       const s = stepFor(f, v, steps.length + 1);
-      if (s) steps.push(s);
+      if (s) {
+        const g = groundableTarget(f.selector, f.name, f.label || f.placeholder);
+        if (g.locator) locators[s.order] = g.locator;
+        steps.push(s);
+      }
     }
-    steps.push({ order: steps.length + 1, action: { type: 'click', target_description: form.submit!.selector }, targetDescription: `Bấm "${form.submit!.label}"` });
+    const sub = groundableTarget(form.submit!.selector, null, form.submit!.label);
+    if (sub.locator) locators[steps.length + 1] = sub.locator;
+    steps.push({ order: steps.length + 1, action: { type: 'click', target_description: sub.target }, targetDescription: `Bấm "${form.submit!.label}"` });
     const key = JSON.stringify(steps.map((s) => [s.action.type, s.action.target_description, s.action.value ?? null]));
     // same data as an earlier case (often the success path): the same test, not designed twice
     if (keys.has(key)) return;
@@ -294,7 +323,7 @@ export function designForForm(map: SiteMap, form: FormInfo, opts: DesignOptions 
       oracle_confidence_reason: oracle.reason,
       validationFlags: [...oracle.flags],
     };
-    cases.push({ caseId: hash(`${form.formId}|${key}`), formId: form.formId, formKind: form.classification.kind, technique, field: field?.selector ?? null, rationale: `${rationale} ${oracle.reason}`, raw });
+    cases.push({ caseId: hash(`${form.formId}|${key}`), formId: form.formId, formKind: form.classification.kind, technique, field: field?.selector ?? null, rationale: `${rationale} ${oracle.reason}`, raw, locators });
   };
 
   const withValue = (f: FieldInfo, v: string | null) => {

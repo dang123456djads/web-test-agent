@@ -776,6 +776,11 @@
   background: var(--unknown-bg);
 }
 
+.source-badge--heuristic {
+  background: var(--pass-bg);
+  color: var(--pass);
+}
+
 .source-badge--partial {
   color: var(--warn);
   background: var(--warn-bg);

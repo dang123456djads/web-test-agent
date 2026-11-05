@@ -385,3 +385,20 @@ describe('product:generate arguments', () => {
     expect(() => parseProductArgs(['--url', 'u', '--mode', 'x'])).toThrow(/heuristic or ai/);
   });
 });
+
+describe('controls without an id (common on real sites) still pass the existing validator', () => {
+  it('the step names something the validator grounds (name / button text); the real selector becomes the locator', async () => {
+    const noIds: FormInfo = {
+      ...form('noid', 'other', [field({ id: undefined, selector: '#noid > input:nth-of-type(1)', name: 'people', type: 'number', label: 'Số người', min: '1', max: '3' })], 'Đặt chỗ'),
+      submit: { selector: '#noid > button', tag: 'button', type: 'submit', label: 'Xác nhận', role: null, submitsForm: true, href: null },
+    };
+    const r = await generateProductTests(siteMap([noIds]), { mode: 'heuristic', record: false });
+    expect(r.cases.length).toBeGreaterThan(3);
+    expect(r.cases.every((c) => c.verdict.accepted)).toBe(true);
+    const tc = r.cases.find((c) => c.technique === 'success-path')!.testCase!;
+    expect(tc.steps.map((s) => [s.action.target_description, s.locator])).toEqual([
+      ['[name="people"]', '#noid > input:nth-of-type(1)'],
+      ['Xác nhận', '#noid > button'],
+    ]);
+  });
+});

@@ -14,6 +14,7 @@ import { DEMO_SITE_URL } from '../experiment/project-paths';
 import { loadReportV2 } from '../report-v2/writer';
 import { compareWithPrevious } from '../report-v2/compare';
 import { registerExploreRoutes } from './explore-api';
+import { registerProductGenRoutes } from './product-gen-api';
 
 // ============================================================
 // Web Dashboard Server – web-test-agent / src/server/app.ts
@@ -252,6 +253,8 @@ app.get('/api/runs/:id/stream', (req: Request, res: Response) => {
 // 5. Exploration: /api/explore (site-map crawl, planned targets) – see explore-api.ts
 // ------------------------------------------------------------
 registerExploreRoutes(app);
+// Generated tests ("Tự sinh" / "AI sinh nâng cao"): /api/product-gen – see product-gen-api.ts
+registerProductGenRoutes(app);
 
 export { app };
 

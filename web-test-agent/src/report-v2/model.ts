@@ -132,7 +132,7 @@ export const ReportV2Schema = z.object({
     reportId: z.string(),
     command: z.string(),
     /** Where the tests came from */
-    source: z.enum(['library', 'ai-generated']),
+    source: z.enum(['library', 'ai-generated', 'heuristic-generated']),
     mode: z.string(),
     url: z.string(),
     startedAt: z.string(),

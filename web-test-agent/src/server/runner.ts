@@ -58,7 +58,7 @@ const log = getLogger('server-runner');
 
 const EXECUTOR_OPTIONS = { timeoutMs: 15_000, retryCount: 1 };
 
-type PlanSource = 'library' | 'generate';
+type PlanSource = 'library' | 'generate' | 'heuristic';
 
 export interface PlannedTests {
   source: PlanSource;
@@ -526,6 +526,10 @@ export interface ExecuteRunOptions {
   resetSite?: boolean;
   /** Planning dependencies (tests); default: library on disk, Gemini when configured */
   planDeps?: PlanDeps;
+  /** Test cases already chosen (reviewed generated tests): planning is skipped */
+  preplanned?: PlannedTests;
+  /** How to replay this run, when the default (run:command with the objective) does not apply */
+  reproduce?: { command: string; note: string };
 }
 
 let cachedCommit: string | null | undefined;
@@ -564,14 +568,11 @@ export async function executeRun(runId: string, url: string, objective: string, 
     const guard = createRunGuard(normalizedUrl);
     addLog(runId, 'info', 'safety-guard', 'safety_config', describeGuard(guard, normalizedUrl));
 
-    const { source, testCases, scenarioIds, partial, uncoveredTerms } = await planTestCases(
-      runId,
-      normalizedUrl,
-      objective,
-      mode,
-      planDeps,
-      guard
-    );
+    const { source, testCases, scenarioIds, partial, uncoveredTerms } =
+      runOptions.preplanned ?? (await planTestCases(runId, normalizedUrl, objective, mode, planDeps, guard));
+    if (runOptions.preplanned) {
+      addLog(runId, 'info', 'command-planner', 'command_parsed', `${testCases.length} reviewed test case(s) given; planning skipped`);
+    }
     matchedScenarioId = scenarioIds.join(', ');
     setRunPlan(runId, { source, partial, uncoveredTerms });
     addLog(
@@ -579,7 +580,7 @@ export async function executeRun(runId: string, url: string, objective: string, 
       'info',
       'scenario-loader',
       'scenario_matched',
-      `${testCases.length} test case(s) from ${source === 'library' ? 'the hand-written library' : 'LLM generation'}`,
+      `${testCases.length} test case(s) from ${source === 'library' ? 'the hand-written library' : source === 'heuristic' ? 'heuristic generation (no LLM)' : 'LLM generation'}`,
       { scenarioId: matchedScenarioId }
     );
 
@@ -652,6 +653,7 @@ export async function executeRun(runId: string, url: string, objective: string, 
         readOnlyNetwork: guard.readOnlyNetwork,
         llm: collector.llmUsage.snapshot(),
         legacyHtml: path.basename(exportResult.htmlPath),
+        reproduce: runOptions.reproduce,
       });
       const written = writeReportV2(v2, reportsRoot);
       addLog(runId, 'info', 'test-reporter', 'report_v2_ready', `Detailed report: ${written.html} (JSON, JUnit XML in the same folder)`);

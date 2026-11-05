@@ -3,6 +3,7 @@ import './App.css'
 import LampSwitch from './components/LampSwitch'
 import RunDetails from './components/RunDetails'
 import ExploreTab from './components/ExploreTab'
+import GeneratePanel from './components/GeneratePanel'
 import { useTheme } from './theme'
 
 interface Scenario {
@@ -12,13 +13,20 @@ interface Scenario {
 }
 
 type PlanMode = 'auto' | 'library' | 'generate'
-type RunSource = 'library' | 'generate'
+type RunSource = 'library' | 'generate' | 'heuristic'
+/** Test sources that generate tests for review first (src/product-gen), not test commands */
+type GenMode = 'heuristic' | 'ai-advanced'
+type SourceMode = PlanMode | GenMode
 
-/** Where the tests come from: library first, library only, or always AI */
-const MODE_OPTIONS: { value: PlanMode; label: string }[] = [
+const isGenMode = (m: SourceMode): m is GenMode => m === 'heuristic' || m === 'ai-advanced'
+
+/** Where the tests come from: library first, library only, always AI, or generated for review */
+const MODE_OPTIONS: { value: SourceMode; label: string }[] = [
   { value: 'auto', label: 'Tự động' },
   { value: 'library', label: 'Chỉ thư viện' },
   { value: 'generate', label: 'AI sinh test' },
+  { value: 'heuristic', label: 'Tự sinh (heuristic, không cần AI)' },
+  { value: 'ai-advanced', label: 'AI sinh nâng cao' },
 ]
 
 interface TestPlanPreview {
@@ -94,7 +102,7 @@ function SourceBadge({ source }: { source?: RunSource | null }) {
   if (!source) return null
   return (
     <span className={`source-badge source-badge--${source}`}>
-      {source === 'library' ? 'Library' : 'AI-generated'}
+      {source === 'library' ? 'Library' : source === 'heuristic' ? 'Tự sinh (không AI)' : 'AI-generated'}
     </span>
   )
 }
@@ -114,7 +122,7 @@ function App() {
   // Filled with this checkout's demo site by /api/scenarios (no machine-specific path here)
   const [url, setUrl] = useState('')
   const [command, setCommand] = useState('Kiểm thử trang Login')
-  const [mode, setMode] = useState<PlanMode>('auto')
+  const [mode, setMode] = useState<SourceMode>('auto')
   const [plan, setPlan] = useState<TestPlanPreview | null>(null)
   const [status, setStatus] = useState<'idle' | 'running' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState('')
@@ -156,7 +164,7 @@ function App() {
 
   // Preview which tests the command will run (debounced; no browser, no LLM)
   useEffect(() => {
-    if (!command.trim() || !url.trim()) {
+    if (!command.trim() || !url.trim() || isGenMode(mode)) {
       setPlan(null)
       return
     }
@@ -261,7 +269,7 @@ function App() {
   const handleRunTest = async (e: React.FormEvent) => {
     e.preventDefault()
     const objective = command.trim()
-    if (!url || !objective) return
+    if (!url || !objective || isGenMode(mode)) return
 
     let normalizedUrl = url.trim();
     if (!normalizedUrl.startsWith('http://') && !normalizedUrl.startsWith('https://') && !normalizedUrl.startsWith('file://')) {
@@ -298,7 +306,7 @@ function App() {
         reportPath: null,
         matchedScenario: plan?.tests.map(t => t.id).join(', ') || null,
         error: null,
-        mode,
+        mode: mode as PlanMode,
         source: null,
         partial: false,
         uncoveredTerms: []
@@ -311,6 +319,28 @@ function App() {
       setStatus('error')
       setErrorMsg(err.message || 'Unknown error occurred')
     }
+  }
+
+  /** "Lưu & chạy" of generated tests started a run: follow it like any other */
+  const handleGeneratedRun = (runId: string, objective: string) => {
+    setStatus('running')
+    setLogs([])
+    setCurrentRun({
+      id: runId,
+      url: url.trim(),
+      objective,
+      status: 'running',
+      startedAt: Date.now(),
+      finishedAt: null,
+      reportPath: null,
+      matchedScenario: null,
+      error: null,
+      mode: mode === 'heuristic' ? 'library' : 'generate',
+      source: mode === 'heuristic' ? 'heuristic' : 'generate',
+      partial: false,
+      uncoveredTerms: [],
+    })
+    fetchPastRuns()
   }
 
   const viewRunDetail = (run: RunRecord) => {
@@ -445,47 +475,53 @@ function App() {
                 </div>
               </div>
 
-              <div id="command-plan" className="plan-preview" aria-live="polite">
-                {!plan && <span className="plan-preview__muted">Nhập lệnh để xem các test sẽ chạy.</span>}
-                {plan && !plan.originAllowed && (
-                  <p className="plan-preview__title plan-preview__title--warn" role="alert">{plan.originMessage}</p>
-                )}
-                {plan?.originAllowed && plan.source === 'library' && plan.tests.length > 0 && (
-                  <>
-                    <p className="plan-preview__title">
-                      Sẽ chạy <strong>{plan.tests.length}</strong> test có sẵn
-                    </p>
-                    <ul className="plan-preview__list">
-                      {plan.tests.map(t => (
-                        <li key={t.id}>{t.name}</li>
-                      ))}
-                    </ul>
-                    {plan.partial && <PartialWarning terms={plan.uncoveredTerms} />}
-                  </>
-                )}
-                {plan?.originAllowed && plan.source === 'library' && plan.tests.length === 0 && (
-                  <p className="plan-preview__title plan-preview__title--warn">
-                    Không có test sẵn khớp lệnh. Chế độ "Chỉ thư viện" không gọi AI nên sẽ không có test nào để chạy.
-                  </p>
-                )}
-                {plan?.originAllowed && plan.source === 'generate' && (
-                  <p className={`plan-preview__title${plan.llmAvailable ? '' : ' plan-preview__title--warn'}`}>
-                    {!plan.llmAvailable
-                      ? 'Cần AI để sinh test nhưng chưa cấu hình LLM. Thử: đăng nhập, đăng xuất, counter, vai trò, điều hướng, toàn bộ.'
-                      : plan.mode === 'generate'
-                        ? 'Chế độ AI: Gemini sẽ sinh test cho trang này, không dùng thư viện test có sẵn.'
-                        : 'Không có test sẵn khớp lệnh: AI (Gemini) sẽ tự sinh test cho trang này.'}
-                  </p>
-                )}
-              </div>
+              {isGenMode(mode) ? (
+                <GeneratePanel url={url} mode={mode === 'heuristic' ? 'heuristic' : 'ai'} onRunStarted={handleGeneratedRun} />
+              ) : (
+                <>
+                  <div id="command-plan" className="plan-preview" aria-live="polite">
+                    {!plan && <span className="plan-preview__muted">Nhập lệnh để xem các test sẽ chạy.</span>}
+                    {plan && !plan.originAllowed && (
+                      <p className="plan-preview__title plan-preview__title--warn" role="alert">{plan.originMessage}</p>
+                    )}
+                    {plan?.originAllowed && plan.source === 'library' && plan.tests.length > 0 && (
+                      <>
+                        <p className="plan-preview__title">
+                          Sẽ chạy <strong>{plan.tests.length}</strong> test có sẵn
+                        </p>
+                        <ul className="plan-preview__list">
+                          {plan.tests.map(t => (
+                            <li key={t.id}>{t.name}</li>
+                          ))}
+                        </ul>
+                        {plan.partial && <PartialWarning terms={plan.uncoveredTerms} />}
+                      </>
+                    )}
+                    {plan?.originAllowed && plan.source === 'library' && plan.tests.length === 0 && (
+                      <p className="plan-preview__title plan-preview__title--warn">
+                        Không có test sẵn khớp lệnh. Chế độ "Chỉ thư viện" không gọi AI nên sẽ không có test nào để chạy.
+                      </p>
+                    )}
+                    {plan?.originAllowed && plan.source === 'generate' && (
+                      <p className={`plan-preview__title${plan.llmAvailable ? '' : ' plan-preview__title--warn'}`}>
+                        {!plan.llmAvailable
+                          ? 'Cần AI để sinh test nhưng chưa cấu hình LLM. Thử: đăng nhập, đăng xuất, counter, vai trò, điều hướng, toàn bộ.'
+                          : plan.mode === 'generate'
+                            ? 'Chế độ AI: Gemini sẽ sinh test cho trang này, không dùng thư viện test có sẵn.'
+                            : 'Không có test sẵn khớp lệnh: AI (Gemini) sẽ tự sinh test cho trang này.'}
+                      </p>
+                    )}
+                  </div>
 
-              <button
-                type="submit"
-                className="btn btn--primary btn--block run-btn"
-                disabled={status === 'running' || !command.trim()}
-              >
-                {status === 'running' ? 'Starting...' : 'RUN TEST'}
-              </button>
+                  <button
+                    type="submit"
+                    className="btn btn--primary btn--block run-btn"
+                    disabled={status === 'running' || !command.trim()}
+                  >
+                    {status === 'running' ? 'Starting...' : 'RUN TEST'}
+                  </button>
+                </>
+              )}
 
               {status === 'error' && (
                 <div className="error-message" role="alert">
