@@ -1,11 +1,49 @@
-# RQ3 – Kế hoạch phân tích đăng ký trước (pre-registration) · v1.2
+# RQ3 – Kế hoạch phân tích đăng ký trước (pre-registration) · v1.3
 
 Tài liệu này được viết **trước khi có bất kỳ kết quả sinh test (generation) nào của RQ3**: v1 tại
 commit `0166a098d01098991dde05733c480e360fb75897` (2026-11-04, tag `rq3-prereg-v1`), v1.1 ngày
 2026-11-05 sau khi viết và kiểm tra code phân tích trên dữ liệu pilot, v1.2 cùng ngày sau khi audit
-bằng tay trên pilot cho thấy M5 gộp hai nguyên nhân khác nhau. Mục đích: cố định đơn vị, chỉ
+bằng tay trên pilot cho thấy M5 gộp hai nguyên nhân khác nhau, v1.3 cùng ngày sau khi lượt smoke test
+đầu tiên (1 lời gọi LLM) bị cắt cụt bởi giới hạn token đầu ra. Mục đích: cố định đơn vị, chỉ
 số, quy tắc loại trừ và cách phân loại lỗi bỏ sót, để kết quả không thể ảnh hưởng ngược lại cách đo.
 Tài liệu chỉ **mô tả**; không có giả thuyết định hướng (không có "sẽ vượt X%").
+
+## Amendments (v1.2 → v1.3, 2026-11-05)
+
+Trước sửa đổi này có **đúng một** lời gọi LLM của RQ3: smoke test
+`npm run rq3:generate -- --spec-set detailed --max-calls 3 --only counter --repeats 1` theo v1.2. Không có
+lượt sinh test đầy đủ nào, không có defect matrix nào của RQ3. Bằng chứng (lệnh chạy ngày 2026-11-05,
+trước khi sửa code):
+
+```
+$ ls data/generation-runs
+2026-10-22T03-28-19.392Z_rq1-slice1-v1.2_call1.json
+2026-10-22T03-28-45.192Z_rq1-slice1-v1.2_call2.json
+2026-10-22T03-29-10.310Z_rq1-slice1-v1.2_call3.json
+2026-10-22T03-38-25.696Z_rq1-slice1-v1.2_call4.json
+2026-10-22T07-49-52.096Z_rq1-slice1-v1.3_callA.json
+2026-10-22T07-50-18.472Z_rq1-slice1-v1.3_callB.json
+2026-11-05T15-12-00.451Z_rq1-slice1-v1.4_rq3_detailed_demo-site-v1_counter_r1_2026-11-05T15-12-00-448Z.json
+$ ls -R experiments/generated-rq3
+experiments/generated-rq3/demo-site-v1: _runs.jsonl  counter/r1/_run.meta.json
+```
+
+Unit smoke `demo-site-v1/counter/r1`: `status: generation_error`, `servedModelVersion: gemini-3.6-flash`,
+lỗi `Gemini response is not valid JSON: SyntaxError: Unterminated string in JSON at position 520`.
+Log của client: `stop_reason: "MAX_TOKENS"`; bản ghi lượt chạy: `tokenUsage` = input 2572, output 4076,
+**thinking 3929**, total 6648; câu trả lời thô dài 520 ký tự. Với `maxTokens: 4096` cố định trong
+generator, model dùng gần hết ngân sách cho thinking, nên câu trả lời JSON bị cắt. Nếu chạy tiếp như
+v1.2, phần lớn unit sẽ là `generation_error` (0 scenario), và RQ3 sẽ đo giới hạn token chứ không đo agent.
+
+| # | Thay đổi | Lý do |
+|---|---|---|
+| **A12** | **Ngân sách token đầu ra của generator** cho RQ3: `rq3:generate` gọi generator với `maxTokens` = **32768** (gồm cả thinking), cấu hình `rq3-gen-v1.3`, ghi trong `generatorConfig` của mọi `_run.meta.json`. Generator có thêm tuỳ chọn `maxTokens`; khi không truyền vẫn là 4096 như RQ1 (RQ1 không đổi). Prompt, validator, schema câu trả lời, nhiệt độ (0.0) và model không đổi. | Bằng chứng ở trên. Không giới hạn thinking (không đổi hành vi của model), chỉ nới trần đầu ra. |
+| **A13** | **Câu trả lời bị cắt cụt là không hợp lệ:** nếu `finishReason` là `MAX_TOKENS` thì lượt đó là **`invalid_truncated`** (không phải `generation_error`), kể cả khi JSON tình cờ đọc được; không giữ scenario nào, bản ghi lượt chạy được giữ và đánh dấu, lượt chạy dừng lại (quy tắc ở mục 7). Code phân tích liệt kê `invalid_truncated` cùng `invalid_quota` / `invalid_api` trong các unit bị loại. | Giới hạn kỹ thuật của lượt gọi không nói gì về generator; không được tính là kết quả 0 scenario. |
+| **A14** | **Thư mục đầu ra mới** `experiments/generated-rq3-v1.3/`. Thư mục `experiments/generated-rq3/` (unit smoke của v1.2) và bản ghi lượt chạy của nó **được giữ nguyên, không xoá, không ghi thêm và không bao giờ đưa vào phân tích**; unit này được báo cáo ở đây như một lượt thử bị bỏ của v1.2. Mọi lệnh ở mục 9 và 10 dùng thư mục mới. | Tách hẳn dữ liệu của hai cấu hình generator; unit smoke đã có `_run.meta.json` nên `--resume` sẽ coi là đã xong nếu dùng chung thư mục. |
+| **A15** | Mục 8 cập nhật hash: `requirement-generator.ts` và `analyze-load.ts` đổi; thêm `generate-cli.ts` (driver, trước đây chỉ cố định qua commit) và `gemini-client.ts`; thêm hash của bản v1.2. Các hash khác (spec, catalog, prompt, validator, cách tính kill, `analyze.ts`, code phân tích phụ) được kiểm tra lại và không đổi. | Cố định code cùng kế hoạch. |
+
+Vì A12 đổi cấu hình generator, theo mục 7 đây là **phiên bản mới** và mọi bộ được sinh lại từ đầu trong
+thư mục mới; không dùng lại kết quả nào của v1.2 (chỉ có một unit smoke).
 
 ## Amendments (v1.1 → v1.2, 2026-11-05)
 
@@ -75,7 +113,7 @@ Mục lục
 |---|---|---|
 | **Spec set** | Một thư mục spec với một `specVersion`: `demo-site-v1` (detailed), `demo-site-vague-v1` (vague), `demo-site-independent-v1` (independent, chưa có) | `experiments/specs/<folder>/` |
 | **Spec** | Một chức năng trong bộ: `login`, `logout`, `counter`, `role-selection`, `navigation` | `<folder>/<id>.json` |
-| **Repeat / generation** | Một lần gọi generator cho một spec. **Generation r** của một bộ = repeat `r` của cả 5 spec trong bộ đó (r = 1, 2, 3) | `experiments/generated-rq3/<specVersion>/<specId>/r<r>/_run.meta.json` |
+| **Repeat / generation** | Một lần gọi generator cho một spec. **Generation r** của một bộ = repeat `r` của cả 5 spec trong bộ đó (r = 1, 2, 3) | `experiments/generated-rq3-v1.3/<specVersion>/<specId>/r<r>/_run.meta.json` |
 | **Scenario** | Một kịch bản do generator sinh ra. *Generated* = mọi kịch bản trong câu trả lời (kể cả bị validator từ chối); *accepted* = được validator chấp nhận và lưu thành file | generated: `cleanedResponse` trong bản ghi lượt chạy (`runRecordFile`); accepted: `<unit>/<scenarioId>.json` |
 | **Defect** | Một lỗi cài sẵn trong `src/defects/catalog.ts` (25 lỗi, có `feature` và `trigger`) | catalog |
 
@@ -98,7 +136,7 @@ Mọi chỉ số được tính **riêng cho từng spec set**, không gộp cá
 
 | Metric | Định nghĩa | Tính từ |
 |---|---|---|
-| **DDR_union** | Số lỗi bị kill bởi ít nhất một valid scenario của **bất kỳ** generation **đủ spec** nào trong bộ, chia 25 (generation thiếu spec bị loại, A5) | `detectedDefects / totalDefects` của defect matrix chạy trên `generated-rq3/<specVersion>` |
+| **DDR_union** | Số lỗi bị kill bởi ít nhất một valid scenario của **bất kỳ** generation **đủ spec** nào trong bộ, chia 25 (generation thiếu spec bị loại, A5) | `detectedDefects / totalDefects` của defect matrix chạy trên `generated-rq3-v1.3/<specVersion>` |
 | **DDR_per_generation** | Với mỗi generation r ∈ {1,2,3}: số lỗi bị kill bởi valid scenarios **chỉ của generation r**, chia 25. Báo cáo **mean, min, max** qua 3 generation | cùng ma trận, lọc `scenarioId` theo thư mục `r<r>` |
 | **False-alarm rate** | (accepted scenarios không valid) / (accepted scenarios đã chạy) | `scenarios[].valid` |
 | **Valid-scenario rate** | valid / accepted đã chạy; báo cáo kèm accepted / generated (tỉ lệ validator chấp nhận) | `scenarios[].valid`; `verdicts[].accepted` trong `_run.meta.json` |
@@ -206,8 +244,12 @@ tồn tại và đã chạy cùng quy trình.**
 - Một lượt sinh test gặp **HTTP 429 / quota** là **không hợp lệ** (`invalid_quota` trong `_runs.jsonl`),
   không phải generation failure, và được chạy lại bằng `--resume` (các ngày sau nếu cần). Lỗi API khác
   (`invalid_api`) cũng chạy lại như vậy.
-- Một generation trả về dữ liệu không dùng được (`generation_error`, ví dụ JSON hỏng) là **kết quả thật**:
-  được giữ, tính 0 scenario cho unit đó, **không** chạy lại.
+- Một câu trả lời bị cắt ở giới hạn token đầu ra (`finishReason` `MAX_TOKENS`) là **không hợp lệ**
+  (`invalid_truncated`, v1.3, A13), không phải generation failure: lượt chạy dừng, unit không được tính.
+  Vì nhiệt độ là 0, chạy lại cùng giới hạn nhiều khả năng bị cắt lại; nới giới hạn cần **phiên bản mới**
+  của kế hoạch. Mọi lượt `invalid_truncated` đều được báo cáo.
+- Một generation trả về dữ liệu không dùng được (`generation_error`, ví dụ JSON hỏng) mà **không** bị cắt
+  ở giới hạn token là **kết quả thật**: được giữ, tính 0 scenario cho unit đó, **không** chạy lại.
 - Sau lượt sinh test đầu tiên: **không được sửa** spec, prompt, validator, catalog, cách tính điểm
   (`defect-metrics.ts`) hay tài liệu này. Mọi thay đổi như vậy cần **nhãn phiên bản mới** (ví dụ
   `demo-site-v2`, `rq3-analysis-plan v2`) và **chạy lại toàn bộ** các bộ bị ảnh hưởng.
@@ -226,6 +268,9 @@ tồn tại và đã chạy cùng quy trình.**
   Tag **`rq3-analysis-v2`** trỏ tới commit thêm bản v1.2 này. Mọi hash của v1 ở bảng dưới (spec,
   catalog, prompt, generator, validator, cách tính kill) đã được kiểm tra lại ngày 2026-11-05 ở v1.2 và
   không đổi. Các dòng code phân tích v1.1 được giữ để tra cứu; dòng v1.2 là bản có hiệu lực.
+- **Code v1.3 (A12–A14):** commit `d524473` ("RQ3: generator output budget and truncated answers").
+  Tag **`rq3-analysis-v3`** trỏ tới commit thêm bản v1.3 này. Các dòng đánh dấu **v1.3** thay các dòng cũ
+  cùng file; `requirement-generator.ts` và `analyze-load.ts` của v1/v1.2 được giữ để tra cứu.
 - **Hash:** SHA-256 của nội dung file sau khi đổi xuống dòng về LF (cùng quy tắc với hash spec trong
   `CHECK.md`, nên giống nhau ở mọi bản checkout):
 
@@ -258,6 +303,11 @@ tồn tại và đã chạy cùng quy trình.**
 | `src/rq3/secondary.ts` (**v1.2**, phân tích phụ A6) | `12f747500ebc61bdde871272f6a570ac55c7686a2f653617e3d28f495feb255b` |
 | `src/rq3/secondary-cli.ts` (**v1.2**, `npm run rq3:secondary`) | `0059b8df61ea0457677c07fd9d40895269e846ceb54f3fbe88cf6363f2ded6a6` |
 | `docs/rq3-analysis-plan.md` bản **v1.1** (tại `5f4a442`) | `0ef9d9d3d75ccc5697b2d29e7f32e72c6fa14678dc158a574050934470a45a27` |
+| `docs/rq3-analysis-plan.md` bản **v1.2** (tại `f65f554`) | `aebf4459b07cd463e2d4c7060dccd0ceee84b8669f058450bed7b71de56b9606` |
+| `src/generator/requirement-generator.ts` (**v1.3**, có hiệu lực; tuỳ chọn `maxTokens`) | `251d682f14e945b78d92725b516e0343847eb1e8da1674bac617c6430a12d6f7` |
+| `src/rq3/generate-cli.ts` (**v1.3**, `npm run rq3:generate`, `rq3-gen-v1.3`, 32768 token) | `af4c350da168bd0b36e3eab4dea94f5c4c7424906efd8b9235bf42f3462f58b2` |
+| `src/llm/gemini-client.ts` (**v1.3**, không đổi, nay được cố định) | `b10afca8768ec9a0daee799bec31a30f9edaccb3cfcb7cbf5bdacadcb7b962a6` |
+| `src/rq3/analyze-load.ts` (**v1.3**, có hiệu lực; `invalid_truncated`) | `070111e4c9319e8d4c317c4f69c9965ad195de29e90db6a9a8ad528bd1402366` |
 
 Trước mỗi lượt sinh test và mỗi lượt defect run, các hash trên được kiểm tra lại; nếu khác, lượt đó
 không thuộc kế hoạch này.
@@ -270,9 +320,9 @@ không thuộc kế hoạch này.
    `independent` vào danh sách.
 2. Defect matrix cho từng bộ, **không gọi LLM** (thực thi lại thuần, không grounding hay
    self-healing, để healing không che lỗi):
-   `npm run defects -- --scenarios experiments/generated-rq3/<specVersion> --config baseline --no-llm --repeat 3`.
+   `npm run defects -- --scenarios experiments/generated-rq3-v1.3/<specVersion> --config baseline --no-llm --repeat 3`.
 3. Tính các chỉ số ở mục 3 và nhãn ở mục 4 bằng code đã cố định:
-   `npm run rq3:analyze -- --matrix <defect-matrix.json> [--matrix …] --scenarios experiments/generated-rq3 --out <thư mục mới>`;
+   `npm run rq3:analyze -- --matrix <defect-matrix.json> [--matrix …] --scenarios experiments/generated-rq3-v1.3 --out <thư mục mới>`;
    audit bằng tay mọi nhãn M5? theo quy trình ở mục 4 (A9) và chạy lại với `--audit <file>`;
    báo cáo đầy đủ theo mục 7, kèm cả nhãn tự động lẫn quyết định audit.
 
@@ -282,7 +332,7 @@ không thuộc kế hoạch này.
 chỉ số chính nào ở mục 3.
 
 - **Chạy:** cùng các accepted scenarios của mỗi spec set, thêm một defect matrix với
-  `npm run defects -- --scenarios experiments/generated-rq3/<specVersion> --config full-agent --no-llm --repeat 2`
+  `npm run defects -- --scenarios experiments/generated-rq3-v1.3/<specVersion> --config full-agent --no-llm --repeat 2`
   (self-healing bằng heuristic, không gọi LLM).
 - **Validity và kill** tính như mục 2 nhưng trên 2 repeat của lượt full-agent, độc lập với lượt baseline.
 - **Masking:** một cặp (lỗi `d`, scenario `s`) bị **che** khi `s` kill `d` ở baseline (`killed`) nhưng
