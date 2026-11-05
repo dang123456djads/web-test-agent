@@ -1,0 +1,72 @@
+{
+  "id": "aab48aa86f5c3d42",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "71a985a0-290a-4aaa-b266-db9162abe4cd",
+    "name": "[Đăng nhập] Bỏ trống tất cả các ô rồi gửi",
+    "description": "Phân lớp tương đương \"rỗng\" cho cả form.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "0ae1ded9-fa56-49e7-bc33-1fe173670550",
+          "type": "fill",
+          "target_description": "#email",
+          "value": ""
+        },
+        "targetDescription": "Để trống \"Email\"",
+        "value": "",
+        "locator": "#email"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "3479a3bf-8c09-4b99-b1a1-0f683f741eaf",
+          "type": "fill",
+          "target_description": "#password",
+          "value": ""
+        },
+        "targetDescription": "Để trống \"Password\"",
+        "value": "",
+        "locator": "#password"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "70c337ec-21c0-4c03-bf00-a23dfaaba35b",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Bấm \"Đăng nhập\"",
+        "locator": "#login-btn"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Vùng thông báo #error-message hiện ra"
+      },
+      {
+        "type": "element_text",
+        "target": "#error-message",
+        "expected": "Vui lòng nhập đầy đủ email và mật khẩu.",
+        "description": "Thông báo đúng như đã quan sát khi khám phá"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-11-05T16:31:17.121Z",
+      "agentGoal": "[Đăng nhập] Bỏ trống tất cả các ô rồi gửi",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

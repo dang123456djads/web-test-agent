@@ -1,0 +1,44 @@
+{
+  "generatorVersion": "product-v2.0",
+  "mode": "heuristic",
+  "createdAt": "2026-11-05T16:31:17.129Z",
+  "siteMap": {
+    "version": "sitemap-v1.0",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "hash": "28c54983eba385ea339fbb089e23ebb2ed90838b2e35839f275622b752bc666f",
+    "forms": 1
+  },
+  "prompt": null,
+  "requestedModels": [],
+  "servedModels": [],
+  "tokens": null,
+  "llmCalls": 0,
+  "llmError": null,
+  "counts": {
+    "cases": 4,
+    "deterministic": 4,
+    "llm": 0,
+    "accepted": 4,
+    "runnable": 4,
+    "merged": 0,
+    "llmProposed": 0,
+    "llmAccepted": 0,
+    "llmRepaired": 0,
+    "llmRenamed": 0
+  },
+  "flags": {
+    "intentional_empty_input": 1
+  },
+  "oracleConfidence": {
+    "high": 0,
+    "medium": 4,
+    "low": 0
+  },
+  "skipped": [
+    {
+      "formId": "0773ae8155646613",
+      "reason": "Ca thành công cần tài khoản do người dùng cung cấp (Email, Password); không tự đặt ra."
+    }
+  ],
+  "note": "Product generator, separate from the RQ1/RQ3 pre-registered generator; not part of any RQ3 analysis."
+}

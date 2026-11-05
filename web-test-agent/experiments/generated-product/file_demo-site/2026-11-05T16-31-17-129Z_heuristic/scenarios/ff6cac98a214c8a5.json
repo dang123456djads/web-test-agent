@@ -1,0 +1,66 @@
+{
+  "id": "ff6cac98a214c8a5",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "9ef45131-04b9-45eb-a16e-74d4b849dc4f",
+    "name": "[Đăng nhập] \"Email\" sai định dạng email: \"khong-phai-email\"",
+    "description": "Lớp không hợp lệ của kiểu email.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "3a6c3d30-31d2-434a-abb3-040372d06f5d",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "khong-phai-email"
+        },
+        "targetDescription": "Nhập \"Email\"",
+        "value": "khong-phai-email",
+        "locator": "#email"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "7ec23790-20df-4db8-8604-09522dfd3688",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "sai-mat-khau-1"
+        },
+        "targetDescription": "Nhập \"Password\"",
+        "value": "sai-mat-khau-1",
+        "locator": "#password"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "b39e8122-12dc-4af5-ac67-916292a5b372",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Bấm \"Đăng nhập\"",
+        "locator": "#login-btn"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Vùng thông báo #error-message hiện ra"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-11-05T16:31:17.126Z",
+      "agentGoal": "[Đăng nhập] \"Email\" sai định dạng email: \"khong-phai-email\"",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

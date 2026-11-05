@@ -1,0 +1,66 @@
+{
+  "id": "4ccc10f25a19d874",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "1977caf2-419e-46eb-8a99-7c8812815d3b",
+    "name": "[Đăng nhập] \"Email\" sai định dạng email: \"thieu-ten-mien@\"",
+    "description": "Lớp không hợp lệ của kiểu email.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "e46823da-a099-4b94-ac7e-6ccab193c5ee",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "thieu-ten-mien@"
+        },
+        "targetDescription": "Nhập \"Email\"",
+        "value": "thieu-ten-mien@",
+        "locator": "#email"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "a5111cac-c8b0-46db-a3d6-778efc4bfa74",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "sai-mat-khau-1"
+        },
+        "targetDescription": "Nhập \"Password\"",
+        "value": "sai-mat-khau-1",
+        "locator": "#password"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "480680f1-3a97-49f0-9ca2-1e5bdff2d74f",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Bấm \"Đăng nhập\"",
+        "locator": "#login-btn"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Vùng thông báo #error-message hiện ra"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-11-05T16:31:17.127Z",
+      "agentGoal": "[Đăng nhập] \"Email\" sai định dạng email: \"thieu-ten-mien@\"",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

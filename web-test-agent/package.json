@@ -40,6 +40,7 @@
     "dashboard": "ts-node src/server/app.ts",
     "run:command": "ts-node src/server/run-cli.ts",
     "explore": "ts-node src/explorer/sitemap/cli.ts",
+    "product:generate": "ts-node src/product-gen/cli.ts",
     "web": "npm run dev --prefix web",
     "web:build": "npm run build --prefix web",
     "clean": "rimraf dist"

@@ -1,0 +1,4696 @@
+{
+  "generatedAt": "2026-11-05T16:38:42.877Z",
+  "scenariosPath": "experiments/generated-product/file_demo-site/2026-11-05T16-31-17-129Z_heuristic/scenarios",
+  "repeat": 3,
+  "llmModel": null,
+  "catalog": [
+    {
+      "id": "empty_accepted",
+      "category": "validation",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Chấp nhận đăng nhập khi bỏ trống cả hai ô",
+      "expectedBehavior": "Bỏ trống email và mật khẩu thì hiện lỗi \"Vui lòng nhập đầy đủ email và mật khẩu.\"",
+      "defectiveBehavior": "Vào thẳng Dashboard",
+      "observableVia": [
+        "element_visible",
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-login-empty-both"
+      ]
+    },
+    {
+      "id": "empty_password_accepted",
+      "category": "validation",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Chấp nhận email đúng với mật khẩu trống",
+      "expectedBehavior": "Mật khẩu trống thì hiện lỗi yêu cầu nhập đầy đủ",
+      "defectiveBehavior": "Email đúng + mật khẩu trống vẫn vào Dashboard",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-login-empty-password"
+      ]
+    },
+    {
+      "id": "email_not_checked",
+      "category": "validation",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Không kiểm tra email",
+      "expectedBehavior": "Email sai thì hiện \"Email hoặc mật khẩu không đúng.\"",
+      "defectiveBehavior": "Email bất kỳ (khác rỗng) + mật khẩu đúng vẫn đăng nhập được",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-login-wrong-email"
+      ]
+    },
+    {
+      "id": "password_not_checked",
+      "category": "validation",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Không kiểm tra mật khẩu",
+      "expectedBehavior": "Mật khẩu sai thì hiện \"Email hoặc mật khẩu không đúng.\"",
+      "defectiveBehavior": "Email đúng + mật khẩu bất kỳ (khác rỗng) vẫn đăng nhập được",
+      "observableVia": [
+        "element_visible",
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-login-wrong-password",
+        "ref-login-password-prefix"
+      ]
+    },
+    {
+      "id": "password_prefix_match",
+      "category": "validation",
+      "feature": "login",
+      "trigger": "specific_data",
+      "title": "So khớp mật khẩu theo tiền tố",
+      "expectedBehavior": "Chỉ đúng mật khẩu \"password123\" mới đăng nhập được",
+      "defectiveBehavior": "Mật khẩu là tiền tố của mật khẩu đúng (vd. \"password\") cũng được chấp nhận",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-login-password-prefix"
+      ]
+    },
+    {
+      "id": "valid_shows_error",
+      "category": "feedback",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "Tài khoản đúng nhưng báo lỗi",
+      "expectedBehavior": "Tài khoản đúng thì vào Dashboard, không có thông báo lỗi",
+      "defectiveBehavior": "Hiện \"Đăng nhập thất bại.\" và ở lại trang Login",
+      "observableVia": [
+        "element_visible",
+        "no_error",
+        "url_contains"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "invalid_silent",
+      "category": "feedback",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Sai tài khoản nhưng không báo lỗi",
+      "expectedBehavior": "Sai email/mật khẩu thì hiện thông báo lỗi",
+      "defectiveBehavior": "Không hiện gì, người dùng không biết đã thất bại",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-login-wrong-password"
+      ]
+    },
+    {
+      "id": "wrong_error_text",
+      "category": "feedback",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Sai nội dung thông báo lỗi",
+      "expectedBehavior": "Sai mật khẩu thì hiện \"Email hoặc mật khẩu không đúng.\"",
+      "defectiveBehavior": "Hiện nhầm \"Vui lòng nhập đầy đủ email và mật khẩu.\"",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-login-wrong-password"
+      ]
+    },
+    {
+      "id": "empty_error_missing",
+      "category": "feedback",
+      "feature": "login",
+      "trigger": "negative_input",
+      "title": "Bỏ trống ô nhưng không báo lỗi",
+      "expectedBehavior": "Bỏ trống thì hiện lỗi yêu cầu nhập đầy đủ",
+      "defectiveBehavior": "Không hiện gì, vẫn ở trang Login",
+      "observableVia": [
+        "element_visible",
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-login-empty-both"
+      ]
+    },
+    {
+      "id": "success_with_error_toast",
+      "category": "feedback",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "Đăng nhập thành công kèm thông báo lỗi giả",
+      "expectedBehavior": "Vào Dashboard không có thông báo lỗi nào",
+      "defectiveBehavior": "Vào Dashboard nhưng có thêm toast lỗi role=\"alert\"",
+      "observableVia": [
+        "no_error"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "role_message_hidden",
+      "category": "feedback",
+      "feature": "role",
+      "trigger": "happy_path",
+      "title": "Chọn vai trò không có xác nhận",
+      "expectedBehavior": "Chọn vai trò thì hiện \"Đã chọn vai trò: <vai trò>\"",
+      "defectiveBehavior": "Không hiện thông báo xác nhận",
+      "observableVia": [
+        "element_visible",
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-role-select"
+      ]
+    },
+    {
+      "id": "valid_does_nothing",
+      "category": "action",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "Nút Đăng nhập không phản hồi với tài khoản đúng",
+      "expectedBehavior": "Bấm Đăng nhập với tài khoản đúng thì vào Dashboard",
+      "defectiveBehavior": "Không có gì xảy ra",
+      "observableVia": [
+        "element_visible",
+        "url_contains"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "double_submit_required",
+      "category": "action",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "Phải bấm Đăng nhập hai lần",
+      "expectedBehavior": "Một lần bấm là đủ để xử lý đăng nhập",
+      "defectiveBehavior": "Lần bấm đầu tiên bị bỏ qua",
+      "observableVia": [
+        "element_visible",
+        "url_contains"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "login_btn_disabled",
+      "category": "action",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "Nút Đăng nhập bị vô hiệu hoá",
+      "expectedBehavior": "Nút Đăng nhập luôn bấm được",
+      "defectiveBehavior": "Nút có thuộc tính disabled, không bấm được",
+      "observableVia": [
+        "step_failure"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "enter_key_ignored",
+      "category": "action",
+      "feature": "login",
+      "trigger": "alternate_path",
+      "title": "Phím Enter không gửi form",
+      "expectedBehavior": "Nhấn Enter ở form đăng nhập tương đương bấm nút Đăng nhập",
+      "defectiveBehavior": "Nhấn Enter không có tác dụng",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-login-enter-key"
+      ]
+    },
+    {
+      "id": "counter_decrement_noop",
+      "category": "action",
+      "feature": "counter",
+      "trigger": "happy_path",
+      "title": "Nút giảm counter không hoạt động",
+      "expectedBehavior": "Bấm \"−\" thì counter giảm 1",
+      "defectiveBehavior": "Counter giữ nguyên",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-counter-decrement"
+      ]
+    },
+    {
+      "id": "logout_noop",
+      "category": "action",
+      "feature": "logout",
+      "trigger": "happy_path",
+      "title": "Nút Đăng xuất không hoạt động",
+      "expectedBehavior": "Bấm Đăng xuất thì quay về trang Login",
+      "defectiveBehavior": "Vẫn ở Dashboard",
+      "observableVia": [
+        "element_visible",
+        "step_failure"
+      ],
+      "referenceScenarios": [
+        "ref-logout"
+      ]
+    },
+    {
+      "id": "counter_increment_by_two",
+      "category": "state",
+      "feature": "counter",
+      "trigger": "happy_path",
+      "title": "Counter tăng sai bước",
+      "expectedBehavior": "Bấm \"+\" thì counter tăng 1",
+      "defectiveBehavior": "Counter tăng 2",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-counter-increment"
+      ]
+    },
+    {
+      "id": "counter_not_reset_on_logout",
+      "category": "state",
+      "feature": "counter",
+      "trigger": "multi_step",
+      "title": "Counter không reset khi đăng xuất",
+      "expectedBehavior": "Đăng xuất rồi đăng nhập lại thì counter về 0",
+      "defectiveBehavior": "Counter giữ giá trị của phiên trước",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-counter-reset-after-logout"
+      ]
+    },
+    {
+      "id": "role_message_wrong_value",
+      "category": "state",
+      "feature": "role",
+      "trigger": "specific_data",
+      "title": "Hiển thị sai vai trò đã chọn",
+      "expectedBehavior": "Thông báo hiện đúng vai trò vừa chọn",
+      "defectiveBehavior": "Luôn hiện \"admin\" bất kể chọn gì",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-role-select"
+      ]
+    },
+    {
+      "id": "page_indicator_stale",
+      "category": "state",
+      "feature": "navigation",
+      "trigger": "happy_path",
+      "title": "Chỉ báo trang hiện tại không cập nhật",
+      "expectedBehavior": "\"Trang hiện tại\" phản ánh đúng trang/section đang mở",
+      "defectiveBehavior": "Luôn hiển thị \"login\"",
+      "observableVia": [
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid",
+        "ref-settings-back"
+      ]
+    },
+    {
+      "id": "no_hash_after_login",
+      "category": "navigation",
+      "feature": "login",
+      "trigger": "happy_path",
+      "title": "URL không chuyển sang #dashboard sau đăng nhập",
+      "expectedBehavior": "Đăng nhập thành công thì URL chứa #dashboard",
+      "defectiveBehavior": "Dashboard hiện ra nhưng URL không đổi",
+      "observableVia": [
+        "url_contains"
+      ],
+      "referenceScenarios": [
+        "ref-login-valid"
+      ]
+    },
+    {
+      "id": "about_link_opens_settings",
+      "category": "navigation",
+      "feature": "navigation",
+      "trigger": "happy_path",
+      "title": "Link About mở nhầm Settings",
+      "expectedBehavior": "Bấm About thì hiện section \"Về chúng tôi\"",
+      "defectiveBehavior": "Hiện section Settings",
+      "observableVia": [
+        "element_visible",
+        "url_contains"
+      ],
+      "referenceScenarios": [
+        "ref-nav-about"
+      ]
+    },
+    {
+      "id": "settings_back_noop",
+      "category": "navigation",
+      "feature": "navigation",
+      "trigger": "multi_step",
+      "title": "Nút \"Quay lại Dashboard\" trong Settings không hoạt động",
+      "expectedBehavior": "Bấm quay lại thì về Dashboard (URL #dashboard)",
+      "defectiveBehavior": "Vẫn ở Settings",
+      "observableVia": [
+        "url_contains",
+        "element_text"
+      ],
+      "referenceScenarios": [
+        "ref-settings-back"
+      ]
+    },
+    {
+      "id": "profile_link_dead",
+      "category": "navigation",
+      "feature": "navigation",
+      "trigger": "multi_step",
+      "title": "Link Profile không mở được",
+      "expectedBehavior": "Bấm \"Xem thông tin Profile\" thì hiện section Profile",
+      "defectiveBehavior": "Section Profile không hiện",
+      "observableVia": [
+        "element_visible"
+      ],
+      "referenceScenarios": [
+        "ref-nav-profile"
+      ]
+    }
+  ],
+  "scenarioIds": [
+    "13ebf88d0e970e4f",
+    "4ccc10f25a19d874",
+    "aab48aa86f5c3d42",
+    "ff6cac98a214c8a5"
+  ],
+  "records": [
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1049,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 829,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 829,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 810,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 835,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 822,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 824,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 826,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 832,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 850,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 807,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 812,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 816,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 814,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11734,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 860,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 848,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 829,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 819,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 828,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 832,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 829,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 817,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 826,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 807,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 800,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 796,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 824,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 813,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 825,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 806,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 838,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 834,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 833,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 801,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 807,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 815,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 802,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 808,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 814,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11715,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 833,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 847,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 850,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 821,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 799,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 805,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 806,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 829,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 814,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 791,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 812,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 816,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 818,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 811,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 816,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 803,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 826,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 855,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 829,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 805,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 798,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 817,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 815,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 845,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 814,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11727,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 840,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 821,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 821,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 813,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 810,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 817,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 825,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 828,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 827,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 850,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 818,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 821,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 800,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 810,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 814,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 803,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 808,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 801,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 820,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 802,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 803,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 844,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 823,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 832,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 819,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11725,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 816,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 811,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 811,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 822,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 815,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 832,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 795,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 808,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 828,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 806,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 814,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 805,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 869,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 815,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 808,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 819,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 810,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 822,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 795,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 814,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 815,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 809,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 849,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 826,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 806,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11725,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 843,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 810,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 818,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 800,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 818,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 809,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 806,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 825,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 809,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 813,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 815,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 803,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 824,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 804,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 816,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 844,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 824,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 831,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 824,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 815,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 808,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 808,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 807,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 810,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 821,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11722,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 815,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 820,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 842,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 805,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 837,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 826,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 824,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 818,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 882,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 797,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 817,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 818,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 807,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 838,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 829,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 815,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 815,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 914,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 812,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 821,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 834,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 827,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 822,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 838,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 791,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11734,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 800,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 797,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 797,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 829,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 801,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 816,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 850,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 821,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 829,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 806,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 818,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 809,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 849,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 820,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 881,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 831,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 816,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 836,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 884,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 812,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 814,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 820,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 814,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 809,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 793,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11723,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 786,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 789,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 836,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 792,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 807,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 808,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 810,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 819,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 809,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 820,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 811,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 814,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 802,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 819,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 807,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 810,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 824,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 810,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 806,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 809,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 786,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 819,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 792,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 844,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 810,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11709,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 788,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 804,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 796,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 805,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 805,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 809,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 798,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 827,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 780,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 795,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "13ebf88d0e970e4f",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 760,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 792,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 903,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 828,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 787,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 793,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 813,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 813,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 809,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 801,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 847,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 847,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 797,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 869,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 790,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11745,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 803,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 816,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 805,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 826,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 808,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 796,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 786,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 826,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 812,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 823,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "4ccc10f25a19d874",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 798,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 812,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 844,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 820,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 800,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 813,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 795,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 826,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 826,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 814,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 809,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 808,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 847,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 810,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 815,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11732,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 839,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 837,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 809,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 810,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 829,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 834,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 825,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 819,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 831,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 818,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "aab48aa86f5c3d42",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 847,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 828,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "empty_accepted",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 830,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "empty_password_accepted",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 833,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "email_not_checked",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 824,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "password_not_checked",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 843,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "password_prefix_match",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 829,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "valid_shows_error",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 820,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "invalid_silent",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 825,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "wrong_error_text",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 823,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "empty_error_missing",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 826,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "success_with_error_toast",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 805,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "role_message_hidden",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 837,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "valid_does_nothing",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 827,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "double_submit_required",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "FAIL",
+      "failureKind": "assertion",
+      "healingAttempted": false,
+      "durationMs": 848,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "login_btn_disabled",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "FAIL",
+      "failureKind": "step",
+      "healingAttempted": false,
+      "durationMs": 11727,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "enter_key_ignored",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 847,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "counter_decrement_noop",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 802,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "logout_noop",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 824,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "counter_increment_by_two",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 808,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "counter_not_reset_on_logout",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 812,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "role_message_wrong_value",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 792,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "page_indicator_stale",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 849,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "no_hash_after_login",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 807,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "about_link_opens_settings",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 878,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "settings_back_noop",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 799,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "ff6cac98a214c8a5",
+      "defectId": "profile_link_dead",
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 791,
+      "llmCalls": 0,
+      "llmErrors": 0
+    }
+  ],
+  "metrics": [
+    {
+      "configuration": "baseline",
+      "totalDefects": 25,
+      "detectedDefects": 5,
+      "detectionRate": 0.2,
+      "byCategory": {
+        "validation": {
+          "total": 5,
+          "detected": 1,
+          "rate": 0.2
+        },
+        "feedback": {
+          "total": 6,
+          "detected": 2,
+          "rate": 0.3333333333333333
+        },
+        "action": {
+          "total": 6,
+          "detected": 2,
+          "rate": 0.3333333333333333
+        },
+        "state": {
+          "total": 4,
+          "detected": 0,
+          "rate": 0
+        },
+        "navigation": {
+          "total": 4,
+          "detected": 0,
+          "rate": 0
+        }
+      },
+      "byTrigger": {
+        "happy_path": {
+          "total": 12,
+          "detected": 2,
+          "rate": 0.16666666666666666
+        },
+        "negative_input": {
+          "total": 7,
+          "detected": 3,
+          "rate": 0.42857142857142855
+        },
+        "specific_data": {
+          "total": 2,
+          "detected": 0,
+          "rate": 0
+        },
+        "alternate_path": {
+          "total": 1,
+          "detected": 0,
+          "rate": 0
+        },
+        "multi_step": {
+          "total": 3,
+          "detected": 0,
+          "rate": 0
+        }
+      },
+      "totalScenarios": 4,
+      "validScenarios": 4,
+      "falseAlarmRate": 0,
+      "flakyCells": 0,
+      "llmErrorCells": 0,
+      "scenarios": [
+        {
+          "scenarioId": "13ebf88d0e970e4f",
+          "cleanRuns": 3,
+          "cleanPasses": 3,
+          "valid": true,
+          "flaky": false,
+          "kills": 3
+        },
+        {
+          "scenarioId": "4ccc10f25a19d874",
+          "cleanRuns": 3,
+          "cleanPasses": 3,
+          "valid": true,
+          "flaky": false,
+          "kills": 3
+        },
+        {
+          "scenarioId": "aab48aa86f5c3d42",
+          "cleanRuns": 3,
+          "cleanPasses": 3,
+          "valid": true,
+          "flaky": false,
+          "kills": 4
+        },
+        {
+          "scenarioId": "ff6cac98a214c8a5",
+          "cleanRuns": 3,
+          "cleanPasses": 3,
+          "valid": true,
+          "flaky": false,
+          "kills": 3
+        }
+      ],
+      "defects": [
+        {
+          "defectId": "empty_accepted",
+          "category": "validation",
+          "trigger": "negative_input",
+          "detected": true,
+          "killedBy": [
+            "aab48aa86f5c3d42"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 3
+          }
+        },
+        {
+          "defectId": "empty_password_accepted",
+          "category": "validation",
+          "trigger": "negative_input",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "email_not_checked",
+          "category": "validation",
+          "trigger": "negative_input",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "password_not_checked",
+          "category": "validation",
+          "trigger": "negative_input",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "password_prefix_match",
+          "category": "validation",
+          "trigger": "specific_data",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "valid_shows_error",
+          "category": "feedback",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "invalid_silent",
+          "category": "feedback",
+          "trigger": "negative_input",
+          "detected": true,
+          "killedBy": [
+            "13ebf88d0e970e4f",
+            "4ccc10f25a19d874",
+            "ff6cac98a214c8a5"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 9
+          }
+        },
+        {
+          "defectId": "wrong_error_text",
+          "category": "feedback",
+          "trigger": "negative_input",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "empty_error_missing",
+          "category": "feedback",
+          "trigger": "negative_input",
+          "detected": true,
+          "killedBy": [
+            "aab48aa86f5c3d42"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 3
+          }
+        },
+        {
+          "defectId": "success_with_error_toast",
+          "category": "feedback",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "role_message_hidden",
+          "category": "feedback",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "valid_does_nothing",
+          "category": "action",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "double_submit_required",
+          "category": "action",
+          "trigger": "happy_path",
+          "detected": true,
+          "killedBy": [
+            "13ebf88d0e970e4f",
+            "4ccc10f25a19d874",
+            "aab48aa86f5c3d42",
+            "ff6cac98a214c8a5"
+          ],
+          "killKinds": {
+            "step": 0,
+            "assertion": 12
+          }
+        },
+        {
+          "defectId": "login_btn_disabled",
+          "category": "action",
+          "trigger": "happy_path",
+          "detected": true,
+          "killedBy": [
+            "13ebf88d0e970e4f",
+            "4ccc10f25a19d874",
+            "aab48aa86f5c3d42",
+            "ff6cac98a214c8a5"
+          ],
+          "killKinds": {
+            "step": 12,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "enter_key_ignored",
+          "category": "action",
+          "trigger": "alternate_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "counter_decrement_noop",
+          "category": "action",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "logout_noop",
+          "category": "action",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "counter_increment_by_two",
+          "category": "state",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "counter_not_reset_on_logout",
+          "category": "state",
+          "trigger": "multi_step",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "role_message_wrong_value",
+          "category": "state",
+          "trigger": "specific_data",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "page_indicator_stale",
+          "category": "state",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "no_hash_after_login",
+          "category": "navigation",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "about_link_opens_settings",
+          "category": "navigation",
+          "trigger": "happy_path",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "settings_back_noop",
+          "category": "navigation",
+          "trigger": "multi_step",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        },
+        {
+          "defectId": "profile_link_dead",
+          "category": "navigation",
+          "trigger": "multi_step",
+          "detected": false,
+          "killedBy": [],
+          "killKinds": {
+            "step": 0,
+            "assertion": 0
+          }
+        }
+      ],
+      "matrix": {
+        "empty_accepted": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "killed",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "empty_password_accepted": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "email_not_checked": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "password_not_checked": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "password_prefix_match": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "valid_shows_error": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "invalid_silent": {
+          "13ebf88d0e970e4f": "killed",
+          "4ccc10f25a19d874": "killed",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "killed"
+        },
+        "wrong_error_text": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "empty_error_missing": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "killed",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "success_with_error_toast": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "role_message_hidden": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "valid_does_nothing": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "double_submit_required": {
+          "13ebf88d0e970e4f": "killed",
+          "4ccc10f25a19d874": "killed",
+          "aab48aa86f5c3d42": "killed",
+          "ff6cac98a214c8a5": "killed"
+        },
+        "login_btn_disabled": {
+          "13ebf88d0e970e4f": "killed",
+          "4ccc10f25a19d874": "killed",
+          "aab48aa86f5c3d42": "killed",
+          "ff6cac98a214c8a5": "killed"
+        },
+        "enter_key_ignored": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "counter_decrement_noop": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "logout_noop": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "counter_increment_by_two": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "counter_not_reset_on_logout": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "role_message_wrong_value": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "page_indicator_stale": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "no_hash_after_login": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "about_link_opens_settings": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "settings_back_noop": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        },
+        "profile_link_dead": {
+          "13ebf88d0e970e4f": "survived",
+          "4ccc10f25a19d874": "survived",
+          "aab48aa86f5c3d42": "survived",
+          "ff6cac98a214c8a5": "survived"
+        }
+      }
+    }
+  ]
+}

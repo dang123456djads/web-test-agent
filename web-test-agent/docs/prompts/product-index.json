@@ -1,0 +1,9 @@
+{
+  "product-v2.0": {
+    "sha256": "7c3cb01b143e95c6b2e8e94bd94b51936a48113c03d498ad97f4278de5c2ee67",
+    "file": "product-v2.0.txt",
+    "hashOf": "file content with LF line endings, UTF-8",
+    "usedBy": "src/product-gen (LLM-assisted mode only); not part of RQ1/RQ3",
+    "createdAt": "2026-11-05"
+  }
+}
