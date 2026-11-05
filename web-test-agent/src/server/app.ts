@@ -13,6 +13,7 @@ import { checkTargetUrl, loadOriginPolicy } from '../safety/origin-policy';
 import { DEMO_SITE_URL } from '../experiment/project-paths';
 import { loadReportV2 } from '../report-v2/writer';
 import { compareWithPrevious } from '../report-v2/compare';
+import { registerExploreRoutes } from './explore-api';
 
 // ============================================================
 // Web Dashboard Server – web-test-agent / src/server/app.ts
@@ -246,6 +247,11 @@ app.get('/api/runs/:id/stream', (req: Request, res: Response) => {
 
   logStreamManager.registerClient(id, res, run);
 });
+
+// ------------------------------------------------------------
+// 5. Exploration: /api/explore (site-map crawl, planned targets) – see explore-api.ts
+// ------------------------------------------------------------
+registerExploreRoutes(app);
 
 export { app };
 

@@ -97,7 +97,70 @@ async function reportShots(ctx: Ctx): Promise<void> {
   }
 }
 
-const PHASES: Record<string, (ctx: Ctx) => Promise<void>> = { report: reportShots };
+async function exploreShots(ctx: Ctx): Promise<void> {
+  // The fixture site over a local HTTP server (allowed origin, not the project's own site)
+  const http = require('http');
+  const site = path.join(ROOT, 'tests', 'fixtures', 'explore-site');
+  const srv = http.createServer((req: any, res: any) => {
+    const p = new URL(req.url, 'http://x').pathname;
+    const file = path.join(site, p === '/' ? 'index.html' : decodeURIComponent(p));
+    if (!file.startsWith(site) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+      res.writeHead(404);
+      res.end();
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': file.endsWith('.txt') ? 'text/plain' : 'text/html; charset=utf-8' });
+    res.end(fs.readFileSync(file));
+  });
+  srv.listen(0, '127.0.0.1');
+  await new Promise((r) => srv.once('listening', r));
+  const fixtureUrl = `http://127.0.0.1:${srv.address().port}/index.html`;
+  try {
+    const startExplore = async (page: Page, url: string, budgets: Record<string, number>) => {
+      await page.goto(ctx.base + '/');
+      await page.getByRole('tab', { name: 'Khám phá' }).click();
+      await page.locator('#ex-url').fill(url);
+      for (const [k, v] of Object.entries(budgets)) await page.locator(`#ex-${k}`).fill(String(v));
+      await page.getByRole('button', { name: 'BẮT ĐẦU KHÁM PHÁ' }).click();
+      await page.locator('.explore-result').waitFor({ timeout: 120_000 });
+    };
+    let p = await ctx.page(1280, 'light');
+    await startExplore(p, fixtureUrl, { maxPages: 10, maxDepth: 2, maxActions: 30, maxSeconds: 90, delayMs: 0 });
+    await ctx.shot(p, 'explore-progress', { element: '#panel-explore .panel:nth-of-type(2)' });
+    await ctx.shot(p, 'explore-result', { element: '.explore-result' });
+    await p.close();
+
+    // Demo site: plan targets, run the selected ones through the library path
+    p = await ctx.page(1280, 'dark');
+    await startExplore(p, DEMO_URL, { maxPages: 3, maxDepth: 2, maxActions: 20, maxSeconds: 60, delayMs: 0 });
+    await p.getByRole('button', { name: /Sinh và chạy test cho mục đã chọn/ }).click();
+    await p.locator('.ex-started').waitFor();
+    await ctx.shot(p, 'explore-run-started', { element: '.explore-result' });
+    // the runs it started, on the Kiểm thử tab
+    await p.waitForTimeout(500);
+    await p.getByRole('tab', { name: 'Kiểm thử' }).click();
+    for (let i = 0; i < 120; i++) {
+      const running = await p.evaluate(() => fetch('/api/runs').then((r) => r.json()).then((d) => d.runs.filter((x: any) => x.status === 'running').length));
+      if (!running) break;
+      await p.waitForTimeout(1000);
+    }
+    await p.reload();
+    await ctx.shot(p, 'explore-runs-in-history', { element: '.past-runs-panel' });
+    await p.close();
+
+    for (const theme of ['light', 'dark'] as const) {
+      p = await ctx.page(390, theme);
+      await startExplore(p, fixtureUrl, { maxPages: 10, maxDepth: 2, maxActions: 30, maxSeconds: 90, delayMs: 0 });
+      await ctx.widthCheck(p, `explore-390-${theme}`);
+      await ctx.shot(p, `explore-390-${theme}`, { element: '#panel-explore' });
+      await p.close();
+    }
+  } finally {
+    await new Promise((r) => srv.close(r));
+  }
+}
+
+const PHASES: Record<string, (ctx: Ctx) => Promise<void>> = { report: reportShots, explore: exploreShots };
 
 export function registerPhase(name: string, fn: (ctx: Ctx) => Promise<void>): void {
   PHASES[name] = fn;

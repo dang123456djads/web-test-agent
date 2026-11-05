@@ -27,6 +27,12 @@ describe('site-map crawl on the fixture site', () => {
     server = http.createServer((req, res) => {
       const url = new URL(req.url ?? '/', 'http://x');
       hits.push(`${req.method} ${url.pathname}`);
+      if (url.pathname === '/go-away') {
+        // server-side redirect off the origin: the crawler must not follow it
+        res.writeHead(302, { Location: 'https://example.com/landing' });
+        res.end();
+        return;
+      }
       const file = path.join(SITE, decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
       if (!file.startsWith(SITE) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
         res.writeHead(404, { 'Content-Type': 'text/plain' });
@@ -71,6 +77,8 @@ describe('site-map crawl on the fixture site', () => {
     expect(reasons('not_allowed_origin')).toContain('https://example.com/');
     expect(reasons('robots_disallow')).toEqual([`${base}/private/secret.html`]);
     expect(reasons('non_http_scheme')).toContain('mailto:test@example.com');
+    expect(map.skipped.find((s) => s.target === `${base}/go-away`)).toMatchObject({ reason: 'off_origin', detail: expect.stringContaining('chuyển hướng ra origin khác (https://example.com/landing)') });
+    expect(hits.filter((h) => h.endsWith('/go-away'))).toEqual(['HEAD /go-away']);
     expect(reasons('form_submit_not_own_site').length).toBeGreaterThanOrEqual(3);
     // never clicked, never submitted, never left the origin
     expect(hits.filter((h) => /deleted-hit|-submit|\/search(\?|$)|secret/.test(h))).toEqual([]);

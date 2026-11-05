@@ -204,8 +204,41 @@ export async function crawlSiteMap(startUrl: string, options: CrawlOptions = {})
       }
     }
 
+    const sameStart = (u: string) => {
+      try {
+        const x = new URL(u);
+        return startU.protocol === 'file:' ? x.protocol === 'file:' : x.origin === startU.origin;
+      } catch {
+        return false;
+      }
+    };
+    /** Server-side redirect to another origin? Playwright routes (and so SafetyGuard) do not see redirect hops */
+    const redirectsAway = async (url: string): Promise<string | null> => {
+      if (!/^https?:/.test(url)) return null;
+      try {
+        requests.total++;
+        requests.byMethod['HEAD'] = (requests.byMethod['HEAD'] ?? 0) + 1;
+        const r = await page.request.fetch(url, { method: 'HEAD', maxRedirects: 0, timeout: 15000, failOnStatusCode: false });
+        const loc = r.status() >= 300 && r.status() < 400 ? r.headers()['location'] : undefined;
+        if (loc) {
+          const to = new URL(loc, url).href;
+          if (!sameStart(to)) return to;
+        }
+      } catch {
+        /* no answer to HEAD: the load itself will tell */
+      }
+      return null;
+    };
+
     const load = async (item: QueueItem): Promise<boolean> => {
       if (budgets.delayMs) await sleep(budgets.delayMs);
+      if (item.via.kind === 'link' && item.path.length === 0) {
+        const away = await redirectsAway(item.url);
+        if (away) {
+          skip({ kind: 'link', target: item.url, reason: 'off_origin', detail: `chuyển hướng ra origin khác (${away}); không theo`, stateId: item.via.fromStateId });
+          return false;
+        }
+      }
       try {
         // one retry: slow first loads (cold DNS / TLS) are common on real sites
         await page.goto(item.url, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(async () => {
@@ -214,6 +247,10 @@ export async function crawlSiteMap(startUrl: string, options: CrawlOptions = {})
           return page.goto(item.url, { waitUntil: 'domcontentloaded', timeout: 30000 });
         });
         await page.waitForLoadState('load', { timeout: 5000 }).catch(() => {});
+        if (!sameStart(page.url())) {
+          skip({ kind: 'page', target: item.url, reason: 'off_origin', detail: `trang đã chuyển sang ${page.url()}; không ghi nhận, không khám phá tiếp`, stateId: item.via.fromStateId });
+          return false;
+        }
       } catch (err) {
         skip({ kind: 'page', target: item.url, reason: 'navigation_error', detail: `không tải được: ${String((err as Error).message).split('\n')[0].slice(0, 140)}`, stateId: item.via.fromStateId });
         return false;
@@ -369,6 +406,10 @@ export async function crawlSiteMap(startUrl: string, options: CrawlOptions = {})
         // Back to this state, then click the control
         if (!(await load({ ...item }))) break;
         if (!(await click(c.selector))) continue;
+        if (!sameStart(page.url())) {
+          skip({ kind: 'control', target: c.label, reason: 'off_origin', detail: `bấm xong trang chuyển sang ${page.url()}; không ghi nhận`, stateId: st.stateId });
+          continue;
+        }
         const after = await extractPage(page);
         const afterId = computeStateHash(after.url, after.signature, after.title);
         if (seenStates.has(afterId)) {

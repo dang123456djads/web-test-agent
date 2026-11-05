@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import './App.css'
 import LampSwitch from './components/LampSwitch'
 import RunDetails from './components/RunDetails'
+import ExploreTab from './components/ExploreTab'
 import { useTheme } from './theme'
 
 interface Scenario {
@@ -119,6 +120,8 @@ function App() {
   const [errorMsg, setErrorMsg] = useState('')
   // Derived from the existing /api fetches only (no extra requests)
   const [apiOnline, setApiOnline] = useState<boolean | null>(null)
+  const [tab, setTab] = useState<'run' | 'explore'>('run')
+  const [demoSiteUrl, setDemoSiteUrl] = useState('')
 
   // Current Run state
   const [currentRun, setCurrentRun] = useState<RunRecord | null>(null)
@@ -140,6 +143,7 @@ function App() {
         }
         if (typeof data.demoSiteUrl === 'string') {
           setUrl(prev => prev || data.demoSiteUrl)
+          setDemoSiteUrl(data.demoSiteUrl)
         }
       })
       .catch(err => {
@@ -360,7 +364,16 @@ function App() {
       </header>
 
       <main className="dashboard-container">
-        <div className="main-layout">
+        <div className="tabs" role="tablist" aria-label="Chức năng">
+          <button type="button" role="tab" id="tab-run" className="tabs__tab" aria-selected={tab === 'run'} aria-controls="panel-run" onClick={() => setTab('run')}>Kiểm thử</button>
+          <button type="button" role="tab" id="tab-explore" className="tabs__tab" aria-selected={tab === 'explore'} aria-controls="panel-explore" onClick={() => setTab('explore')}>Khám phá</button>
+        </div>
+        {tab === 'explore' && (
+          <div role="tabpanel" id="panel-explore" aria-labelledby="tab-explore">
+            <ExploreTab defaultUrl={demoSiteUrl} onRunsStarted={fetchPastRuns} />
+          </div>
+        )}
+        <div className="main-layout" role="tabpanel" id="panel-run" aria-labelledby="tab-run" hidden={tab !== 'run'}>
           <section className="panel new-run-panel" aria-labelledby="new-run-title">
             <h2 id="new-run-title" className="panel__label">
               <span className="panel__index">01</span>New Test Run
