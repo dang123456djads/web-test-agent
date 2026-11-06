@@ -42,7 +42,8 @@ interface Healing {
   newLocator: string | null
   strategy: string | null
   confidence: number | null
-  topCandidates: { locator: string; strategy: string; score: number }[]
+  topCandidates: { locator: string; strategy: string; score: number; alsoMatchedBy?: string[] }[]
+  distinctElements?: number
   accepted: boolean
   reason: string
   usedLlm: boolean
@@ -183,7 +184,7 @@ function TestItem({ t, base, open }: { t: TestV2; base: string; open: boolean })
             <div className="table-responsive">
               <table className="data-table rd-table">
                 <thead>
-                  <tr><th>Bước</th><th>Locator cũ → mới</th><th>Chiến lược</th><th>Top 3 ứng viên</th><th>Kết quả</th></tr>
+                  <tr><th>Bước</th><th>Locator cũ → mới</th><th>Chiến lược</th><th>Ứng viên (mỗi dòng 1 phần tử)</th><th>Kết quả</th></tr>
                 </thead>
                 <tbody>
                   {t.healing.map((h, i) => (
@@ -192,8 +193,19 @@ function TestItem({ t, base, open }: { t: TestV2; base: string; open: boolean })
                       <td><code>{h.oldLocator}</code> → <code>{h.newLocator ?? '–'}</code></td>
                       <td>{h.strategy ?? '–'}{h.confidence !== null && <span className="mono"> {h.confidence.toFixed(2)}</span>}{h.usedLlm && ' (LLM)'}</td>
                       <td>
+                        {h.distinctElements === 1 && (
+                          <div className="rd-muted">
+                            Chỉ có 1 phần tử khớp mô tả{h.topCandidates[0]?.alsoMatchedBy?.length ? ` (tìm thấy qua ${1 + h.topCandidates[0].alsoMatchedBy.length} locator khác nhau)` : ''}; không có phần tử thay thế nào để so sánh.
+                          </div>
+                        )}
+                        {h.distinctElements === 0 && <div className="rd-muted">Không có phần tử nào khớp mô tả.</div>}
                         <ol className="rd-cands">
-                          {h.topCandidates.map((c, j) => <li key={j}><code>{c.locator}</code> <span className="rd-muted">{c.strategy} {c.score.toFixed(2)}</span></li>)}
+                          {h.topCandidates.map((c, j) => (
+                            <li key={j}>
+                              <code>{c.locator}</code> <span className="rd-muted">{c.strategy} {c.score.toFixed(2)}</span>
+                              {c.alsoMatchedBy?.length ? <div className="rd-muted">cùng phần tử, cũng khớp qua: {c.alsoMatchedBy.join(', ')}</div> : null}
+                            </li>
+                          ))}
                         </ol>
                       </td>
                       <td>

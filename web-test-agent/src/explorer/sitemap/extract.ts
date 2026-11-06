@@ -1,6 +1,6 @@
 import type { Page } from 'playwright';
 import type { ElementFacts } from '../../safety/action-classifier';
-import type { ControlInfo, FeedbackInfo, FieldInfo, LinkInfo } from './model';
+import type { ControlInfo, ExcludedField, FeedbackInfo, FieldInfo, LinkInfo } from './model';
 
 // ============================================================
 // Page extraction – web-test-agent / src/explorer/sitemap/extract.ts
@@ -19,6 +19,8 @@ export interface RawForm {
   heading: string | null;
   fields: FieldInfo[];
   submit: ControlInfo | null;
+  /** Captcha / honeypot / invisible inputs left out of `fields` */
+  excludedFields: ExcludedField[];
 }
 
 export interface RawControl extends ControlInfo {
@@ -47,6 +49,19 @@ function extractInPage(): RawPage {
     if (!h.getClientRects || h.getClientRects().length === 0) return false;
     const st = getComputedStyle(h);
     return st.visibility !== 'hidden' && st.display !== 'none' && st.opacity !== '0';
+  };
+  // Inputs a person never fills: captcha tokens, honeypots (bot traps) and fields that are present but not perceivable
+  const nonUserField = (el: Element): string | null => {
+    const sig = `${el.getAttribute('name') ?? ''} ${el.id} ${el.getAttribute('class') ?? ''}`;
+    if (/captcha|turnstile/i.test(sig)) return 'ô captcha (do dịch vụ chống bot điền), không phải ô cho người dùng';
+    if (/honey|(^|[\s\[_-])hp([\s\]_-]|$)|ohnohoney|ak_hp/i.test(sig)) return 'ô bẫy bot (honeypot): người dùng thật không thấy và không điền';
+    if (el.closest('[aria-hidden="true"]')) return 'ô bị ẩn khỏi người dùng (aria-hidden)';
+    const r = (el as HTMLElement).getBoundingClientRect();
+    const st = getComputedStyle(el as HTMLElement);
+    if (r.width <= 2 || r.height <= 2 || /rect\(0(px)?,? 0(px)?,? 0(px)?,? 0(px)?\)/.test(st.clip)) return 'ô có kích thước 0–2px hoặc bị cắt (ẩn bằng CSS)';
+    if (r.right <= 0 || r.bottom <= 0 || r.left < -1000 || r.top < -1000) return 'ô nằm ngoài màn hình (ẩn bằng CSS)';
+    if (el.getAttribute('tabindex') === '-1' && (el.getAttribute('autocomplete') ?? '').toLowerCase() === 'off') return 'ô không thể chọn bằng bàn phím và tắt tự điền (dấu hiệu honeypot)';
+    return null;
   };
   const esc = (s: string) => ((window as any).CSS?.escape ? (window as any).CSS.escape(s) : s.replace(/([^a-zA-Z0-9_-])/g, '\\$1'));
   const unique = (sel: string) => {
@@ -192,8 +207,18 @@ function extractInPage(): RawPage {
     const parentHeading = el.parentElement?.querySelector('h1, h2, h3');
     return parentHeading ? clean(parentHeading.textContent) : null;
   };
+  const splitFields = (els: Element[]) => {
+    const keep: Element[] = [];
+    const excluded: ExcludedField[] = [];
+    for (const el of els) {
+      const why = nonUserField(el);
+      if (why) excluded.push({ selector: selectorOf(el), name: el.getAttribute('name'), reason: why });
+      else keep.push(el);
+    }
+    return { keep, excluded };
+  };
   for (const f of Array.from(document.querySelectorAll('form'))) {
-    const fields = Array.from(f.querySelectorAll(fieldSel)).filter(visible);
+    const { keep: fields, excluded } = splitFields(Array.from(f.querySelectorAll(fieldSel)).filter(visible));
     if (!fields.length || !visible(f)) continue;
     const submitEl = Array.from(f.querySelectorAll('button, input[type=submit], input[type=image]')).find(isSubmit) ?? null;
     forms.push({
@@ -205,10 +230,12 @@ function extractInPage(): RawPage {
       heading: headingNear(f),
       fields: fields.map(fieldOf),
       submit: submitEl ? controlOf(submitEl) : null,
+      excludedFields: excluded,
     });
   }
   // Fields outside any <form>, grouped by their nearest common container (SPA style)
-  const orphans = Array.from(document.querySelectorAll(fieldSel)).filter((el) => !el.closest('form') && visible(el));
+  const orphanSplit = splitFields(Array.from(document.querySelectorAll(fieldSel)).filter((el) => !el.closest('form') && visible(el)));
+  const orphans = orphanSplit.keep;
   const groups = new Map<Element, Element[]>();
   for (const el of orphans) {
     let box: Element | null = el.parentElement;
@@ -227,6 +254,13 @@ function extractInPage(): RawPage {
       heading: headingNear(box),
       fields: fields.map(fieldOf),
       submit: btn ? { ...controlOf(btn), submitsForm: true } : null,
+      excludedFields: orphanSplit.excluded.filter((x) => {
+        try {
+          return box.contains(document.querySelector(x.selector));
+        } catch {
+          return false;
+        }
+      }),
     });
   }
 

@@ -27,6 +27,8 @@ import * as path from 'path';
 import { PROJECT_ROOT } from '../experiment/project-paths';
 import { GroundingResult } from '../models/schemas';
 import { buildReportV2, CollectedTest, shortError } from '../report-v2/builder';
+import { distinctCandidates } from '../report-v2/healing';
+import type { HealingCandidate } from '../report-v2/model';
 import { EvidenceBudget, EvidenceOptions, EvidenceRecorder } from '../report-v2/evidence';
 import { LlmUsageRecorder } from '../report-v2/llm-usage';
 import { DEFAULT_REPORTS_ROOT, reportDirOf, writeReportV2 } from '../report-v2/writer';
@@ -226,11 +228,10 @@ export function createRunCollector(evidence: EvidenceOptions | null): RunReportC
   };
 }
 
-function topCandidates(result: GroundingResult | undefined): Array<{ locator: string; strategy: string; score: number }> {
-  return [...(result?.candidates ?? [])]
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3)
-    .map((c) => ({ locator: c.locator, strategy: c.strategy, score: Math.round(c.score * 1000) / 1000 }));
+/** Best three distinct elements (not locators) among the grounding candidates */
+function candidatesOf(result: GroundingResult | undefined): { topCandidates: HealingCandidate[]; distinctElements: number } {
+  const { top, distinctElements } = distinctCandidates(result?.candidates ?? []);
+  return { topCandidates: top, distinctElements };
 }
 
 export async function runTestCase(
@@ -341,7 +342,7 @@ export async function runTestCase(
               newLocator: usedLocator ?? null,
               strategy: selected?.strategy ?? null,
               confidence: selected ? Math.round(selected.score * 1000) / 1000 : null,
-              topCandidates: topCandidates(grounded.result),
+              ...candidatesOf(grounded.result),
               accepted: stepPassed,
               reason: stepPassed
                 ? `Ứng viên "${usedLocator}" (${selected?.strategy ?? '?'}, điểm ${selected?.score.toFixed(2) ?? '?'}) vượt ngưỡng tin cậy và bước chạy lại thành công.`
@@ -350,19 +351,22 @@ export async function runTestCase(
             });
           } else {
             stepErrorMessage = 'Grounding fallback failed to resolve locator';
-            const top = topCandidates(grounded.result);
+            const cands = candidatesOf(grounded.result);
+            const top = cands.topCandidates;
             collected?.healing.push({
               stepOrder: step.order,
               oldLocator,
               newLocator: null,
               strategy: null,
               confidence: top[0]?.score ?? null,
-              topCandidates: top,
+              ...cands,
               accepted: false,
               reason: !top.length
                 ? `Không tìm được ứng viên nào cho mô tả "${step.targetDescription}".`
                 : grounded.result?.ambiguous
-                  ? 'Các ứng viên đầu có điểm quá sát nhau (mơ hồ), nên không chọn để tránh bấm nhầm.'
+                  ? cands.distinctElements === 1
+                    ? 'Bộ grounding coi kết quả là mơ hồ vì các locator đầu có điểm sát nhau, nhưng chúng cùng trỏ tới 1 phần tử; không chọn để tránh bấm nhầm.'
+                    : 'Các ứng viên đầu có điểm quá sát nhau (mơ hồ), nên không chọn để tránh bấm nhầm.'
                   : `Không ứng viên nào đạt ngưỡng tin cậy (cao nhất ${top[0].score.toFixed(2)}).`,
               usedLlm: grounded.result?.used_llm_fallback ?? false,
             });
@@ -376,6 +380,7 @@ export async function runTestCase(
             strategy: null,
             confidence: null,
             topCandidates: [],
+            distinctElements: 0,
             accepted: false,
             reason: `Tìm lại phần tử gặp lỗi: ${shortError(String(err), 160)}`,
             usedLlm: false,

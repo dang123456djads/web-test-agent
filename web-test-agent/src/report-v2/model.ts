@@ -68,7 +68,14 @@ export const AssertionV2Schema = z.object({
 });
 export type AssertionV2 = z.infer<typeof AssertionV2Schema>;
 
-export const HealingCandidateSchema = z.object({ locator: z.string(), strategy: z.string(), score: z.number() });
+export const HealingCandidateSchema = z.object({
+  locator: z.string(),
+  strategy: z.string(),
+  score: z.number(),
+  /** Other locators that found this same element (candidates are distinct elements) */
+  alsoMatchedBy: z.array(z.string()).optional(),
+});
+export type HealingCandidate = z.infer<typeof HealingCandidateSchema>;
 
 export const HealingEventSchema = z.object({
   stepOrder: z.number().int().positive(),
@@ -76,8 +83,10 @@ export const HealingEventSchema = z.object({
   newLocator: z.string().nullable(),
   strategy: z.string().nullable(),
   confidence: z.number().nullable(),
-  /** Best three candidates the engine ranked, highest score first */
+  /** Best three distinct ELEMENTS the engine ranked, highest score first (one locator each) */
   topCandidates: z.array(HealingCandidateSchema).max(3),
+  /** How many different elements matched at all (absent in reports made before this field) */
+  distinctElements: z.number().int().nonnegative().optional(),
   accepted: z.boolean(),
   /** Plain Vietnamese: why the new locator was accepted or rejected */
   reason: z.string(),

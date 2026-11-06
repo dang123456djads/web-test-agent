@@ -1,6 +1,7 @@
 import { createHash } from 'crypto';
 import type { RawGeneratedAssertion, RawGeneratedScenario, RawGeneratedStep } from '../generator/types';
 import type { FieldInfo, FormInfo, SiteMap } from '../explorer/sitemap/model';
+import { userFields } from '../explorer/sitemap/classify';
 import { observedSubmitFeedback } from './context';
 
 // ============================================================
@@ -258,7 +259,7 @@ const hash = (s: string) => createHash('sha256').update(s).digest('hex').slice(0
 
 export function designForForm(map: SiteMap, form: FormInfo, opts: DesignOptions = {}): { cases: DesignedCase[]; skipped: SkippedDesign[] } {
   const skipped: SkippedDesign[] = [];
-  const fields = form.fields.filter((f) => !['hidden', 'submit', 'button', 'reset', 'image'].includes(f.type) && !/recaptcha|captcha|honeypot/i.test(`${f.name ?? ''} ${f.id ?? ''}`));
+  const fields = userFields(form);
   if (!form.submit) {
     skipped.push({ formId: form.formId, reason: 'Form không có nút gửi; không thiết kế ca kiểm thử.' });
     return { cases: [], skipped };

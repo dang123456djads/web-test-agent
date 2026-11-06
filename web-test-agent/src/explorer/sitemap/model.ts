@@ -70,6 +70,15 @@ export interface FormInfo {
   /** Visible text near the form (legend, heading before it) */
   heading: string | null;
   classification: FormClassification;
+  /** Inputs that are not for a person (captcha, honeypot, invisible): never designed or filled. Absent in older maps */
+  excludedFields?: ExcludedField[];
+}
+
+export interface ExcludedField {
+  selector: string;
+  name: string | null;
+  /** Why it is not a user field, in Vietnamese */
+  reason: string;
 }
 
 export interface LinkInfo {

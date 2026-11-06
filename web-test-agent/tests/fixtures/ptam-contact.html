@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact | Practice Test Automation (fixture)</title>
+<!--
+  Local fixture shaped like https://practicetestautomation.com/contact/ (WPForms):
+  the field names, the reCAPTCHA helper input and the WPForms honeypot follow
+  what the site map of the real page recorded (reports/explore/ptam-final.json).
+  No content is copied; nothing here talks to the network.
+-->
+<style>
+  .wpforms-field-hp { position: absolute !important; left: -9000px !important; }
+  .wpforms-recaptcha-hidden { position: absolute !important; clip: rect(0, 0, 0, 0) !important; height: 1px !important; width: 1px !important; border: 0 !important; overflow: hidden !important; padding: 0 !important; margin: 0 !important; }
+  label { display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>Contact</h1>
+<form id="wpforms-form-161" method="post" action="/contact/">
+  <fieldset>
+    <legend>Name *</legend>
+    <label for="wpforms-161-field_0">First</label>
+    <input type="text" id="wpforms-161-field_0" name="wpforms[fields][0][first]" required>
+    <label for="wpforms-161-field_0-last">Last</label>
+    <input type="text" id="wpforms-161-field_0-last" name="wpforms[fields][0][last]" required>
+  </fieldset>
+  <label for="wpforms-161-field_1">Email *</label>
+  <input type="email" id="wpforms-161-field_1" name="wpforms[fields][1]" required>
+  <label for="wpforms-161-field_2">Comment or Message *</label>
+  <textarea id="wpforms-161-field_2" name="wpforms[fields][2]" required></textarea>
+
+  <!-- honeypot: WPForms keeps it off-screen, bots fill it -->
+  <div class="wpforms-field wpforms-field-hp">
+    <label for="wpforms-161-field-hp">Phone</label>
+    <input type="text" name="wpforms[hp]" id="wpforms-161-field-hp">
+  </div>
+  <!-- a second, generic honeypot: unreachable by keyboard, autofill off -->
+  <input type="text" name="website_url" tabindex="-1" autocomplete="off" aria-label="Website">
+  <!-- reCAPTCHA helper input: 1px and clipped, filled by the captcha script -->
+  <input type="text" name="g-recaptcha-hidden" class="wpforms-recaptcha-hidden" data-rule-recaptcha="1">
+  <input type="hidden" name="wpforms[id]" value="161">
+
+  <button type="submit" id="wpforms-submit-161" name="wpforms[submit]">Submit</button>
+</form>
+</body>
+</html>

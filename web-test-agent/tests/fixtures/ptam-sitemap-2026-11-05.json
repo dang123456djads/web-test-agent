@@ -1,0 +1,2980 @@
+{
+ "version": "sitemap-v1.0",
+ "startUrl": "https://practicetestautomation.com/",
+ "origin": "https://practicetestautomation.com",
+ "ownSite": false,
+ "readOnlyNetwork": true,
+ "startedAt": "2026-11-05T16:15:12.363Z",
+ "finishedAt": "2026-11-05T16:19:08.821Z",
+ "durationMs": 236458,
+ "budgets": {
+  "maxPages": 8,
+  "maxDepth": 2,
+  "maxActions": 15,
+  "maxSeconds": 240,
+  "delayMs": 2000
+ },
+ "used": {
+  "pages": 8,
+  "states": 7,
+  "actions": 6,
+  "maxDepthReached": 2,
+  "seconds": 236.5
+ },
+ "stopReason": "max_pages",
+ "requests": {
+  "total": 312,
+  "byMethod": {
+   "GET": 283,
+   "POST": 17,
+   "HEAD": 12
+  },
+  "blocked": 17,
+  "robotsTxt": "fetched"
+ },
+ "states": [
+  {
+   "stateId": "2683c9a68c36e345909a1f417f20584bb1955b064a108a6a273cbe0f41feeb46",
+   "url": "https://practicetestautomation.com/",
+   "title": "Practice Test Automation | Learn Selenium WebDriver",
+   "depth": 0,
+   "via": {
+    "kind": "start",
+    "fromStateId": null,
+    "label": null,
+    "selector": null
+   },
+   "headings": [
+    {
+     "level": 1,
+     "text": "Hello"
+    },
+    {
+     "level": 2,
+     "text": "Get the free XPath cheat sheet"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://practicetestautomation.com/#main-container",
+     "text": "Press \"Enter\" to skip to content",
+     "selector": "a",
+     "sameOrigin": true,
+     "inPage": true
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "",
+     "selector": "#site-title > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "Home",
+     "selector": "#menu-item-43 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/practice/",
+     "text": "Practice",
+     "selector": "#menu-item-20 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/courses/",
+     "text": "Courses",
+     "selector": "#menu-item-21 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/workshop",
+     "text": "AI Workshop",
+     "selector": "#menu-item-1082 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/blog/",
+     "text": "Blog",
+     "selector": "#menu-item-19 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/contact/",
+     "text": "Contact",
+     "selector": "#menu-item-18 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/courses/",
+     "text": "nine courses with over 100,000 students",
+     "selector": "#loop-container > div > article > div:nth-of-type(2) > p:nth-of-type(8) > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://www.udemy.com/course/xpath-locators-for-selenium/?referralCode=ACB28329B5AC2333DDCC",
+     "text": "BestSeller XPath course",
+     "selector": "div > article > div:nth-of-type(2) > p:nth-of-type(8) > strong:nth-of-type(1) > a",
+     "sameOrigin": false,
+     "inPage": false
+    },
+    {
+     "href": "https://www.udemy.com/course/selenium-for-beginners/?referralCode=A21BE51035C15406EFA4",
+     "text": "HighestRated Selenium course",
+     "selector": "div > article > div:nth-of-type(2) > p:nth-of-type(8) > strong:nth-of-type(2) > a",
+     "sameOrigin": false,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/blog/",
+     "text": "diverse selection of articles, standalone lectures, tips, and examples",
+     "selector": "div > article > div:nth-of-type(2) > p:nth-of-type(10) > strong:nth-of-type(1) > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/practice/",
+     "text": "practical platform",
+     "selector": "div > article > div:nth-of-type(2) > p:nth-of-type(10) > strong:nth-of-type(2) > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/blog/",
+     "text": "BLOG",
+     "selector": "div > article > div:nth-of-type(2) > p:nth-of-type(14) > strong > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/courses/",
+     "text": "COURSES",
+     "selector": "#loop-container > div > article > div:nth-of-type(2) > p:nth-of-type(14) > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://kit.com/features/forms?utm_campaign=poweredby&utm_content=form&utm_medium=referral&utm_source=dynamic",
+     "text": "Built with Kit",
+     "selector": "article > div:nth-of-type(2) > form > div:nth-of-type(2) > div:nth-of-type(5) > a",
+     "sameOrigin": false,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "Practice Test Automation.",
+     "selector": "#site-footer > div > span > a:nth-of-type(1)",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/privacy-policy/",
+     "text": "Privacy Policy",
+     "selector": "#site-footer > div > span > a:nth-of-type(2)",
+     "sameOrigin": true,
+     "inPage": false
+    }
+   ],
+   "buttons": [
+    {
+     "selector": "article > div:nth-of-type(2) > form > div:nth-of-type(2) > div:nth-of-type(3) > button",
+     "tag": "button",
+     "type": null,
+     "label": "Get the cheat sheet",
+     "role": null,
+     "submitsForm": true,
+     "href": null
+    }
+   ],
+   "formIds": [
+    "abf6f56663218d2f"
+   ],
+   "feedback": [
+    {
+     "selector": "div > article > div:nth-of-type(2) > form > div:nth-of-type(2) > ul",
+     "role": null,
+     "text": "",
+     "visible": false
+    },
+    {
+     "selector": "div:nth-of-type(2) > div > form > div > div:nth-of-type(2) > ul",
+     "role": null,
+     "text": "",
+     "visible": false
+    }
+   ],
+   "elementCount": 20
+  },
+  {
+   "stateId": "9c03bcf02c714a567d822553d43835ffbde9f013a9b555b73af410784400fb4c",
+   "url": "https://practicetestautomation.com/practice/",
+   "title": "Practice | Practice Test Automation",
+   "depth": 1,
+   "via": {
+    "kind": "link",
+    "fromStateId": "2683c9a68c36e345909a1f417f20584bb1955b064a108a6a273cbe0f41feeb46",
+    "label": "Practice",
+    "selector": "#menu-item-20 > a"
+   },
+   "headings": [
+    {
+     "level": 1,
+     "text": "Practice"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://practicetestautomation.com/practice/#main-container",
+     "text": "Press \"Enter\" to skip to content",
+     "selector": "a",
+     "sameOrigin": true,
+     "inPage": true
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "",
+     "selector": "#site-title > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "Home",
+     "selector": "#menu-item-43 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/practice/",
+     "text": "Practice",
+     "selector": "#menu-item-20 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/courses/",
+     "text": "Courses",
+     "selector": "#menu-item-21 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/workshop",
+     "text": "AI Workshop",
+     "selector": "#menu-item-1082 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/blog/",
+     "text": "Blog",
+     "selector": "#menu-item-19 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/contact/",
+     "text": "Contact",
+     "selector": "#menu-item-18 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/practice-test-login/",
+     "text": "Test Login Page",
+     "selector": "article > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > p > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/practice-test-exceptions/",
+     "text": "Test Exceptions",
+     "selector": "article > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > p > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/practice-test-table/",
+     "text": "Test Table",
+     "selector": "article > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > p > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "Practice Test Automation.",
+     "selector": "#site-footer > div > span > a:nth-of-type(1)",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/privacy-policy/",
+     "text": "Privacy Policy",
+     "selector": "#site-footer > div > span > a:nth-of-type(2)",
+     "sameOrigin": true,
+     "inPage": false
+    }
+   ],
+   "buttons": [],
+   "formIds": [],
+   "feedback": [],
+   "elementCount": 13
+  },
+  {
+   "stateId": "fcfc7af1b92b730aa2b6f53f0cd40a1e8d0c1fe6322c218d87994315d7b0d0b8",
+   "url": "https://practicetestautomation.com/courses/",
+   "title": "Courses | Practice Test Automation",
+   "depth": 1,
+   "via": {
+    "kind": "link",
+    "fromStateId": "2683c9a68c36e345909a1f417f20584bb1955b064a108a6a273cbe0f41feeb46",
+    "label": "Courses",
+    "selector": "#menu-item-21 > a"
+   },
+   "headings": [
+    {
+     "level": 1,
+     "text": "Courses"
+    },
+    {
+     "level": 2,
+     "text": "Selenium WebDriver with Java: AI-Powered Test Automation"
+    },
+    {
+     "level": 2,
+     "text": "Selenium WebDriver: Selenium Automation Testing with Python"
+    },
+    {
+     "level": 2,
+     "text": "Java for Testers"
+    },
+    {
+     "level": 2,
+     "text": "Python: The Complete Guide for Software Testers"
+    },
+    {
+     "level": 2,
+     "text": "Advanced Selenium WebDriver with Java and TestNG"
+    },
+    {
+     "level": 2,
+     "text": "XPath and CSS Locators for Test Automation"
+    },
+    {
+     "level": 2,
+     "text": "REST Assured. API test automation for beginners"
+    },
+    {
+     "level": 2,
+     "text": "Advanced Selenium Grid and Cloud"
+    },
+    {
+     "level": 2,
+     "text": "Advanced Selenium testing framework with Java"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://practicetestautomation.com/courses/#main-container",
+     "text": "Press \"Enter\" to skip to content",
+     "selector": "a",
+     "sameOrigin": true,
+     "inPage": true
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "",
+     "selector": "#site-title > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "Home",
+     "selector": "#menu-item-43 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/practice/",
+     "text": "Practice",
+     "selector": "#menu-item-20 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/courses/",
+     "text": "Courses",
+     "selector": "#menu-item-21 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/workshop",
+     "text": "AI Workshop",
+     "selector": "#menu-item-1082 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/blog/",
+     "text": "Blog",
+     "selector": "#menu-item-19 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/contact/",
+     "text": "Contact",
+     "selector": "#menu-item-18 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/beginners-course-coupon",
+     "text": "Selenium WebDriver with Java: AI-Powered Test Automation",
+     "selector": "#loop-container > div > article > div:nth-of-type(2) > h2:nth-of-type(1) > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/beginners-course-coupon",
+     "text": "Enroll in this course on Udemy",
+     "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(2) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-python-udemy",
+     "text": "Selenium WebDriver: Selenium Automation Testing with Python",
+     "selector": "#loop-container > div > article > div:nth-of-type(2) > h2:nth-of-type(2) > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-python-udemy",
+     "text": "Enroll in this course on Udemy",
+     "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(4) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/java-for-testers-udemy",
+     "text": "Java for Testers",
+     "selector": "#loop-container > div > article > div:nth-of-type(2) > h2:nth-of-type(3) > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/java-for-testers-udemy",
+     "text": "Enroll in this course on Udemy",
+     "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(6) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/python-for-testers",
+     "text": "Python: The Complete Guide for Software Testers",
+     "selector": "#loop-container > div > article > div:nth-of-type(2) > h2:nth-of-type(4) > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/python-for-testers",
+     "text": "Enroll in this course on Udemy",
+     "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(8) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/advanced-course-coupon",
+     "text": "Advanced Selenium WebDriver with Java and TestNG",
+     "selector": "#loop-container > div > article > div:nth-of-type(2) > h2:nth-of-type(5) > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/advanced-course-coupon",
+     "text": "Enroll in this course on Udemy",
+     "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(10) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/xpath-course-coupon",
+     "text": "XPath and CSS Locators for Test Automation",
+     "selector": "#xpath-locators-for-selenium > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/xpath-course-coupon",
+     "text": "Enroll in this course on Udemy",
+     "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(12) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/rest-assured-course-coupon",
+     "text": "REST Assured. API test automation for beginners",
+     "selector": "#rest-assured-api-test-automation-for-beginners > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/rest-assured-course-coupon",
+     "text": "Enroll in this course on Udemy",
+     "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(14) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-grid",
+     "text": "Advanced Selenium Grid and Cloud",
+     "selector": "#advanced-selenium-grid-and-cloud > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-grid",
+     "text": "Enroll in this course on Udemy",
+     "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(16) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-test-framework-from-scratch-referralCode",
+     "text": "Advanced Selenium testing framework with Java",
+     "selector": "#advanced-selenium-testing-framework-with-java > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-test-framework-from-scratch-referralCode",
+     "text": "Enroll in this course on Udemy",
+     "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(18) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "Practice Test Automation.",
+     "selector": "#site-footer > div > span > a:nth-of-type(1)",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/privacy-policy/",
+     "text": "Privacy Policy",
+     "selector": "#site-footer > div > span > a:nth-of-type(2)",
+     "sameOrigin": true,
+     "inPage": false
+    }
+   ],
+   "buttons": [],
+   "formIds": [],
+   "feedback": [],
+   "elementCount": 28
+  },
+  {
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3",
+   "url": "https://practicetestautomation.com/blog/",
+   "title": "Blog | Practice Test Automation",
+   "depth": 1,
+   "via": {
+    "kind": "link",
+    "fromStateId": "2683c9a68c36e345909a1f417f20584bb1955b064a108a6a273cbe0f41feeb46",
+    "label": "Blog",
+    "selector": "#menu-item-19 > a"
+   },
+   "headings": [
+    {
+     "level": 2,
+     "text": "From Vibe Coding to Agentic Test Automation"
+    },
+    {
+     "level": 2,
+     "text": "Will AI Replace QA Automation Engineers?"
+    },
+    {
+     "level": 2,
+     "text": "Teach AI to Diagnose Failing Tests, Not Just Write Them"
+    },
+    {
+     "level": 2,
+     "text": "The Assertion Is the Hard Part"
+    },
+    {
+     "level": 2,
+     "text": "The Framework Was Never the Hard Part. AI Changed That."
+    },
+    {
+     "level": 2,
+     "text": "Unlock Your Future: Selenium WebDriver Career Launcher Part 6"
+    },
+    {
+     "level": 2,
+     "text": "Engaging with the Selenium Community and Expanding Your Network"
+    },
+    {
+     "level": 3,
+     "text": "Introduction"
+    },
+    {
+     "level": 3,
+     "text": "The Importance of Community Engagement"
+    },
+    {
+     "level": 2,
+     "text": "Unlock Your Future: Selenium WebDriver Career Launcher Part 5"
+    },
+    {
+     "level": 2,
+     "text": "Acing Selenium WebDriver Job Interviews"
+    },
+    {
+     "level": 3,
+     "text": "Introduction"
+    },
+    {
+     "level": 3,
+     "text": "Understanding the Company"
+    },
+    {
+     "level": 2,
+     "text": "Unlock Your Future: Selenium WebDriver Career Launcher Part 4"
+    },
+    {
+     "level": 2,
+     "text": "Strategically Navigating Selenium Job Listings"
+    },
+    {
+     "level": 3,
+     "text": "Effective Selenium Job Searching"
+    },
+    {
+     "level": 2,
+     "text": "Unlock Your Future: Selenium WebDriver Career Launcher Part 3"
+    },
+    {
+     "level": 2,
+     "text": "Crafting a Winning Resume for Selenium Automation Roles"
+    },
+    {
+     "level": 3,
+     "text": "Introduction"
+    },
+    {
+     "level": 3,
+     "text": "Highlighting Your Selenium Skills"
+    },
+    {
+     "level": 2,
+     "text": "Unlock Your Future: Selenium WebDriver Career Launcher Part 2"
+    },
+    {
+     "level": 2,
+     "text": "Mastering Portfolio Development with Selenium WebDriver"
+    },
+    {
+     "level": 3,
+     "text": "Introduction"
+    },
+    {
+     "level": 3,
+     "text": "The Importance of a Strong Portfolio"
+    },
+    {
+     "level": 2,
+     "text": "Posts pagination"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://practicetestautomation.com/blog/#main-container",
+     "text": "Press \"Enter\" to skip to content",
+     "selector": "a",
+     "sameOrigin": true,
+     "inPage": true
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "",
+     "selector": "#site-title > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "Home",
+     "selector": "#menu-item-43 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/practice/",
+     "text": "Practice",
+     "selector": "#menu-item-20 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/courses/",
+     "text": "Courses",
+     "selector": "#menu-item-21 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/workshop",
+     "text": "AI Workshop",
+     "selector": "#menu-item-1082 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/blog/",
+     "text": "Blog",
+     "selector": "#menu-item-19 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/contact/",
+     "text": "Contact",
+     "selector": "#menu-item-18 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/vibe-coding-to-agentic-test-automation/",
+     "text": "From Vibe Coding to Agentic Test Automation",
+     "selector": "#loop-container > div:nth-of-type(1) > article > div:nth-of-type(1) > h2 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/vibe-coding-to-agentic-test-automation/",
+     "text": "From Vibe Coding to Agentic Test Automation",
+     "selector": "#loop-container > div:nth-of-type(1) > article > div:nth-of-type(2) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://x.com/karpathy/status/1886192184808149383",
+     "text": "vibe coding",
+     "selector": "#loop-container > div:nth-of-type(1) > article > div:nth-of-type(3) > p:nth-of-type(1) > a",
+     "sameOrigin": false,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/vibe-coding-to-agentic-test-automation/",
+     "text": "Read MoreFrom Vibe Coding to Agentic Test Automation",
+     "selector": "#loop-container > div:nth-of-type(1) > article > div:nth-of-type(3) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/will-ai-replace-qa-automation-engineers/",
+     "text": "Will AI Replace QA Automation Engineers?",
+     "selector": "#loop-container > div:nth-of-type(2) > article > div:nth-of-type(1) > h2 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/will-ai-replace-qa-automation-engineers/",
+     "text": "Will AI Replace QA Automation Engineers?",
+     "selector": "#loop-container > div:nth-of-type(2) > article > div:nth-of-type(2) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/will-ai-replace-qa-automation-engineers/",
+     "text": "Read MoreWill AI Replace QA Automation Engineers?",
+     "selector": "#loop-container > div:nth-of-type(2) > article > div:nth-of-type(3) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/ai-diagnose-failing-tests/",
+     "text": "Teach AI to Diagnose Failing Tests, Not Just Write Them",
+     "selector": "#loop-container > div:nth-of-type(3) > article > div:nth-of-type(1) > h2 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/ai-diagnose-failing-tests/",
+     "text": "Teach AI to Diagnose Failing Tests, Not Just Write Them",
+     "selector": "#loop-container > div:nth-of-type(3) > article > div:nth-of-type(2) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/ai-diagnose-failing-tests/",
+     "text": "Read MoreTeach AI to Diagnose Failing Tests, Not Just Write Them",
+     "selector": "#loop-container > div:nth-of-type(3) > article > div:nth-of-type(3) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/assertion-is-the-hard-part/",
+     "text": "The Assertion Is the Hard Part",
+     "selector": "#loop-container > div:nth-of-type(4) > article > div:nth-of-type(1) > h2 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/assertion-is-the-hard-part/",
+     "text": "The Assertion Is the Hard Part",
+     "selector": "#loop-container > div:nth-of-type(4) > article > div:nth-of-type(2) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/assertion-is-the-hard-part/",
+     "text": "Read MoreThe Assertion Is the Hard Part",
+     "selector": "#loop-container > div:nth-of-type(4) > article > div:nth-of-type(3) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/framework-debate-distraction-ai-test-automation/",
+     "text": "The Framework Was Never the Hard Part. AI Changed That.",
+     "selector": "#loop-container > div:nth-of-type(5) > article > div:nth-of-type(1) > h2 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/framework-debate-distraction-ai-test-automation/",
+     "text": "The Framework Was Never the Hard Part. AI Changed That.",
+     "selector": "#loop-container > div:nth-of-type(5) > article > div:nth-of-type(2) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/framework-debate-distraction-ai-test-automation/",
+     "text": "Read MoreThe Framework Was Never the Hard Part. AI Changed That.",
+     "selector": "#loop-container > div:nth-of-type(5) > article > div:nth-of-type(3) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-6-engaging-with-the-selenium-community/",
+     "text": "Unlock Your Future: Selenium WebDriver Career Launcher Part 6",
+     "selector": "#loop-container > div:nth-of-type(6) > article > div:nth-of-type(1) > h2 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-1-elevating-your-career/",
+     "text": "“Selenium WebDriver Career Launcher”",
+     "selector": "#loop-container > div:nth-of-type(6) > article > div:nth-of-type(2) > p:nth-of-type(1) > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-6-engaging-with-the-selenium-community/",
+     "text": "Read MoreUnlock Your Future: Selenium WebDriver Career Launcher Part 6",
+     "selector": "#loop-container > div:nth-of-type(6) > article > div:nth-of-type(2) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-5-selenium-webdriver-job-interviews/",
+     "text": "Unlock Your Future: Selenium WebDriver Career Launcher Part 5",
+     "selector": "#loop-container > div:nth-of-type(7) > article > div:nth-of-type(1) > h2 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-1-elevating-your-career/",
+     "text": "“Selenium WebDriver Career Launcher”",
+     "selector": "#loop-container > div:nth-of-type(7) > article > div:nth-of-type(2) > p:nth-of-type(1) > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://about.udemy.com/",
+     "text": "Udemy’s about page",
+     "selector": "#loop-container > div:nth-of-type(7) > article > div:nth-of-type(2) > p:nth-of-type(3) > a",
+     "sameOrigin": false,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-5-selenium-webdriver-job-interviews/",
+     "text": "Read MoreUnlock Your Future: Selenium WebDriver Career Launcher Part 5",
+     "selector": "#loop-container > div:nth-of-type(7) > article > div:nth-of-type(2) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-4-navigating-selenium-job-listings/",
+     "text": "Unlock Your Future: Selenium WebDriver Career Launcher Part 4",
+     "selector": "#loop-container > div:nth-of-type(8) > article > div:nth-of-type(1) > h2 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-1-elevating-your-career",
+     "text": "“Selenium WebDriver Career Launcher”",
+     "selector": "#loop-container > div:nth-of-type(8) > article > div:nth-of-type(2) > p:nth-of-type(1) > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://www.linkedin.com/jobs/",
+     "text": "LinkedIn’s job search",
+     "selector": "#loop-container > div:nth-of-type(8) > article > div:nth-of-type(2) > p:nth-of-type(2) > a",
+     "sameOrigin": false,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-4-navigating-selenium-job-listings/",
+     "text": "Read MoreUnlock Your Future: Selenium WebDriver Career Launcher Part 4",
+     "selector": "#loop-container > div:nth-of-type(8) > article > div:nth-of-type(2) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-3-crafting-a-winning-resume/",
+     "text": "Unlock Your Future: Selenium WebDriver Career Launcher Part 3",
+     "selector": "#loop-container > div:nth-of-type(9) > article > div:nth-of-type(1) > h2 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-1-elevating-your-career/",
+     "text": "“Selenium WebDriver Career Launcher”",
+     "selector": "#loop-container > div:nth-of-type(9) > article > div:nth-of-type(2) > p:nth-of-type(1) > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-3-crafting-a-winning-resume/",
+     "text": "Read MoreUnlock Your Future: Selenium WebDriver Career Launcher Part 3",
+     "selector": "#loop-container > div:nth-of-type(9) > article > div:nth-of-type(2) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-2-mastering-portfolio-development/",
+     "text": "Unlock Your Future: Selenium WebDriver Career Launcher Part 2",
+     "selector": "#loop-container > div:nth-of-type(10) > article > div:nth-of-type(1) > h2 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-1-elevating-your-career/",
+     "text": "“Selenium WebDriver Career Launcher”",
+     "selector": "#loop-container > div:nth-of-type(10) > article > div:nth-of-type(2) > p:nth-of-type(1) > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-2-mastering-portfolio-development/",
+     "text": "Read MoreUnlock Your Future: Selenium WebDriver Career Launcher Part 2",
+     "selector": "#loop-container > div:nth-of-type(10) > article > div:nth-of-type(2) > div > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/blog/page/2/",
+     "text": "2",
+     "selector": "#main-container > nav > div > a:nth-of-type(1)",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/blog/page/3/",
+     "text": "3",
+     "selector": "#main-container > nav > div > a:nth-of-type(2)",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/blog/page/2/",
+     "text": "Next",
+     "selector": "#main-container > nav > div > a:nth-of-type(3)",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "Practice Test Automation.",
+     "selector": "#site-footer > div > span > a:nth-of-type(1)",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/privacy-policy/",
+     "text": "Privacy Policy",
+     "selector": "#site-footer > div > span > a:nth-of-type(2)",
+     "sameOrigin": true,
+     "inPage": false
+    }
+   ],
+   "buttons": [],
+   "formIds": [],
+   "feedback": [],
+   "elementCount": 46
+  },
+  {
+   "stateId": "abb0cc7edf21aeca8b4637f2958898a4d9aa0e8e9b6e8ba07b5c83cec29e705d",
+   "url": "https://practicetestautomation.com/contact/",
+   "title": "Contact | Practice Test Automation | Selenium WebDriver",
+   "depth": 1,
+   "via": {
+    "kind": "link",
+    "fromStateId": "2683c9a68c36e345909a1f417f20584bb1955b064a108a6a273cbe0f41feeb46",
+    "label": "Contact",
+    "selector": "#menu-item-18 > a"
+   },
+   "headings": [
+    {
+     "level": 1,
+     "text": "Contact"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://practicetestautomation.com/contact/#main-container",
+     "text": "Press \"Enter\" to skip to content",
+     "selector": "a",
+     "sameOrigin": true,
+     "inPage": true
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "",
+     "selector": "#site-title > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "Home",
+     "selector": "#menu-item-43 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/practice/",
+     "text": "Practice",
+     "selector": "#menu-item-20 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/courses/",
+     "text": "Courses",
+     "selector": "#menu-item-21 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/workshop",
+     "text": "AI Workshop",
+     "selector": "#menu-item-1082 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/blog/",
+     "text": "Blog",
+     "selector": "#menu-item-19 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/contact/",
+     "text": "Contact",
+     "selector": "#menu-item-18 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "Practice Test Automation.",
+     "selector": "#site-footer > div > span > a:nth-of-type(1)",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/privacy-policy/",
+     "text": "Privacy Policy",
+     "selector": "#site-footer > div > span > a:nth-of-type(2)",
+     "sameOrigin": true,
+     "inPage": false
+    }
+   ],
+   "buttons": [
+    {
+     "selector": "#wpforms-submit-161",
+     "tag": "button",
+     "type": "submit",
+     "label": "Submit",
+     "role": null,
+     "submitsForm": true,
+     "href": null
+    }
+   ],
+   "formIds": [
+    "2f133074a7c8daee"
+   ],
+   "feedback": [
+    {
+     "selector": "#wpforms-form-161 > noscript",
+     "role": null,
+     "text": "Please enable JavaScript in your browser to complete this form.",
+     "visible": false
+    },
+    {
+     "selector": "div:nth-of-type(2) > div > form > div > div:nth-of-type(2) > ul",
+     "role": null,
+     "text": "",
+     "visible": false
+    }
+   ],
+   "elementCount": 16
+  },
+  {
+   "stateId": "66d69c826598fa98e59bc0a16d684f73cb2efe35345dabd0e87246b2b841bc0e",
+   "url": "https://practicetestautomation.com/privacy-policy/",
+   "title": "Privacy Policy | Practice Test Automation",
+   "depth": 1,
+   "via": {
+    "kind": "link",
+    "fromStateId": "2683c9a68c36e345909a1f417f20584bb1955b064a108a6a273cbe0f41feeb46",
+    "label": "Privacy Policy",
+    "selector": "#site-footer > div > span > a:nth-of-type(2)"
+   },
+   "headings": [
+    {
+     "level": 1,
+     "text": "Privacy Policy"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://practicetestautomation.com/privacy-policy/#main-container",
+     "text": "Press \"Enter\" to skip to content",
+     "selector": "a",
+     "sameOrigin": true,
+     "inPage": true
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "",
+     "selector": "#site-title > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "Home",
+     "selector": "#menu-item-43 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/practice/",
+     "text": "Practice",
+     "selector": "#menu-item-20 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/courses/",
+     "text": "Courses",
+     "selector": "#menu-item-21 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/workshop",
+     "text": "AI Workshop",
+     "selector": "#menu-item-1082 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/blog/",
+     "text": "Blog",
+     "selector": "#menu-item-19 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/contact/",
+     "text": "Contact",
+     "selector": "#menu-item-18 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "https://practicetestautomation.com/",
+     "selector": "#loop-container > div > article > div:nth-of-type(2) > p:nth-of-type(2) > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/contact/",
+     "text": "https://practicetestautomation.com/contact/",
+     "selector": "article > div:nth-of-type(2) > p:nth-of-type(28) > strong > em > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "Practice Test Automation.",
+     "selector": "#site-footer > div > span > a:nth-of-type(1)",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/privacy-policy/",
+     "text": "Privacy Policy",
+     "selector": "#site-footer > div > span > a:nth-of-type(2)",
+     "sameOrigin": true,
+     "inPage": false
+    }
+   ],
+   "buttons": [],
+   "formIds": [],
+   "feedback": [],
+   "elementCount": 12
+  },
+  {
+   "stateId": "59d1d72d93af8368425c2facea5cd564b0953f2ae51052a31f99509028027b67",
+   "url": "https://practicetestautomation.com/practice-test-login/",
+   "title": "Test Login | Practice Test Automation",
+   "depth": 2,
+   "via": {
+    "kind": "link",
+    "fromStateId": "9c03bcf02c714a567d822553d43835ffbde9f013a9b555b73af410784400fb4c",
+    "label": "Test Login Page",
+    "selector": "article > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > p > a"
+   },
+   "headings": [
+    {
+     "level": 2,
+     "text": "Test login"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://practicetestautomation.com/practice-test-login/#main-container",
+     "text": "Press \"Enter\" to skip to content",
+     "selector": "a",
+     "sameOrigin": true,
+     "inPage": true
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "",
+     "selector": "#site-title > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "Home",
+     "selector": "#menu-item-43 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/practice/",
+     "text": "Practice",
+     "selector": "#menu-item-20 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/courses/",
+     "text": "Courses",
+     "selector": "#menu-item-21 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/workshop",
+     "text": "AI Workshop",
+     "selector": "#menu-item-1082 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/blog/",
+     "text": "Blog",
+     "selector": "#menu-item-19 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/contact/",
+     "text": "Contact",
+     "selector": "#menu-item-18 > a",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/",
+     "text": "Practice Test Automation.",
+     "selector": "#site-footer > div > span > a:nth-of-type(1)",
+     "sameOrigin": true,
+     "inPage": false
+    },
+    {
+     "href": "https://practicetestautomation.com/privacy-policy/",
+     "text": "Privacy Policy",
+     "selector": "#site-footer > div > span > a:nth-of-type(2)",
+     "sameOrigin": true,
+     "inPage": false
+    }
+   ],
+   "buttons": [
+    {
+     "selector": "#submit",
+     "tag": "button",
+     "type": null,
+     "label": "Submit",
+     "role": null,
+     "submitsForm": false,
+     "href": null
+    }
+   ],
+   "formIds": [
+    "252852ba47bed8cc"
+   ],
+   "feedback": [
+    {
+     "selector": "#error",
+     "role": null,
+     "text": "Your username is invalid!",
+     "visible": false
+    }
+   ],
+   "elementCount": 13
+  }
+ ],
+ "forms": [
+  {
+   "selector": "#loop-container > div > article > div:nth-of-type(2) > form",
+   "isFormElement": true,
+   "name": "",
+   "action": "https://app.kit.com/forms/9687368/subscriptions",
+   "method": "post",
+   "heading": "Get the free XPath cheat sheet",
+   "fields": [
+    {
+     "selector": "div:nth-of-type(2) > form > div:nth-of-type(2) > div:nth-of-type(3) > div > input",
+     "tag": "input",
+     "type": "text",
+     "name": "email_address",
+     "id": null,
+     "label": "Email Address",
+     "placeholder": "Email Address",
+     "required": true,
+     "pattern": null,
+     "minLength": null,
+     "maxLength": null,
+     "min": null,
+     "max": null,
+     "step": null,
+     "options": [],
+     "autocomplete": null,
+     "checked": null
+    }
+   ],
+   "submit": {
+    "selector": "article > div:nth-of-type(2) > form > div:nth-of-type(2) > div:nth-of-type(3) > button",
+    "tag": "button",
+    "type": null,
+    "label": "Get the cheat sheet",
+    "role": null,
+    "submitsForm": true,
+    "href": null,
+    "facts": {
+     "tag": "button",
+     "text": "Get the cheat sheet",
+     "hasDownloadAttr": false,
+     "formAction": "https://app.kit.com/forms/9687368/subscriptions"
+    },
+    "visible": true
+   },
+   "formId": "abf6f56663218d2f",
+   "stateId": "2683c9a68c36e345909a1f417f20584bb1955b064a108a6a273cbe0f41feeb46",
+   "url": "https://practicetestautomation.com/",
+   "classification": {
+    "kind": "other",
+    "evidence": [
+     "1 ô, không khớp quy tắc nào"
+    ]
+   }
+  },
+  {
+   "selector": "#wpforms-form-161",
+   "isFormElement": true,
+   "name": "wpforms-form-161",
+   "action": "/contact/",
+   "method": "post",
+   "heading": null,
+   "fields": [
+    {
+     "selector": "#wpforms-161-field_0",
+     "tag": "input",
+     "type": "text",
+     "name": "wpforms[fields][0][first]",
+     "id": "wpforms-161-field_0",
+     "label": "First",
+     "placeholder": null,
+     "required": true,
+     "pattern": null,
+     "minLength": null,
+     "maxLength": null,
+     "min": null,
+     "max": null,
+     "step": null,
+     "options": [],
+     "autocomplete": null,
+     "checked": null
+    },
+    {
+     "selector": "#wpforms-161-field_0-last",
+     "tag": "input",
+     "type": "text",
+     "name": "wpforms[fields][0][last]",
+     "id": "wpforms-161-field_0-last",
+     "label": "Last",
+     "placeholder": null,
+     "required": true,
+     "pattern": null,
+     "minLength": null,
+     "maxLength": null,
+     "min": null,
+     "max": null,
+     "step": null,
+     "options": [],
+     "autocomplete": null,
+     "checked": null
+    },
+    {
+     "selector": "#wpforms-161-field_1",
+     "tag": "input",
+     "type": "email",
+     "name": "wpforms[fields][1]",
+     "id": "wpforms-161-field_1",
+     "label": "Email *",
+     "placeholder": null,
+     "required": true,
+     "pattern": null,
+     "minLength": null,
+     "maxLength": null,
+     "min": null,
+     "max": null,
+     "step": null,
+     "options": [],
+     "autocomplete": null,
+     "checked": null
+    },
+    {
+     "selector": "#wpforms-161-field_2",
+     "tag": "textarea",
+     "type": "textarea",
+     "name": "wpforms[fields][2]",
+     "id": "wpforms-161-field_2",
+     "label": "Comment or Message *",
+     "placeholder": null,
+     "required": true,
+     "pattern": null,
+     "minLength": null,
+     "maxLength": null,
+     "min": null,
+     "max": null,
+     "step": null,
+     "options": [],
+     "autocomplete": null,
+     "checked": null
+    },
+    {
+     "selector": "input[name=\"g-recaptcha-hidden\"]",
+     "tag": "input",
+     "type": "text",
+     "name": "g-recaptcha-hidden",
+     "id": null,
+     "label": null,
+     "placeholder": null,
+     "required": false,
+     "pattern": null,
+     "minLength": null,
+     "maxLength": null,
+     "min": null,
+     "max": null,
+     "step": null,
+     "options": [],
+     "autocomplete": null,
+     "checked": null
+    }
+   ],
+   "submit": {
+    "selector": "#wpforms-submit-161",
+    "tag": "button",
+    "type": "submit",
+    "label": "Submit",
+    "role": null,
+    "submitsForm": true,
+    "href": null,
+    "facts": {
+     "tag": "button",
+     "type": "submit",
+     "text": "Submit",
+     "id": "wpforms-submit-161",
+     "name": "wpforms[submit]",
+     "hasDownloadAttr": false,
+     "formAction": "/contact/"
+    },
+    "visible": true
+   },
+   "formId": "2f133074a7c8daee",
+   "stateId": "abb0cc7edf21aeca8b4637f2958898a4d9aa0e8e9b6e8ba07b5c83cec29e705d",
+   "url": "https://practicetestautomation.com/contact/",
+   "classification": {
+    "kind": "contact",
+    "evidence": [
+     "ô nội dung nhiều dòng",
+     "ô email",
+     "từ khoá liên hệ: \"contact\""
+    ]
+   }
+  },
+  {
+   "selector": "#form",
+   "isFormElement": false,
+   "name": "form",
+   "action": null,
+   "method": "none",
+   "heading": "Test login",
+   "fields": [
+    {
+     "selector": "#username",
+     "tag": "input",
+     "type": "text",
+     "name": "username",
+     "id": "username",
+     "label": "Username",
+     "placeholder": null,
+     "required": false,
+     "pattern": null,
+     "minLength": null,
+     "maxLength": null,
+     "min": null,
+     "max": null,
+     "step": null,
+     "options": [],
+     "autocomplete": null,
+     "checked": null
+    },
+    {
+     "selector": "#password",
+     "tag": "input",
+     "type": "password",
+     "name": "password",
+     "id": "password",
+     "label": "Password",
+     "placeholder": null,
+     "required": false,
+     "pattern": null,
+     "minLength": null,
+     "maxLength": null,
+     "min": null,
+     "max": null,
+     "step": null,
+     "options": [],
+     "autocomplete": null,
+     "checked": null
+    }
+   ],
+   "submit": {
+    "selector": "#submit",
+    "tag": "button",
+    "type": null,
+    "label": "Submit",
+    "role": null,
+    "submitsForm": true,
+    "href": null,
+    "facts": {
+     "tag": "button",
+     "text": "Submit",
+     "id": "submit",
+     "hasDownloadAttr": false
+    },
+    "visible": true
+   },
+   "formId": "252852ba47bed8cc",
+   "stateId": "59d1d72d93af8368425c2facea5cd564b0953f2ae51052a31f99509028027b67",
+   "url": "https://practicetestautomation.com/practice-test-login/",
+   "classification": {
+    "kind": "login",
+    "evidence": [
+     "1 ô mật khẩu",
+     "ô tên đăng nhập",
+     "từ khoá đăng nhập: \"login\""
+    ]
+   }
+  }
+ ],
+ "skipped": [
+  {
+   "kind": "link",
+   "target": "https://www.udemy.com/course/xpath-locators-for-selenium/?referralCode=ACB28329B5AC2333DDCC",
+   "reason": "not_allowed_origin",
+   "detail": "origin https://www.udemy.com không có trong docs/origin-allowlist.json",
+   "stateId": "2683c9a68c36e345909a1f417f20584bb1955b064a108a6a273cbe0f41feeb46"
+  },
+  {
+   "kind": "link",
+   "target": "https://www.udemy.com/course/selenium-for-beginners/?referralCode=A21BE51035C15406EFA4",
+   "reason": "not_allowed_origin",
+   "detail": "origin https://www.udemy.com không có trong docs/origin-allowlist.json",
+   "stateId": "2683c9a68c36e345909a1f417f20584bb1955b064a108a6a273cbe0f41feeb46"
+  },
+  {
+   "kind": "link",
+   "target": "https://kit.com/features/forms?utm_campaign=poweredby&utm_content=form&utm_medium=referral&utm_source=dynamic",
+   "reason": "not_allowed_origin",
+   "detail": "origin https://kit.com không có trong docs/origin-allowlist.json",
+   "stateId": "2683c9a68c36e345909a1f417f20584bb1955b064a108a6a273cbe0f41feeb46"
+  },
+  {
+   "kind": "control",
+   "target": "Get the cheat sheet",
+   "reason": "form_submit_not_own_site",
+   "detail": "nút gửi form; chỉ bấm trên site của dự án (mạng chỉ đọc ở đây)",
+   "stateId": "2683c9a68c36e345909a1f417f20584bb1955b064a108a6a273cbe0f41feeb46"
+  },
+  {
+   "kind": "link",
+   "target": "https://practicetestautomation.com/workshop",
+   "reason": "off_origin",
+   "detail": "chuyển hướng ra origin khác (https://dmytro-shyshkin.kit.com/ai-workshop); không theo",
+   "stateId": "2683c9a68c36e345909a1f417f20584bb1955b064a108a6a273cbe0f41feeb46"
+  },
+  {
+   "kind": "link",
+   "target": "https://x.com/karpathy/status/1886192184808149383",
+   "reason": "not_allowed_origin",
+   "detail": "origin https://x.com không có trong docs/origin-allowlist.json",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  },
+  {
+   "kind": "link",
+   "target": "https://about.udemy.com/",
+   "reason": "not_allowed_origin",
+   "detail": "origin https://about.udemy.com không có trong docs/origin-allowlist.json",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  },
+  {
+   "kind": "link",
+   "target": "https://www.linkedin.com/jobs/",
+   "reason": "not_allowed_origin",
+   "detail": "origin https://www.linkedin.com không có trong docs/origin-allowlist.json",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  },
+  {
+   "kind": "control",
+   "target": "Submit",
+   "reason": "form_submit_not_own_site",
+   "detail": "nút gửi form; chỉ bấm trên site của dự án (mạng chỉ đọc ở đây)",
+   "stateId": "abb0cc7edf21aeca8b4637f2958898a4d9aa0e8e9b6e8ba07b5c83cec29e705d"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/practice-test-exceptions/",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "9c03bcf02c714a567d822553d43835ffbde9f013a9b555b73af410784400fb4c"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/practice-test-table/",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "9c03bcf02c714a567d822553d43835ffbde9f013a9b555b73af410784400fb4c"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/beginners-course-coupon",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "fcfc7af1b92b730aa2b6f53f0cd40a1e8d0c1fe6322c218d87994315d7b0d0b8"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/selenium-python-udemy",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "fcfc7af1b92b730aa2b6f53f0cd40a1e8d0c1fe6322c218d87994315d7b0d0b8"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/java-for-testers-udemy",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "fcfc7af1b92b730aa2b6f53f0cd40a1e8d0c1fe6322c218d87994315d7b0d0b8"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/python-for-testers",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "fcfc7af1b92b730aa2b6f53f0cd40a1e8d0c1fe6322c218d87994315d7b0d0b8"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/advanced-course-coupon",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "fcfc7af1b92b730aa2b6f53f0cd40a1e8d0c1fe6322c218d87994315d7b0d0b8"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/xpath-course-coupon",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "fcfc7af1b92b730aa2b6f53f0cd40a1e8d0c1fe6322c218d87994315d7b0d0b8"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/rest-assured-course-coupon",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "fcfc7af1b92b730aa2b6f53f0cd40a1e8d0c1fe6322c218d87994315d7b0d0b8"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/selenium-grid",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "fcfc7af1b92b730aa2b6f53f0cd40a1e8d0c1fe6322c218d87994315d7b0d0b8"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/selenium-webdriver-test-framework-from-scratch-referralCode",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "fcfc7af1b92b730aa2b6f53f0cd40a1e8d0c1fe6322c218d87994315d7b0d0b8"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/vibe-coding-to-agentic-test-automation/",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/will-ai-replace-qa-automation-engineers/",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/ai-diagnose-failing-tests/",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/assertion-is-the-hard-part/",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/framework-debate-distraction-ai-test-automation/",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-6-engaging-with-the-selenium-community/",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-1-elevating-your-career/",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-5-selenium-webdriver-job-interviews/",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-4-navigating-selenium-job-listings/",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-1-elevating-your-career",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-3-crafting-a-winning-resume/",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/selenium-webdriver-career-launcher-part-2-mastering-portfolio-development/",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/blog/page/2/",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  },
+  {
+   "kind": "page",
+   "target": "https://practicetestautomation.com/blog/page/3/",
+   "reason": "budget",
+   "detail": "đã đạt giới hạn 8 trang",
+   "stateId": "6f8019b61265bc6d8f0d20530f5d53f8af6776c60a6fe760d075c7c4d24c2de3"
+  }
+ ],
+ "duplicateStates": 0,
+ "safety": {
+  "halted": false,
+  "haltReason": null,
+  "usage": {
+   "actions": 6,
+   "llmCalls": 0,
+   "elapsedMs": 236458
+  },
+  "limits": {
+   "maxActions": 15,
+   "maxLlmCalls": 0,
+   "maxDurationMs": 240000
+  },
+  "violations": [
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://practicetestautomation.com/cdn-cgi/rum? (read-only network)",
+    "at": "2026-11-05T16:15:18.257Z"
+   },
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://app.convertkit.com/forms/9687368/visit (read-only network)",
+    "at": "2026-11-05T16:15:20.252Z"
+   },
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://practicetestautomation.com/cdn-cgi/rum? (read-only network)",
+    "at": "2026-11-05T16:15:22.121Z"
+   },
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://app.convertkit.com/forms/9687368/visit (read-only network)",
+    "at": "2026-11-05T16:15:23.531Z"
+   },
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://practicetestautomation.com/cdn-cgi/rum? (read-only network)",
+    "at": "2026-11-05T16:15:48.750Z"
+   },
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://practicetestautomation.com/cdn-cgi/rum? (read-only network)",
+    "at": "2026-11-05T16:16:39.808Z"
+   },
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://practicetestautomation.com/cdn-cgi/rum? (read-only network)",
+    "at": "2026-11-05T16:17:00.270Z"
+   },
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://practicetestautomation.com/cdn-cgi/rum? (read-only network)",
+    "at": "2026-11-05T16:17:23.115Z"
+   },
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://practicetestautomation.com/cdn-cgi/rum? (read-only network)",
+    "at": "2026-11-05T16:17:40.510Z"
+   },
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://practicetestautomation.com/cdn-cgi/rum? (read-only network)",
+    "at": "2026-11-05T16:18:00.869Z"
+   },
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://practicetestautomation.com/wp-admin/admin-ajax.php (read-only network)",
+    "at": "2026-11-05T16:18:04.440Z"
+   },
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://app.convertkit.com/forms/9662139/visit (read-only network)",
+    "at": "2026-11-05T16:18:05.131Z"
+   },
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://practicetestautomation.com/cdn-cgi/rum? (read-only network)",
+    "at": "2026-11-05T16:18:15.124Z"
+   },
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://practicetestautomation.com/wp-admin/admin-ajax.php (read-only network)",
+    "at": "2026-11-05T16:18:23.013Z"
+   },
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://practicetestautomation.com/cdn-cgi/rum? (read-only network)",
+    "at": "2026-11-05T16:18:29.129Z"
+   },
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://practicetestautomation.com/cdn-cgi/rum? (read-only network)",
+    "at": "2026-11-05T16:18:42.293Z"
+   },
+   {
+    "kind": "blocked_request",
+    "detail": "POST https://practicetestautomation.com/cdn-cgi/rum? (read-only network)",
+    "at": "2026-11-05T16:19:06.252Z"
+   }
+  ]
+ },
+ "coverage": {
+  "elementsDiscovered": 142,
+  "elementsExercised": 0,
+  "ratio": 0,
+  "discovered": [
+   {
+    "key": "https://practicetestautomation.com/|#loop-container > div > article > div:nth-of-type(2) > p:nth-of-type(14) > a",
+    "url": "https://practicetestautomation.com/",
+    "selector": "#loop-container > div > article > div:nth-of-type(2) > p:nth-of-type(14) > a",
+    "kind": "link",
+    "label": "COURSES"
+   },
+   {
+    "key": "https://practicetestautomation.com/|#loop-container > div > article > div:nth-of-type(2) > p:nth-of-type(8) > a",
+    "url": "https://practicetestautomation.com/",
+    "selector": "#loop-container > div > article > div:nth-of-type(2) > p:nth-of-type(8) > a",
+    "kind": "link",
+    "label": "nine courses with over 100,000 students"
+   },
+   {
+    "key": "https://practicetestautomation.com/|#menu-item-1082 > a",
+    "url": "https://practicetestautomation.com/",
+    "selector": "#menu-item-1082 > a",
+    "kind": "link",
+    "label": "AI Workshop"
+   },
+   {
+    "key": "https://practicetestautomation.com/|#menu-item-18 > a",
+    "url": "https://practicetestautomation.com/",
+    "selector": "#menu-item-18 > a",
+    "kind": "link",
+    "label": "Contact"
+   },
+   {
+    "key": "https://practicetestautomation.com/|#menu-item-19 > a",
+    "url": "https://practicetestautomation.com/",
+    "selector": "#menu-item-19 > a",
+    "kind": "link",
+    "label": "Blog"
+   },
+   {
+    "key": "https://practicetestautomation.com/|#menu-item-20 > a",
+    "url": "https://practicetestautomation.com/",
+    "selector": "#menu-item-20 > a",
+    "kind": "link",
+    "label": "Practice"
+   },
+   {
+    "key": "https://practicetestautomation.com/|#menu-item-21 > a",
+    "url": "https://practicetestautomation.com/",
+    "selector": "#menu-item-21 > a",
+    "kind": "link",
+    "label": "Courses"
+   },
+   {
+    "key": "https://practicetestautomation.com/|#menu-item-43 > a",
+    "url": "https://practicetestautomation.com/",
+    "selector": "#menu-item-43 > a",
+    "kind": "link",
+    "label": "Home"
+   },
+   {
+    "key": "https://practicetestautomation.com/|#site-footer > div > span > a:nth-of-type(1)",
+    "url": "https://practicetestautomation.com/",
+    "selector": "#site-footer > div > span > a:nth-of-type(1)",
+    "kind": "link",
+    "label": "Practice Test Automation."
+   },
+   {
+    "key": "https://practicetestautomation.com/|#site-footer > div > span > a:nth-of-type(2)",
+    "url": "https://practicetestautomation.com/",
+    "selector": "#site-footer > div > span > a:nth-of-type(2)",
+    "kind": "link",
+    "label": "Privacy Policy"
+   },
+   {
+    "key": "https://practicetestautomation.com/|#site-title > a",
+    "url": "https://practicetestautomation.com/",
+    "selector": "#site-title > a",
+    "kind": "link",
+    "label": ""
+   },
+   {
+    "key": "https://practicetestautomation.com/|a",
+    "url": "https://practicetestautomation.com/",
+    "selector": "a",
+    "kind": "link",
+    "label": "Press \"Enter\" to skip to content"
+   },
+   {
+    "key": "https://practicetestautomation.com/|article > div:nth-of-type(2) > form > div:nth-of-type(2) > div:nth-of-type(3) > button",
+    "url": "https://practicetestautomation.com/",
+    "selector": "article > div:nth-of-type(2) > form > div:nth-of-type(2) > div:nth-of-type(3) > button",
+    "kind": "button",
+    "label": "Get the cheat sheet"
+   },
+   {
+    "key": "https://practicetestautomation.com/|div > article > div:nth-of-type(2) > p:nth-of-type(10) > strong:nth-of-type(1) > a",
+    "url": "https://practicetestautomation.com/",
+    "selector": "div > article > div:nth-of-type(2) > p:nth-of-type(10) > strong:nth-of-type(1) > a",
+    "kind": "link",
+    "label": "diverse selection of articles, standalone lectures, tips, and examples"
+   },
+   {
+    "key": "https://practicetestautomation.com/|div > article > div:nth-of-type(2) > p:nth-of-type(10) > strong:nth-of-type(2) > a",
+    "url": "https://practicetestautomation.com/",
+    "selector": "div > article > div:nth-of-type(2) > p:nth-of-type(10) > strong:nth-of-type(2) > a",
+    "kind": "link",
+    "label": "practical platform"
+   },
+   {
+    "key": "https://practicetestautomation.com/|div > article > div:nth-of-type(2) > p:nth-of-type(14) > strong > a",
+    "url": "https://practicetestautomation.com/",
+    "selector": "div > article > div:nth-of-type(2) > p:nth-of-type(14) > strong > a",
+    "kind": "link",
+    "label": "BLOG"
+   },
+   {
+    "key": "https://practicetestautomation.com/|div:nth-of-type(2) > form > div:nth-of-type(2) > div:nth-of-type(3) > div > input",
+    "url": "https://practicetestautomation.com/",
+    "selector": "div:nth-of-type(2) > form > div:nth-of-type(2) > div:nth-of-type(3) > div > input",
+    "kind": "field",
+    "label": "Email Address"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(1) > article > div:nth-of-type(1) > h2 > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(1) > article > div:nth-of-type(1) > h2 > a",
+    "kind": "link",
+    "label": "From Vibe Coding to Agentic Test Automation"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(1) > article > div:nth-of-type(2) > div > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(1) > article > div:nth-of-type(2) > div > a",
+    "kind": "link",
+    "label": "From Vibe Coding to Agentic Test Automation"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(1) > article > div:nth-of-type(3) > div > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(1) > article > div:nth-of-type(3) > div > a",
+    "kind": "link",
+    "label": "Read MoreFrom Vibe Coding to Agentic Test Automation"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(10) > article > div:nth-of-type(1) > h2 > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(10) > article > div:nth-of-type(1) > h2 > a",
+    "kind": "link",
+    "label": "Unlock Your Future: Selenium WebDriver Career Launcher Part 2"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(10) > article > div:nth-of-type(2) > div > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(10) > article > div:nth-of-type(2) > div > a",
+    "kind": "link",
+    "label": "Read MoreUnlock Your Future: Selenium WebDriver Career Launcher Part 2"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(10) > article > div:nth-of-type(2) > p:nth-of-type(1) > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(10) > article > div:nth-of-type(2) > p:nth-of-type(1) > a",
+    "kind": "link",
+    "label": "“Selenium WebDriver Career Launcher”"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(2) > article > div:nth-of-type(1) > h2 > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(2) > article > div:nth-of-type(1) > h2 > a",
+    "kind": "link",
+    "label": "Will AI Replace QA Automation Engineers?"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(2) > article > div:nth-of-type(2) > div > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(2) > article > div:nth-of-type(2) > div > a",
+    "kind": "link",
+    "label": "Will AI Replace QA Automation Engineers?"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(2) > article > div:nth-of-type(3) > div > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(2) > article > div:nth-of-type(3) > div > a",
+    "kind": "link",
+    "label": "Read MoreWill AI Replace QA Automation Engineers?"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(3) > article > div:nth-of-type(1) > h2 > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(3) > article > div:nth-of-type(1) > h2 > a",
+    "kind": "link",
+    "label": "Teach AI to Diagnose Failing Tests, Not Just Write Them"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(3) > article > div:nth-of-type(2) > div > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(3) > article > div:nth-of-type(2) > div > a",
+    "kind": "link",
+    "label": "Teach AI to Diagnose Failing Tests, Not Just Write Them"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(3) > article > div:nth-of-type(3) > div > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(3) > article > div:nth-of-type(3) > div > a",
+    "kind": "link",
+    "label": "Read MoreTeach AI to Diagnose Failing Tests, Not Just Write Them"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(4) > article > div:nth-of-type(1) > h2 > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(4) > article > div:nth-of-type(1) > h2 > a",
+    "kind": "link",
+    "label": "The Assertion Is the Hard Part"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(4) > article > div:nth-of-type(2) > div > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(4) > article > div:nth-of-type(2) > div > a",
+    "kind": "link",
+    "label": "The Assertion Is the Hard Part"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(4) > article > div:nth-of-type(3) > div > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(4) > article > div:nth-of-type(3) > div > a",
+    "kind": "link",
+    "label": "Read MoreThe Assertion Is the Hard Part"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(5) > article > div:nth-of-type(1) > h2 > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(5) > article > div:nth-of-type(1) > h2 > a",
+    "kind": "link",
+    "label": "The Framework Was Never the Hard Part. AI Changed That."
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(5) > article > div:nth-of-type(2) > div > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(5) > article > div:nth-of-type(2) > div > a",
+    "kind": "link",
+    "label": "The Framework Was Never the Hard Part. AI Changed That."
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(5) > article > div:nth-of-type(3) > div > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(5) > article > div:nth-of-type(3) > div > a",
+    "kind": "link",
+    "label": "Read MoreThe Framework Was Never the Hard Part. AI Changed That."
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(6) > article > div:nth-of-type(1) > h2 > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(6) > article > div:nth-of-type(1) > h2 > a",
+    "kind": "link",
+    "label": "Unlock Your Future: Selenium WebDriver Career Launcher Part 6"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(6) > article > div:nth-of-type(2) > div > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(6) > article > div:nth-of-type(2) > div > a",
+    "kind": "link",
+    "label": "Read MoreUnlock Your Future: Selenium WebDriver Career Launcher Part 6"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(6) > article > div:nth-of-type(2) > p:nth-of-type(1) > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(6) > article > div:nth-of-type(2) > p:nth-of-type(1) > a",
+    "kind": "link",
+    "label": "“Selenium WebDriver Career Launcher”"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(7) > article > div:nth-of-type(1) > h2 > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(7) > article > div:nth-of-type(1) > h2 > a",
+    "kind": "link",
+    "label": "Unlock Your Future: Selenium WebDriver Career Launcher Part 5"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(7) > article > div:nth-of-type(2) > div > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(7) > article > div:nth-of-type(2) > div > a",
+    "kind": "link",
+    "label": "Read MoreUnlock Your Future: Selenium WebDriver Career Launcher Part 5"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(7) > article > div:nth-of-type(2) > p:nth-of-type(1) > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(7) > article > div:nth-of-type(2) > p:nth-of-type(1) > a",
+    "kind": "link",
+    "label": "“Selenium WebDriver Career Launcher”"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(8) > article > div:nth-of-type(1) > h2 > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(8) > article > div:nth-of-type(1) > h2 > a",
+    "kind": "link",
+    "label": "Unlock Your Future: Selenium WebDriver Career Launcher Part 4"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(8) > article > div:nth-of-type(2) > div > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(8) > article > div:nth-of-type(2) > div > a",
+    "kind": "link",
+    "label": "Read MoreUnlock Your Future: Selenium WebDriver Career Launcher Part 4"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(8) > article > div:nth-of-type(2) > p:nth-of-type(1) > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(8) > article > div:nth-of-type(2) > p:nth-of-type(1) > a",
+    "kind": "link",
+    "label": "“Selenium WebDriver Career Launcher”"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(9) > article > div:nth-of-type(1) > h2 > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(9) > article > div:nth-of-type(1) > h2 > a",
+    "kind": "link",
+    "label": "Unlock Your Future: Selenium WebDriver Career Launcher Part 3"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(9) > article > div:nth-of-type(2) > div > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(9) > article > div:nth-of-type(2) > div > a",
+    "kind": "link",
+    "label": "Read MoreUnlock Your Future: Selenium WebDriver Career Launcher Part 3"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#loop-container > div:nth-of-type(9) > article > div:nth-of-type(2) > p:nth-of-type(1) > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#loop-container > div:nth-of-type(9) > article > div:nth-of-type(2) > p:nth-of-type(1) > a",
+    "kind": "link",
+    "label": "“Selenium WebDriver Career Launcher”"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#main-container > nav > div > a:nth-of-type(1)",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#main-container > nav > div > a:nth-of-type(1)",
+    "kind": "link",
+    "label": "2"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#main-container > nav > div > a:nth-of-type(2)",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#main-container > nav > div > a:nth-of-type(2)",
+    "kind": "link",
+    "label": "3"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#main-container > nav > div > a:nth-of-type(3)",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#main-container > nav > div > a:nth-of-type(3)",
+    "kind": "link",
+    "label": "Next"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#menu-item-1082 > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#menu-item-1082 > a",
+    "kind": "link",
+    "label": "AI Workshop"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#menu-item-18 > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#menu-item-18 > a",
+    "kind": "link",
+    "label": "Contact"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#menu-item-19 > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#menu-item-19 > a",
+    "kind": "link",
+    "label": "Blog"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#menu-item-20 > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#menu-item-20 > a",
+    "kind": "link",
+    "label": "Practice"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#menu-item-21 > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#menu-item-21 > a",
+    "kind": "link",
+    "label": "Courses"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#menu-item-43 > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#menu-item-43 > a",
+    "kind": "link",
+    "label": "Home"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#site-footer > div > span > a:nth-of-type(1)",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#site-footer > div > span > a:nth-of-type(1)",
+    "kind": "link",
+    "label": "Practice Test Automation."
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#site-footer > div > span > a:nth-of-type(2)",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#site-footer > div > span > a:nth-of-type(2)",
+    "kind": "link",
+    "label": "Privacy Policy"
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|#site-title > a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "#site-title > a",
+    "kind": "link",
+    "label": ""
+   },
+   {
+    "key": "https://practicetestautomation.com/blog/|a",
+    "url": "https://practicetestautomation.com/blog/",
+    "selector": "a",
+    "kind": "link",
+    "label": "Press \"Enter\" to skip to content"
+   },
+   {
+    "key": "https://practicetestautomation.com/contact/|#menu-item-1082 > a",
+    "url": "https://practicetestautomation.com/contact/",
+    "selector": "#menu-item-1082 > a",
+    "kind": "link",
+    "label": "AI Workshop"
+   },
+   {
+    "key": "https://practicetestautomation.com/contact/|#menu-item-18 > a",
+    "url": "https://practicetestautomation.com/contact/",
+    "selector": "#menu-item-18 > a",
+    "kind": "link",
+    "label": "Contact"
+   },
+   {
+    "key": "https://practicetestautomation.com/contact/|#menu-item-19 > a",
+    "url": "https://practicetestautomation.com/contact/",
+    "selector": "#menu-item-19 > a",
+    "kind": "link",
+    "label": "Blog"
+   },
+   {
+    "key": "https://practicetestautomation.com/contact/|#menu-item-20 > a",
+    "url": "https://practicetestautomation.com/contact/",
+    "selector": "#menu-item-20 > a",
+    "kind": "link",
+    "label": "Practice"
+   },
+   {
+    "key": "https://practicetestautomation.com/contact/|#menu-item-21 > a",
+    "url": "https://practicetestautomation.com/contact/",
+    "selector": "#menu-item-21 > a",
+    "kind": "link",
+    "label": "Courses"
+   },
+   {
+    "key": "https://practicetestautomation.com/contact/|#menu-item-43 > a",
+    "url": "https://practicetestautomation.com/contact/",
+    "selector": "#menu-item-43 > a",
+    "kind": "link",
+    "label": "Home"
+   },
+   {
+    "key": "https://practicetestautomation.com/contact/|#site-footer > div > span > a:nth-of-type(1)",
+    "url": "https://practicetestautomation.com/contact/",
+    "selector": "#site-footer > div > span > a:nth-of-type(1)",
+    "kind": "link",
+    "label": "Practice Test Automation."
+   },
+   {
+    "key": "https://practicetestautomation.com/contact/|#site-footer > div > span > a:nth-of-type(2)",
+    "url": "https://practicetestautomation.com/contact/",
+    "selector": "#site-footer > div > span > a:nth-of-type(2)",
+    "kind": "link",
+    "label": "Privacy Policy"
+   },
+   {
+    "key": "https://practicetestautomation.com/contact/|#site-title > a",
+    "url": "https://practicetestautomation.com/contact/",
+    "selector": "#site-title > a",
+    "kind": "link",
+    "label": ""
+   },
+   {
+    "key": "https://practicetestautomation.com/contact/|#wpforms-161-field_0",
+    "url": "https://practicetestautomation.com/contact/",
+    "selector": "#wpforms-161-field_0",
+    "kind": "field",
+    "label": "First"
+   },
+   {
+    "key": "https://practicetestautomation.com/contact/|#wpforms-161-field_0-last",
+    "url": "https://practicetestautomation.com/contact/",
+    "selector": "#wpforms-161-field_0-last",
+    "kind": "field",
+    "label": "Last"
+   },
+   {
+    "key": "https://practicetestautomation.com/contact/|#wpforms-161-field_1",
+    "url": "https://practicetestautomation.com/contact/",
+    "selector": "#wpforms-161-field_1",
+    "kind": "field",
+    "label": "Email *"
+   },
+   {
+    "key": "https://practicetestautomation.com/contact/|#wpforms-161-field_2",
+    "url": "https://practicetestautomation.com/contact/",
+    "selector": "#wpforms-161-field_2",
+    "kind": "field",
+    "label": "Comment or Message *"
+   },
+   {
+    "key": "https://practicetestautomation.com/contact/|#wpforms-submit-161",
+    "url": "https://practicetestautomation.com/contact/",
+    "selector": "#wpforms-submit-161",
+    "kind": "button",
+    "label": "Submit"
+   },
+   {
+    "key": "https://practicetestautomation.com/contact/|a",
+    "url": "https://practicetestautomation.com/contact/",
+    "selector": "a",
+    "kind": "link",
+    "label": "Press \"Enter\" to skip to content"
+   },
+   {
+    "key": "https://practicetestautomation.com/contact/|input[name=\"g-recaptcha-hidden\"]",
+    "url": "https://practicetestautomation.com/contact/",
+    "selector": "input[name=\"g-recaptcha-hidden\"]",
+    "kind": "field",
+    "label": "g-recaptcha-hidden"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#advanced-selenium-grid-and-cloud > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#advanced-selenium-grid-and-cloud > a",
+    "kind": "link",
+    "label": "Advanced Selenium Grid and Cloud"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#advanced-selenium-testing-framework-with-java > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#advanced-selenium-testing-framework-with-java > a",
+    "kind": "link",
+    "label": "Advanced Selenium testing framework with Java"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#loop-container > div > article > div:nth-of-type(2) > h2:nth-of-type(1) > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#loop-container > div > article > div:nth-of-type(2) > h2:nth-of-type(1) > a",
+    "kind": "link",
+    "label": "Selenium WebDriver with Java: AI-Powered Test Automation"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#loop-container > div > article > div:nth-of-type(2) > h2:nth-of-type(2) > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#loop-container > div > article > div:nth-of-type(2) > h2:nth-of-type(2) > a",
+    "kind": "link",
+    "label": "Selenium WebDriver: Selenium Automation Testing with Python"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#loop-container > div > article > div:nth-of-type(2) > h2:nth-of-type(3) > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#loop-container > div > article > div:nth-of-type(2) > h2:nth-of-type(3) > a",
+    "kind": "link",
+    "label": "Java for Testers"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#loop-container > div > article > div:nth-of-type(2) > h2:nth-of-type(4) > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#loop-container > div > article > div:nth-of-type(2) > h2:nth-of-type(4) > a",
+    "kind": "link",
+    "label": "Python: The Complete Guide for Software Testers"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#loop-container > div > article > div:nth-of-type(2) > h2:nth-of-type(5) > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#loop-container > div > article > div:nth-of-type(2) > h2:nth-of-type(5) > a",
+    "kind": "link",
+    "label": "Advanced Selenium WebDriver with Java and TestNG"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#menu-item-1082 > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#menu-item-1082 > a",
+    "kind": "link",
+    "label": "AI Workshop"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#menu-item-18 > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#menu-item-18 > a",
+    "kind": "link",
+    "label": "Contact"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#menu-item-19 > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#menu-item-19 > a",
+    "kind": "link",
+    "label": "Blog"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#menu-item-20 > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#menu-item-20 > a",
+    "kind": "link",
+    "label": "Practice"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#menu-item-21 > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#menu-item-21 > a",
+    "kind": "link",
+    "label": "Courses"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#menu-item-43 > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#menu-item-43 > a",
+    "kind": "link",
+    "label": "Home"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#rest-assured-api-test-automation-for-beginners > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#rest-assured-api-test-automation-for-beginners > a",
+    "kind": "link",
+    "label": "REST Assured. API test automation for beginners"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#site-footer > div > span > a:nth-of-type(1)",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#site-footer > div > span > a:nth-of-type(1)",
+    "kind": "link",
+    "label": "Practice Test Automation."
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#site-footer > div > span > a:nth-of-type(2)",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#site-footer > div > span > a:nth-of-type(2)",
+    "kind": "link",
+    "label": "Privacy Policy"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#site-title > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#site-title > a",
+    "kind": "link",
+    "label": ""
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|#xpath-locators-for-selenium > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "#xpath-locators-for-selenium > a",
+    "kind": "link",
+    "label": "XPath and CSS Locators for Test Automation"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "a",
+    "kind": "link",
+    "label": "Press \"Enter\" to skip to content"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|div > article > div:nth-of-type(2) > div:nth-of-type(10) > div > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(10) > div > a",
+    "kind": "link",
+    "label": "Enroll in this course on Udemy"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|div > article > div:nth-of-type(2) > div:nth-of-type(12) > div > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(12) > div > a",
+    "kind": "link",
+    "label": "Enroll in this course on Udemy"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|div > article > div:nth-of-type(2) > div:nth-of-type(14) > div > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(14) > div > a",
+    "kind": "link",
+    "label": "Enroll in this course on Udemy"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|div > article > div:nth-of-type(2) > div:nth-of-type(16) > div > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(16) > div > a",
+    "kind": "link",
+    "label": "Enroll in this course on Udemy"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|div > article > div:nth-of-type(2) > div:nth-of-type(18) > div > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(18) > div > a",
+    "kind": "link",
+    "label": "Enroll in this course on Udemy"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|div > article > div:nth-of-type(2) > div:nth-of-type(2) > div > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(2) > div > a",
+    "kind": "link",
+    "label": "Enroll in this course on Udemy"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|div > article > div:nth-of-type(2) > div:nth-of-type(4) > div > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(4) > div > a",
+    "kind": "link",
+    "label": "Enroll in this course on Udemy"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|div > article > div:nth-of-type(2) > div:nth-of-type(6) > div > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(6) > div > a",
+    "kind": "link",
+    "label": "Enroll in this course on Udemy"
+   },
+   {
+    "key": "https://practicetestautomation.com/courses/|div > article > div:nth-of-type(2) > div:nth-of-type(8) > div > a",
+    "url": "https://practicetestautomation.com/courses/",
+    "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(8) > div > a",
+    "kind": "link",
+    "label": "Enroll in this course on Udemy"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice-test-login/|#menu-item-1082 > a",
+    "url": "https://practicetestautomation.com/practice-test-login/",
+    "selector": "#menu-item-1082 > a",
+    "kind": "link",
+    "label": "AI Workshop"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice-test-login/|#menu-item-18 > a",
+    "url": "https://practicetestautomation.com/practice-test-login/",
+    "selector": "#menu-item-18 > a",
+    "kind": "link",
+    "label": "Contact"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice-test-login/|#menu-item-19 > a",
+    "url": "https://practicetestautomation.com/practice-test-login/",
+    "selector": "#menu-item-19 > a",
+    "kind": "link",
+    "label": "Blog"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice-test-login/|#menu-item-20 > a",
+    "url": "https://practicetestautomation.com/practice-test-login/",
+    "selector": "#menu-item-20 > a",
+    "kind": "link",
+    "label": "Practice"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice-test-login/|#menu-item-21 > a",
+    "url": "https://practicetestautomation.com/practice-test-login/",
+    "selector": "#menu-item-21 > a",
+    "kind": "link",
+    "label": "Courses"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice-test-login/|#menu-item-43 > a",
+    "url": "https://practicetestautomation.com/practice-test-login/",
+    "selector": "#menu-item-43 > a",
+    "kind": "link",
+    "label": "Home"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice-test-login/|#password",
+    "url": "https://practicetestautomation.com/practice-test-login/",
+    "selector": "#password",
+    "kind": "field",
+    "label": "Password"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice-test-login/|#site-footer > div > span > a:nth-of-type(1)",
+    "url": "https://practicetestautomation.com/practice-test-login/",
+    "selector": "#site-footer > div > span > a:nth-of-type(1)",
+    "kind": "link",
+    "label": "Practice Test Automation."
+   },
+   {
+    "key": "https://practicetestautomation.com/practice-test-login/|#site-footer > div > span > a:nth-of-type(2)",
+    "url": "https://practicetestautomation.com/practice-test-login/",
+    "selector": "#site-footer > div > span > a:nth-of-type(2)",
+    "kind": "link",
+    "label": "Privacy Policy"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice-test-login/|#site-title > a",
+    "url": "https://practicetestautomation.com/practice-test-login/",
+    "selector": "#site-title > a",
+    "kind": "link",
+    "label": ""
+   },
+   {
+    "key": "https://practicetestautomation.com/practice-test-login/|#submit",
+    "url": "https://practicetestautomation.com/practice-test-login/",
+    "selector": "#submit",
+    "kind": "button",
+    "label": "Submit"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice-test-login/|#username",
+    "url": "https://practicetestautomation.com/practice-test-login/",
+    "selector": "#username",
+    "kind": "field",
+    "label": "Username"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice-test-login/|a",
+    "url": "https://practicetestautomation.com/practice-test-login/",
+    "selector": "a",
+    "kind": "link",
+    "label": "Press \"Enter\" to skip to content"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice/|#menu-item-1082 > a",
+    "url": "https://practicetestautomation.com/practice/",
+    "selector": "#menu-item-1082 > a",
+    "kind": "link",
+    "label": "AI Workshop"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice/|#menu-item-18 > a",
+    "url": "https://practicetestautomation.com/practice/",
+    "selector": "#menu-item-18 > a",
+    "kind": "link",
+    "label": "Contact"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice/|#menu-item-19 > a",
+    "url": "https://practicetestautomation.com/practice/",
+    "selector": "#menu-item-19 > a",
+    "kind": "link",
+    "label": "Blog"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice/|#menu-item-20 > a",
+    "url": "https://practicetestautomation.com/practice/",
+    "selector": "#menu-item-20 > a",
+    "kind": "link",
+    "label": "Practice"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice/|#menu-item-21 > a",
+    "url": "https://practicetestautomation.com/practice/",
+    "selector": "#menu-item-21 > a",
+    "kind": "link",
+    "label": "Courses"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice/|#menu-item-43 > a",
+    "url": "https://practicetestautomation.com/practice/",
+    "selector": "#menu-item-43 > a",
+    "kind": "link",
+    "label": "Home"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice/|#site-footer > div > span > a:nth-of-type(1)",
+    "url": "https://practicetestautomation.com/practice/",
+    "selector": "#site-footer > div > span > a:nth-of-type(1)",
+    "kind": "link",
+    "label": "Practice Test Automation."
+   },
+   {
+    "key": "https://practicetestautomation.com/practice/|#site-footer > div > span > a:nth-of-type(2)",
+    "url": "https://practicetestautomation.com/practice/",
+    "selector": "#site-footer > div > span > a:nth-of-type(2)",
+    "kind": "link",
+    "label": "Privacy Policy"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice/|#site-title > a",
+    "url": "https://practicetestautomation.com/practice/",
+    "selector": "#site-title > a",
+    "kind": "link",
+    "label": ""
+   },
+   {
+    "key": "https://practicetestautomation.com/practice/|a",
+    "url": "https://practicetestautomation.com/practice/",
+    "selector": "a",
+    "kind": "link",
+    "label": "Press \"Enter\" to skip to content"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice/|article > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > p > a",
+    "url": "https://practicetestautomation.com/practice/",
+    "selector": "article > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > p > a",
+    "kind": "link",
+    "label": "Test Login Page"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice/|article > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > p > a",
+    "url": "https://practicetestautomation.com/practice/",
+    "selector": "article > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > p > a",
+    "kind": "link",
+    "label": "Test Exceptions"
+   },
+   {
+    "key": "https://practicetestautomation.com/practice/|article > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > p > a",
+    "url": "https://practicetestautomation.com/practice/",
+    "selector": "article > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > p > a",
+    "kind": "link",
+    "label": "Test Table"
+   },
+   {
+    "key": "https://practicetestautomation.com/privacy-policy/|#loop-container > div > article > div:nth-of-type(2) > p:nth-of-type(2) > a",
+    "url": "https://practicetestautomation.com/privacy-policy/",
+    "selector": "#loop-container > div > article > div:nth-of-type(2) > p:nth-of-type(2) > a",
+    "kind": "link",
+    "label": "https://practicetestautomation.com/"
+   },
+   {
+    "key": "https://practicetestautomation.com/privacy-policy/|#menu-item-1082 > a",
+    "url": "https://practicetestautomation.com/privacy-policy/",
+    "selector": "#menu-item-1082 > a",
+    "kind": "link",
+    "label": "AI Workshop"
+   },
+   {
+    "key": "https://practicetestautomation.com/privacy-policy/|#menu-item-18 > a",
+    "url": "https://practicetestautomation.com/privacy-policy/",
+    "selector": "#menu-item-18 > a",
+    "kind": "link",
+    "label": "Contact"
+   },
+   {
+    "key": "https://practicetestautomation.com/privacy-policy/|#menu-item-19 > a",
+    "url": "https://practicetestautomation.com/privacy-policy/",
+    "selector": "#menu-item-19 > a",
+    "kind": "link",
+    "label": "Blog"
+   },
+   {
+    "key": "https://practicetestautomation.com/privacy-policy/|#menu-item-20 > a",
+    "url": "https://practicetestautomation.com/privacy-policy/",
+    "selector": "#menu-item-20 > a",
+    "kind": "link",
+    "label": "Practice"
+   },
+   {
+    "key": "https://practicetestautomation.com/privacy-policy/|#menu-item-21 > a",
+    "url": "https://practicetestautomation.com/privacy-policy/",
+    "selector": "#menu-item-21 > a",
+    "kind": "link",
+    "label": "Courses"
+   },
+   {
+    "key": "https://practicetestautomation.com/privacy-policy/|#menu-item-43 > a",
+    "url": "https://practicetestautomation.com/privacy-policy/",
+    "selector": "#menu-item-43 > a",
+    "kind": "link",
+    "label": "Home"
+   },
+   {
+    "key": "https://practicetestautomation.com/privacy-policy/|#site-footer > div > span > a:nth-of-type(1)",
+    "url": "https://practicetestautomation.com/privacy-policy/",
+    "selector": "#site-footer > div > span > a:nth-of-type(1)",
+    "kind": "link",
+    "label": "Practice Test Automation."
+   },
+   {
+    "key": "https://practicetestautomation.com/privacy-policy/|#site-footer > div > span > a:nth-of-type(2)",
+    "url": "https://practicetestautomation.com/privacy-policy/",
+    "selector": "#site-footer > div > span > a:nth-of-type(2)",
+    "kind": "link",
+    "label": "Privacy Policy"
+   },
+   {
+    "key": "https://practicetestautomation.com/privacy-policy/|#site-title > a",
+    "url": "https://practicetestautomation.com/privacy-policy/",
+    "selector": "#site-title > a",
+    "kind": "link",
+    "label": ""
+   },
+   {
+    "key": "https://practicetestautomation.com/privacy-policy/|a",
+    "url": "https://practicetestautomation.com/privacy-policy/",
+    "selector": "a",
+    "kind": "link",
+    "label": "Press \"Enter\" to skip to content"
+   },
+   {
+    "key": "https://practicetestautomation.com/privacy-policy/|article > div:nth-of-type(2) > p:nth-of-type(28) > strong > em > a",
+    "url": "https://practicetestautomation.com/privacy-policy/",
+    "selector": "article > div:nth-of-type(2) > p:nth-of-type(28) > strong > em > a",
+    "kind": "link",
+    "label": "https://practicetestautomation.com/contact/"
+   }
+  ],
+  "exercised": [],
+  "testsCompared": []
+ }
+}

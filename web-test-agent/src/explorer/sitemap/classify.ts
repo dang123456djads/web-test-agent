@@ -9,6 +9,22 @@ import { FieldInfo, FormClassification, FormInfo } from './model';
 // has a password field, so it is checked before login).
 // ============================================================
 
+/**
+ * Inputs that are not for a person, by name / id: captcha tokens and honeypots.
+ * The extractor also drops invisible ones (0–2px, clipped, off-screen, aria-hidden);
+ * this name check also cleans site maps saved before that rule existed.
+ */
+export function isNonUserField(f: Pick<FieldInfo, 'name' | 'id' | 'type'>): boolean {
+  if (['hidden', 'submit', 'button', 'reset', 'image'].includes(f.type)) return true;
+  const sig = `${f.name ?? ''} ${f.id ?? ''}`;
+  return /captcha|turnstile/i.test(sig) || /honey|(^|[\s\[_-])hp([\s\]_-]|$)|ohnohoney|ak_hp/i.test(sig);
+}
+
+/** The fields of a form a person fills (captcha / honeypot / hidden left out) */
+export function userFields(form: Pick<FormInfo, 'fields'>): FieldInfo[] {
+  return form.fields.filter((f) => !isNonUserField(f));
+}
+
 const WORDS = {
   login: /\b(log ?in|sign ?in|signin|login|dang nhap|username|user name|ten dang nhap)\b/,
   register: /\b(register|registration|sign ?up|signup|create (an )?account|dang ky|tao tai khoan|confirm password|repeat password|retype|xac nhan mat khau|nhap lai mat khau)\b/,

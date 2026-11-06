@@ -1,5 +1,6 @@
 import { failedFirst } from './builder';
 import { ReportV2, StepV2, TestV2 } from './model';
+import { candidatesNote } from './healing';
 
 // ============================================================
 // Report v2 HTML – web-test-agent / src/report-v2/html.ts
@@ -61,11 +62,19 @@ function testBlock(t: TestV2, open: boolean): string {
         .join('')}</tbody></table>`
     : '<p class="muted">Test không có assertion.</p>';
   const healing = t.healing.length
-    ? `<h4>Tự sửa locator (healing)</h4><table class="tbl"><thead><tr><th>Bước</th><th>Locator cũ</th><th>Locator mới</th><th>Chiến lược</th><th>Độ tin cậy</th><th>Top 3 ứng viên</th><th>Kết quả</th></tr></thead><tbody>${t.healing
+    ? `<h4>Tự sửa locator (healing)</h4><table class="tbl"><thead><tr><th>Bước</th><th>Locator cũ</th><th>Locator mới</th><th>Chiến lược</th><th>Độ tin cậy</th><th>Ứng viên (mỗi dòng 1 phần tử)</th><th>Kết quả</th></tr></thead><tbody>${t.healing
         .map(
           (h) =>
-            `<tr><td class="mono">${h.stepOrder}</td><td><code>${htmlEscape(h.oldLocator)}</code></td><td><code>${htmlEscape(h.newLocator ?? '–')}</code></td><td>${htmlEscape(h.strategy ?? '–')}${h.usedLlm ? ' (LLM)' : ''}</td><td class="mono">${h.confidence === null ? '–' : h.confidence.toFixed(2)}</td><td><ol>${h.topCandidates
-              .map((c) => `<li><code>${htmlEscape(c.locator)}</code> <span class="muted">${htmlEscape(c.strategy)} ${c.score.toFixed(2)}</span></li>`)
+            `<tr><td class="mono">${h.stepOrder}</td><td><code>${htmlEscape(h.oldLocator)}</code></td><td><code>${htmlEscape(h.newLocator ?? '–')}</code></td><td>${htmlEscape(h.strategy ?? '–')}${h.usedLlm ? ' (LLM)' : ''}</td><td class="mono">${h.confidence === null ? '–' : h.confidence.toFixed(2)}</td><td>${(() => {
+              const note = candidatesNote(h.distinctElements, h.topCandidates);
+              return note ? `<div class="muted">${htmlEscape(note)}</div>` : '';
+            })()}<ol>${h.topCandidates
+              .map(
+                (c) =>
+                  `<li><code>${htmlEscape(c.locator)}</code> <span class="muted">${htmlEscape(c.strategy)} ${c.score.toFixed(2)}</span>${
+                    c.alsoMatchedBy?.length ? `<div class="muted">cùng phần tử, cũng khớp qua: ${c.alsoMatchedBy.map((l) => `<code>${htmlEscape(l)}</code>`).join(', ')}</div>` : ''
+                  }</li>`
+              )
               .join('')}</ol></td><td><span class="pill p-${h.accepted ? 'passed' : 'failed'}">${h.accepted ? 'chấp nhận' : 'từ chối'}</span><div class="muted">${htmlEscape(h.reason)}</div></td></tr>`
         )
         .join('')}</tbody></table>`

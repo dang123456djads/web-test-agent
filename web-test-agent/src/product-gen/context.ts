@@ -3,6 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import type { CompactElement, PageSignal } from '../observer/types';
 import type { FieldInfo, FormInfo, SiteMap } from '../explorer/sitemap/model';
+import { userFields } from '../explorer/sitemap/classify';
 
 // ============================================================
 // Product generator context – web-test-agent / src/product-gen/context.ts
@@ -46,7 +47,7 @@ export function fieldElement(f: FieldInfo): CompactElement {
 
 /** Observed elements and signals of the page state a form belongs to */
 export function validationInputs(map: SiteMap, form: FormInfo): { elements: CompactElement[]; signals: PageSignal[]; observedTexts: string[] } {
-  const elements: CompactElement[] = form.fields.map(fieldElement);
+  const elements: CompactElement[] = userFields(form).map(fieldElement);
   const states = map.states.filter((s) => s.url.split('#')[0] === form.url.split('#')[0]);
   const seen = new Set(elements.map((e) => e.id ?? e.name));
   for (const s of states) {

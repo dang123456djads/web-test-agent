@@ -7,6 +7,7 @@ import { BudgetedLlmClient } from '../safety/budgeted-llm-client';
 import { SafetyGuard } from '../safety/safety-guard';
 import { LlmUsageRecorder } from '../report-v2/llm-usage';
 import type { FormInfo, SiteMap } from '../explorer/sitemap/model';
+import { userFields } from '../explorer/sitemap/classify';
 import { loadProductPrompt, PRODUCT_GEN_VERSION, siteMapHash, validationInputs } from './context';
 import { DesignedCase, designForSiteMap, DesignOptions, SkippedDesign } from './design';
 
@@ -149,7 +150,7 @@ function siteMapForPrompt(map: SiteMap, opts: ProductGenOptions) {
       heading: f.heading,
       url: f.url,
       submit: f.submit ? { selector: f.submit.selector, label: f.submit.label } : null,
-      fields: f.fields.map((x) => ({ selector: x.selector, type: x.type, label: x.label, required: x.required, pattern: x.pattern, minLength: x.minLength, maxLength: x.maxLength, min: x.min, max: x.max, options: x.options.map((o) => o.value) })),
+      fields: userFields(f).map((x) => ({ selector: x.selector, type: x.type, label: x.label, required: x.required, pattern: x.pattern, minLength: x.minLength, maxLength: x.maxLength, min: x.min, max: x.max, options: x.options.map((o) => o.value) })),
       feedback: validationInputs(map, f).signals.filter((s) => s.type === 'feedback').map((s) => s.selector),
       observedTexts: validationInputs(map, f).observedTexts,
     })),

@@ -422,6 +422,12 @@ function App() {
                 />
               </div>
 
+              {/* The generation modes explore the page and design cases from its forms: they never read the command */}
+              {isGenMode(mode) ? (
+                <p className="form-note" id="command-hidden-note">
+                  Chế độ này tự khám phá trang và sinh test từ các form tìm thấy, nên không cần lệnh kiểm thử.
+                </p>
+              ) : (
               <div className="form-group">
                 <label htmlFor="command-input">Test command</label>
                 <textarea
@@ -456,6 +462,7 @@ function App() {
                   ))}
                 </div>
               </div>
+              )}
 
               <div className="form-group">
                 <span className="form-label" id="mode-label">Test source</span>

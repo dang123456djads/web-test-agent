@@ -111,6 +111,10 @@ describe('report v2 on real runs', () => {
     expect(h.topCandidates.length).toBeGreaterThan(0);
     expect(h.topCandidates.length).toBeLessThanOrEqual(3);
     expect(h.topCandidates[0].locator).toBe('#email');
+    // candidates are distinct elements: never the same element listed twice
+    expect(h.distinctElements).toBeGreaterThanOrEqual(h.topCandidates.length);
+    expect(new Set(h.topCandidates.map((c) => c.locator)).size).toBe(h.topCandidates.length);
+    for (const c of h.topCandidates.slice(1)) expect([c.locator, ...(c.alsoMatchedBy ?? [])]).not.toContain('#email');
     expect(h.reason).toMatch(/vượt ngưỡng tin cậy và bước chạy lại thành công/);
     expect(t.steps[0]).toMatchObject({ healed: true, locator: '#email', outcome: 'passed' });
     expect(report.summary).toMatchObject({ healingCount: 1, healedAccepted: 1, passed: 1 });

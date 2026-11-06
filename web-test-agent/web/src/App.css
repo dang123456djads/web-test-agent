@@ -810,3 +810,10 @@
   color: var(--fail);
   overflow-wrap: anywhere;
 }
+
+/* Shown instead of the command field when a generation mode ignores it */
+.form-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
