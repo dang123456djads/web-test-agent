@@ -617,7 +617,7 @@ export async function executeRun(runId: string, url: string, objective: string, 
 
     addLog(runId, 'info', 'test-reporter', 'report_generating', 'Generating HTML and JSON execution reports');
     const finishedAt = new Date().toISOString();
-    const exportResult = await new TestReporter().generateAndExportAll(
+    const exportResult = await new TestReporter(runOptions.reportsRoot ? { outputDir: reportsRoot } : undefined).generateAndExportAll(
       {
         projectName: 'Web Test Agent Dashboard Run',
         evaluationResults,

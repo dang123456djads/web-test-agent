@@ -14,7 +14,7 @@ import { LlmUsageRecorder } from '../../src/report-v2/llm-usage';
 import { isSafeRunId, loadReportV2, reportDirOf, writeReportV2 } from '../../src/report-v2/writer';
 import { looksLikeSelector } from '../../src/report-v2/evidence';
 import { ReportV2Schema, StepV2 } from '../../src/report-v2/model';
-import { parseRunArgs } from '../../src/server/run-cli';
+import { parseRunArgs, reproduceArgs } from '../../src/server/run-cli';
 import { LLMClient } from '../../src/llm/types';
 import { uniqueTempDir } from '../helpers/temp-dir';
 
@@ -262,7 +262,9 @@ describe('small helpers', () => {
   });
 
   it('run-cli arguments', () => {
-    expect(parseRunArgs(['--url', 'http://x/', '--command', 'Đăng xuất', '--mode', 'library'])).toEqual({ url: 'http://x/', command: 'Đăng xuất', mode: 'library', keepSiteState: false, scenarios: null });
+    expect(parseRunArgs(['--url', 'http://x/', '--command', 'Đăng xuất', '--mode', 'library'])).toEqual({ url: 'http://x/', command: 'Đăng xuất', mode: 'library', keepSiteState: false, scenarios: null, db: null, reportsRoot: null });
+    expect(parseRunArgs(['--url', 'u', '--command', 'c', '--db', 'tmp/a.db', '--reports', 'tmp/r'])).toMatchObject({ db: 'tmp/a.db', reportsRoot: 'tmp/r' });
+    expect(reproduceArgs(['--url', 'u', '--db', 'x.db', '--scenarios', 's', '--reports', 'r'])).toEqual(['--url', 'u', '--scenarios', 's']);
     expect(parseRunArgs(['--url', 'u', '--scenarios', 'experiments/generated-product/x/run1/scenarios'])).toMatchObject({ mode: 'library', command: 'Phát lại các ca đã lưu (run1)', scenarios: 'experiments/generated-product/x/run1/scenarios' });
     expect(parseRunArgs(['--url', 'u', '--command', 'c', '--keep-site-state'])).toMatchObject({ keepSiteState: true });
     expect(parseRunArgs(['--url', 'http://x/', '--command', 'a'])).toMatchObject({ mode: 'auto' });
