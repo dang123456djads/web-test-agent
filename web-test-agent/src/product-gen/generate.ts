@@ -9,7 +9,8 @@ import { SafetyGuard } from '../safety/safety-guard';
 import { LlmUsageRecorder } from '../report-v2/llm-usage';
 import type { FormInfo, SiteMap } from '../explorer/sitemap/model';
 import { userFields } from '../explorer/sitemap/classify';
-import { loadProductPrompt, PRODUCT_GEN_VERSION, siteMapHash, validationInputs } from './context';
+import { loadProductPrompt, PRODUCT_GEN_VERSION, PRODUCT_PROMPT_VERSION, siteMapHash, validationInputs } from './context';
+import { provenance, Provenance } from './provenance';
 import { DesignedCase, designForSiteMap, DesignOptions, SkippedDesign } from './design';
 
 // ============================================================
@@ -60,6 +61,8 @@ export interface ProductGenOptions extends DesignOptions {
   /** Write the records (default true) */
   record?: boolean;
   outRoot?: string;
+  /** Folder name of the site under outRoot (default: from the start URL, e.g. file_demo-site, 127_0_0_1_5173) */
+  siteKey?: string;
   /** Similarity at or above which two cases are near-duplicates. Default 0.9 */
   duplicateThreshold?: number;
   now?: () => Date;
@@ -67,6 +70,8 @@ export interface ProductGenOptions extends DesignOptions {
 
 export interface ProductGenResult {
   generatorVersion: typeof PRODUCT_GEN_VERSION;
+  /** Code that produced this result (commit + whether src/ or prompts were modified) */
+  provenance: Provenance;
   mode: ProductMode;
   siteMapHash: string;
   prompt: { version: string; sha256: string } | null;
@@ -212,7 +217,7 @@ export async function generateProductTests(map: SiteMap, opts: ProductGenOptions
   if (opts.mode === 'ai') {
     if (!opts.llm) throw new Error('AI mode needs an LLM client (GEMINI_API_KEY); use mode "heuristic" without AI');
     const p = loadProductPrompt();
-    prompt = { version: PRODUCT_GEN_VERSION, sha256: p.sha256 };
+    prompt = { version: PRODUCT_PROMPT_VERSION, sha256: p.sha256 };
     const guard = new SafetyGuard({ maxLlmCalls: opts.maxLlmCalls ?? 2, maxActions: 0 });
     const usage = new LlmUsageRecorder();
     const llm = new BudgetedLlmClient(usage.wrap(opts.llm), guard);
@@ -286,6 +291,7 @@ export async function generateProductTests(map: SiteMap, opts: ProductGenOptions
   const merged = similarMerged + validatorMerged;
   const result: ProductGenResult = {
     generatorVersion: PRODUCT_GEN_VERSION,
+    provenance: provenance(),
     mode: opts.mode,
     siteMapHash: siteMapHash(map),
     prompt,
@@ -311,7 +317,7 @@ function siteKey(map: SiteMap): string {
 
 export function recordRun(map: SiteMap, r: ProductGenResult, opts: ProductGenOptions): string {
   const now = (opts.now ?? (() => new Date()))();
-  const dir = path.join(opts.outRoot ?? DEFAULT_PRODUCT_OUT_ROOT, siteKey(map), `${now.toISOString().replace(/[:.]/g, '-')}_${r.mode}`);
+  const dir = path.join(opts.outRoot ?? DEFAULT_PRODUCT_OUT_ROOT, opts.siteKey ?? siteKey(map), `${now.toISOString().replace(/[:.]/g, '-')}_${r.mode}`);
   fs.mkdirSync(path.join(dir, 'scenarios'), { recursive: true });
   const accepted = r.cases.filter((c) => c.verdict.accepted);
   const runnable = accepted.filter((c) => c.verdict.runnable && c.testCase);
@@ -319,6 +325,8 @@ export function recordRun(map: SiteMap, r: ProductGenResult, opts: ProductGenOpt
   for (const c of r.cases) for (const f of c.verdict.validationFlags) flagCounts[f] = (flagCounts[f] ?? 0) + 1;
   const meta = {
     generatorVersion: r.generatorVersion,
+    commit: r.provenance.commit,
+    codeDirty: r.provenance.dirty,
     mode: r.mode,
     createdAt: now.toISOString(),
     siteMap: { version: map.version, startUrl: map.startUrl, hash: r.siteMapHash, forms: map.forms.length },
@@ -348,7 +356,7 @@ export function recordRun(map: SiteMap, r: ProductGenResult, opts: ProductGenOpt
   fs.writeFileSync(path.join(dir, '_run.meta.json'), JSON.stringify(meta, null, 2) + '\n');
   fs.writeFileSync(path.join(dir, 'cases.json'), JSON.stringify(r.cases, null, 2) + '\n');
   for (const c of runnable) {
-    const scenario = { id: c.caseId, category: 'generated', mutation: null, testCase: c.testCase };
+    const scenario = { id: c.caseId, category: 'generated', mutation: null, testCase: c.testCase, generator: { version: r.generatorVersion, ...r.provenance } };
     fs.writeFileSync(path.join(dir, 'scenarios', `${c.caseId}.json`), JSON.stringify(scenario, null, 2) + '\n');
   }
   return dir;

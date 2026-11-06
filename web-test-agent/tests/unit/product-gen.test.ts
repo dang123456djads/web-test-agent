@@ -224,12 +224,19 @@ describe('heuristic mode uses the existing validator, records in its own folder'
       expect(r.prompt).toBeNull();
       expect(r.cases.filter((c) => c.verdict.accepted).length).toBeGreaterThan(5);
       const meta = JSON.parse(fs.readFileSync(path.join(r.outDir!, '_run.meta.json'), 'utf-8'));
-      expect(meta).toMatchObject({ generatorVersion: 'product-v2.0', mode: 'heuristic', siteMap: { version: SITE_MAP_VERSION, hash: r.siteMapHash }, llmCalls: 0 });
+      expect(meta).toMatchObject({ generatorVersion: 'product-v2.0.1', mode: 'heuristic', siteMap: { version: SITE_MAP_VERSION, hash: r.siteMapHash }, llmCalls: 0 });
+      // traceability: every record carries the commit that produced it (and whether src/ or prompts were modified)
+      expect(meta.commit).toMatch(/^[0-9a-f]{40}$/);
+      expect(typeof meta.codeDirty).toBe('boolean');
+      expect(r.provenance).toEqual({ commit: meta.commit, dirty: meta.codeDirty });
       expect(path.relative(out, r.outDir!).replace(/\\/g, '/')).toBe('127_0_0_1_1/2026-11-05T10-00-00-000Z_heuristic');
       const files = fs.readdirSync(path.join(r.outDir!, 'scenarios'));
       expect(files.length).toBe(r.cases.filter((c) => c.verdict.runnable).length);
       const sc = JSON.parse(fs.readFileSync(path.join(r.outDir!, 'scenarios', files[0]), 'utf-8'));
-      expect(sc).toMatchObject({ category: 'generated', mutation: null, testCase: { startUrl: URL0 } });
+      expect(sc).toMatchObject({ category: 'generated', mutation: null, testCase: { startUrl: URL0 }, generator: { version: 'product-v2.0.1', commit: meta.commit } });
+      // a fixed folder name for local fixtures on random ports
+      const named = await generateProductTests(siteMap([bookingForm], true), { mode: 'heuristic', outRoot: out, siteKey: 'fixture_booking', now: () => new Date('2026-11-05T10:00:00Z') });
+      expect(path.relative(out, named.outDir!).replace(/\\/g, '/')).toBe('fixture_booking/2026-11-05T10-00-00-000Z_heuristic');
       expect(sc.testCase.steps.every((s: any) => s.locator)).toBe(true);
     } finally {
       spy.mockRestore();
@@ -381,6 +388,8 @@ describe('product:generate arguments', () => {
   it('parses mode, sources and the LLM budget', () => {
     expect(parseProductArgs(['--site-map', 'x.json'])).toMatchObject({ siteMap: 'x.json', mode: 'heuristic', maxLlmCalls: 2 });
     expect(parseProductArgs(['--url', 'http://x/', '--mode', 'ai', '--max-llm-calls', '99'])).toMatchObject({ mode: 'ai', maxLlmCalls: 10 });
+    expect(parseProductArgs(['--url', 'http://x/', '--site-key', 'fixture_booking'])).toMatchObject({ siteKey: 'fixture_booking' });
+    expect(() => parseProductArgs(['--url', 'http://x/', '--site-key', '../x'])).toThrow(/--site-key/);
     expect(() => parseProductArgs(['--mode', 'ai'])).toThrow(/Usage/);
     expect(() => parseProductArgs(['--url', 'u', '--mode', 'x'])).toThrow(/heuristic or ai/);
   });

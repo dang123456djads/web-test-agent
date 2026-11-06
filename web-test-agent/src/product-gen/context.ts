@@ -13,7 +13,16 @@ import { userFields } from '../explorer/sitemap/classify';
 // prompt file: no defect catalog, no seeded-defect docs, no defect results.
 // ============================================================
 
-export const PRODUCT_GEN_VERSION = 'product-v2.0';
+/**
+ * Generator version, written into every record.
+ *  product-v2.0    first release (2026-11-05)
+ *  product-v2.0.1  captcha / honeypot / invisible fields are never designed or filled;
+ *                  positive cases can be completed with the user's data and expected
+ *                  outcome on the review screen; records carry the commit (provenance.ts)
+ */
+export const PRODUCT_GEN_VERSION = 'product-v2.0.1';
+/** The LLM prompt did not change in v2.0.1: its version and hash stay those of docs/prompts/product-index.json */
+export const PRODUCT_PROMPT_VERSION = 'product-v2.0';
 export const PRODUCT_PROMPT_FILE = path.resolve(__dirname, '..', '..', 'docs', 'prompts', 'product-v2.0.txt');
 
 export function sha256Lf(text: string): string {

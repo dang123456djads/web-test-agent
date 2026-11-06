@@ -7,6 +7,8 @@ import { crawlSiteMap, clampBudgets } from '../explorer/sitemap/crawler';
 import type { SiteMap } from '../explorer/sitemap/model';
 import { CaseCompletion, completeCase, CompletionError, generateProductTests, ProductCase, ProductGenOptions, ProductGenResult, ProductMode } from '../product-gen/generate';
 import { createDefaultLlmClient } from '../llm/default-client';
+import { PRODUCT_GEN_VERSION } from '../product-gen/context';
+import { provenance } from '../product-gen/provenance';
 import type { LLMClient } from '../llm/types';
 import { checkTargetUrl, loadOriginPolicy } from '../safety/origin-policy';
 import { createRun } from './runs-store';
@@ -83,12 +85,14 @@ function recordCompletion(job: GenJob, map: SiteMap, c: ProductCase, input: Case
   const secret = fillsPassword(map, c);
   if (!secret && c.verdict.runnable && c.testCase) {
     fs.mkdirSync(path.join(job.result.outDir, 'scenarios'), { recursive: true });
-    fs.writeFileSync(path.join(job.result.outDir, 'scenarios', `${c.caseId}.json`), JSON.stringify({ id: c.caseId, category: 'generated', mutation: null, testCase: c.testCase }, null, 2) + '\n');
+    fs.writeFileSync(path.join(job.result.outDir, 'scenarios', `${c.caseId}.json`), JSON.stringify({ id: c.caseId, category: 'generated', mutation: null, testCase: c.testCase, generator: { version: PRODUCT_GEN_VERSION, ...provenance(), completedFrom: c.completedFrom } }, null, 2) + '\n');
   }
   const file = path.join(job.result.outDir, 'completions.json');
   const log = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf-8')) : [];
   log.push({
     at: new Date().toISOString(),
+    generatorVersion: PRODUCT_GEN_VERSION,
+    ...provenance(),
     from: c.completedFrom,
     to: c.caseId,
     runnable: c.verdict.runnable,
