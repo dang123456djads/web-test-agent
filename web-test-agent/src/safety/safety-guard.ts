@@ -15,6 +15,12 @@ import { ALL_RISK_CATEGORIES, classifyElement, ElementFacts, RiskCategory } from
 //  3. Network  – main-frame navigations (incl. popups) and non-GET
 //                requests to origins outside the allowed set are
 //                aborted; read-only mode also aborts same-origin writes.
+//  4. Location – Playwright routes never see redirect hops (server 3xx,
+//                meta refresh, JS location changes all land without a
+//                routable request), so every main-frame navigation is
+//                re-checked when it commits. A page that landed outside
+//                the allowed origins is "off-origin": its requests are
+//                aborted and GuardedExecutor refuses every action on it.
 // ============================================================
 
 const log = getLogger('safety-guard');
@@ -74,6 +80,9 @@ export class SafetyGuard {
   private readonly startedAt = Date.now();
   private readonly violations: SafetyViolation[] = [];
   private readonly routed = new Map<BrowserContext, (route: Route) => Promise<void>>();
+  private readonly listeners = new Map<BrowserContext, () => void>();
+  /** Pages whose main frame committed a URL outside the allowed origins -> that URL */
+  private readonly offOrigin = new WeakMap<Page, string>();
   private actions = 0;
   private llmCalls = 0;
   private halt: HaltReason | null = null;
@@ -205,6 +214,37 @@ export class SafetyGuard {
     return null;
   }
 
+  /**
+   * Re-check where the page actually is (after redirects of any kind).
+   * Returns a block when its main frame is outside the allowed origins;
+   * the violation is recorded once per page and URL.
+   */
+  checkLocation(page: Page): ActionBlock | null {
+    let url: string;
+    try {
+      url = page.url();
+    } catch {
+      return null;
+    }
+    if (this.isNavigationAllowed(url)) {
+      this.offOrigin.delete(page);
+      return null;
+    }
+    return this.markOffOrigin(page, url);
+  }
+
+  /** URL the page was redirected to outside the allowed origins, or null */
+  offOriginUrl(page: Page): string | null {
+    return this.offOrigin.get(page) ?? null;
+  }
+
+  private markOffOrigin(page: Page, url: string): ActionBlock {
+    const detail = `redirect left allowed origins: ${url}`;
+    if (this.offOrigin.get(page) === url) return { detail };
+    this.offOrigin.set(page, url);
+    return this.block({ detail }, 'blocked_navigation');
+  }
+
   private block(b: ActionBlock, kind: ViolationKind): ActionBlock {
     this.record({ kind, detail: b.detail, category: b.category });
     log.warn({ event: 'safety_block', kind, ...b }, `Safety guard blocked: ${b.detail}`);
@@ -226,13 +266,19 @@ export class SafetyGuard {
     const handler = async (route: Route) => {
       const req = route.request();
       let mainFrameNavigation = false;
+      let owner: Page | null = null;
       try {
-        mainFrameNavigation = req.isNavigationRequest() && req.frame() === req.frame().page().mainFrame();
+        owner = req.frame().page();
+        mainFrameNavigation = req.isNavigationRequest() && req.frame() === owner.mainFrame();
       } catch {
         mainFrameNavigation = false; // service-worker / detached-frame requests
       }
       if (mainFrameNavigation && !this.isNavigationAllowed(req.url())) {
         this.block({ detail: `navigation outside allowed origins: ${req.url()}` }, 'blocked_navigation');
+        return route.abort('blockedbyclient');
+      }
+      // A page that was redirected off-origin loads nothing more (navigating back to an allowed URL is fine)
+      if (!mainFrameNavigation && owner && this.offOrigin.has(owner)) {
         return route.abort('blockedbyclient');
       }
       if (!SAFE_METHODS.has(req.method())) {
@@ -249,6 +295,29 @@ export class SafetyGuard {
     };
     await context.route('**/*', handler);
     this.routed.set(context, handler);
+
+    // Redirect hops are invisible to routes: re-check each main-frame commit (and each redirect hop as it is requested)
+    const watch = (p: Page) => {
+      p.on('framenavigated', (frame) => {
+        if (frame === p.mainFrame()) this.checkLocation(p);
+      });
+    };
+    const onRequest = (req: import('playwright').Request) => {
+      try {
+        if (!req.redirectedFrom() || !req.isNavigationRequest()) return;
+        const p = req.frame().page();
+        if (req.frame() === p.mainFrame() && !this.isNavigationAllowed(req.url())) this.markOffOrigin(p, req.url());
+      } catch {
+        /* detached frame */
+      }
+    };
+    for (const p of context.pages()) watch(p);
+    context.on('page', watch);
+    context.on('request', onRequest);
+    this.listeners.set(context, () => {
+      context.off('page', watch);
+      context.off('request', onRequest);
+    });
   }
 
   async detach(page: Page): Promise<void> {
@@ -257,6 +326,8 @@ export class SafetyGuard {
     if (!handler) return;
     await context.unroute('**/*', handler).catch(() => {});
     this.routed.delete(context);
+    this.listeners.get(context)?.();
+    this.listeners.delete(context);
   }
 
   report(): SafetyReport {

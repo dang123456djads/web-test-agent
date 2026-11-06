@@ -275,6 +275,10 @@ export async function runTestCase(
     // Network guard before the first request, so the page load is covered too
     await guard.attach(page);
     await page.goto(testCase.startUrl, { waitUntil: 'domcontentloaded' });
+    // The start URL may itself redirect away (server 3xx / meta / JS): never run steps there
+    await page.waitForLoadState('load', { timeout: 5000 }).catch(() => {});
+    const startAway = guard.checkLocation(page);
+    if (startAway) throw new Error(`Blocked by safety policy: ${startAway.detail}`);
     if (options.resetSite !== false) await resetDemoSite(page);
 
     const executor = new GuardedExecutor(guard, EXECUTOR_OPTIONS);
@@ -442,6 +446,9 @@ export async function runTestCase(
       // Assertions check once, without waiting; the network guard's request routing delays rendering
       // after a navigating click, so let the page finish loading first (no-op when nothing navigated)
       await page.waitForLoadState('load', { timeout: 10_000 }).catch(() => {});
+      // Assertions are never judged on a page a redirect took off-origin: the test is UNKNOWN instead
+      const away = guard.checkLocation(page);
+      if (away) throw new Error(`Blocked by safety policy: ${away.detail}`);
       for (const assertion of testCase.assertions) {
         assertionResults.push(await evaluateTestAssertion(assertion, page));
       }

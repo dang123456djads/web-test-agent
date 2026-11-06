@@ -87,7 +87,9 @@ export function shortError(err: string | null | undefined, max = 220): string {
 export function explainError(err: string | null | undefined): string {
   const e = shortError(err);
   if (!e) return 'không rõ lỗi';
-  let m = /Blocked by safety policy: (.*)$/.exec(e);
+  let m = /Blocked by safety policy: redirect left allowed origins: (.*)$/.exec(e);
+  if (m) return `bị lớp an toàn dừng lại vì trang đã bị chuyển hướng (redirect) ra origin không được phép: ${m[1]}`;
+  m = /Blocked by safety policy: (.*)$/.exec(e);
   if (m) return `bị lớp an toàn chặn (${m[1]})`;
   m = /Safety budget exhausted \((.*)\)/.exec(e);
   if (m) return `hết ngân sách an toàn (${m[1]})`;
@@ -119,6 +121,9 @@ function assertionLabel(a: CollectedAssertion): string {
 }
 
 export function decideVerdict(t: CollectedTest): { verdict: Verdict; reason: string; failureKind: string | null } {
+  if (t.runError && /Blocked by safety policy/.test(t.runError)) {
+    return { verdict: 'UNKNOWN', reason: `Test ${explainError(t.runError)}. Không kết luận được về ứng dụng.`, failureKind: 'blocked_by_safety' };
+  }
   if (t.runError) {
     return { verdict: 'UNKNOWN', reason: `Không chạy được test: ${explainError(t.runError)}. Không kết luận được về ứng dụng.`, failureKind: 'run_error' };
   }
@@ -201,7 +206,12 @@ export function safetyRule(v: SafetyViolation): { rule: string; reason: string }
         reason: `Thao tác bị chặn vì thuộc nhóm rủi ro "${v.category ?? 'không rõ'}" (ví dụ xoá, thanh toán, gửi dữ liệu).`,
       };
     case 'blocked_navigation':
-      return { rule: 'origin-allowlist', reason: 'Điều hướng ra ngoài các origin được phép (docs/origin-allowlist.json).' };
+      return /^redirect left allowed origins/.test(v.detail)
+        ? {
+            rule: 'redirect-guard',
+            reason: 'Trang bị chuyển hướng (redirect máy chủ, meta hoặc JavaScript) ra ngoài các origin được phép; mọi thao tác trên trang đó bị từ chối và test dừng lại.',
+          }
+        : { rule: 'origin-allowlist', reason: 'Điều hướng ra ngoài các origin được phép (docs/origin-allowlist.json).' };
     case 'blocked_request':
       return /read-only network/.test(v.detail)
         ? { rule: 'read-only-network', reason: 'Mạng chỉ đọc: request ghi (POST/PUT/DELETE…) bị chặn vì trang không phải site của dự án.' }

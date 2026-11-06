@@ -8,7 +8,8 @@ import { SafetyGuard } from './safety-guard';
 // Drop-in Executor that asks the SafetyGuard before every action.
 // Refused actions never touch the page and come back as status
 // "skipped" with the reason, so Agent / BfsExplorer / replay treat
-// them as a failed step and the planner sees why.
+// them as a failed step and the planner sees why. Pages that a
+// redirect took outside the allowed origins are never acted on.
 // ============================================================
 
 export class GuardedExecutor extends Executor {
@@ -24,6 +25,11 @@ export class GuardedExecutor extends Executor {
     page: Page,
     testCaseId: string = '00000000-0000-0000-0000-000000000000'
   ): Promise<ExecutionResult> {
+    // Never act on a page that a redirect (server, meta or JS) took outside the allowed origins
+    const away = this.guard.checkLocation(page);
+    if (away) {
+      return refused(action, testCaseId, `Blocked by safety policy: ${away.detail}`);
+    }
     if (!this.guard.consumeAction()) {
       return refused(action, testCaseId, `Safety budget exhausted (${this.guard.haltReason})`);
     }
@@ -31,7 +37,13 @@ export class GuardedExecutor extends Executor {
     if (block) {
       return refused(action, testCaseId, `Blocked by safety policy: ${block.detail}`);
     }
-    return super.execute(action, page, testCaseId);
+    const result = await super.execute(action, page, testCaseId);
+    // The action itself may have triggered a redirect off-origin: stop the test here
+    const after = this.guard.checkLocation(page);
+    if (after) {
+      return { ...refused(action, testCaseId, `Blocked by safety policy: ${after.detail}`), duration_ms: result.duration_ms };
+    }
+    return result;
   }
 }
 
