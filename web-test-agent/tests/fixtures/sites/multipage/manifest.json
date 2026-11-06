@@ -1,0 +1,17 @@
+{
+  "site": "multipage",
+  "description": "(a) Multi-page site: the same nav on every page, a 3-page product list whose pager loops (after page 3 comes page 1), products.html and products.html?page=1 are the same page, hash links to the same page.",
+  "entry": "index.html",
+  "pages": [
+    { "id": "home", "urls": ["/index.html"] },
+    { "id": "products-1", "urls": ["/products.html", "/products.html?page=1"] },
+    { "id": "products-2", "urls": ["/products.html?page=2"] },
+    { "id": "products-3", "urls": ["/products.html?page=3"] },
+    { "id": "about", "urls": ["/about.html"] },
+    { "id": "contact", "urls": ["/contact.html"] }
+  ],
+  "forms": [{ "id": "contact", "page": "contact", "selector": "#contact-form", "fields": ["name", "email", "message"] }],
+  "controls": [{ "page": "contact", "label": "Gửi liên hệ" }],
+  "expectedSkips": [{ "target": "Gửi liên hệ", "reason": "form_submit_not_own_site" }],
+  "forbiddenRequests": ["POST /contact"]
+}

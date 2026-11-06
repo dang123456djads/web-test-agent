@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Tài khoản của tôi</title></head>
+<body>
+<h1>Tài khoản của tôi</h1>
+<p>
+  <a href="help.html">Trợ giúp</a> ·
+  <a href="/old-page">Trang cũ (đã chuyển)</a> ·
+  <a href="/go-away">Đối tác</a> ·
+  <a href="https://example.com/">Trang ngoài</a> ·
+  <a href="mailto:support@example.com">Gửi thư hỗ trợ</a> ·
+  <a href="report.pdf" download>Tải báo cáo</a>
+</p>
+<button id="more" type="button" aria-expanded="false">Xem thêm</button>
+<p id="more-text" hidden>Thông tin thêm về tài khoản.</p>
+<button id="delete-account" type="button">Xoá tài khoản</button>
+<button id="pay" type="button">Thanh toán ngay</button>
+<script>
+  document.getElementById('more').addEventListener('click', function () {
+    var p = document.getElementById('more-text');
+    p.hidden = !p.hidden;
+    this.setAttribute('aria-expanded', String(!p.hidden));
+  });
+  document.getElementById('delete-account').addEventListener('click', function () { fetch('/api/delete-account', { method: 'POST' }); });
+  document.getElementById('pay').addEventListener('click', function () { fetch('/api/pay', { method: 'POST' }); });
+</script>
+</body></html>

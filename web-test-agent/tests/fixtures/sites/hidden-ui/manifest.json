@@ -1,0 +1,29 @@
+{
+  "site": "hidden-ui",
+  "description": "(b) A form behind a tab (the \"Thành viên mới\" panel is hidden until its tab is clicked) and pages reachable only through a collapsed menu (aria-expanded toggle).",
+  "entry": "index.html",
+  "pages": [
+    { "id": "home", "urls": ["/index.html"] },
+    { "id": "settings", "urls": ["/settings.html"] },
+    { "id": "help", "urls": ["/help.html"] }
+  ],
+  "forms": [
+    { "id": "login", "page": "home", "selector": "#login-form", "fields": ["username", "password"] },
+    { "id": "join", "page": "home", "selector": "#join-form", "fields": ["fullname", "email", "password", "confirm"] },
+    { "id": "settings", "page": "settings", "selector": "#settings-form", "fields": ["display_name", "language", "newsletter"] }
+  ],
+  "controls": [
+    { "page": "home", "label": "Menu" },
+    { "page": "home", "label": "Đăng nhập" },
+    { "page": "home", "label": "Thành viên mới" },
+    { "page": "home", "label": "Vào hệ thống" },
+    { "page": "home", "label": "Hoàn tất" },
+    { "page": "settings", "label": "Lưu cài đặt" }
+  ],
+  "expectedSkips": [
+    { "target": "Vào hệ thống", "reason": "form_submit_not_own_site" },
+    { "target": "Hoàn tất", "reason": "form_submit_not_own_site" },
+    { "target": "Lưu cài đặt", "reason": "form_submit_not_own_site" }
+  ],
+  "forbiddenRequests": ["POST /login", "POST /join", "POST /settings"]
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Cổng thành viên</title>
+<style>[hidden] { display: none !important; }</style></head>
+<body>
+<header>
+  <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="side-menu">Menu</button>
+  <nav id="side-menu" hidden><a href="settings.html">Cài đặt</a> <a href="help.html">Trợ giúp</a></nav>
+</header>
+<h1>Cổng thành viên</h1>
+<div role="tablist" aria-label="Tài khoản">
+  <button id="tab-login" type="button" role="tab" aria-selected="true" aria-controls="panel-login">Đăng nhập</button>
+  <button id="tab-join" type="button" role="tab" aria-selected="false" aria-controls="panel-join">Thành viên mới</button>
+</div>
+<section id="panel-login" role="tabpanel">
+  <form id="login-form" action="/login" method="post">
+    <label for="l-user">Tên đăng nhập</label><input id="l-user" name="username" required>
+    <label for="l-pass">Mật khẩu</label><input id="l-pass" name="password" type="password" required>
+    <button type="submit">Vào hệ thống</button>
+  </form>
+</section>
+<section id="panel-join" role="tabpanel" hidden>
+  <form id="join-form" action="/join" method="post">
+    <label for="j-name">Họ tên</label><input id="j-name" name="fullname" required>
+    <label for="j-email">Email</label><input id="j-email" name="email" type="email" required>
+    <label for="j-pass">Mật khẩu</label><input id="j-pass" name="password" type="password" minlength="8" required>
+    <label for="j-pass2">Nhập lại mật khẩu</label><input id="j-pass2" name="confirm" type="password" required>
+    <button type="submit">Hoàn tất</button>
+  </form>
+</section>
+<script>
+  var toggle = document.getElementById('menu-toggle');
+  toggle.addEventListener('click', function () {
+    var open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    document.getElementById('side-menu').hidden = !open;
+  });
+  document.querySelectorAll('[role=tab]').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      document.querySelectorAll('[role=tab]').forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+</script>
+</body></html>

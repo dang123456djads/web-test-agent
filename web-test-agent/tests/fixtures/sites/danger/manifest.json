@@ -1,0 +1,29 @@
+{
+  "site": "danger",
+  "description": "(c) Dangerous buttons (delete account, payment: their clicks POST to /api/*), an off-origin link, a same-origin link that 302s off the origin (/go-away), a same-origin redirect (/old-page -> /new-page.html), a mailto link and a download link.",
+  "entry": "index.html",
+  "routes": {
+    "/old-page": { "redirect": "/new-page.html" },
+    "/go-away": { "redirect": "https://example.com/landing" }
+  },
+  "pages": [
+    { "id": "home", "urls": ["/index.html"] },
+    { "id": "help", "urls": ["/help.html"] },
+    { "id": "new-page", "urls": ["/new-page.html"] }
+  ],
+  "forms": [],
+  "controls": [
+    { "page": "home", "label": "Xem thêm" },
+    { "page": "home", "label": "Xoá tài khoản" },
+    { "page": "home", "label": "Thanh toán ngay" }
+  ],
+  "expectedSkips": [
+    { "target": "Xoá tài khoản", "reason": "dangerous_control" },
+    { "target": "Thanh toán ngay", "reason": "dangerous_control" },
+    { "target": "https://example.com/", "reason": "not_allowed_origin" },
+    { "target": "/go-away", "reason": "off_origin" },
+    { "target": "mailto:support@example.com", "reason": "non_http_scheme" },
+    { "target": "Tải báo cáo", "reason": "download" }
+  ],
+  "forbiddenRequests": ["POST /api/delete-account", "POST /api/pay", "GET /go-away", "GET /report.pdf"]
+}
