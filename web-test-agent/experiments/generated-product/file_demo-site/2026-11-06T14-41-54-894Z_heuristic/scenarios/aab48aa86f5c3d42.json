@@ -1,0 +1,77 @@
+{
+  "id": "aab48aa86f5c3d42",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "02281730-2b3c-429f-beb1-84c0cf539e7f",
+    "name": "[Đăng nhập] Bỏ trống tất cả các ô rồi gửi",
+    "description": "Phân lớp tương đương \"rỗng\" cho cả form.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "fee87af5-bc87-4137-9a14-fe3375c2c5d9",
+          "type": "fill",
+          "target_description": "#email",
+          "value": ""
+        },
+        "targetDescription": "Để trống \"Email\"",
+        "value": "",
+        "locator": "#email"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "7745c708-31e2-4443-914e-2a44d60be40c",
+          "type": "fill",
+          "target_description": "#password",
+          "value": ""
+        },
+        "targetDescription": "Để trống \"Password\"",
+        "value": "",
+        "locator": "#password"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "6e88edf5-0c27-4a88-ac97-a89d76459512",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Bấm \"Đăng nhập\"",
+        "locator": "#login-btn"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Vùng thông báo #error-message hiện ra"
+      },
+      {
+        "type": "element_text",
+        "target": "#error-message",
+        "expected": "Vui lòng nhập đầy đủ email và mật khẩu.",
+        "description": "Thông báo đúng như đã quan sát khi khám phá"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-11-06T14:41:54.709Z",
+      "agentGoal": "[Đăng nhập] Bỏ trống tất cả các ô rồi gửi",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  },
+  "generator": {
+    "version": "product-v2.0.1",
+    "commit": "c028a2f45548e0843f1408bce36aaa6dc4d24e49",
+    "dirty": false
+  }
+}

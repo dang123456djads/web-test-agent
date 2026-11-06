@@ -1,0 +1,71 @@
+{
+  "id": "2eee59e777038dfe",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "a851e6a4-1719-4307-b7c2-b58ffca246fc",
+    "name": "[Form \"Đặt lịch hẹn\"] Bỏ trống ô bắt buộc \"Số người\"",
+    "description": "\"Số người\" có thuộc tính required.",
+    "startUrl": "http://127.0.0.1:55747/booking.html",
+    "preconditions": [],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "d5ff3f10-68ef-46f6-9adf-ab3848c79c80",
+          "type": "fill",
+          "target_description": "#people",
+          "value": ""
+        },
+        "targetDescription": "Để trống \"Số người\"",
+        "value": "",
+        "locator": "#people"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "2b852b71-acc0-4b4a-b424-ab721213f587",
+          "type": "select",
+          "target_description": "#room",
+          "value": "a"
+        },
+        "targetDescription": "Chọn \"Phòng\"",
+        "value": "a",
+        "locator": "#room"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "f9a46c0e-571b-4675-92fa-ada01845020e",
+          "type": "click",
+          "target_description": "Xác nhận"
+        },
+        "targetDescription": "Bấm \"Xác nhận\"",
+        "locator": "#booking-form > button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "/booking.html",
+        "description": "Vẫn ở trang của form (trình duyệt chặn gửi)"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-11-06T14:46:52.344Z",
+      "agentGoal": "[Form \"Đặt lịch hẹn\"] Bỏ trống ô bắt buộc \"Số người\"",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  },
+  "generator": {
+    "version": "product-v2.0.1",
+    "commit": "c028a2f45548e0843f1408bce36aaa6dc4d24e49",
+    "dirty": false
+  }
+}

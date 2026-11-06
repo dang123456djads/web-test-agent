@@ -1,0 +1,1274 @@
+[
+  {
+    "caseId": "f54ce79f587621f7",
+    "origin": "deterministic",
+    "formId": "60dbce2fa9dcfd19",
+    "technique": "success-path",
+    "name": "[Form \"Đặt lịch hẹn\"] Điền dữ liệu hợp lệ rồi gửi",
+    "rationale": "Lớp hợp lệ của mọi ô. Chưa có kết quả mong đợi do người dùng cung cấp: chỉ kiểm tra không có lỗi (outcome_unobservable, như quy tắc RQ1).",
+    "raw": {
+      "name": "[Form \"Đặt lịch hẹn\"] Điền dữ liệu hợp lệ rồi gửi",
+      "description": "Lớp hợp lệ của mọi ô.",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#people",
+            "value": "5"
+          },
+          "targetDescription": "Nhập \"Số người\""
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "select",
+            "target_description": "#room",
+            "value": "a"
+          },
+          "targetDescription": "Chọn \"Phòng\""
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\""
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "Không có thông báo lỗi hiển thị"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "Chưa có kết quả mong đợi do người dùng cung cấp: chỉ kiểm tra không có lỗi (outcome_unobservable, như quy tắc RQ1).",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    "verdict": {
+      "accepted": true,
+      "runnable": false,
+      "validationFlags": [
+        "outcome_unobservable",
+        "needs_test_data",
+        "weak_oracle"
+      ],
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "isPositive": true
+    },
+    "testCase": {
+      "id": "27da8348-6185-4c10-a874-d53e6a4834a4",
+      "name": "[Form \"Đặt lịch hẹn\"] Điền dữ liệu hợp lệ rồi gửi",
+      "description": "Lớp hợp lệ của mọi ô.",
+      "startUrl": "http://127.0.0.1:55747/booking.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "6b835496-bd97-4fe2-a0a9-b1d77c82458c",
+            "type": "fill",
+            "target_description": "#people",
+            "value": "5"
+          },
+          "targetDescription": "Nhập \"Số người\"",
+          "value": "5",
+          "locator": "#people"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "52b30fc7-855b-41e1-9e4f-8da4f45203fa",
+            "type": "select",
+            "target_description": "#room",
+            "value": "a"
+          },
+          "targetDescription": "Chọn \"Phòng\"",
+          "value": "a",
+          "locator": "#room"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "6b8c59b8-df46-4984-bfbb-6a560b6950e3",
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\"",
+          "locator": "#booking-form > button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "Không có thông báo lỗi hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-11-06T14:46:52.336Z",
+        "agentGoal": "[Form \"Đặt lịch hẹn\"] Điền dữ liệu hợp lệ rồi gửi",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "positive",
+          "valid"
+        ]
+      }
+    },
+    "mergedFrom": []
+  },
+  {
+    "caseId": "83029115d0cac852",
+    "origin": "deterministic",
+    "formId": "60dbce2fa9dcfd19",
+    "technique": "all-empty",
+    "name": "[Form \"Đặt lịch hẹn\"] Bỏ trống tất cả các ô rồi gửi",
+    "rationale": "Phân lớp tương đương \"rỗng\" cho cả form. Ràng buộc HTML (required / type / pattern / min-max / độ dài) làm trình duyệt chặn gửi form; chỉ kiểm tra được là không rời trang.",
+    "raw": {
+      "name": "[Form \"Đặt lịch hẹn\"] Bỏ trống tất cả các ô rồi gửi",
+      "description": "Phân lớp tương đương \"rỗng\" cho cả form.",
+      "category": "negative_empty",
+      "isPositive": false,
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#people",
+            "value": ""
+          },
+          "targetDescription": "Để trống \"Số người\""
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "select",
+            "target_description": "#room",
+            "value": ""
+          },
+          "targetDescription": "Chọn \"Phòng\""
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\""
+        }
+      ],
+      "assertions": [
+        {
+          "type": "url_contains",
+          "expected": "/booking.html",
+          "description": "Vẫn ở trang của form (trình duyệt chặn gửi)"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "Ràng buộc HTML (required / type / pattern / min-max / độ dài) làm trình duyệt chặn gửi form; chỉ kiểm tra được là không rời trang.",
+      "validationFlags": []
+    },
+    "verdict": {
+      "accepted": true,
+      "runnable": true,
+      "validationFlags": [
+        "intentional_empty_input"
+      ],
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "isPositive": false
+    },
+    "testCase": {
+      "id": "4032988a-b44e-45c1-9574-b5a5ed9dceac",
+      "name": "[Form \"Đặt lịch hẹn\"] Bỏ trống tất cả các ô rồi gửi",
+      "description": "Phân lớp tương đương \"rỗng\" cho cả form.",
+      "startUrl": "http://127.0.0.1:55747/booking.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "6284f73e-d392-40be-ae90-da510501615d",
+            "type": "fill",
+            "target_description": "#people",
+            "value": ""
+          },
+          "targetDescription": "Để trống \"Số người\"",
+          "value": "",
+          "locator": "#people"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "84145127-0a1d-46e1-8cff-094d618c9442",
+            "type": "select",
+            "target_description": "#room",
+            "value": ""
+          },
+          "targetDescription": "Chọn \"Phòng\"",
+          "value": "",
+          "locator": "#room"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "c61ee391-81e2-47f0-8098-d3773046ab4e",
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\"",
+          "locator": "#booking-form > button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "url_contains",
+          "expected": "/booking.html",
+          "description": "Vẫn ở trang của form (trình duyệt chặn gửi)"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-11-06T14:46:52.343Z",
+        "agentGoal": "[Form \"Đặt lịch hẹn\"] Bỏ trống tất cả các ô rồi gửi",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "negative_empty",
+          "invalid"
+        ]
+      }
+    },
+    "mergedFrom": []
+  },
+  {
+    "caseId": "2eee59e777038dfe",
+    "origin": "deterministic",
+    "formId": "60dbce2fa9dcfd19",
+    "technique": "required-missing",
+    "name": "[Form \"Đặt lịch hẹn\"] Bỏ trống ô bắt buộc \"Số người\"",
+    "rationale": "\"Số người\" có thuộc tính required. Ràng buộc HTML (required / type / pattern / min-max / độ dài) làm trình duyệt chặn gửi form; chỉ kiểm tra được là không rời trang.",
+    "raw": {
+      "name": "[Form \"Đặt lịch hẹn\"] Bỏ trống ô bắt buộc \"Số người\"",
+      "description": "\"Số người\" có thuộc tính required.",
+      "category": "negative_empty",
+      "isPositive": false,
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#people",
+            "value": ""
+          },
+          "targetDescription": "Để trống \"Số người\""
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "select",
+            "target_description": "#room",
+            "value": "a"
+          },
+          "targetDescription": "Chọn \"Phòng\""
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\""
+        }
+      ],
+      "assertions": [
+        {
+          "type": "url_contains",
+          "expected": "/booking.html",
+          "description": "Vẫn ở trang của form (trình duyệt chặn gửi)"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "Ràng buộc HTML (required / type / pattern / min-max / độ dài) làm trình duyệt chặn gửi form; chỉ kiểm tra được là không rời trang.",
+      "validationFlags": []
+    },
+    "verdict": {
+      "accepted": true,
+      "runnable": true,
+      "validationFlags": [
+        "intentional_empty_input"
+      ],
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "isPositive": false
+    },
+    "testCase": {
+      "id": "a851e6a4-1719-4307-b7c2-b58ffca246fc",
+      "name": "[Form \"Đặt lịch hẹn\"] Bỏ trống ô bắt buộc \"Số người\"",
+      "description": "\"Số người\" có thuộc tính required.",
+      "startUrl": "http://127.0.0.1:55747/booking.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "d5ff3f10-68ef-46f6-9adf-ab3848c79c80",
+            "type": "fill",
+            "target_description": "#people",
+            "value": ""
+          },
+          "targetDescription": "Để trống \"Số người\"",
+          "value": "",
+          "locator": "#people"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "2b852b71-acc0-4b4a-b424-ab721213f587",
+            "type": "select",
+            "target_description": "#room",
+            "value": "a"
+          },
+          "targetDescription": "Chọn \"Phòng\"",
+          "value": "a",
+          "locator": "#room"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "f9a46c0e-571b-4675-92fa-ada01845020e",
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\"",
+          "locator": "#booking-form > button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "url_contains",
+          "expected": "/booking.html",
+          "description": "Vẫn ở trang của form (trình duyệt chặn gửi)"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-11-06T14:46:52.344Z",
+        "agentGoal": "[Form \"Đặt lịch hẹn\"] Bỏ trống ô bắt buộc \"Số người\"",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "negative_empty",
+          "invalid"
+        ]
+      }
+    },
+    "mergedFrom": []
+  },
+  {
+    "caseId": "a8c52e3da5eba471",
+    "origin": "deterministic",
+    "formId": "60dbce2fa9dcfd19",
+    "technique": "number-range",
+    "name": "[Form \"Đặt lịch hẹn\"] \"Số người\" = 0 (nhỏ hơn min 1)",
+    "rationale": "Biên dưới min=1. Ràng buộc HTML (required / type / pattern / min-max / độ dài) làm trình duyệt chặn gửi form; chỉ kiểm tra được là không rời trang.",
+    "raw": {
+      "name": "[Form \"Đặt lịch hẹn\"] \"Số người\" = 0 (nhỏ hơn min 1)",
+      "description": "Biên dưới min=1.",
+      "category": "negative_invalid_input",
+      "isPositive": false,
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#people",
+            "value": "0"
+          },
+          "targetDescription": "Nhập \"Số người\""
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "select",
+            "target_description": "#room",
+            "value": "a"
+          },
+          "targetDescription": "Chọn \"Phòng\""
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\""
+        }
+      ],
+      "assertions": [
+        {
+          "type": "url_contains",
+          "expected": "/booking.html",
+          "description": "Vẫn ở trang của form (trình duyệt chặn gửi)"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "Ràng buộc HTML (required / type / pattern / min-max / độ dài) làm trình duyệt chặn gửi form; chỉ kiểm tra được là không rời trang.",
+      "validationFlags": []
+    },
+    "verdict": {
+      "accepted": true,
+      "runnable": true,
+      "validationFlags": [],
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "isPositive": false
+    },
+    "testCase": {
+      "id": "be8ff9aa-aa74-43ea-a0bf-2462a61c1883",
+      "name": "[Form \"Đặt lịch hẹn\"] \"Số người\" = 0 (nhỏ hơn min 1)",
+      "description": "Biên dưới min=1.",
+      "startUrl": "http://127.0.0.1:55747/booking.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "477c93e4-bae9-49d7-b950-756d6b41f337",
+            "type": "fill",
+            "target_description": "#people",
+            "value": "0"
+          },
+          "targetDescription": "Nhập \"Số người\"",
+          "value": "0",
+          "locator": "#people"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "5e08c439-8d4b-486a-ac30-9382f0e9269a",
+            "type": "select",
+            "target_description": "#room",
+            "value": "a"
+          },
+          "targetDescription": "Chọn \"Phòng\"",
+          "value": "a",
+          "locator": "#room"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "b6fa198c-4ed4-46e6-b4f5-b7f417e4e113",
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\"",
+          "locator": "#booking-form > button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "url_contains",
+          "expected": "/booking.html",
+          "description": "Vẫn ở trang của form (trình duyệt chặn gửi)"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-11-06T14:46:52.345Z",
+        "agentGoal": "[Form \"Đặt lịch hẹn\"] \"Số người\" = 0 (nhỏ hơn min 1)",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "negative_invalid_input",
+          "invalid"
+        ]
+      }
+    },
+    "mergedFrom": []
+  },
+  {
+    "caseId": "c4b66afd93ecd130",
+    "origin": "deterministic",
+    "formId": "60dbce2fa9dcfd19",
+    "technique": "number-range",
+    "name": "[Form \"Đặt lịch hẹn\"] \"Số người\" = 1 (bằng min)",
+    "rationale": "Biên dưới min=1, hợp lệ. Chưa có kết quả mong đợi do người dùng cung cấp: chỉ kiểm tra không có lỗi (outcome_unobservable, như quy tắc RQ1).",
+    "raw": {
+      "name": "[Form \"Đặt lịch hẹn\"] \"Số người\" = 1 (bằng min)",
+      "description": "Biên dưới min=1, hợp lệ.",
+      "category": "boundary",
+      "isPositive": true,
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#people",
+            "value": "1"
+          },
+          "targetDescription": "Nhập \"Số người\""
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "select",
+            "target_description": "#room",
+            "value": "a"
+          },
+          "targetDescription": "Chọn \"Phòng\""
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\""
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "Không có thông báo lỗi hiển thị"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "Chưa có kết quả mong đợi do người dùng cung cấp: chỉ kiểm tra không có lỗi (outcome_unobservable, như quy tắc RQ1).",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    "verdict": {
+      "accepted": true,
+      "runnable": false,
+      "validationFlags": [
+        "outcome_unobservable",
+        "needs_test_data",
+        "weak_oracle"
+      ],
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "isPositive": true
+    },
+    "testCase": {
+      "id": "faa86688-26ba-4d4d-a083-8e1bbc5f6880",
+      "name": "[Form \"Đặt lịch hẹn\"] \"Số người\" = 1 (bằng min)",
+      "description": "Biên dưới min=1, hợp lệ.",
+      "startUrl": "http://127.0.0.1:55747/booking.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "86f21a85-97d4-4eb3-9c37-c6d997414359",
+            "type": "fill",
+            "target_description": "#people",
+            "value": "1"
+          },
+          "targetDescription": "Nhập \"Số người\"",
+          "value": "1",
+          "locator": "#people"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "928f9e42-d7fc-459e-b3c7-73d2a89ebaaf",
+            "type": "select",
+            "target_description": "#room",
+            "value": "a"
+          },
+          "targetDescription": "Chọn \"Phòng\"",
+          "value": "a",
+          "locator": "#room"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "d09fc600-9e3a-4393-bccc-0e94415a0a76",
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\"",
+          "locator": "#booking-form > button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "Không có thông báo lỗi hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-11-06T14:46:52.346Z",
+        "agentGoal": "[Form \"Đặt lịch hẹn\"] \"Số người\" = 1 (bằng min)",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "boundary",
+          "valid"
+        ]
+      }
+    },
+    "mergedFrom": []
+  },
+  {
+    "caseId": "d01f41712960c8fb",
+    "origin": "deterministic",
+    "formId": "60dbce2fa9dcfd19",
+    "technique": "number-range",
+    "name": "[Form \"Đặt lịch hẹn\"] \"Số người\" = 10 (bằng max)",
+    "rationale": "Biên trên max=10, hợp lệ. Chưa có kết quả mong đợi do người dùng cung cấp: chỉ kiểm tra không có lỗi (outcome_unobservable, như quy tắc RQ1).",
+    "raw": {
+      "name": "[Form \"Đặt lịch hẹn\"] \"Số người\" = 10 (bằng max)",
+      "description": "Biên trên max=10, hợp lệ.",
+      "category": "boundary",
+      "isPositive": true,
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#people",
+            "value": "10"
+          },
+          "targetDescription": "Nhập \"Số người\""
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "select",
+            "target_description": "#room",
+            "value": "a"
+          },
+          "targetDescription": "Chọn \"Phòng\""
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\""
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "Không có thông báo lỗi hiển thị"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "Chưa có kết quả mong đợi do người dùng cung cấp: chỉ kiểm tra không có lỗi (outcome_unobservable, như quy tắc RQ1).",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    "verdict": {
+      "accepted": true,
+      "runnable": false,
+      "validationFlags": [
+        "outcome_unobservable",
+        "needs_test_data",
+        "weak_oracle"
+      ],
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "isPositive": true
+    },
+    "testCase": {
+      "id": "48a41889-1348-4fbb-874c-60207162edac",
+      "name": "[Form \"Đặt lịch hẹn\"] \"Số người\" = 10 (bằng max)",
+      "description": "Biên trên max=10, hợp lệ.",
+      "startUrl": "http://127.0.0.1:55747/booking.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "4302fe75-804d-4728-a72b-2f5f1b74a102",
+            "type": "fill",
+            "target_description": "#people",
+            "value": "10"
+          },
+          "targetDescription": "Nhập \"Số người\"",
+          "value": "10",
+          "locator": "#people"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "666f1a53-8de7-46c4-8f71-44bbde2fefa8",
+            "type": "select",
+            "target_description": "#room",
+            "value": "a"
+          },
+          "targetDescription": "Chọn \"Phòng\"",
+          "value": "a",
+          "locator": "#room"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "070cfe02-eb92-4652-9aaf-0b9af0a3047c",
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\"",
+          "locator": "#booking-form > button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "Không có thông báo lỗi hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-11-06T14:46:52.347Z",
+        "agentGoal": "[Form \"Đặt lịch hẹn\"] \"Số người\" = 10 (bằng max)",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "boundary",
+          "valid"
+        ]
+      }
+    },
+    "mergedFrom": []
+  },
+  {
+    "caseId": "7b3c02b6b8833f57",
+    "origin": "deterministic",
+    "formId": "60dbce2fa9dcfd19",
+    "technique": "number-range",
+    "name": "[Form \"Đặt lịch hẹn\"] \"Số người\" = 11 (lớn hơn max 10)",
+    "rationale": "Biên trên max=10. Ràng buộc HTML (required / type / pattern / min-max / độ dài) làm trình duyệt chặn gửi form; chỉ kiểm tra được là không rời trang.",
+    "raw": {
+      "name": "[Form \"Đặt lịch hẹn\"] \"Số người\" = 11 (lớn hơn max 10)",
+      "description": "Biên trên max=10.",
+      "category": "negative_invalid_input",
+      "isPositive": false,
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#people",
+            "value": "11"
+          },
+          "targetDescription": "Nhập \"Số người\""
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "select",
+            "target_description": "#room",
+            "value": "a"
+          },
+          "targetDescription": "Chọn \"Phòng\""
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\""
+        }
+      ],
+      "assertions": [
+        {
+          "type": "url_contains",
+          "expected": "/booking.html",
+          "description": "Vẫn ở trang của form (trình duyệt chặn gửi)"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "Ràng buộc HTML (required / type / pattern / min-max / độ dài) làm trình duyệt chặn gửi form; chỉ kiểm tra được là không rời trang.",
+      "validationFlags": []
+    },
+    "verdict": {
+      "accepted": true,
+      "runnable": true,
+      "validationFlags": [],
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "isPositive": false
+    },
+    "testCase": {
+      "id": "76887633-ee50-4a83-9129-c13189c355d1",
+      "name": "[Form \"Đặt lịch hẹn\"] \"Số người\" = 11 (lớn hơn max 10)",
+      "description": "Biên trên max=10.",
+      "startUrl": "http://127.0.0.1:55747/booking.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "7e333749-46cb-45c1-b91e-36e12f2f9409",
+            "type": "fill",
+            "target_description": "#people",
+            "value": "11"
+          },
+          "targetDescription": "Nhập \"Số người\"",
+          "value": "11",
+          "locator": "#people"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "de1bc624-96a4-455d-b7fd-e7c1522cb5b2",
+            "type": "select",
+            "target_description": "#room",
+            "value": "a"
+          },
+          "targetDescription": "Chọn \"Phòng\"",
+          "value": "a",
+          "locator": "#room"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "354bb28c-530d-4754-bcfc-b466131f5703",
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\"",
+          "locator": "#booking-form > button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "url_contains",
+          "expected": "/booking.html",
+          "description": "Vẫn ở trang của form (trình duyệt chặn gửi)"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-11-06T14:46:52.347Z",
+        "agentGoal": "[Form \"Đặt lịch hẹn\"] \"Số người\" = 11 (lớn hơn max 10)",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "negative_invalid_input",
+          "invalid"
+        ]
+      }
+    },
+    "mergedFrom": []
+  },
+  {
+    "caseId": "8e73bf8ffffa5d68",
+    "origin": "deterministic",
+    "formId": "60dbce2fa9dcfd19",
+    "technique": "number-range",
+    "name": "[Form \"Đặt lịch hẹn\"] \"Số người\" không phải số: \"abc\"",
+    "rationale": "Lớp không hợp lệ của kiểu number (trình duyệt không nhận chữ). Ràng buộc HTML (required / type / pattern / min-max / độ dài) làm trình duyệt chặn gửi form; chỉ kiểm tra được là không rời trang.",
+    "raw": {
+      "name": "[Form \"Đặt lịch hẹn\"] \"Số người\" không phải số: \"abc\"",
+      "description": "Lớp không hợp lệ của kiểu number (trình duyệt không nhận chữ).",
+      "category": "negative_invalid_input",
+      "isPositive": false,
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#people",
+            "value": "abc"
+          },
+          "targetDescription": "Nhập \"Số người\""
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "select",
+            "target_description": "#room",
+            "value": "a"
+          },
+          "targetDescription": "Chọn \"Phòng\""
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\""
+        }
+      ],
+      "assertions": [
+        {
+          "type": "url_contains",
+          "expected": "/booking.html",
+          "description": "Vẫn ở trang của form (trình duyệt chặn gửi)"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "Ràng buộc HTML (required / type / pattern / min-max / độ dài) làm trình duyệt chặn gửi form; chỉ kiểm tra được là không rời trang.",
+      "validationFlags": []
+    },
+    "verdict": {
+      "accepted": true,
+      "runnable": true,
+      "validationFlags": [],
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "isPositive": false
+    },
+    "testCase": {
+      "id": "cfb6afa2-5e94-49c2-9f61-4a637929af1a",
+      "name": "[Form \"Đặt lịch hẹn\"] \"Số người\" không phải số: \"abc\"",
+      "description": "Lớp không hợp lệ của kiểu number (trình duyệt không nhận chữ).",
+      "startUrl": "http://127.0.0.1:55747/booking.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "fb67a03a-40de-4401-8155-daac9426c77d",
+            "type": "fill",
+            "target_description": "#people",
+            "value": "abc"
+          },
+          "targetDescription": "Nhập \"Số người\"",
+          "value": "abc",
+          "locator": "#people"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "14bf2ff8-58d7-47d5-a286-100ae5e72c9c",
+            "type": "select",
+            "target_description": "#room",
+            "value": "a"
+          },
+          "targetDescription": "Chọn \"Phòng\"",
+          "value": "a",
+          "locator": "#room"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "37c17a88-3ded-47d6-9524-0b20847d5ab3",
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\"",
+          "locator": "#booking-form > button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "url_contains",
+          "expected": "/booking.html",
+          "description": "Vẫn ở trang của form (trình duyệt chặn gửi)"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-11-06T14:46:52.347Z",
+        "agentGoal": "[Form \"Đặt lịch hẹn\"] \"Số người\" không phải số: \"abc\"",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "negative_invalid_input",
+          "invalid"
+        ]
+      }
+    },
+    "mergedFrom": []
+  },
+  {
+    "caseId": "ab21c028d3102fc2",
+    "origin": "deterministic",
+    "formId": "60dbce2fa9dcfd19",
+    "technique": "select-option",
+    "name": "[Form \"Đặt lịch hẹn\"] Chọn \"Phòng B\" cho \"Phòng\"",
+    "rationale": "Mỗi lựa chọn là một lớp tương đương. Chưa có kết quả mong đợi do người dùng cung cấp: chỉ kiểm tra không có lỗi (outcome_unobservable, như quy tắc RQ1).",
+    "raw": {
+      "name": "[Form \"Đặt lịch hẹn\"] Chọn \"Phòng B\" cho \"Phòng\"",
+      "description": "Mỗi lựa chọn là một lớp tương đương.",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#people",
+            "value": "5"
+          },
+          "targetDescription": "Nhập \"Số người\""
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "select",
+            "target_description": "#room",
+            "value": "b"
+          },
+          "targetDescription": "Chọn \"Phòng\""
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\""
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "Không có thông báo lỗi hiển thị"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "Chưa có kết quả mong đợi do người dùng cung cấp: chỉ kiểm tra không có lỗi (outcome_unobservable, như quy tắc RQ1).",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    "verdict": {
+      "accepted": true,
+      "runnable": false,
+      "validationFlags": [
+        "outcome_unobservable",
+        "needs_test_data",
+        "weak_oracle"
+      ],
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "isPositive": true
+    },
+    "testCase": {
+      "id": "8cce23c5-02f5-4f25-b122-806dbfedd126",
+      "name": "[Form \"Đặt lịch hẹn\"] Chọn \"Phòng B\" cho \"Phòng\"",
+      "description": "Mỗi lựa chọn là một lớp tương đương.",
+      "startUrl": "http://127.0.0.1:55747/booking.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "61a0e139-b865-49f1-ac77-6b4ded5d23a0",
+            "type": "fill",
+            "target_description": "#people",
+            "value": "5"
+          },
+          "targetDescription": "Nhập \"Số người\"",
+          "value": "5",
+          "locator": "#people"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "c1320ee4-fd8e-4a00-9d24-a3fc52239ee4",
+            "type": "select",
+            "target_description": "#room",
+            "value": "b"
+          },
+          "targetDescription": "Chọn \"Phòng\"",
+          "value": "b",
+          "locator": "#room"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "79b072c4-561d-42ab-b930-592951443f39",
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\"",
+          "locator": "#booking-form > button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "Không có thông báo lỗi hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-11-06T14:46:52.348Z",
+        "agentGoal": "[Form \"Đặt lịch hẹn\"] Chọn \"Phòng B\" cho \"Phòng\"",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "positive",
+          "valid"
+        ]
+      }
+    },
+    "mergedFrom": []
+  },
+  {
+    "caseId": "a32564e5dd976873",
+    "origin": "deterministic",
+    "formId": "60dbce2fa9dcfd19",
+    "technique": "checkbox",
+    "name": "[Form \"Đặt lịch hẹn\"] Đánh dấu \"Đồng ý điều khoản\"",
+    "rationale": "Trạng thái checkbox: chọn. Chưa có kết quả mong đợi do người dùng cung cấp: chỉ kiểm tra không có lỗi (outcome_unobservable, như quy tắc RQ1).",
+    "raw": {
+      "name": "[Form \"Đặt lịch hẹn\"] Đánh dấu \"Đồng ý điều khoản\"",
+      "description": "Trạng thái checkbox: chọn.",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#people",
+            "value": "5"
+          },
+          "targetDescription": "Nhập \"Số người\""
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "select",
+            "target_description": "#room",
+            "value": "a"
+          },
+          "targetDescription": "Chọn \"Phòng\""
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "[name=\"agree\"]"
+          },
+          "targetDescription": "Chọn \"Đồng ý điều khoản\""
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\""
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "Không có thông báo lỗi hiển thị"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "Chưa có kết quả mong đợi do người dùng cung cấp: chỉ kiểm tra không có lỗi (outcome_unobservable, như quy tắc RQ1).",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    "verdict": {
+      "accepted": true,
+      "runnable": false,
+      "validationFlags": [
+        "outcome_unobservable",
+        "needs_test_data",
+        "weak_oracle"
+      ],
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "isPositive": true
+    },
+    "testCase": {
+      "id": "3afd1557-0993-4329-b8b1-79d523818a04",
+      "name": "[Form \"Đặt lịch hẹn\"] Đánh dấu \"Đồng ý điều khoản\"",
+      "description": "Trạng thái checkbox: chọn.",
+      "startUrl": "http://127.0.0.1:55747/booking.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "f0c28885-26ec-4e07-9bd4-24ca47279993",
+            "type": "fill",
+            "target_description": "#people",
+            "value": "5"
+          },
+          "targetDescription": "Nhập \"Số người\"",
+          "value": "5",
+          "locator": "#people"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "da13d570-2de4-4298-a210-93f5b322cef7",
+            "type": "select",
+            "target_description": "#room",
+            "value": "a"
+          },
+          "targetDescription": "Chọn \"Phòng\"",
+          "value": "a",
+          "locator": "#room"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "708a01d9-f694-4cc4-ba28-79a633efed74",
+            "type": "click",
+            "target_description": "[name=\"agree\"]"
+          },
+          "targetDescription": "Chọn \"Đồng ý điều khoản\"",
+          "locator": "input[name=\"agree\"]"
+        },
+        {
+          "order": 4,
+          "action": {
+            "id": "bfe3cc6d-583c-4306-9386-2e9be5fc8138",
+            "type": "click",
+            "target_description": "Xác nhận"
+          },
+          "targetDescription": "Bấm \"Xác nhận\"",
+          "locator": "#booking-form > button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "Không có thông báo lỗi hiển thị"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-11-06T14:46:52.348Z",
+        "agentGoal": "[Form \"Đặt lịch hẹn\"] Đánh dấu \"Đồng ý điều khoản\"",
+        "stepCount": 4,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "positive",
+          "valid"
+        ]
+      }
+    },
+    "mergedFrom": []
+  }
+]

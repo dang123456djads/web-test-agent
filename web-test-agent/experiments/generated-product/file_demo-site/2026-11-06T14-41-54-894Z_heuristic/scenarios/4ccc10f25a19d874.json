@@ -1,0 +1,71 @@
+{
+  "id": "4ccc10f25a19d874",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "366b63b5-1843-41e0-994b-fb6d77c8a6e3",
+    "name": "[Đăng nhập] \"Email\" sai định dạng email: \"thieu-ten-mien@\"",
+    "description": "Lớp không hợp lệ của kiểu email.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "4b6f59f1-0034-4635-a565-140dbc7e6747",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "thieu-ten-mien@"
+        },
+        "targetDescription": "Nhập \"Email\"",
+        "value": "thieu-ten-mien@",
+        "locator": "#email"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "eccd2dc8-4e3e-4a62-be5f-86774791d86e",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "sai-mat-khau-1"
+        },
+        "targetDescription": "Nhập \"Password\"",
+        "value": "sai-mat-khau-1",
+        "locator": "#password"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "ead89568-08d1-47c5-8d79-4da476604644",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Bấm \"Đăng nhập\"",
+        "locator": "#login-btn"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Vùng thông báo #error-message hiện ra"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-11-06T14:41:54.714Z",
+      "agentGoal": "[Đăng nhập] \"Email\" sai định dạng email: \"thieu-ten-mien@\"",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  },
+  "generator": {
+    "version": "product-v2.0.1",
+    "commit": "c028a2f45548e0843f1408bce36aaa6dc4d24e49",
+    "dirty": false
+  }
+}

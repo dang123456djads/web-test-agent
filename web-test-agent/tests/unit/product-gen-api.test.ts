@@ -147,6 +147,13 @@ describe('generated-tests API', () => {
     expect(calls).toHaveLength(1);
     expect(job.result.llm).toMatchObject({ calls: 1, proposed: 0, error: null });
     expect(job.result.prompt.version).toBe('product-v2.0');
+    // an AI job's run is labelled AI ("generate" -> badge "AI-generated"), never heuristic
+    const ok = job.result.cases.filter((c: any) => c.verdict.accepted && c.verdict.runnable);
+    const run = await post(`/api/product-gen/${jobId}/run`, { caseIds: ok.map((c: any) => c.caseId) });
+    expect(run.status).toBe(202);
+    await new Promise((r) => setTimeout(r, 20));
+    const [, , objective, mode, options] = startRun.mock.calls[startRun.mock.calls.length - 1] as any[];
+    expect([objective, mode, options.preplanned.source]).toEqual([`AI sinh nâng cao: ${ok.length} ca kiểm thử`, 'generate', 'generate']);
     llm = null;
   });
 });

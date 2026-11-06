@@ -1,0 +1,71 @@
+{
+  "id": "13ebf88d0e970e4f",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "0e987ba9-dbb3-422e-a890-ba901af52935",
+    "name": "[Đăng nhập] \"Email\" sai định dạng email: \"@example.com\"",
+    "description": "Lớp không hợp lệ của kiểu email.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "f8832f64-6f84-4ef7-8e37-7519eb33ffe7",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "@example.com"
+        },
+        "targetDescription": "Nhập \"Email\"",
+        "value": "@example.com",
+        "locator": "#email"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "0b56a9be-0ad3-4ead-8b25-06fc1c3461ff",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "sai-mat-khau-1"
+        },
+        "targetDescription": "Nhập \"Password\"",
+        "value": "sai-mat-khau-1",
+        "locator": "#password"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "2a87e052-1c51-41fa-80f2-749cc0f85eda",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Bấm \"Đăng nhập\"",
+        "locator": "#login-btn"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Vùng thông báo #error-message hiện ra"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-11-06T14:41:54.715Z",
+      "agentGoal": "[Đăng nhập] \"Email\" sai định dạng email: \"@example.com\"",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  },
+  "generator": {
+    "version": "product-v2.0.1",
+    "commit": "c028a2f45548e0843f1408bce36aaa6dc4d24e49",
+    "dirty": false
+  }
+}

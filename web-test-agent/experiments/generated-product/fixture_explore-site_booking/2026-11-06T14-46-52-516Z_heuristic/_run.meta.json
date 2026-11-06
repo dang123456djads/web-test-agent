@@ -1,0 +1,44 @@
+{
+  "generatorVersion": "product-v2.0.1",
+  "commit": "c028a2f45548e0843f1408bce36aaa6dc4d24e49",
+  "codeDirty": false,
+  "mode": "heuristic",
+  "createdAt": "2026-11-06T14:46:52.516Z",
+  "siteMap": {
+    "version": "sitemap-v1.0",
+    "startUrl": "http://127.0.0.1:55747/booking.html",
+    "hash": "05ab4a49033b17a144cb72e85fac6922bc7e445f36e56f8bc0fa65790edf69cc",
+    "forms": 1
+  },
+  "prompt": null,
+  "requestedModels": [],
+  "servedModels": [],
+  "tokens": null,
+  "llmCalls": 0,
+  "llmError": null,
+  "counts": {
+    "cases": 10,
+    "deterministic": 10,
+    "llm": 0,
+    "accepted": 10,
+    "runnable": 5,
+    "merged": 0,
+    "llmProposed": 0,
+    "llmAccepted": 0,
+    "llmRepaired": 0,
+    "llmRenamed": 0
+  },
+  "flags": {
+    "outcome_unobservable": 5,
+    "needs_test_data": 5,
+    "weak_oracle": 5,
+    "intentional_empty_input": 2
+  },
+  "oracleConfidence": {
+    "high": 0,
+    "medium": 0,
+    "low": 10
+  },
+  "skipped": [],
+  "note": "Product generator, separate from the RQ1/RQ3 pre-registered generator; not part of any RQ3 analysis."
+}

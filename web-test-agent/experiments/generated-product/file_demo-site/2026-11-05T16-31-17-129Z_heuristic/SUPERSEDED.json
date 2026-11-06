@@ -1,0 +1,10 @@
+{
+  "superseded": true,
+  "supersededBy": "experiments/generated-product/file_demo-site/2026-11-06T14-41-54-894Z_heuristic",
+  "supersededAt": "2026-11-06",
+  "reason": "Regenerated with product-v2.0.1 (commit c028a2f), whose records carry the commit hash. This record (product-v2.0) has no commit in it; its files are kept unchanged. Same 4 cases (identical caseIds) in both.",
+  "stillUsedBy": [
+    "reports/product-gen-eval (exploratory evaluation, outside the RQ3 plan)",
+    "tests/e2e/reproduce-cli-e2e.test.ts (copies its scenarios to replay them)"
+  ]
+}

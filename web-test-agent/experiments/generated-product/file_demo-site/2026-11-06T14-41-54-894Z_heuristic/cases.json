@@ -1,0 +1,508 @@
+[
+  {
+    "caseId": "aab48aa86f5c3d42",
+    "origin": "deterministic",
+    "formId": "0773ae8155646613",
+    "technique": "all-empty",
+    "name": "[Đăng nhập] Bỏ trống tất cả các ô rồi gửi",
+    "rationale": "Phân lớp tương đương \"rỗng\" cho cả form. Lúc khám phá, gửi form trống làm #error-message hiện \"Vui lòng nhập đầy đủ email và mật khẩu.\"; ca này lặp lại đúng thao tác đó.",
+    "raw": {
+      "name": "[Đăng nhập] Bỏ trống tất cả các ô rồi gửi",
+      "description": "Phân lớp tương đương \"rỗng\" cho cả form.",
+      "category": "negative_empty",
+      "isPositive": false,
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": ""
+          },
+          "targetDescription": "Để trống \"Email\""
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": ""
+          },
+          "targetDescription": "Để trống \"Password\""
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm \"Đăng nhập\""
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "Vùng thông báo #error-message hiện ra"
+        },
+        {
+          "type": "element_text",
+          "target": "#error-message",
+          "expected": "Vui lòng nhập đầy đủ email và mật khẩu.",
+          "description": "Thông báo đúng như đã quan sát khi khám phá"
+        }
+      ],
+      "oracle_confidence": "high",
+      "oracle_confidence_reason": "Lúc khám phá, gửi form trống làm #error-message hiện \"Vui lòng nhập đầy đủ email và mật khẩu.\"; ca này lặp lại đúng thao tác đó.",
+      "validationFlags": []
+    },
+    "verdict": {
+      "accepted": true,
+      "runnable": true,
+      "validationFlags": [
+        "intentional_empty_input"
+      ],
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "isPositive": false
+    },
+    "testCase": {
+      "id": "02281730-2b3c-429f-beb1-84c0cf539e7f",
+      "name": "[Đăng nhập] Bỏ trống tất cả các ô rồi gửi",
+      "description": "Phân lớp tương đương \"rỗng\" cho cả form.",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "fee87af5-bc87-4137-9a14-fe3375c2c5d9",
+            "type": "fill",
+            "target_description": "#email",
+            "value": ""
+          },
+          "targetDescription": "Để trống \"Email\"",
+          "value": "",
+          "locator": "#email"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "7745c708-31e2-4443-914e-2a44d60be40c",
+            "type": "fill",
+            "target_description": "#password",
+            "value": ""
+          },
+          "targetDescription": "Để trống \"Password\"",
+          "value": "",
+          "locator": "#password"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "6e88edf5-0c27-4a88-ac97-a89d76459512",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm \"Đăng nhập\"",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "Vùng thông báo #error-message hiện ra"
+        },
+        {
+          "type": "element_text",
+          "target": "#error-message",
+          "expected": "Vui lòng nhập đầy đủ email và mật khẩu.",
+          "description": "Thông báo đúng như đã quan sát khi khám phá"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-11-06T14:41:54.709Z",
+        "agentGoal": "[Đăng nhập] Bỏ trống tất cả các ô rồi gửi",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "negative_empty",
+          "invalid"
+        ]
+      }
+    },
+    "mergedFrom": []
+  },
+  {
+    "caseId": "ff6cac98a214c8a5",
+    "origin": "deterministic",
+    "formId": "0773ae8155646613",
+    "technique": "format-email",
+    "name": "[Đăng nhập] \"Email\" sai định dạng email: \"khong-phai-email\"",
+    "rationale": "Lớp không hợp lệ của kiểu email. Vùng thông báo #error-message đã được thấy hiện ra khi gửi form lúc khám phá; nội dung thông báo cho trường hợp này chưa biết nên không kiểm tra chữ.",
+    "raw": {
+      "name": "[Đăng nhập] \"Email\" sai định dạng email: \"khong-phai-email\"",
+      "description": "Lớp không hợp lệ của kiểu email.",
+      "category": "negative_invalid_input",
+      "isPositive": false,
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "khong-phai-email"
+          },
+          "targetDescription": "Nhập \"Email\""
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "sai-mat-khau-1"
+          },
+          "targetDescription": "Nhập \"Password\""
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm \"Đăng nhập\""
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "Vùng thông báo #error-message hiện ra"
+        }
+      ],
+      "oracle_confidence": "medium",
+      "oracle_confidence_reason": "Vùng thông báo #error-message đã được thấy hiện ra khi gửi form lúc khám phá; nội dung thông báo cho trường hợp này chưa biết nên không kiểm tra chữ.",
+      "validationFlags": []
+    },
+    "verdict": {
+      "accepted": true,
+      "runnable": true,
+      "validationFlags": [],
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "isPositive": false
+    },
+    "testCase": {
+      "id": "b6ff93eb-885e-4d96-92b2-322d7677392b",
+      "name": "[Đăng nhập] \"Email\" sai định dạng email: \"khong-phai-email\"",
+      "description": "Lớp không hợp lệ của kiểu email.",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "296e6a47-14e7-4c86-a6d6-de8fe0c4db65",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "khong-phai-email"
+          },
+          "targetDescription": "Nhập \"Email\"",
+          "value": "khong-phai-email",
+          "locator": "#email"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "69cf37cf-8d14-4d82-8dd5-22abe99f7bc5",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "sai-mat-khau-1"
+          },
+          "targetDescription": "Nhập \"Password\"",
+          "value": "sai-mat-khau-1",
+          "locator": "#password"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "5155884f-4b6e-4868-a372-f04401519582",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm \"Đăng nhập\"",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "Vùng thông báo #error-message hiện ra"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-11-06T14:41:54.713Z",
+        "agentGoal": "[Đăng nhập] \"Email\" sai định dạng email: \"khong-phai-email\"",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "negative_invalid_input",
+          "invalid"
+        ]
+      }
+    },
+    "mergedFrom": []
+  },
+  {
+    "caseId": "4ccc10f25a19d874",
+    "origin": "deterministic",
+    "formId": "0773ae8155646613",
+    "technique": "format-email",
+    "name": "[Đăng nhập] \"Email\" sai định dạng email: \"thieu-ten-mien@\"",
+    "rationale": "Lớp không hợp lệ của kiểu email. Vùng thông báo #error-message đã được thấy hiện ra khi gửi form lúc khám phá; nội dung thông báo cho trường hợp này chưa biết nên không kiểm tra chữ.",
+    "raw": {
+      "name": "[Đăng nhập] \"Email\" sai định dạng email: \"thieu-ten-mien@\"",
+      "description": "Lớp không hợp lệ của kiểu email.",
+      "category": "negative_invalid_input",
+      "isPositive": false,
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "thieu-ten-mien@"
+          },
+          "targetDescription": "Nhập \"Email\""
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "sai-mat-khau-1"
+          },
+          "targetDescription": "Nhập \"Password\""
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm \"Đăng nhập\""
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "Vùng thông báo #error-message hiện ra"
+        }
+      ],
+      "oracle_confidence": "medium",
+      "oracle_confidence_reason": "Vùng thông báo #error-message đã được thấy hiện ra khi gửi form lúc khám phá; nội dung thông báo cho trường hợp này chưa biết nên không kiểm tra chữ.",
+      "validationFlags": []
+    },
+    "verdict": {
+      "accepted": true,
+      "runnable": true,
+      "validationFlags": [],
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "isPositive": false
+    },
+    "testCase": {
+      "id": "366b63b5-1843-41e0-994b-fb6d77c8a6e3",
+      "name": "[Đăng nhập] \"Email\" sai định dạng email: \"thieu-ten-mien@\"",
+      "description": "Lớp không hợp lệ của kiểu email.",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "4b6f59f1-0034-4635-a565-140dbc7e6747",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "thieu-ten-mien@"
+          },
+          "targetDescription": "Nhập \"Email\"",
+          "value": "thieu-ten-mien@",
+          "locator": "#email"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "eccd2dc8-4e3e-4a62-be5f-86774791d86e",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "sai-mat-khau-1"
+          },
+          "targetDescription": "Nhập \"Password\"",
+          "value": "sai-mat-khau-1",
+          "locator": "#password"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "ead89568-08d1-47c5-8d79-4da476604644",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm \"Đăng nhập\"",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "Vùng thông báo #error-message hiện ra"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-11-06T14:41:54.714Z",
+        "agentGoal": "[Đăng nhập] \"Email\" sai định dạng email: \"thieu-ten-mien@\"",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "negative_invalid_input",
+          "invalid"
+        ]
+      }
+    },
+    "mergedFrom": []
+  },
+  {
+    "caseId": "13ebf88d0e970e4f",
+    "origin": "deterministic",
+    "formId": "0773ae8155646613",
+    "technique": "format-email",
+    "name": "[Đăng nhập] \"Email\" sai định dạng email: \"@example.com\"",
+    "rationale": "Lớp không hợp lệ của kiểu email. Vùng thông báo #error-message đã được thấy hiện ra khi gửi form lúc khám phá; nội dung thông báo cho trường hợp này chưa biết nên không kiểm tra chữ.",
+    "raw": {
+      "name": "[Đăng nhập] \"Email\" sai định dạng email: \"@example.com\"",
+      "description": "Lớp không hợp lệ của kiểu email.",
+      "category": "negative_invalid_input",
+      "isPositive": false,
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "@example.com"
+          },
+          "targetDescription": "Nhập \"Email\""
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "sai-mat-khau-1"
+          },
+          "targetDescription": "Nhập \"Password\""
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm \"Đăng nhập\""
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "Vùng thông báo #error-message hiện ra"
+        }
+      ],
+      "oracle_confidence": "medium",
+      "oracle_confidence_reason": "Vùng thông báo #error-message đã được thấy hiện ra khi gửi form lúc khám phá; nội dung thông báo cho trường hợp này chưa biết nên không kiểm tra chữ.",
+      "validationFlags": []
+    },
+    "verdict": {
+      "accepted": true,
+      "runnable": true,
+      "validationFlags": [],
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "isPositive": false
+    },
+    "testCase": {
+      "id": "0e987ba9-dbb3-422e-a890-ba901af52935",
+      "name": "[Đăng nhập] \"Email\" sai định dạng email: \"@example.com\"",
+      "description": "Lớp không hợp lệ của kiểu email.",
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "preconditions": [],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "id": "f8832f64-6f84-4ef7-8e37-7519eb33ffe7",
+            "type": "fill",
+            "target_description": "#email",
+            "value": "@example.com"
+          },
+          "targetDescription": "Nhập \"Email\"",
+          "value": "@example.com",
+          "locator": "#email"
+        },
+        {
+          "order": 2,
+          "action": {
+            "id": "0b56a9be-0ad3-4ead-8b25-06fc1c3461ff",
+            "type": "fill",
+            "target_description": "#password",
+            "value": "sai-mat-khau-1"
+          },
+          "targetDescription": "Nhập \"Password\"",
+          "value": "sai-mat-khau-1",
+          "locator": "#password"
+        },
+        {
+          "order": 3,
+          "action": {
+            "id": "2a87e052-1c51-41fa-80f2-749cc0f85eda",
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Bấm \"Đăng nhập\"",
+          "locator": "#login-btn"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "Vùng thông báo #error-message hiện ra"
+        }
+      ],
+      "metadata": {
+        "generatedAt": "2026-11-06T14:41:54.715Z",
+        "agentGoal": "[Đăng nhập] \"Email\" sai định dạng email: \"@example.com\"",
+        "stepCount": 3,
+        "durationMs": 0,
+        "framework": "playwright",
+        "tags": [
+          "negative_invalid_input",
+          "invalid"
+        ]
+      }
+    },
+    "mergedFrom": []
+  }
+]
