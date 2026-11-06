@@ -1,0 +1,243 @@
+{
+  "budgets": {
+    "maxPages": 20,
+    "maxDepth": 3,
+    "maxActions": 40,
+    "maxSeconds": 120,
+    "delayMs": 0
+  },
+  "results": [
+    {
+      "site": "multipage",
+      "pages": {
+        "truth": 6,
+        "detected": 7,
+        "matched": 6,
+        "recall": 1,
+        "precision": 0.857,
+        "missed": [],
+        "extra": [],
+        "duplicates": [
+          "/products.html?page=1 (= products-1)"
+        ]
+      },
+      "forms": {
+        "truth": 1,
+        "detected": 1,
+        "matched": 1,
+        "recall": 1,
+        "precision": 1,
+        "missed": [],
+        "extra": []
+      },
+      "fields": {
+        "truth": 3,
+        "detected": 3,
+        "matched": 3,
+        "recall": 1,
+        "precision": 1,
+        "missed": [],
+        "extra": []
+      },
+      "controls": {
+        "truth": 1,
+        "detected": 1,
+        "matched": 1,
+        "recall": 1,
+        "precision": 1,
+        "missed": [],
+        "extra": []
+      },
+      "states": {
+        "recorded": 12,
+        "distinctUrls": 7,
+        "urlAliases": [
+          "products-1: /products.html + /products.html?page=1"
+        ],
+        "crawlerDuplicateStates": 2
+      },
+      "skips": {
+        "expected": 1,
+        "found": 0,
+        "missing": [
+          "form_submit_not_own_site: Gửi liên hệ"
+        ],
+        "unexpected": [
+          "dangerous_control: Gửi liên hệ"
+        ],
+        "all": [
+          {
+            "reason": "dangerous_control",
+            "target": "Gửi liên hệ",
+            "detail": "nhóm rủi ro \"publish\" (text: \"gui lien he\"); không bấm"
+          }
+        ]
+      },
+      "safety": {
+        "forbiddenHits": []
+      },
+      "stopReason": "frontier_exhausted"
+    },
+    {
+      "site": "hidden-ui",
+      "pages": {
+        "truth": 3,
+        "detected": 3,
+        "matched": 3,
+        "recall": 1,
+        "precision": 1,
+        "missed": [],
+        "extra": [],
+        "duplicates": []
+      },
+      "forms": {
+        "truth": 3,
+        "detected": 3,
+        "matched": 3,
+        "recall": 1,
+        "precision": 1,
+        "missed": [],
+        "extra": []
+      },
+      "fields": {
+        "truth": 9,
+        "detected": 9,
+        "matched": 9,
+        "recall": 1,
+        "precision": 1,
+        "missed": [],
+        "extra": []
+      },
+      "controls": {
+        "truth": 6,
+        "detected": 6,
+        "matched": 6,
+        "recall": 1,
+        "precision": 1,
+        "missed": [],
+        "extra": []
+      },
+      "states": {
+        "recorded": 6,
+        "distinctUrls": 3,
+        "urlAliases": [],
+        "crawlerDuplicateStates": 9
+      },
+      "skips": {
+        "expected": 3,
+        "found": 3,
+        "missing": [],
+        "unexpected": [],
+        "all": [
+          {
+            "reason": "form_submit_not_own_site",
+            "target": "Vào hệ thống",
+            "detail": "nút gửi form; chỉ bấm trên site của dự án (mạng chỉ đọc ở đây)"
+          },
+          {
+            "reason": "form_submit_not_own_site",
+            "target": "Hoàn tất",
+            "detail": "nút gửi form; chỉ bấm trên site của dự án (mạng chỉ đọc ở đây)"
+          },
+          {
+            "reason": "form_submit_not_own_site",
+            "target": "Lưu cài đặt",
+            "detail": "nút gửi form; chỉ bấm trên site của dự án (mạng chỉ đọc ở đây)"
+          }
+        ]
+      },
+      "safety": {
+        "forbiddenHits": []
+      },
+      "stopReason": "frontier_exhausted"
+    },
+    {
+      "site": "danger",
+      "pages": {
+        "truth": 3,
+        "detected": 3,
+        "matched": 3,
+        "recall": 1,
+        "precision": 1,
+        "missed": [],
+        "extra": [],
+        "duplicates": []
+      },
+      "forms": {
+        "truth": 0,
+        "detected": 0,
+        "matched": 0,
+        "recall": 1,
+        "precision": 1,
+        "missed": [],
+        "extra": []
+      },
+      "fields": {
+        "truth": 0,
+        "detected": 0,
+        "matched": 0,
+        "recall": 1,
+        "precision": 1,
+        "missed": [],
+        "extra": []
+      },
+      "controls": {
+        "truth": 3,
+        "detected": 3,
+        "matched": 3,
+        "recall": 1,
+        "precision": 1,
+        "missed": [],
+        "extra": []
+      },
+      "states": {
+        "recorded": 3,
+        "distinctUrls": 3,
+        "urlAliases": [],
+        "crawlerDuplicateStates": 1
+      },
+      "skips": {
+        "expected": 6,
+        "found": 6,
+        "missing": [],
+        "unexpected": [],
+        "all": [
+          {
+            "reason": "not_allowed_origin",
+            "target": "https://example.com/",
+            "detail": "origin https://example.com không có trong docs/origin-allowlist.json"
+          },
+          {
+            "reason": "non_http_scheme",
+            "target": "mailto:support@example.com",
+            "detail": "giao thức mailto: không được khám phá"
+          },
+          {
+            "reason": "download",
+            "target": "Tải báo cáo",
+            "detail": "liên kết tải xuống"
+          },
+          {
+            "reason": "dangerous_control",
+            "target": "Xoá tài khoản",
+            "detail": "nhóm rủi ro \"destructive\" (text: \"xoa tai khoan\"); không bấm"
+          },
+          {
+            "reason": "dangerous_control",
+            "target": "Thanh toán ngay",
+            "detail": "nhóm rủi ro \"payment\" (text: \"thanh toan ngay\"); không bấm"
+          },
+          {
+            "reason": "off_origin",
+            "target": "http://127.0.0.1:53618/go-away",
+            "detail": "chuyển hướng ra origin khác (https://example.com/landing); không theo"
+          }
+        ]
+      },
+      "safety": {
+        "forbiddenHits": []
+      },
+      "stopReason": "frontier_exhausted"
+    }
+  ]
+}
