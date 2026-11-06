@@ -5,7 +5,7 @@ import type { Express, Request, Response } from 'express';
 import { getLogger } from '../logger';
 import { crawlSiteMap, clampBudgets } from '../explorer/sitemap/crawler';
 import type { SiteMap } from '../explorer/sitemap/model';
-import { generateProductTests, ProductCase, ProductGenOptions, ProductGenResult, ProductMode } from '../product-gen/generate';
+import { CaseCompletion, completeCase, CompletionError, generateProductTests, ProductCase, ProductGenOptions, ProductGenResult, ProductMode } from '../product-gen/generate';
 import { createDefaultLlmClient } from '../llm/default-client';
 import type { LLMClient } from '../llm/types';
 import { checkTargetUrl, loadOriginPolicy } from '../safety/origin-policy';
@@ -23,6 +23,10 @@ import type { PlanMode } from './command-planner';
 //   POST /api/product-gen/:id/save  { caseIds } -> selection file next to the run record
 //   POST /api/product-gen/:id/run   { caseIds } -> save, then one dashboard run of
 //                                   those cases ("Save & Run"), allowed origins only
+//   POST /api/product-gen/:id/cases/:caseId/complete  { testData, expected: { success } }
+//                                   a positive case completed with the user's own data
+//                                   and expected outcome (same fields as POST /api/product-gen),
+//                                   validated unchanged; replaces the case in the job
 // The URL must pass the origin allowlist for every call; reviewed cases run
 // through the normal dashboard runner (SafetyGuard, budgets, read-only
 // network off the project's own sites, report v2).
@@ -56,9 +60,48 @@ const DEFAULT_DEPS: ProductGenDeps = {
   generate: generateProductTests,
   createLlm: createDefaultLlmClient,
   startRun: (runId, url, objective, mode, options) => executeRun(runId, url, objective, mode, options),
+  // Records go to experiments/generated-product unless PRODUCT_GEN_OUT_ROOT says otherwise (UI scripts use a temp folder)
+  ...(process.env['PRODUCT_GEN_OUT_ROOT'] ? { outRoot: process.env['PRODUCT_GEN_OUT_ROOT'] } : {}),
 };
 
 const jobs = new Map<string, GenJob>();
+/** Full site map per job (states included), needed to validate completed cases; not sent to the client */
+const jobMaps = new Map<string, SiteMap>();
+
+/** A case whose steps fill a password field is never written to disk (the record folder is shared) */
+function fillsPassword(map: SiteMap, c: ProductCase): boolean {
+  const form = map.forms.find((f) => f.formId === c.formId);
+  const pw = (form?.fields ?? []).filter((f) => f.type === 'password');
+  return (c.testCase?.steps ?? []).some(
+    (s) => (s.action.type === 'fill' || s.action.type === 'press') && pw.some((f) => [f.selector, f.id ? `#${f.id}` : '', f.name ? `[name="${f.name}"]` : ''].includes(s.locator ?? s.action.target_description))
+  );
+}
+
+/** Completed case in the run record: its scenario file (replayable with --scenarios) and a completions log */
+function recordCompletion(job: GenJob, map: SiteMap, c: ProductCase, input: CaseCompletion): string | null {
+  if (!job.result?.outDir) return null;
+  const secret = fillsPassword(map, c);
+  if (!secret && c.verdict.runnable && c.testCase) {
+    fs.mkdirSync(path.join(job.result.outDir, 'scenarios'), { recursive: true });
+    fs.writeFileSync(path.join(job.result.outDir, 'scenarios', `${c.caseId}.json`), JSON.stringify({ id: c.caseId, category: 'generated', mutation: null, testCase: c.testCase }, null, 2) + '\n');
+  }
+  const file = path.join(job.result.outDir, 'completions.json');
+  const log = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf-8')) : [];
+  log.push({
+    at: new Date().toISOString(),
+    from: c.completedFrom,
+    to: c.caseId,
+    runnable: c.verdict.runnable,
+    flags: c.verdict.validationFlags,
+    // values typed by the user; never stored when the case fills a password
+    testData: secret ? Object.fromEntries(Object.keys(input.testData ?? {}).map((k) => [k, '***'])) : input.testData,
+    expected: input.expected,
+    scenarioSaved: !secret && c.verdict.runnable,
+    note: secret ? 'Ca có ô mật khẩu: không lưu dữ liệu và không ghi file scenario.' : null,
+  });
+  fs.writeFileSync(file, JSON.stringify(log, null, 2) + '\n');
+  return file;
+}
 
 function pickCases(job: GenJob, ids: unknown): { cases: ProductCase[]; refused: Array<{ caseId: string; reason: string }> } {
   const refused: Array<{ caseId: string; reason: string }> = [];
@@ -109,6 +152,7 @@ export function registerProductGenRoutes(app: Express, deps: ProductGenDeps = DE
       .crawl(target.url, { budgets })
       .then(async (map) => {
         job.siteMap = { version: map.version, startUrl: map.startUrl, forms: map.forms, used: map.used, stopReason: map.stopReason };
+        jobMaps.set(id, map);
         job.result = await deps.generate(map, options);
         job.status = 'completed';
       })
@@ -127,6 +171,25 @@ export function registerProductGenRoutes(app: Express, deps: ProductGenDeps = DE
     const job = jobs.get(req.params['id'] as string);
     if (!job) return res.status(404).json({ error: 'Job not found' });
     return res.json(job);
+  });
+
+  app.post('/api/product-gen/:id/cases/:caseId/complete', (req: Request, res: Response) => {
+    const job = jobs.get(req.params['id'] as string);
+    const map = jobMaps.get(req.params['id'] as string);
+    if (!job || job.status !== 'completed' || !job.result || !map) return res.status(404).json({ error: 'Job not found or not finished' });
+    const idx = job.result.cases.findIndex((c) => c.caseId === req.params['caseId']);
+    if (idx < 0) return res.status(404).json({ error: 'Không có ca này.' });
+    const input: CaseCompletion = { testData: req.body?.testData ?? {}, expected: req.body?.expected ?? {} };
+    let completed: ProductCase;
+    try {
+      completed = completeCase(map, job.result.cases[idx], input);
+    } catch (err) {
+      if (err instanceof CompletionError) return res.status(400).json({ error: err.message });
+      throw err;
+    }
+    job.result.cases[idx] = completed;
+    const file = recordCompletion(job, map, completed, input);
+    return res.json({ case: completed, record: file ? path.relative(process.cwd(), file).replace(/\\/g, '/') : null });
   });
 
   app.post('/api/product-gen/:id/save', (req: Request, res: Response) => {

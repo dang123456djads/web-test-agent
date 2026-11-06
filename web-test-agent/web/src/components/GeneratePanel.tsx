@@ -4,6 +4,10 @@ import './GeneratePanel.css'
 // Review panel of the "Tự sinh (heuristic, không cần AI)" and "AI sinh nâng
 // cao" test sources: generate (POST /api/product-gen), review every case
 // (steps, oracle confidence, validator verdict), then save or save & run.
+// A positive case that is not runnable yet (no test data / expected outcome
+// from the user) gets a form: the user types each value (constraint-derived
+// values are only offered as suggestions to accept) and the expected result;
+// POST /api/product-gen/:id/cases/:caseId/complete re-validates it.
 
 interface Step { order: number; action: { type: string; target_description: string; value?: string }; targetDescription?: string }
 interface Assertion { type: string; target?: string; expected?: string; description: string }
@@ -14,8 +18,9 @@ interface Case {
   name: string
   rationale: string
   raw: { steps: Step[]; assertions: Assertion[]; category: string }
-  verdict: { accepted: boolean; runnable: boolean; rejectionReason?: string; validationFlags: string[]; oracleConfidence: 'high' | 'medium' | 'low' }
+  verdict: { accepted: boolean; runnable: boolean; rejectionReason?: string; validationFlags: string[]; oracleConfidence: 'high' | 'medium' | 'low'; isPositive: boolean }
   mergedFrom: string[]
+  completedFrom?: string
 }
 interface Job {
   id: string
@@ -26,6 +31,86 @@ interface Job {
 }
 
 const CONF_VI = { high: 'cao', medium: 'vừa', low: 'thấp' }
+const EXPECT_TYPES = [
+  { value: 'element_text', label: 'Phần tử có nội dung' },
+  { value: 'element_visible', label: 'Phần tử hiện ra' },
+  { value: 'url_contains', label: 'URL chứa' },
+]
+
+/** Data + expected outcome for one positive case; nothing is filled in for the user */
+function CompleteCaseForm({ jobId, c, onDone }: { jobId: string; c: Case; onDone: (next: Case) => void }) {
+  const steps = c.raw.steps.filter(s => s.action.type === 'fill' || s.action.type === 'select')
+  const [values, setValues] = useState<Record<string, string>>({})
+  const [type, setType] = useState('element_text')
+  const [target, setTarget] = useState('')
+  const [expected, setExpected] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const id = (s: string) => `cc-${c.caseId}-${s}`
+
+  const submit = async () => {
+    setBusy(true)
+    setError('')
+    const assertion = { type, ...(type !== 'url_contains' && target.trim() ? { target: target.trim() } : {}), ...(type !== 'element_visible' && expected.trim() ? { expected: expected.trim() } : {}), description: '' }
+    const res = await fetch(`/api/product-gen/${jobId}/cases/${c.caseId}/complete`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ testData: values, expected: { success: [assertion] } }),
+    }).catch(() => null)
+    const data = res ? await res.json().catch(() => ({})) : {}
+    setBusy(false)
+    if (!res || !res.ok) {
+      setError(data.error || `HTTP ${res?.status ?? '?'}`)
+      return
+    }
+    onDone(data.case)
+  }
+
+  return (
+    <fieldset className="gen-complete">
+      <legend>Bổ sung dữ liệu thử và kết quả mong đợi</legend>
+      <p className="gen-muted">Ca thành công chỉ chạy được khi bạn cung cấp dữ liệu và kết quả mong đợi. Giá trị gợi ý được suy ra từ ràng buộc của ô (min, max, kiểu…); nó chỉ được dùng khi bạn bấm "Dùng gợi ý". Hệ thống không tự đặt tài khoản hay kết quả mong đợi.</p>
+      {steps.map(s => {
+        const key = s.action.target_description
+        const label = s.targetDescription ?? key
+        return (
+          <div key={s.order} className="gen-field">
+            <label htmlFor={id(`v${s.order}`)}>Giá trị cho {label}</label>
+            <input id={id(`v${s.order}`)} type="text" value={values[key] ?? ''} onChange={e => setValues(v => ({ ...v, [key]: e.target.value }))} />
+            {s.action.value ? (
+              <span className="gen-suggest">
+                Gợi ý: <code>{s.action.value}</code>{' '}
+                <button type="button" className="chip-btn" onClick={() => setValues(v => ({ ...v, [key]: s.action.value ?? '' }))}>Dùng gợi ý</button>
+              </span>
+            ) : (
+              <span className="gen-suggest">Không có gợi ý: ô này cần dữ liệu thật của bạn.</span>
+            )}
+          </div>
+        )
+      })}
+      <div className="gen-field">
+        <label htmlFor={id('type')}>Kết quả mong đợi khi gửi thành công</label>
+        <select id={id('type')} value={type} onChange={e => setType(e.target.value)}>
+          {EXPECT_TYPES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
+        </select>
+      </div>
+      {type !== 'url_contains' && (
+        <div className="gen-field">
+          <label htmlFor={id('target')}>Phần tử (CSS selector, ví dụ #ket-qua)</label>
+          <input id={id('target')} type="text" className="mono" value={target} onChange={e => setTarget(e.target.value)} />
+        </div>
+      )}
+      {type !== 'element_visible' && (
+        <div className="gen-field">
+          <label htmlFor={id('expected')}>{type === 'url_contains' ? 'URL phải chứa' : 'Nội dung mong đợi'}</label>
+          <input id={id('expected')} type="text" value={expected} onChange={e => setExpected(e.target.value)} />
+        </div>
+      )}
+      {error && <p className="error-text" role="alert">{error}</p>}
+      <button type="button" className="btn btn--secondary" onClick={submit} disabled={busy}>{busy ? 'Đang kiểm tra…' : 'Áp dụng và kiểm tra lại'}</button>
+    </fieldset>
+  )
+}
 const ACTION_VI: Record<string, string> = { fill: 'nhập', click: 'bấm', select: 'chọn', press: 'nhấn' }
 
 export default function GeneratePanel({ url, mode, onRunStarted }: { url: string; mode: 'heuristic' | 'ai'; onRunStarted: (runId: string, objective: string) => void }) {
@@ -131,6 +216,20 @@ export default function GeneratePanel({ url, mode, onRunStarted }: { url: string
                     {!c.verdict.accepted && <span className="gen-tag gen-tag--bad">validator từ chối</span>}
                     {c.verdict.accepted && !c.verdict.runnable && <span className="gen-tag gen-tag--bad">cần dữ liệu thử</span>}
                   </div>
+                  {c.completedFrom && <p className="gen-ok">Đã bổ sung dữ liệu và kết quả mong đợi của bạn; validator chấp nhận.</p>}
+                  {jobId && c.verdict.accepted && !c.verdict.runnable && c.verdict.isPositive && (
+                    <details className="gen-complete-wrap">
+                      <summary>Bổ sung dữ liệu để chạy ca này</summary>
+                      <CompleteCaseForm
+                        jobId={jobId}
+                        c={c}
+                        onDone={next => {
+                          setJob(j => (j && j.result ? { ...j, result: { ...j.result, cases: j.result.cases.map(x => (x.caseId === c.caseId ? next : x)) } } : j))
+                          if (next.verdict.accepted && next.verdict.runnable) setSelected(prev => new Set([...prev, next.caseId]))
+                        }}
+                      />
+                    </details>
+                  )}
                   <details>
                     <summary>Các bước và oracle</summary>
                     <ol className="gen-steps">

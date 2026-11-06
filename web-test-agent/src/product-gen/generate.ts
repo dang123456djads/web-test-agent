@@ -1,7 +1,8 @@
 import * as fs from 'fs';
 import * as path from 'path';
+import { createHash } from 'crypto';
 import { RequirementScenarioValidator, ValidationContext } from '../generator/requirement-validator';
-import type { RawGeneratedScenario, ScenarioValidationVerdict, TestCase } from '../generator/types';
+import type { RawGeneratedAssertion, RawGeneratedScenario, ScenarioValidationVerdict, TestCase } from '../generator/types';
 import type { LLMClient } from '../llm/types';
 import { BudgetedLlmClient } from '../safety/budgeted-llm-client';
 import { SafetyGuard } from '../safety/safety-guard';
@@ -46,6 +47,8 @@ export interface ProductCase {
   testCase: TestCase | null;
   /** caseIds merged into this one as near-duplicates */
   mergedFrom: string[];
+  /** Set when the user completed a positive case on the review screen: the case it was made from */
+  completedFrom?: string;
 }
 
 export interface ProductGenOptions extends DesignOptions {
@@ -349,4 +352,103 @@ export function recordRun(map: SiteMap, r: ProductGenResult, opts: ProductGenOpt
     fs.writeFileSync(path.join(dir, 'scenarios', `${c.caseId}.json`), JSON.stringify(scenario, null, 2) + '\n');
   }
   return dir;
+}
+
+// ─── Completing a positive case on the review screen ─────────
+
+/** Assertion types the user can pick as the expected outcome (all supported by replay) */
+export const USER_ASSERTION_TYPES = ['element_visible', 'element_text', 'url_contains'] as const;
+
+export class CompletionError extends Error {}
+
+export interface CaseCompletion {
+  /** Value per step target (its target_description or real locator): the user's own data, never invented */
+  testData: Record<string, string>;
+  /** What must hold after a successful submit: the user's own oracle */
+  expected: { success: RawGeneratedAssertion[] };
+}
+
+/** Steps that need a value from the user (fill / select; a checkbox click carries no value) */
+export function stepsNeedingData(c: ProductCase): Array<{ order: number; target: string; locator: string | null; label: string; suggestion: string | null }> {
+  return c.raw.steps
+    .filter((s) => s.action.type === 'fill' || s.action.type === 'select')
+    .map((s) => ({
+      order: s.order,
+      target: s.action.target_description,
+      locator: c.testCase?.steps.find((t) => t.order === s.order)?.locator ?? null,
+      label: s.targetDescription ?? s.action.target_description,
+      // the designer's constraint-derived value: shown only as a suggestion the user may accept
+      suggestion: s.action.value ?? null,
+    }));
+}
+
+/**
+ * A positive case completed with the user's data and expected outcome. Passed to the
+ * existing validator unchanged as testData / expectedOutcomes (the RQ1 rule decides
+ * whether it is runnable: every filled value must be one the user supplied).
+ */
+export function completeCase(map: SiteMap, original: ProductCase, input: CaseCompletion): ProductCase {
+  if (!original.verdict.isPositive) throw new CompletionError('Chỉ ca dương tính (gửi thành công) mới cần bổ sung dữ liệu và kết quả mong đợi.');
+  if (!original.testCase) throw new CompletionError('Validator đã loại ca này; không bổ sung được.');
+  const testData = input?.testData && typeof input.testData === 'object' ? input.testData : {};
+  const success = (Array.isArray(input?.expected?.success) ? input.expected.success : [])
+    .filter((a) => a && (USER_ASSERTION_TYPES as readonly string[]).includes(a.type))
+    .map((a) => ({
+      type: a.type,
+      ...(a.target?.trim() ? { target: a.target.trim() } : {}),
+      ...(a.expected?.trim() ? { expected: a.expected.trim() } : {}),
+      description: a.description?.trim() || 'Kết quả mong đợi do người dùng nhập',
+    }))
+    .filter((a) => (a.type === 'url_contains' ? !!a.expected : !!a.target && (a.type !== 'element_text' || !!a.expected)));
+  if (!success.length) {
+    throw new CompletionError('Cần ít nhất một kết quả mong đợi do bạn nhập (phần tử hiện ra, phần tử có nội dung, hoặc URL chứa). Hệ thống không tự đặt kết quả mong đợi.');
+  }
+  const need = stepsNeedingData(original);
+  const used: Record<string, string> = {};
+  const missing: string[] = [];
+  const values = new Map<number, string>();
+  for (const n of need) {
+    const v = testData[n.target] ?? (n.locator ? testData[n.locator] : undefined);
+    if (typeof v !== 'string' || !v.trim()) missing.push(n.label);
+    else {
+      values.set(n.order, v);
+      used[n.target] = v;
+    }
+  }
+  if (missing.length) throw new CompletionError(`Thiếu dữ liệu cho: ${missing.join(', ')}. Mỗi ô phải do bạn nhập hoặc bạn bấm "Dùng gợi ý".`);
+
+  const raw: RawGeneratedScenario = {
+    ...original.raw,
+    steps: original.raw.steps.map((s) => (values.has(s.order) ? { ...s, action: { ...s.action, value: values.get(s.order) } } : s)),
+    assertions: success,
+    oracle_confidence: 'high',
+    oracle_confidence_reason: 'Dữ liệu và kết quả mong đợi do người dùng cung cấp trên màn hình duyệt.',
+    validationFlags: (original.raw.validationFlags ?? []).filter((f) => f !== 'outcome_unobservable'),
+  };
+  const form = formOf(map, original.formId);
+  const v = new RequirementScenarioValidator().validate(raw, contextFor(map, form, { mode: 'heuristic', testData: used, expected: { success } }), []);
+  const locators: Record<number, string> = {};
+  for (const s of original.testCase.steps) if (s.locator) locators[s.order] = s.locator;
+  const caseId = createHash('sha256').update(`${original.caseId}|${JSON.stringify(raw.steps)}|${JSON.stringify(success)}`).digest('hex').slice(0, 16);
+  return {
+    caseId,
+    origin: original.origin,
+    formId: original.formId,
+    technique: original.technique,
+    name: original.name,
+    rationale: `${original.rationale} Đã bổ sung dữ liệu và kết quả mong đợi của người dùng.`,
+    raw,
+    verdict: {
+      accepted: v.accepted,
+      runnable: v.runnable,
+      rejectionReason: v.rejectionReason,
+      validationFlags: v.validationFlags,
+      oracleConfidence: v.oracleConfidence,
+      groundedStepRatio: v.groundedStepRatio,
+      isPositive: v.isPositive,
+    },
+    testCase: v.accepted ? withLocators(v.testCase, (form?.url ?? map.startUrl).split('#')[0], locators) : null,
+    mergedFrom: [],
+    completedFrom: original.caseId,
+  };
 }

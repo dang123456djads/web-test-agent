@@ -24,6 +24,8 @@ const DIST = path.join(ROOT, 'src', 'server', 'public', 'dist');
 const DEMO_URL = pathToFileURL(path.join(ROOT, 'demo-site', 'index.html')).href;
 
 process.env['DB_PATH'] = path.join(os.tmpdir(), `ui-shots-${process.pid}.db`);
+// Generated-test records of these UI runs never land in experiments/generated-product
+process.env['PRODUCT_GEN_OUT_ROOT'] = path.join(os.tmpdir(), `ui-shots-product-${process.pid}`);
 
 export interface Ctx {
   base: string;
