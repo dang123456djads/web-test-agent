@@ -368,7 +368,31 @@ describe('logStreamManager', () => {
   it('covers re-hooking idempotent guard and completeRun without active clients', () => {
     // Calling hookStdout when already hooked exercises the guard branch
     (logStreamManager as any).hookStdout();
-    expect((logStreamManager as any).hooked).toBe(true);
+
+    const guardRunId = 'test-run-hook-idempotent';
+    logStreamManager.setActiveRun(guardRunId);
+
+    const logMsg = 'guard-idempotent-log-entry';
+    process.stdout.write(JSON.stringify({ module: 'worker', msg: logMsg }) + '\n');
+
+    const guardClient = createFakeResponse();
+    logStreamManager.registerClient(guardRunId, guardClient as unknown as Response);
+
+    const matchingFrames = guardClient.chunks.filter((chunk) => {
+      try {
+        const parsed = JSON.parse(chunk.replace(/^data: /, '').trim());
+        return parsed.msg === logMsg;
+      } catch {
+        return false;
+      }
+    });
+    expect(guardClient.chunks.length).toBe(2);
+    expect(matchingFrames.length).toBe(1);
+    expect(guardClient.chunks[0]).toBe(`data: ${JSON.stringify({ event: 'connected', runId: guardRunId })}\n\n`);
+
+    const parsedReplayed = JSON.parse(guardClient.chunks[1].replace(/^data: /, '').trim());
+    expect(parsedReplayed.module).toBe('worker');
+    expect(parsedReplayed.msg).toBe(logMsg);
 
     // completeRun on a runId that has no registered clients
     const emptyClientsRunId = 'test-run-no-clients';
@@ -384,5 +408,7 @@ describe('logStreamManager', () => {
     expect(endFrame.status).toBe('failed');
     expect(endFrame.reportPath).toBeNull();
     expect(endFrame.msg).toBe(`Run ${emptyClientsRunId} finished with status: failed`);
+
+    logStreamManager.setActiveRun(null);
   });
 });
