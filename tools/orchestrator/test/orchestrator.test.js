@@ -336,7 +336,9 @@ test('source scan: only lib/git.js runs git, and no source asks for push / force
   // the smoke checkers' git calls are read-only subcommands only
   for (const f of files.filter((x) => path.relative(ORCH, x).replace(/\\/g, '/').startsWith('smoke/'))) {
     const src = fs.readFileSync(f, 'utf-8');
-    for (const m of src.matchAll(/(?:git\(|\['|spawnSync\('git',\s*\[')\s*'?([a-z-]+)'/g)) {
+    const calls = [...src.matchAll(/(?:\bgit\(\s*|spawnSync\(\s*'git',\s*\[\s*)'([a-z-]+)'/g)];
+    assert.ok(calls.length > 0 || !/\bgit\b/.test(src.replace(/\/\/.*$/gm, '')), `${path.basename(f)}: git used in a way this scan does not recognise`);
+    for (const m of calls) {
       assert.ok(['check-ignore', 'show', 'diff', 'grep', 'merge-base', 'rev-parse'].includes(m[1]), `${path.basename(f)} runs git ${m[1]}`);
     }
   }
