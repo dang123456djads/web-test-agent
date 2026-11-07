@@ -43,7 +43,7 @@ function ignoredFiles(worktree) {
 /**
  * @returns {{ verdict: 'PASS'|'REJECT', reasons: string[], changedFiles, ignoredFiles, frozen, setup, acceptance }}
  */
-function verifyWork({ repo, worktree, baseCommit, task, frozenOpts = {}, commandTimeoutMs }) {
+async function verifyWork({ repo, worktree, baseCommit, task, frozenOpts = {}, commandTimeoutMs }) {
   const reasons = [];
   // 1. History: the branch must build on the base commit
   try {
@@ -78,7 +78,7 @@ function verifyWork({ repo, worktree, baseCommit, task, frozenOpts = {}, command
     acceptance = task.acceptance.map((command) => ({ command, exitCode: null, skipped: 'scope or frozen check failed: not run' }));
   } else {
     for (const command of task.setup ?? []) {
-      const r = runShell(command, { cwd: worktree, env, timeoutMs: commandTimeoutMs });
+      const r = await runShell(command, { cwd: worktree, env, timeoutMs: commandTimeoutMs });
       setup.push(r);
       if (r.exitCode !== 0) {
         reasons.push(`setup command failed (exit ${r.exitCode}${r.timedOut ? ', timeout' : ''}): ${command}`);
@@ -87,7 +87,7 @@ function verifyWork({ repo, worktree, baseCommit, task, frozenOpts = {}, command
     }
     if (!reasons.length) {
       for (const command of task.acceptance) {
-        const r = runShell(command, { cwd: worktree, env, timeoutMs: commandTimeoutMs });
+        const r = await runShell(command, { cwd: worktree, env, timeoutMs: commandTimeoutMs });
         acceptance.push(r);
         if (r.exitCode !== 0) reasons.push(`acceptance command failed (exit ${r.exitCode}${r.timedOut ? ', timeout' : ''}): ${command}`);
       }

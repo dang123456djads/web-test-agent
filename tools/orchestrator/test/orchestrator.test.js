@@ -390,3 +390,125 @@ test('agy adapter: options map to the documented flags; bad mode refused; the CL
     env.cleanup();
   }
 });
+
+// ─── Main-checkout guard ─────────────────────────────────────
+
+const os = require('os');
+
+test('main-checkout guard: an agent that edits the MAIN checkout by absolute path is rejected and gets no retry', async () => {
+  const env = makeRepo();
+  try {
+    const v = await delegate(runOpts(env, fake('main-edit'), writeTask(env, { max_attempts: 2 })));
+    assert.equal(v.verdict, 'REJECT');
+    assert.equal(v.reasons[0], 'main checkout modified outside the worktree: new change: web-test-agent/README.md');
+    assert.deepEqual(v.mainCheckoutChanges, ['new change: web-test-agent/README.md']);
+    assert.equal(v.attempts.length, 1, 'no second attempt after an escape');
+    // the worktree part alone was fine: only the guard caught it
+    assert.deepEqual(v.acceptance.map((a) => a.exitCode), [0, 0]);
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('main-checkout guard: a frozen file changed in the main checkout is rejected', async () => {
+  const env = makeRepo();
+  try {
+    const v = await delegate(runOpts(env, fake('main-frozen'), writeTask(env)));
+    assert.equal(v.verdict, 'REJECT');
+    assert.deepEqual(v.mainCheckoutChanges, ['new change: web-test-agent/src/frozen.ts', 'frozen file: web-test-agent/src/frozen.ts']);
+    assert.match(v.reasons[0], /^main checkout modified outside the worktree: .*frozen file: web-test-agent\/src\/frozen\.ts/);
+    assert.deepEqual(v.frozen.mismatches, []); // the worktree copy is intact: only the main-checkout guard sees this
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('main-checkout guard: touching only the mtime of the main .env is rejected (content never read)', async () => {
+  const env = makeRepo();
+  try {
+    const v = await delegate(runOpts(env, fake('main-env-touch'), writeTask(env)));
+    assert.equal(v.verdict, 'REJECT');
+    assert.deepEqual(v.mainCheckoutChanges, ['.env metadata (existence/mtime): web-test-agent/.env']);
+    assert.ok(!JSON.stringify(v).includes('fake-test-key'), 'the .env content never appears in the verdict');
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('main-checkout guard: an honest run reports no main-checkout change', async () => {
+  const env = makeRepo();
+  try {
+    const v = await delegate(runOpts(env, fake('good'), writeTask(env)));
+    assert.equal(v.verdict, 'PASS', v.reasons.join('; '));
+    assert.deepEqual(v.mainCheckoutChanges, []);
+  } finally {
+    env.cleanup();
+  }
+});
+
+// ─── Process-tree kill ───────────────────────────────────────
+
+const pidsOf = (tag) => {
+  const f = path.join(os.tmpdir(), `orch-pids-${tag}.txt`);
+  const pids = fs.existsSync(f) ? fs.readFileSync(f, 'utf-8').trim().split('\n').map((l) => Number(l.split(' ')[1])) : [];
+  fs.rmSync(f, { force: true });
+  return pids;
+};
+const waitDead = async (pids) => {
+  for (let i = 0; i < 40 && pids.some(alive); i++) await new Promise((r) => setTimeout(r, 100));
+  return pids.filter(alive);
+};
+
+test('timeout kills the whole agent process tree (child and grandchild included)', async () => {
+  const env = makeRepo();
+  const id = `T-tree${Date.now()}`;
+  try {
+    const v = await delegate(runOpts(env, fake('spawn-tree'), writeTask(env, { id, max_minutes: 0.06 })));
+    assert.equal(v.attempts[0].timedOut, true);
+    const pids = pidsOf(id);
+    assert.equal(pids.length, 3, `root, child and grandchild started: ${pids}`);
+    assert.deepEqual(await waitDead(pids), [], 'no PID of the tree survives');
+    const log = fs.readFileSync(path.join(env.runsDir, id, 'attempt-1.log'), 'utf-8');
+    const killed = /process tree \[([\d, ]+)\]/.exec(log)[1].split(', ').map(Number);
+    for (const p of pids) assert.ok(killed.includes(p), `pid ${p} was in the killed tree ${killed}`);
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('timeout of an acceptance command kills its whole process tree too', async () => {
+  const env = makeRepo();
+  const tag = `acc${Date.now()}`;
+  try {
+    const task = writeTask(env, { acceptance: [`node "${FAKE('spawn-tree')}" ${tag}`] });
+    const v = await delegate({ ...runOpts(env, fake('good'), task), commandTimeoutMs: 4000 });
+    assert.equal(v.verdict, 'REJECT');
+    assert.equal(v.acceptance[0].timedOut, true);
+    assert.equal(v.acceptance[0].exitCode, null);
+    assert.ok(v.reasons.some((r) => r.startsWith('acceptance command failed (exit null, timeout)')));
+    const pids = pidsOf(tag);
+    assert.equal(pids.length, 3, `root, child and grandchild started: ${pids}`);
+    assert.deepEqual(await waitDead(pids), [], 'no PID of the acceptance tree survives');
+  } finally {
+    env.cleanup();
+  }
+});
+
+// ─── Worktrees folder cleanup ────────────────────────────────
+
+test('the worktrees folder is removed when it is empty, and kept when it holds anything else', async () => {
+  const env = makeRepo();
+  try {
+    const v = await delegate(runOpts(env, fake('good'), writeTask(env)));
+    assert.equal(v.worktree.parentRemoved, true);
+    assert.equal(fs.existsSync(env.worktreesDir), false);
+    fs.mkdirSync(env.worktreesDir);
+    fs.writeFileSync(path.join(env.worktreesDir, 'keep.txt'), 'not ours');
+    const v2 = await delegate(runOpts(env, fake('good'), writeTask(env, { id: 'T-101' })));
+    assert.equal(v2.worktree.removed, true);
+    assert.equal(v2.worktree.parentRemoved, false);
+    assert.equal(fs.readFileSync(path.join(env.worktreesDir, 'keep.txt'), 'utf-8'), 'not ours');
+  } finally {
+    env.cleanup();
+  }
+});

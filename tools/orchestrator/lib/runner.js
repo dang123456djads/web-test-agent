@@ -18,6 +18,7 @@ const { loadTask } = require('./task');
 const { git, repoRoot, head, trackedChanges, branchExists } = require('./git');
 const { safeEnv } = require('./proc');
 const { verifyWork, commitLeftovers } = require('./verify');
+const { snapshotMain, compareMain } = require('./main-guard');
 
 const ORCH_DIR = path.resolve(__dirname, '..');
 
@@ -112,6 +113,8 @@ async function delegate(o) {
       const logFile = path.join(runsDir, `attempt-${n}.log`);
       fs.writeFileSync(logFile, `[orchestrator] ${task.id} attempt ${n} with adapter ${o.adapter.name} in ${worktree}\n`);
       const startHead = head(worktree);
+      // main-checkout guard: what the main checkout looks like before the agent runs
+      const mainBefore = snapshotMain(repo, o.frozenOpts);
       // c) the agent works
       let run;
       try {
@@ -122,8 +125,11 @@ async function delegate(o) {
       if (run.agentReport) fs.appendFileSync(logFile, `\n[orchestrator] agent report (stored, not trusted):\n${run.agentReport}\n`);
       // e) independent checks on what is actually on the branch
       const runnerCommit = commitLeftovers(worktree, n);
-      const v = verifyWork({ repo, worktree, baseCommit, task, frozenOpts: o.frozenOpts, commandTimeoutMs: o.commandTimeoutMs ?? 10 * 60_000 });
+      const v = await verifyWork({ repo, worktree, baseCommit, task, frozenOpts: o.frozenOpts, commandTimeoutMs: o.commandTimeoutMs ?? 10 * 60_000 });
       const reasons = [...v.reasons];
+      // ... and after the agent, setup and acceptance: it must be exactly the same
+      const mainDiffs = compareMain(mainBefore, snapshotMain(repo, o.frozenOpts));
+      if (mainDiffs.length) reasons.unshift(`main checkout modified outside the worktree: ${mainDiffs.join('; ')}`);
       if (run.timedOut) reasons.unshift(`the agent did not finish within max_minutes (${task.max_minutes})`);
       if (run.completion === 'error') reasons.unshift(`the agent could not be run: ${run.detail}`);
       last = { ...v, verdict: reasons.length ? 'REJECT' : 'PASS', reasons };
@@ -137,11 +143,14 @@ async function delegate(o) {
         detail: run.detail ?? null,
         agentReportStored: !!run.agentReport,
         runnerCommittedLeftovers: runnerCommit,
+        mainCheckoutChanges: mainDiffs,
         verdict: last.verdict,
         reasons,
         log: path.relative(repo, logFile).replace(/\\/g, '/'),
       });
       if (last.verdict === 'PASS') break;
+      // never hand a second attempt to an agent that wrote outside its worktree
+      if (mainDiffs.length) break;
       previousReasons = reasons;
       if (fs.existsSync(outboxFile)) fs.renameSync(outboxFile, `${outboxFile}.attempt-${n}`);
     }
@@ -153,6 +162,13 @@ async function delegate(o) {
       worktreeNote = { path: worktree, removed: true };
     } catch (err) {
       worktreeNote = { path: worktree, removed: false, note: `kept (not removed without force): ${err.message}` };
+    }
+    // the worktrees folder is created on demand; remove it again when it is empty (rmdir fails on a non-empty folder)
+    try {
+      fs.rmdirSync(worktreesDir);
+      worktreeNote.parentRemoved = true;
+    } catch {
+      worktreeNote.parentRemoved = false;
     }
   }
 
@@ -172,6 +188,7 @@ async function delegate(o) {
     agentReportUsedForVerdict: false,
     changedFiles: last?.changedFiles ?? [],
     ignoredFiles: last?.ignoredFiles ?? [],
+    mainCheckoutChanges: attempts.length ? attempts[attempts.length - 1].mainCheckoutChanges : [],
     frozen: last ? { checked: last.frozen.checked, mismatches: last.frozen.mismatches, planMissing: last.frozen.planMissing } : null,
     setup: last?.setup ?? [],
     acceptance: last?.acceptance ?? [],

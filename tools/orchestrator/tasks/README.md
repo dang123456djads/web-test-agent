@@ -70,6 +70,13 @@ node tools/orchestrator/delegate.js tools/orchestrator/tasks/T-001.md --agent id
    - the setup commands, then the acceptance commands, run here with a scrubbed environment. They are skipped when an earlier check already failed, so out-of-scope code is never run.
 6. `tasks/runs/<id>/verdict.json` is written.
 7. The worktree is removed with `git worktree remove` (no force). If that fails, the worktree is kept and the verdict says so. The branch is always kept for review. Nothing is merged or pushed.
+8. The parent folder `../<repo>-worktrees/` (e.g. `D:\NCKH_TestWeb-worktrees\`) is created on demand and removed again when it is empty. An empty one left from an earlier run is safe to delete.
+
+The **main-checkout guard** runs around every attempt. It snapshots HEAD, `git status --porcelain` (with content fingerprints), the 22 frozen hashes and `.env*` existence/mtime of the main checkout, then compares after the agent, setup and acceptance. Any difference is a REJECT ("main checkout modified outside the worktree") and stops the retries.
+
+On a timeout, the whole process tree of the agent or of a setup/acceptance command is killed (`taskkill /T`, then each remaining PID).
+
+See [`../SAFETY.md`](../SAFETY.md) for what is and is not covered, and the checklist before a real IDE or agy test.
 
 ## Agent adapters (`lib/adapters/`)
 
