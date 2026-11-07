@@ -594,3 +594,24 @@ test('reportedModel: finds the model key at any depth, last one wins, null when 
   assert.equal(reportedModel('no json here'), null);
   assert.equal(reportedModel('{"model":""}'), null);
 });
+
+// ─── Always-forbidden: project memory, hash check, the verifier itself ──
+
+for (const [id, file] of [
+  ['T-prot-claude', 'CLAUDE.md'],
+  ['T-prot-check', 'tools/check-frozen.js'],
+  ['T-prot-lib', 'tools/orchestrator/lib/verify.js'],
+]) {
+  test(`always forbidden: an agent that edits ${file} is REJECTED, even when the task allows that path`, async () => {
+    const env = makeRepo();
+    try {
+      const task = writeTask(env, { id, allowed_paths: ['tools/orchestrator/smoke/smoke-target.js', file], forbidden_paths: [] });
+      const v = await delegate(runOpts(env, fake('edit-protected'), task));
+      assert.equal(v.verdict, 'REJECT');
+      assert.ok(v.reasons.includes(`forbidden path changed: M ${file}`), v.reasons.join('; '));
+      assert.ok(v.acceptance.every((a) => a.exitCode === null), 'acceptance not run after a scope failure');
+    } finally {
+      env.cleanup();
+    }
+  });
+}

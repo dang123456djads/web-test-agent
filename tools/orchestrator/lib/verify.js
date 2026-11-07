@@ -9,7 +9,20 @@ const { matchesAny } = require('./task');
 const { runShell, safeEnv } = require('./proc');
 
 /** Never changeable by a delegated task, whatever its allowed_paths say */
-const BUILTIN_FORBIDDEN = ['.git/**', '**/.env', '**/.env.*', '.env', '.env.*', '**/*.pem', '**/*.key', '**/node_modules/**'];
+const BUILTIN_FORBIDDEN = [
+  '.git/**',
+  '**/.env',
+  '**/.env.*',
+  '.env',
+  '.env.*',
+  '**/*.pem',
+  '**/*.key',
+  '**/node_modules/**',
+  // the project memory, the frozen-hash check and the verifier itself: a delegated agent never edits its own rules
+  'CLAUDE.md',
+  'tools/check-frozen.js',
+  'tools/orchestrator/lib/**',
+];
 
 /** Commit whatever the agent left uncommitted (respects .gitignore). Returns the commit hash or null */
 function commitLeftovers(worktree, attempt) {

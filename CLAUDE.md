@@ -8,7 +8,7 @@
   - **RQ1:** requirement-based test-scenario generation by an LLM (`src/generator/requirement-generator.ts`, validated by `requirement-validator.ts`). Prompts and hashes are in `docs/prompts/README.md`.
   - **RQ2:** locator robustness and self-healing under UI/DOM mutations (`docs/ui_mutations.md`, `src/mutations/catalog.ts`). Sensitivity sweeps are in `reports/sensitivity/`.
   - **RQ3:** how well the agent detects seeded functional defects (`docs/seeded_defects.md`, `src/defects/catalog.ts`). Analysis is pre-registered in `docs/rq3-analysis-plan.md` (v1.3).
-  - **RQ4: not defined anywhere in the repository.** Ask the author; do not assume one.
+  - RQ4: does the agent reduce maintenance effort, i.e. time spent and number of manual interventions needed to keep tests working? Measurement protocol: not defined yet.
 - **Scope:** controlled web apps only.
   - Targets are the project's `demo-site/` (file://, `allowedFileDirs`) and the origins listed in `docs/origin-allowlist.json`: localhost, 127.0.0.1 and practicetestautomation.com.
   - `allowExternalOverride` stays false.
@@ -79,6 +79,7 @@ Read `tools/orchestrator/tasks/README.md` and `tools/orchestrator/SAFETY.md` fir
    - `acceptance` commands that prove the goal;
    - `max_attempts: 1` for first tries;
    - default `model: gemini-3.8-flash-high`.
+   - Always forbidden, whatever the task says: the 22 frozen files and the plan, `.env*`, keys, `.git/**`, `node_modules/**`, `CLAUDE.md`, `tools/check-frozen.js` and `tools/orchestrator/lib/**`.
 2. Validate: `node tools/orchestrator/delegate.js --validate tools/orchestrator/tasks/T-<id>.md`. Commit the task file so the tree is clean.
 3. Run the SAFETY.md pre-flight checklist: move `.env` out of the project, close other IDE windows, keep the repo untouched during the run.
 4. Run: `node tools/orchestrator/delegate.js tools/orchestrator/tasks/T-<id>.md --agent agy`.

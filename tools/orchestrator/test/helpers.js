@@ -29,6 +29,10 @@ function makeRepo() {
   w('web-test-agent/README.md', '# project\n');
   w('web-test-agent/.gitignore', '.env\nnode_modules/\n');
   w('web-test-agent/docs/rq3-analysis-plan.md', ['# plan', '', '| File | SHA-256 |', '|---|---|', `| \`src/frozen.ts\` | \`${sha256Lf(frozen)}\` |`, ''].join('\n'));
+  // protected files that exist in the real repository (always forbidden for an agent)
+  w('CLAUDE.md', '# project memory\n');
+  w('tools/check-frozen.js', '// frozen-hash check\n');
+  w('tools/orchestrator/lib/verify.js', '// verifier\n');
   w('tools/orchestrator/smoke/smoke-target.js', fs.readFileSync(path.join(ORCH, 'smoke', 'smoke-target.js'), 'utf-8'));
   sh(repo.replace(/repo$/, ''), 'init', '-q', repo);
   sh(repo, 'config', 'user.email', 'test@example.invalid');
