@@ -43,6 +43,7 @@ Free-form details for the agent.
 | `setup` | Optional. Commands the runner runs **after** the agent and **before** acceptance (for example `npm ci --prefix web-test-agent`). |
 | `max_minutes` | Timeout for each attempt. The agent process is killed, or the wait ends. |
 | `max_attempts` | 1 to 5. After a REJECT, the next attempt gets the rejection reasons appended to its prompt. |
+| `model` | Optional model id (e.g. `gemini-3.8-flash-high`). Only adapters that select a model use it (agy: `--model <id>`). Absent means no model flag at all. |
 
 Check a file without running anything:
 `node tools/orchestrator/delegate.js --validate tools/orchestrator/tasks/T-000-smoke.md`
@@ -103,6 +104,16 @@ agy --print "<prompt>" --output-format json --print-timeout <max_minutes>s --mod
 - `--mode` can be `accept-edits` (default), `auto` or `plan`.
 - `--dangerously-skip-permissions` is passed **only** with `--agy-skip-permissions`.
 - The JSON response is kept in the attempt log and never used for the verdict.
+- **Model.** agy's own flag is `--model <id>`. The orchestrator has no model option of its own: the model comes **only** from the task's `model:` field.
+  - Without that field, no model flag is passed and agy uses its default.
+  - `verdict.json` → `model` records `requested`, whether it was `passedToAgent`, `reported` (the model the agy JSON output names, if any) and `mismatch`.
+  - A mismatch is shown but is not by itself a REJECT.
+  - Ids come from `agy models`, which reads your Google account. It listed these on 2026-11-07:
+    - `gemini-4-argon-{low,medium,high}`
+    - `gemini-3.8-flash-{low,medium,high}`
+    - `claude-opus-5-5-{low,medium,high}`
+    - `claude-sonnet-5-5-{low,medium,high}`
+    - `gpt-oss-120b-medium`
 
 ## Secrets
 

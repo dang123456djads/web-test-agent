@@ -83,6 +83,7 @@ function writeTask(env, overrides = {}) {
     `setup:${yamlList(t.setup)}`,
     `max_minutes: ${t.max_minutes}`,
     `max_attempts: ${t.max_attempts}`,
+    ...(t.model ? [`model: ${t.model}`] : []),
     '---',
     'Body text.',
   ].join('\n');

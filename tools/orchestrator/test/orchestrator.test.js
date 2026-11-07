@@ -512,3 +512,85 @@ test('the worktrees folder is removed when it is empty, and kept when it holds a
     env.cleanup();
   }
 });
+
+// ─── Task field `model` (agy --model), stubbed launcher only ──
+
+const { reportedModel } = require('../lib/adapters/agy');
+
+/** Stub agy: does the task in the worktree and prints `output` the way agy --output-format json would */
+const stubAgy = (calls, output) => async (bin, args, o) => {
+  calls.push(args);
+  fs.appendFileSync(path.join(o.cwd, 'tools/orchestrator/smoke/smoke-target.js'), '// smoke: by agy (stub)\n');
+  fs.appendFileSync(o.logFile, `${output}\n`);
+  return { exitCode: 0, timedOut: false, durationMs: 3 };
+};
+
+test('model field: validated by the schema; absent in the smoke task', () => {
+  assert.equal(loadTask(path.join(ORCH, 'tasks', 'T-000-smoke.md')).model, undefined);
+  const base = { id: 'T-1', title: 'ok title', goal: 'a long enough goal', context_files: [], allowed_paths: ['a'], forbidden_paths: [], acceptance: ['x'], max_minutes: 1, max_attempts: 1 };
+  assert.deepEqual(validateTask({ ...base, model: 'gemini-3.8-flash-high' }), []);
+  assert.ok(validateTask({ ...base, model: 'bad model!' }).some((e) => e.startsWith('"model" does not match')));
+  assert.ok(validateTask({ ...base, model: 3 }).includes('"model" must be a string'));
+});
+
+test('model set in the task: agy gets --model <id>; verdict shows requested = reported', async () => {
+  const env = makeRepo();
+  const calls = [];
+  try {
+    const adapter = createAgyAdapter({ agyPath: 'C:\fake\agy.exe', launcher: stubAgy(calls, '{"response":"Done","stats":{"model":"gemini-3.8-flash-high","tokens":120}}') });
+    const v = await delegate(runOpts(env, adapter, writeTask(env, { model: 'gemini-3.8-flash-high' })));
+    assert.equal(v.verdict, 'PASS', v.reasons.join('; '));
+    assert.deepEqual(calls[0].slice(2), ['--output-format', 'json', '--print-timeout', '60s', '--mode', 'accept-edits', '--sandbox', '--model', 'gemini-3.8-flash-high']);
+    assert.deepEqual(v.model, { requested: 'gemini-3.8-flash-high', passedToAgent: true, reported: 'gemini-3.8-flash-high', mismatch: false, note: null });
+    const saved = JSON.parse(fs.readFileSync(path.join(env.runsDir, 'T-100', 'verdict.json'), 'utf-8'));
+    assert.deepEqual(saved.model, v.model);
+    assert.deepEqual(saved.attempts[0].model, v.model);
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('model mismatch is visible in the verdict (the answering model differs from the requested one)', async () => {
+  const env = makeRepo();
+  try {
+    const adapter = createAgyAdapter({ agyPath: 'x', launcher: stubAgy([], '{"result":"ok","modelId":"gemini-3.8-flash-low"}') });
+    const v = await delegate(runOpts(env, adapter, writeTask(env, { model: 'gemini-3.8-flash-high' })));
+    assert.equal(v.model.requested, 'gemini-3.8-flash-high');
+    assert.equal(v.model.reported, 'gemini-3.8-flash-low');
+    assert.equal(v.model.mismatch, true);
+    assert.equal(v.verdict, 'PASS'); // visible, not a verdict reason by itself
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('no model field: no model flag is passed at all; the verdict says what is unknown', async () => {
+  const env = makeRepo();
+  const calls = [];
+  try {
+    const adapter = createAgyAdapter({ agyPath: 'x', launcher: stubAgy(calls, 'Done (plain text, no JSON)') });
+    const v = await delegate(runOpts(env, adapter, writeTask(env)));
+    assert.ok(!calls[0].includes('--model'), calls[0].join(' '));
+    assert.deepEqual(v.model, { requested: null, passedToAgent: false, reported: null, mismatch: false, note: 'the agent output does not state the model' });
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('model field with an adapter that cannot select a model is recorded as not used', async () => {
+  const env = makeRepo();
+  try {
+    const v = await delegate(runOpts(env, fake('good'), writeTask(env, { model: 'gemini-4-argon-high' })));
+    assert.deepEqual(v.model, { requested: 'gemini-4-argon-high', passedToAgent: false, reported: null, mismatch: false, note: 'adapter fake does not select a model; the field was not used' });
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('reportedModel: finds the model key at any depth, last one wins, null when the output does not say', () => {
+  assert.equal(reportedModel('{"a":{"b":[{"model_name":"m1"}]}}'), 'm1');
+  assert.equal(reportedModel('{"type":"init","model":"m1"}\n{"type":"result","stats":{"servedModel":"m2"}}'), 'm2');
+  assert.equal(reportedModel('prefix text\n{"modelVersion":"m3"}\nsuffix'), 'm3');
+  assert.equal(reportedModel('no json here'), null);
+  assert.equal(reportedModel('{"model":""}'), null);
+});

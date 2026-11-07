@@ -22,6 +22,20 @@ const { snapshotMain, compareMain } = require('./main-guard');
 
 const ORCH_DIR = path.resolve(__dirname, '..');
 
+/** Which model was asked for and which one the agent's output says answered (visible, never a REJECT by itself) */
+function modelInfo(task, adapter, run) {
+  const requested = task.model ?? null;
+  const passedToAgent = !!(requested && adapter.selectsModel);
+  const reported = run.modelReported ?? null;
+  return {
+    requested,
+    passedToAgent,
+    reported,
+    mismatch: !!(requested && reported && requested.toLowerCase() !== reported.toLowerCase()),
+    note: requested && !adapter.selectsModel ? `adapter ${adapter.name} does not select a model; the field was not used` : reported ? null : 'the agent output does not state the model',
+  };
+}
+
 function buildPrompt(task, previous) {
   const lines = [
     `# Task ${task.id}: ${task.title}`,
@@ -144,6 +158,7 @@ async function delegate(o) {
         agentReportStored: !!run.agentReport,
         runnerCommittedLeftovers: runnerCommit,
         mainCheckoutChanges: mainDiffs,
+        model: modelInfo(task, o.adapter, run),
         verdict: last.verdict,
         reasons,
         log: path.relative(repo, logFile).replace(/\\/g, '/'),
@@ -189,6 +204,7 @@ async function delegate(o) {
     changedFiles: last?.changedFiles ?? [],
     ignoredFiles: last?.ignoredFiles ?? [],
     mainCheckoutChanges: attempts.length ? attempts[attempts.length - 1].mainCheckoutChanges : [],
+    model: attempts.length ? attempts[attempts.length - 1].model : { requested: task.model ?? null, passedToAgent: false, reported: null, mismatch: false, note: 'no attempt ran' },
     frozen: last ? { checked: last.frozen.checked, mismatches: last.frozen.mismatches, planMissing: last.frozen.planMissing } : null,
     setup: last?.setup ?? [],
     acceptance: last?.acceptance ?? [],

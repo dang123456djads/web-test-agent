@@ -8,7 +8,8 @@
 //   node tools/orchestrator/delegate.js <tasks/T-<id>.md> --agent queue [--poll-ms 2000]
 //   node tools/orchestrator/delegate.js <tasks/T-<id>.md> --agent ide-chat --enable-ide-chat [--ide-cmd <path>]
 //   node tools/orchestrator/delegate.js <tasks/T-<id>.md> --agent agy [--agy-path <exe>] [--agy-mode accept-edits|auto|plan]
-//        [--agy-model <id>] [--agy-no-sandbox] [--agy-skip-permissions]
+//        [--agy-no-sandbox] [--agy-skip-permissions]
+//   (the model is chosen only by the task file's `model:` field, passed to agy as --model)
 //   node tools/orchestrator/delegate.js --validate <tasks/T-<id>.md>      (check a task file only)
 //
 // Exit code: 0 = PASS (branch task/<id> left for review), 1 = REJECT,
@@ -23,7 +24,7 @@ const { createAdapter } = require('./lib/adapters');
 const ORCH_DIR = __dirname;
 
 function parseArgs(argv) {
-  const a = { taskFile: null, agent: null, fakeScript: null, enableIdeChat: false, ideCmd: undefined, pollMs: undefined, validateOnly: false, agyPath: undefined, agyMode: undefined, agyModel: undefined, agySandbox: true, agySkipPermissions: false };
+  const a = { taskFile: null, agent: null, fakeScript: null, enableIdeChat: false, ideCmd: undefined, pollMs: undefined, validateOnly: false, agyPath: undefined, agyMode: undefined, agySandbox: true, agySkipPermissions: false };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const next = () => {
@@ -38,7 +39,6 @@ function parseArgs(argv) {
     else if (k === '--validate') a.validateOnly = true;
     else if (k === '--agy-path') a.agyPath = next();
     else if (k === '--agy-mode') a.agyMode = next();
-    else if (k === '--agy-model') a.agyModel = next();
     else if (k === '--agy-no-sandbox') a.agySandbox = false;
     else if (k === '--agy-skip-permissions') a.agySkipPermissions = true;
     else if (k.startsWith('--')) throw new Error(`Unknown option ${k}`);
@@ -65,7 +65,6 @@ async function main() {
     pollMs: args.pollMs,
     agyPath: args.agyPath,
     mode: args.agyMode,
-    model: args.agyModel,
     sandbox: args.agySandbox,
     skipPermissions: args.agySkipPermissions,
   });
