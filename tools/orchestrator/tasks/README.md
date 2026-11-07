@@ -83,7 +83,7 @@ node tools/orchestrator/delegate.js tools/orchestrator/tasks/T-001.md --agent id
 
 ### `agy` (Antigravity CLI 1.5.1)
 
-`agy` is installed at `%USERPROFILE%\.geminiingy.exe`. It is not on PATH, so the adapter falls back to that location; `--agy-path` overrides it. `agy install` is never run, because it edits PATH and the shell profile.
+`agy` is installed at `%USERPROFILE%\.gemini\bin\agy.exe`. It is not on PATH, so the adapter falls back to that location; `--agy-path` overrides it. `agy install` is never run, because it edits PATH and the shell profile.
 
 Every flag comes from the CLI's own `--help`:
 
