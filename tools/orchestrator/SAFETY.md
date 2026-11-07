@@ -35,7 +35,11 @@ It is tooling around the research, not part of it. It never changes
   - Content inside an untracked directory is fingerprinted by name, size and mtime, capped at 5000 entries.
   - Anything else that writes to the repo during an attempt causes a (safe) false REJECT. Examples: you editing a file, the Claude app updating `.claude/`.
 - **Acceptance commands are only as good as you write them.** A PASS means: in scope, nothing frozen touched, and these commands exit 0. It does not mean the change is correct or wise. Review the branch.
-- **`agy` and `ide-chat` were not run for real.** They are tested with stubbed launchers only. Login, permission prompts in `--print` mode, whether the agent commits, and how `-r` picks a window are unverified.
+- **The model that answered is unknown for agy.** agy's JSON output does not name the model: `conversation_id`, `status`, `response`, `usage` and `denied_actions` only. So `verdict.model.reported` stays `null` for agy, and a model mismatch cannot be detected. Only the requested model (`--model`) is known.
+- **What was run for real.** `agy` was run for real once (T-001-smoke, 2026-11-08). Headless mode auto-denied the "command" permission, the agent made no change, and agy still printed `"status":"SUCCESS"` with exit 0. The runner rejected it.
+  - The agy prompt now forbids shell commands.
+  - A denial, or an empty SUCCESS with no change, is an explicit REJECT reason.
+  - `ide-chat` has still not been run for real: how `-r` picks a window and whether the IDE agent commits are unverified.
 
 ## Pre-flight checklist for a real IDE (or agy) test
 

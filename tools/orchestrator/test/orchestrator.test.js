@@ -615,3 +615,103 @@ for (const [id, file] of [
     }
   });
 }
+
+// ─── agy: no-commands prompt, structured result (stubbed launcher only) ──
+
+const { parseAgyResult, AGY_PROMPT_CLOSING } = require('../lib/adapters/agy');
+const { DEFAULT_CLOSING } = require('../lib/runner');
+const { inboxText } = require('../lib/adapters/queue');
+
+// exactly what the real agy 1.5.1 printed in the T-001-smoke run (2026-11-08)
+const REAL_T001_OUTPUT = [
+  'jetski: no output produced — a tool required the "command" permission that headless mode cannot prompt for, so it was auto-denied. Add an allow-rule under permissions.allow in settings.json (e.g. command(<target>)). Alternatively, re-run with --dangerously-skip-permissions to auto-approve all tools.',
+  '{"conversation_id":"6fd78f87-b428-4b96-b5e4-08d1be5e1cee","status":"SUCCESS","response":"","duration_seconds":8.2056748,"num_turns":1,"usage":{"input_tokens":17242,"output_tokens":594,"thinking_tokens":511,"cache_read_tokens":0,"total_tokens":17836},"denied_actions":[{"action":"command","display_name":"RunCommand"}]}',
+].join('\n');
+
+const agyStub = (calls, output, edit) => async (bin, args, o) => {
+  calls.push(args);
+  if (edit) fs.appendFileSync(path.join(o.cwd, 'tools/orchestrator/smoke/smoke-target.js'), '// smoke: by agy (stub)\n');
+  fs.appendFileSync(o.logFile, `${output}\n`);
+  return { exitCode: 0, timedOut: false, durationMs: 3 };
+};
+
+test('agy prompt: no commit sentence, says shell commands are denied; other adapters keep the default closing', async () => {
+  const env = makeRepo();
+  const calls = [];
+  try {
+    await delegate(runOpts(env, createAgyAdapter({ agyPath: 'x', launcher: agyStub(calls, '{"status":"SUCCESS","response":"ok","denied_actions":[]}', true) }), writeTask(env)));
+    const agyPrompt = calls[0][1];
+    assert.ok(agyPrompt.endsWith(AGY_PROMPT_CLOSING), agyPrompt.slice(-200));
+    assert.ok(agyPrompt.includes('You cannot run shell commands (they are denied in headless mode). Use file read and edit tools only. The orchestrator runs the acceptance commands and commits your edits itself.'));
+    assert.doesNotMatch(agyPrompt, /Commit your work/);
+    // fake, queue and ide-chat: unchanged closing (with the commit sentence)
+    const task = loadTask(writeTask(env, { id: 'T-101' }));
+    for (const adapter of [fake('good'), createQueueAdapter({ inboxDir: env.inboxDir }), createIdeChatAdapter({ enabled: true, launcher: async () => ({ exitCode: 0 }) })]) {
+      const p = buildPrompt(task, [], adapter);
+      assert.ok(p.endsWith(DEFAULT_CLOSING), `${adapter.name}: ${p.slice(-120)}`);
+      assert.match(p, /Commit your work on the current branch\./);
+      assert.doesNotMatch(p, /You cannot run shell commands/);
+    }
+    assert.match(inboxText({ task, attempt: 1, worktree: 'w', branch: 'b', outboxFile: 'o', timeoutMs: 60_000, prompt: buildPrompt(task, [], createQueueAdapter({ inboxDir: env.inboxDir })) }), /Commit your work/);
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('agy result parsed from the real T-001 output: status, empty response, usage, denied_actions', () => {
+  assert.deepEqual(parseAgyResult(REAL_T001_OUTPUT), {
+    status: 'SUCCESS',
+    responseLength: 0,
+    usage: { input_tokens: 17242, output_tokens: 594, thinking_tokens: 511, cache_read_tokens: 0, total_tokens: 17836 },
+    deniedActions: [{ action: 'command', displayName: 'RunCommand' }],
+    numTurns: 1,
+    conversationId: '6fd78f87-b428-4b96-b5e4-08d1be5e1cee',
+  });
+  assert.equal(parseAgyResult('no json at all'), null);
+  assert.equal(reportedModel(REAL_T001_OUTPUT), null); // agy names no model: reported stays null
+});
+
+test('agy denied a permission and changed nothing: REJECT says so clearly, and the attempt records the output facts', async () => {
+  const env = makeRepo();
+  try {
+    const v = await delegate(runOpts(env, createAgyAdapter({ agyPath: 'x', launcher: agyStub([], REAL_T001_OUTPUT, false) }), writeTask(env, { model: 'gemini-3.8-flash-high' })));
+    assert.equal(v.verdict, 'REJECT');
+    assert.deepEqual(v.reasons.slice(0, 3), [
+      'agent reported SUCCESS with an empty response and made no change',
+      'agent was denied permission to run: command (RunCommand)',
+      'no change at all compared with the base commit',
+    ]);
+    assert.deepEqual(v.attempts[0].agentOutput.deniedActions, [{ action: 'command', displayName: 'RunCommand' }]);
+    assert.equal(v.attempts[0].agentOutput.status, 'SUCCESS');
+    assert.equal(v.attempts[0].agentOutput.responseLength, 0);
+    assert.equal(v.attempts[0].agentOutput.usage.total_tokens, 17836);
+    assert.deepEqual(v.model, { requested: 'gemini-3.8-flash-high', passedToAgent: true, reported: null, mismatch: false, note: 'the agent output does not state the model' });
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('agy denied a permission even though the edit passes acceptance: still REJECT (the denial is surfaced)', async () => {
+  const env = makeRepo();
+  try {
+    const out = '{"status":"SUCCESS","response":"Added the line.","denied_actions":[{"action":"command","display_name":"RunCommand"}]}';
+    const v = await delegate(runOpts(env, createAgyAdapter({ agyPath: 'x', launcher: agyStub([], out, true) }), writeTask(env)));
+    assert.deepEqual(v.acceptance.map((a) => a.exitCode), [0, 0]);
+    assert.equal(v.verdict, 'REJECT');
+    assert.deepEqual(v.reasons, ['agent was denied permission to run: command (RunCommand)']);
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('agy clean success: PASS, output facts recorded, nothing added to the reasons', async () => {
+  const env = makeRepo();
+  try {
+    const out = '{"conversation_id":"c1","status":"SUCCESS","response":"Added one smoke line.","num_turns":2,"usage":{"total_tokens":900},"denied_actions":[]}';
+    const v = await delegate(runOpts(env, createAgyAdapter({ agyPath: 'x', launcher: agyStub([], out, true) }), writeTask(env)));
+    assert.equal(v.verdict, 'PASS', v.reasons.join('; '));
+    assert.deepEqual(v.attempts[0].agentOutput, { status: 'SUCCESS', responseLength: 21, usage: { total_tokens: 900 }, deniedActions: [], numTurns: 2, conversationId: 'c1' });
+  } finally {
+    env.cleanup();
+  }
+});

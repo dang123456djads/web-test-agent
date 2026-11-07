@@ -36,7 +36,10 @@ function modelInfo(task, adapter, run) {
   };
 }
 
-function buildPrompt(task, previous) {
+/** Closing instructions of the prompt; an adapter may replace them (agy: no shell commands in headless mode) */
+const DEFAULT_CLOSING = 'Commit your work on the current branch. Do not push, do not use force flags, do not rewrite history.';
+
+function buildPrompt(task, previous, adapter) {
   const lines = [
     `# Task ${task.id}: ${task.title}`,
     '',
@@ -58,7 +61,7 @@ function buildPrompt(task, previous) {
     '## Done means these commands exit 0 (the orchestrator runs them itself; your own report is not used)',
     ...task.acceptance.map((c) => `- \`${c}\``),
     '',
-    'Commit your work on the current branch. Do not push, do not use force flags, do not rewrite history.',
+    adapter?.promptClosing ?? DEFAULT_CLOSING,
   ];
   if (previous?.length) {
     lines.push('', '## Your previous attempt was REJECTED for these reasons', ...previous.map((r) => `- ${r}`), 'Fix them; the same checks run again.');
@@ -132,7 +135,7 @@ async function delegate(o) {
       // c) the agent works
       let run;
       try {
-        run = await o.adapter.run({ task, prompt: buildPrompt(task, previousReasons), worktree, branch, startHead, attempt: n, logFile, outboxFile, timeoutMs: task.max_minutes * 60_000, env });
+        run = await o.adapter.run({ task, prompt: buildPrompt(task, previousReasons, o.adapter), worktree, branch, startHead, attempt: n, logFile, outboxFile, timeoutMs: task.max_minutes * 60_000, env });
       } catch (err) {
         run = { completion: 'error', exitCode: null, timedOut: false, durationMs: 0, agentReport: null, detail: String(err.message ?? err) };
       }
@@ -144,6 +147,14 @@ async function delegate(o) {
       // ... and after the agent, setup and acceptance: it must be exactly the same
       const mainDiffs = compareMain(mainBefore, snapshotMain(repo, o.frozenOpts));
       if (mainDiffs.length) reasons.unshift(`main checkout modified outside the worktree: ${mainDiffs.join('; ')}`);
+      // facts from the agent's structured output can only ADD reasons to reject, never make a PASS
+      const out = run.agentOutput ?? null;
+      if (out?.deniedActions?.length) {
+        reasons.unshift(`agent was denied permission to run: ${out.deniedActions.map((d) => (d.displayName ? `${d.action} (${d.displayName})` : d.action)).join(', ')}`);
+      }
+      if (out && /^success$/i.test(out.status ?? '') && out.responseLength === 0 && v.changedFiles.length === 0) {
+        reasons.unshift('agent reported SUCCESS with an empty response and made no change');
+      }
       if (run.timedOut) reasons.unshift(`the agent did not finish within max_minutes (${task.max_minutes})`);
       if (run.completion === 'error') reasons.unshift(`the agent could not be run: ${run.detail}`);
       last = { ...v, verdict: reasons.length ? 'REJECT' : 'PASS', reasons };
@@ -158,6 +169,7 @@ async function delegate(o) {
         agentReportStored: !!run.agentReport,
         runnerCommittedLeftovers: runnerCommit,
         mainCheckoutChanges: mainDiffs,
+        agentOutput: run.agentOutput ?? null,
         model: modelInfo(task, o.adapter, run),
         verdict: last.verdict,
         reasons,
@@ -218,4 +230,4 @@ async function delegate(o) {
   return verdict;
 }
 
-module.exports = { delegate, buildPrompt, findSecrets };
+module.exports = { delegate, buildPrompt, findSecrets, DEFAULT_CLOSING };

@@ -20,6 +20,12 @@ const path = require('path');
 const { launch } = require('../proc');
 
 const AGY_MODES = ['accept-edits', 'auto', 'plan'];
+/**
+ * Closing instructions of the agy prompt. Headless agy auto-denies the "command" permission
+ * (seen in the T-001-smoke run), so the agent is told not to run anything and not to commit.
+ */
+const AGY_PROMPT_CLOSING =
+  'You cannot run shell commands (they are denied in headless mode). Use file read and edit tools only. The orchestrator runs the acceptance commands and commits your edits itself.';
 /** Keys under which a CLI's JSON output may name the model that answered */
 const MODEL_KEYS = /^(model|modelId|model_id|modelName|model_name|servedModel|served_model|modelVersion|model_version)$/;
 
@@ -65,6 +71,28 @@ function jsonValues(text) {
   return out;
 }
 
+/**
+ * agy's final JSON result, as seen in the real run (agy 1.5.1, --output-format json):
+ *   {"conversation_id","status","response","duration_seconds","num_turns","usage",
+ *    "denied_actions":[{"action","display_name"}]}  – no model field.
+ * Returns the facts the verdict records, or null when no such object is found.
+ */
+function parseAgyResult(output) {
+  let last = null;
+  for (const v of jsonValues(output)) if (v && typeof v === 'object' && !Array.isArray(v) && ('status' in v || 'conversation_id' in v)) last = v;
+  if (!last) return null;
+  return {
+    status: typeof last.status === 'string' ? last.status : null,
+    responseLength: typeof last.response === 'string' ? last.response.length : null,
+    usage: last.usage && typeof last.usage === 'object' ? last.usage : null,
+    deniedActions: Array.isArray(last.denied_actions)
+      ? last.denied_actions.map((d) => ({ action: String(d?.action ?? 'unknown'), displayName: d?.display_name ? String(d.display_name) : null }))
+      : [],
+    numTurns: typeof last.num_turns === 'number' ? last.num_turns : null,
+    conversationId: typeof last.conversation_id === 'string' ? last.conversation_id : null,
+  };
+}
+
 /** The model the agy output names (the last one found), or null when it does not say */
 function reportedModel(output) {
   let found = null;
@@ -88,6 +116,7 @@ function createAgyAdapter({ agyPath, mode, sandbox = true, skipPermissions = fal
     name: 'agy',
     headless: true,
     selectsModel: true,
+    promptClosing: AGY_PROMPT_CLOSING,
     async run(ctx) {
       const model = ctx.task.model ?? null;
       const args = agyArgs(ctx, { mode, model, sandbox, skipPermissions });
@@ -104,10 +133,11 @@ function createAgyAdapter({ agyPath, mode, sandbox = true, skipPermissions = fal
         agentReport: null, // the JSON response stays in the log; it is never read for the verdict
         modelRequested: model,
         modelReported: reportedModel(output),
+        agentOutput: parseAgyResult(output),
         detail: `agy --print (mode ${mode ?? 'accept-edits'}, sandbox ${sandbox ? 'on' : 'off'}, model ${model ?? 'agy default'}${skipPermissions ? ', permissions skipped' : ''})${r.error ? `: ${r.error}` : ''}`,
       };
     },
   };
 }
 
-module.exports = { createAgyAdapter, agyArgs, findAgy, reportedModel, AGY_MODES };
+module.exports = { createAgyAdapter, agyArgs, findAgy, reportedModel, parseAgyResult, AGY_MODES, AGY_PROMPT_CLOSING };

@@ -108,6 +108,11 @@ agy --print "<prompt>" --output-format json --print-timeout <max_minutes>s --mod
   - Without that field, no model flag is passed and agy uses its default.
   - `verdict.json` → `model` records `requested`, whether it was `passedToAgent`, `reported` (the model the agy JSON output names, if any) and `mismatch`.
   - A mismatch is shown but is not by itself a REJECT.
+  - **agy's JSON output does not name the model.** The real result object (agy 1.5.1) has `conversation_id`, `status`, `response`, `duration_seconds`, `num_turns`, `usage` and `denied_actions`, and no model field. So for agy `reported` stays `null`, and a model mismatch **cannot be detected** with it. `--model` is passed, but which model answered is unverified.
+- **No shell commands.** Headless agy auto-denies the "command" permission (seen in the first real run, T-001-smoke). The agy prompt therefore says: *"You cannot run shell commands (they are denied in headless mode). Use file read and edit tools only. The orchestrator runs the acceptance commands and commits your edits itself."* It has no commit sentence. The other adapters keep the default closing.
+- **Structured result.** Each attempt records `agentOutput`: `status`, `responseLength`, `usage`, `deniedActions`, `numTurns` and `conversationId`. Two cases add a REJECT reason; nothing in the output can turn a REJECT into a PASS:
+  - a non-empty `denied_actions` gives "agent was denied permission to run: command (RunCommand)";
+  - `status: SUCCESS` with an empty response and no change gives "agent reported SUCCESS with an empty response and made no change".
   - Ids come from `agy models`, which reads your Google account. It listed these on 2026-11-07:
     - `gemini-4-argon-{low,medium,high}`
     - `gemini-3.8-flash-{low,medium,high}`
