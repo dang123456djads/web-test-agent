@@ -1,0 +1,5 @@
+# Secrets: never commit an env file at any level of the repository.
+# The tracked templates (.env.example) stay tracked.
+.env
+.env.*
+!.env.example
