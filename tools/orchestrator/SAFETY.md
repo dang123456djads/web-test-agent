@@ -58,6 +58,33 @@ It is tooling around the research, not part of it. It never changes
    - run the 22-hash check;
    - move `.env` back.
 
+## Queues (`delegate-queue.js`)
+
+A queue runs several tasks **one after another** through the same runner and the agy adapter. Each task gets the full set of independent checks above.
+
+- **Stop rules.** The queue stops at the **first** of:
+  - a REJECT (after the task's own `max_attempts`);
+  - a main-checkout guard violation;
+  - a frozen-hash mismatch;
+  - a task timeout;
+  - an error;
+  - a global cap.
+- **Caps.** All three are required, and there is no "unlimited" default: `--max-tasks`, `--max-total-tokens` (the sum of agy `usage.total_tokens`) and `--max-minutes`.
+  - A task whose worst case (`max_minutes × max_attempts`) would pass the minutes cap is not started.
+  - The token cap is checked after each task. One task can therefore overshoot it by its own usage.
+- **Before anything runs**, the queue checks:
+  - every task file is valid;
+  - the tree has no tracked changes;
+  - no `task/<id>` branch exists;
+  - no other queue holds `tasks/runs/queue.lock`.
+  - It also prints the checklist above (plus "keep the PC awake") and requires `--i-confirm-preflight`.
+- **Lock file.** A stale `queue.lock` (left by a killed process) is never removed automatically; delete it by hand once you are sure no queue runs.
+- **Output.**
+  - Never merges, pushes or edits main: `git merge`, `rebase` and `cherry-pick` are on the git deny-list too.
+  - Every task keeps its own branch.
+  - `tasks/runs/QUEUE-<name>/summary.json` and `SUMMARY.md` list each task's verdict, reasons, tokens, duration and branch, plus the reason the queue stopped.
+- **Not covered:** a queue does not make an agent safer than a single run. Everything in "What it does NOT cover" applies to every task of the queue, for longer.
+
 ## Folder notes
 
 - `D:\NCKH_TestWeb-worktrees\` (next to the repository) holds the per-task worktrees.

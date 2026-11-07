@@ -7,6 +7,7 @@ const { execFileSync } = require('child_process');
 
 const DENIED = [
   { test: (a) => a[0] === 'push', why: 'push is never allowed' },
+  { test: (a) => a[0] === 'merge' || a[0] === 'rebase' || a[0] === 'cherry-pick', why: 'merging into another branch is the author\'s decision, never the orchestrator\'s' },
   { test: (a) => a.includes('--force') || a.includes('-f') || a.includes('--force-with-lease'), why: 'force flags are never allowed' },
   { test: (a) => a[0] === 'reset' && a.includes('--hard'), why: 'reset --hard is never allowed' },
   { test: (a) => a[0] === 'clean', why: 'clean is never allowed' },

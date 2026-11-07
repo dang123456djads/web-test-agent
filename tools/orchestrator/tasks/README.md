@@ -79,6 +79,29 @@ On a timeout, the whole process tree of the agent or of a setup/acceptance comma
 
 See [`../SAFETY.md`](../SAFETY.md) for what is and is not covered, and the checklist before a real IDE or agy test.
 
+## Running a queue of tasks
+
+Write `tasks/QUEUE-<name>.md` with one task id per list line, in order, and commit it with the task files:
+
+```markdown
+# Queue: housekeeping
+- T-005-audit
+- T-006-docs
+```
+
+Then start it. All four flags are required:
+
+```
+node tools/orchestrator/delegate-queue.js tools/orchestrator/tasks/QUEUE-<name>.md --max-tasks 3 --max-total-tokens 600000 --max-minutes 60 --i-confirm-preflight
+```
+
+- **How it runs.** Tasks run sequentially with the agy adapter. Each task's verdict and branch come from the normal runner.
+- **When it stops.** At the first REJECT, main-checkout guard violation, frozen-hash mismatch, task timeout, error or cap.
+- **Where to look.** `tasks/runs/QUEUE-<name>/SUMMARY.md` (and `summary.json`) says what ran and why the queue stopped.
+- **Exit code.** 0 = every task PASS, 1 = stopped early or a REJECT, 2 = refused before starting.
+- **Refusals.** It refuses to start when tracked files have changes, when a task branch already exists, or when `tasks/runs/queue.lock` is held by another queue.
+- Nothing is ever merged or pushed. See [`../SAFETY.md`](../SAFETY.md#queues-delegate-queuejs).
+
 ## Agent adapters (`lib/adapters/`)
 
 | Adapter | Headless | Completion |

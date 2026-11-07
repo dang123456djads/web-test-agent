@@ -328,9 +328,17 @@ test('source scan: only lib/git.js runs git, and no source asks for push / force
     const rel = path.relative(ORCH, f).replace(/\\/g, '/');
     const src = fs.readFileSync(f, 'utf-8');
     if (rel === 'lib/git.js') continue; // the deny-list itself
-    assert.doesNotMatch(src, /['"`](push|clean)['"`]/, `${rel} passes push/clean to git`);
+    assert.doesNotMatch(src, /['"`](push|clean|merge|rebase|cherry-pick)['"`]/, `${rel} passes push/clean/merge to git`);
     assert.doesNotMatch(src, /--force|['"`]-f['"`]|--hard|['"`]-D['"`]/, `${rel} uses a force/destructive flag`);
-    assert.doesNotMatch(src, /execFileSync\(\s*['"`]git|spawn\w*\(\s*['"`]git/, `${rel} runs git outside lib/git.js`);
+    // acceptance checkers (smoke/) run read-only git themselves (check-ignore, show, diff, grep); everything else goes through lib/git.js
+    if (!rel.startsWith('smoke/')) assert.doesNotMatch(src, /execFileSync\(\s*['"`]git|spawn\w*\(\s*['"`]git/, `${rel} runs git outside lib/git.js`);
+  }
+  // the smoke checkers' git calls are read-only subcommands only
+  for (const f of files.filter((x) => path.relative(ORCH, x).replace(/\\/g, '/').startsWith('smoke/'))) {
+    const src = fs.readFileSync(f, 'utf-8');
+    for (const m of src.matchAll(/(?:git\(|\['|spawnSync\('git',\s*\[')\s*'?([a-z-]+)'/g)) {
+      assert.ok(['check-ignore', 'show', 'diff', 'grep', 'merge-base', 'rev-parse'].includes(m[1]), `${path.basename(f)} runs git ${m[1]}`);
+    }
   }
 });
 
