@@ -12,7 +12,7 @@
       "id": "c1a2b3c4-0001-4000-8000-000000000001",
       "name": "Valid Credentials Login",
       "description": "User logs in successfully with valid admin credentials",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -84,7 +84,7 @@
       "id": "c1a2b3c4-0001-4000-8000-000000000002",
       "name": "Wrong Password Login",
       "description": "User attempts login with incorrect password, expecting error message",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -150,7 +150,7 @@
       "id": "c1a2b3c4-0001-4000-8000-000000000003",
       "name": "Empty Fields Login",
       "description": "User clicks login button with empty fields, expecting validation warning",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {

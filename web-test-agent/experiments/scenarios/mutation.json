@@ -13,7 +13,7 @@
       "id": "c1a2b3c4-0002-4000-8000-000000000001",
       "name": "Login with ID Mutation on Submit Button",
       "description": "Button ID mutates from #login-btn to #login-submit",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -82,7 +82,7 @@
       "id": "c1a2b3c4-0002-4000-8000-000000000002",
       "name": "Login with Class Mutation on Submit Button",
       "description": "Button class mutates from .btn-primary to .btn-auth-submit",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -151,7 +151,7 @@
       "id": "c1a2b3c4-0002-4000-8000-000000000003",
       "name": "Login with Aria-Label Mutation on Submit Button",
       "description": "Button aria-label mutates from 'Đăng nhập' to 'Submit credentials'",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -220,7 +220,7 @@
       "id": "c1a2b3c4-0002-4000-8000-000000000004",
       "name": "Login with Placeholder Mutation on Email Input",
       "description": "Email input placeholder mutates from 'admin@example.com' to corporate placeholder",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -289,7 +289,7 @@
       "id": "c1a2b3c4-0002-4000-8000-000000000005",
       "name": "Login with Text Mutation on Submit Button",
       "description": "Button visible text mutates from 'Đăng nhập' to 'Sign In Now'",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
