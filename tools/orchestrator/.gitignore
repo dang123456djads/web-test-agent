@@ -1,0 +1,4 @@
+# Raw agent output, verdicts and the queue folders are local run data
+tasks/runs/
+tasks/inbox/
+tasks/outbox/

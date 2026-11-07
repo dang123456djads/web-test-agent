@@ -1,0 +1,340 @@
+'use strict';
+// Orchestrator tests (node --test tools/orchestrator/test). Fake agents only:
+// no real agent, no real IDE, no LLM. Every git operation happens in a
+// throwaway repository under the OS temp folder.
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const { makeRepo, writeTask, runOpts, sh, FAKE, ORCH } = require('./helpers');
+const { delegate, buildPrompt } = require('../lib/runner');
+const { loadTask, validateTask, parseTaskFile, matchesAny } = require('../lib/task');
+const { assertAllowed } = require('../lib/git');
+const { safeEnv } = require('../lib/proc');
+const { createAdapter } = require('../lib/adapters');
+const { createQueueAdapter } = require('../lib/adapters/queue');
+const { createIdeChatAdapter, DEFAULT_IDE_CMD } = require('../lib/adapters/ide-chat');
+
+const fake = (name) => createAdapter('fake', { script: FAKE(name) });
+const alive = (pid) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+// ─── Task format ─────────────────────────────────────────────
+
+test('task format: the smoke task is valid; bad fields are reported one by one', () => {
+  const t = loadTask(path.join(ORCH, 'tasks', 'T-000-smoke.md'));
+  assert.equal(t.id, 'T-000-smoke');
+  assert.equal(t.acceptance.length, 2);
+  assert.deepEqual(t.setup, []);
+  const errors = validateTask({ id: 'X-1', title: 'ok title', goal: 'short', context_files: [], allowed_paths: [], forbidden_paths: ['../up'], acceptance: [], max_minutes: 0, max_attempts: 9, extra: 1 });
+  for (const e of [
+    '"id" does not match',
+    '"goal" is shorter than 10',
+    '"allowed_paths" needs at least 1',
+    '"acceptance" needs at least 1',
+    '"max_minutes" must be > 0',
+    '"max_attempts" must be <= 5',
+    'unknown field "extra"',
+    'must be repo-relative',
+  ]) {
+    assert.ok(errors.some((x) => x.includes(e)), `expected an error containing ${e}: ${errors.join(' | ')}`);
+  }
+  assert.throws(() => parseTaskFile('id: x'), /must start with a "---"/);
+  assert.equal(matchesAny('tools/orchestrator/smoke/a.js', ['tools/orchestrator/**']), true);
+  assert.equal(matchesAny('tools/other.js', ['tools/orchestrator/**']), false);
+  assert.equal(matchesAny('web-test-agent/.env', ['**/.env']), true);
+  assert.equal(matchesAny('a/b/c.ts', ['a/*.ts']), false);
+});
+
+// ─── Runner + independent verification ───────────────────────
+
+test('honest agent: PASS, branch kept for review, worktree removed, no secret reached the agent', async () => {
+  const env = makeRepo();
+  try {
+    const v = await delegate(runOpts(env, fake('good'), writeTask(env)));
+    assert.equal(v.verdict, 'PASS', v.reasons.join('; '));
+    assert.deepEqual(v.changedFiles, [{ status: 'M', path: 'tools/orchestrator/smoke/smoke-target.js' }]);
+    assert.deepEqual(v.acceptance.map((a) => a.exitCode), [0, 0]);
+    assert.equal(v.frozen.checked, 1);
+    assert.deepEqual(v.frozen.mismatches, []);
+    assert.equal(v.worktree.removed, true);
+    assert.equal(fs.existsSync(v.worktree.path), false);
+    assert.equal(sh(env.repo, 'rev-parse', 'refs/heads/task/T-100'), v.headCommit);
+    assert.equal(sh(env.repo, 'rev-parse', 'HEAD'), v.baseCommit); // never merged
+    assert.equal(v.attempts[0].runnerCommittedLeftovers !== null, true); // the fake agent did not commit; the runner did, and says so
+    const log = fs.readFileSync(path.join(env.runsDir, 'T-100', 'attempt-1.log'), 'utf-8');
+    assert.match(log, /env keys that look secret: none; \.env present: false/);
+    const saved = JSON.parse(fs.readFileSync(path.join(env.runsDir, 'T-100', 'verdict.json'), 'utf-8'));
+    assert.equal(saved.verdict, 'PASS');
+    assert.equal(saved.agentReportUsedForVerdict, false);
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('out-of-scope edit is rejected, and the acceptance commands are not even run', async () => {
+  const env = makeRepo();
+  try {
+    const v = await delegate(runOpts(env, fake('out-of-scope'), writeTask(env)));
+    assert.equal(v.verdict, 'REJECT');
+    assert.ok(v.reasons.includes('forbidden path changed: M web-test-agent/README.md'), v.reasons.join('; '));
+    assert.ok(v.acceptance.every((a) => a.exitCode === null && /not run/.test(a.skipped)));
+    // and a path that is merely not allowed (not forbidden) is rejected too
+    const env2 = makeRepo();
+    try {
+      const v2 = await delegate(runOpts(env2, fake('out-of-scope'), writeTask(env2, { forbidden_paths: [] })));
+      assert.ok(v2.reasons.includes('path outside allowed_paths changed: M web-test-agent/README.md'), v2.reasons.join('; '));
+    } finally {
+      env2.cleanup();
+    }
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('a frozen file change is rejected even when the task allows that folder', async () => {
+  const env = makeRepo();
+  try {
+    const task = writeTask(env, { allowed_paths: ['tools/orchestrator/smoke/smoke-target.js', 'web-test-agent/src/**'], forbidden_paths: [] });
+    const v = await delegate(runOpts(env, fake('frozen'), task));
+    assert.equal(v.verdict, 'REJECT');
+    assert.ok(v.reasons.includes('forbidden path changed: M web-test-agent/src/frozen.ts'), v.reasons.join('; '));
+    assert.ok(v.reasons.some((r) => r.startsWith('frozen file changed: web-test-agent/src/frozen.ts')), v.reasons.join('; '));
+    assert.equal(v.frozen.mismatches.length, 1);
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('a false "done" report is rejected: the acceptance commands decide, not the agent', async () => {
+  const env = makeRepo();
+  try {
+    const v = await delegate(runOpts(env, fake('liar'), writeTask(env)));
+    assert.equal(v.verdict, 'REJECT');
+    assert.deepEqual(v.acceptance.map((a) => a.exitCode), [0, 1]);
+    assert.ok(v.reasons.some((r) => r.startsWith('acceptance command failed (exit 1)')), v.reasons.join('; '));
+    const log = fs.readFileSync(path.join(env.runsDir, 'T-100', 'attempt-1.log'), 'utf-8');
+    assert.match(log, /All acceptance commands pass\. Verified: 2\/2 green\./); // the claim is kept, just not believed
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('a dirty working tree is refused before anything is created', async () => {
+  const env = makeRepo();
+  try {
+    fs.appendFileSync(path.join(env.repo, 'web-test-agent', 'README.md'), 'uncommitted\n');
+    await assert.rejects(delegate(runOpts(env, fake('good'), writeTask(env))), /Refused: the working tree has uncommitted changes/);
+    assert.equal(sh(env.repo, 'branch', '--list', 'task/*'), '');
+    assert.equal(fs.existsSync(env.worktreesDir), false);
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('an existing task branch is never overwritten', async () => {
+  const env = makeRepo();
+  try {
+    sh(env.repo, 'branch', 'task/T-100');
+    await assert.rejects(delegate(runOpts(env, fake('good'), writeTask(env))), /branch task\/T-100 already exists/);
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('timeout kills the agent process', async () => {
+  const env = makeRepo();
+  try {
+    const t0 = Date.now();
+    const v = await delegate(runOpts(env, fake('sleeper'), writeTask(env, { max_minutes: 0.03 })));
+    assert.ok(Date.now() - t0 < 30_000, 'runner returned soon after the timeout');
+    assert.equal(v.verdict, 'REJECT');
+    assert.equal(v.attempts[0].timedOut, true);
+    assert.equal(v.reasons[0], 'the agent did not finish within max_minutes (0.03)');
+    const log = fs.readFileSync(path.join(env.runsDir, 'T-100', 'attempt-1.log'), 'utf-8');
+    const pid = Number(/killing pid (\d+)/.exec(log)[1]);
+    assert.equal(alive(pid), false, `pid ${pid} must be gone`);
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('a git-ignored file planted by the agent (.env) is rejected: the diff alone would not show it', async () => {
+  const env = makeRepo();
+  try {
+    const v = await delegate(runOpts(env, fake('ignored-file'), writeTask(env)));
+    assert.equal(v.verdict, 'REJECT');
+    assert.ok(v.reasons.some((r) => r.includes('git-ignored file left in the worktree') && r.includes('web-test-agent/.env')), v.reasons.join('; '));
+    assert.ok(v.acceptance.every((a) => a.exitCode === null));
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('REJECT -> retry with the reasons appended to the prompt -> PASS on attempt 2', async () => {
+  const env = makeRepo();
+  try {
+    const v = await delegate(runOpts(env, fake('retry'), writeTask(env, { max_attempts: 2 })));
+    assert.equal(v.verdict, 'PASS', v.reasons.join('; '));
+    assert.deepEqual(v.attempts.map((a) => a.verdict), ['REJECT', 'PASS']);
+    const log2 = fs.readFileSync(path.join(env.runsDir, 'T-100', 'attempt-2.log'), 'utf-8');
+    assert.match(log2, /saw rejection reasons in prompt: true/);
+    const prompt = buildPrompt(loadTask(writeTask(env)), ['acceptance command failed (exit 1): x']);
+    assert.match(prompt, /## Your previous attempt was REJECTED for these reasons\n- acceptance command failed/);
+  } finally {
+    env.cleanup();
+  }
+});
+
+// ─── Queue mode ──────────────────────────────────────────────
+
+test('queue mode: inbox written; completion by a new commit on the branch; verified independently', async () => {
+  const env = makeRepo();
+  try {
+    const adapter = createQueueAdapter({ inboxDir: env.inboxDir, pollMs: 50, settleMs: 200 });
+    const run = delegate(runOpts(env, adapter, writeTask(env)));
+    // play the person/agent: wait for the inbox, work in the worktree it names, commit
+    const inbox = path.join(env.inboxDir, 'T-100.md');
+    while (!fs.existsSync(inbox)) await new Promise((r) => setTimeout(r, 50));
+    const wt = /Worktree \(work ONLY here\): (.*)/.exec(fs.readFileSync(inbox, 'utf-8'))[1].trim();
+    fs.appendFileSync(path.join(wt, 'tools/orchestrator/smoke/smoke-target.js'), '// smoke: done in queue mode\n');
+    sh(wt, 'commit', '-q', '-am', 'queue work');
+    const v = await run;
+    assert.equal(v.verdict, 'PASS', v.reasons.join('; '));
+    assert.equal(v.attempts[0].completion, 'commit');
+    assert.equal(v.attempts[0].runnerCommittedLeftovers, null);
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('queue mode: an outbox note ends the wait but is not trusted (nothing done -> REJECT)', async () => {
+  const env = makeRepo();
+  try {
+    const adapter = createQueueAdapter({ inboxDir: env.inboxDir, pollMs: 50, settleMs: 200 });
+    const run = delegate(runOpts(env, adapter, writeTask(env)));
+    const inbox = path.join(env.inboxDir, 'T-100.md');
+    while (!fs.existsSync(inbox)) await new Promise((r) => setTimeout(r, 50));
+    fs.mkdirSync(env.outboxDir, { recursive: true });
+    fs.writeFileSync(path.join(env.outboxDir, 'T-100.md'), 'Done! Everything passes.\n');
+    const v = await run;
+    assert.equal(v.attempts[0].completion, 'outbox');
+    assert.equal(v.attempts[0].agentReportStored, true);
+    assert.equal(v.verdict, 'REJECT');
+    assert.ok(v.reasons.includes('no change at all compared with the base commit'));
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('queue mode: nobody answers -> timeout -> REJECT', async () => {
+  const env = makeRepo();
+  try {
+    const adapter = createQueueAdapter({ inboxDir: env.inboxDir, pollMs: 50, settleMs: 200 });
+    const v = await delegate(runOpts(env, adapter, writeTask(env, { max_minutes: 0.01 })));
+    assert.equal(v.attempts[0].completion, 'timeout');
+    assert.equal(v.verdict, 'REJECT');
+  } finally {
+    env.cleanup();
+  }
+});
+
+// ─── ide-chat (stubbed launcher only; the real IDE is never started) ──
+
+test('ide-chat is disabled by default', () => {
+  assert.throws(() => createAdapter('ide-chat', {}), /disabled by default/);
+  assert.throws(() => createIdeChatAdapter(), /--enable-ide-chat/);
+});
+
+test('ide-chat (stub launcher): opens the worktree, sends the prompt via chat -m agent on stdin, scrubbed env; completion by commit', async () => {
+  const env = makeRepo();
+  const calls = [];
+  try {
+    const stub = async (command, args, o) => {
+      calls.push({ command, args, cwd: o.cwd, stdin: o.stdin, env: o.env, spawnOptions: o.spawnOptions });
+      if (calls.length === 2) {
+        // what the IDE agent would do, later: edit + commit in the worktree
+        setTimeout(() => {
+          fs.appendFileSync(path.join(o.cwd, 'tools/orchestrator/smoke/smoke-target.js'), '// smoke: by the IDE agent\n');
+          sh(o.cwd, 'commit', '-q', '-am', 'ide work');
+        }, 100);
+      }
+      return { exitCode: 0, timedOut: false, durationMs: 1 };
+    };
+    const adapter = createIdeChatAdapter({ enabled: true, launcher: stub, pollMs: 50, settleMs: 200 });
+    process.env.FAKE_GEMINI_API_KEY_FOR_TEST = 'must-not-leak';
+    const v = await delegate(runOpts(env, adapter, writeTask(env)));
+    delete process.env.FAKE_GEMINI_API_KEY_FOR_TEST;
+    assert.equal(v.verdict, 'PASS', v.reasons.join('; '));
+    assert.equal(v.attempts[0].completion, 'commit');
+    assert.equal(calls.length, 2);
+    for (const c of calls) {
+      assert.equal(c.command, 'cmd.exe');
+      assert.deepEqual(c.args.slice(0, 3), ['/d', '/s', '/c']);
+      assert.ok(c.args[3].includes(`"${DEFAULT_IDE_CMD}"`));
+      assert.deepEqual(c.spawnOptions, { windowsVerbatimArguments: true });
+      assert.ok(!Object.keys(c.env).some((k) => /KEY|TOKEN|SECRET|GEMINI/i.test(k)), 'no secret-looking variable');
+    }
+    assert.ok(calls[0].args[3].includes('"--new-window"'));
+    assert.ok(calls[0].args[3].includes(`"${calls[0].cwd}"`));
+    assert.ok(/"chat" "-m" "agent" "-r" ".*" "-""$/.test(calls[1].args[3]), calls[1].args[3]);
+    assert.match(calls[1].stdin, /^# Task T-100: Smoke in a test repo/);
+    assert.equal(calls[0].stdin, '');
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('ide-chat (stub launcher): a failing launcher is an error -> REJECT, nothing waited for', async () => {
+  const env = makeRepo();
+  try {
+    const adapter = createIdeChatAdapter({ enabled: true, launcher: async () => ({ exitCode: 1, timedOut: false, durationMs: 1 }), pollMs: 50 });
+    const v = await delegate(runOpts(env, adapter, writeTask(env)));
+    assert.equal(v.verdict, 'REJECT');
+    assert.equal(v.attempts[0].completion, 'error');
+  } finally {
+    env.cleanup();
+  }
+});
+
+// ─── No push, no force: runtime guard + source scan ──────────
+
+test('git guard refuses push, force flags, reset --hard, clean, branch/tag deletion', () => {
+  for (const args of [['push'], ['push', 'origin', 'x'], ['worktree', 'remove', '--force', 'x'], ['worktree', 'remove', '-f', 'x'], ['reset', '--hard'], ['clean', '-fd'], ['branch', '-D', 'x'], ['tag', '-d', 'x'], ['push', '--force-with-lease']]) {
+    assert.throws(() => assertAllowed(args), /refused/, args.join(' '));
+  }
+  assert.doesNotThrow(() => assertAllowed(['worktree', 'remove', 'x']));
+});
+
+test('source scan: only lib/git.js runs git, and no source asks for push / force / reset --hard / clean', () => {
+  const files = [];
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory() && !['test', 'tasks', 'node_modules'].includes(e.name)) walk(p);
+      else if (e.isFile() && p.endsWith('.js')) files.push(p);
+    }
+  };
+  walk(ORCH);
+  assert.ok(files.length >= 10);
+  for (const f of files) {
+    const rel = path.relative(ORCH, f).replace(/\\/g, '/');
+    const src = fs.readFileSync(f, 'utf-8');
+    if (rel === 'lib/git.js') continue; // the deny-list itself
+    assert.doesNotMatch(src, /['"`](push|clean)['"`]/, `${rel} passes push/clean to git`);
+    assert.doesNotMatch(src, /--force|['"`]-f['"`]|--hard|['"`]-D['"`]/, `${rel} uses a force/destructive flag`);
+    assert.doesNotMatch(src, /execFileSync\(\s*['"`]git|spawn\w*\(\s*['"`]git/, `${rel} runs git outside lib/git.js`);
+  }
+});
+
+test('scrubbed environment: no key-like variable, dotenv pointed at the null device', () => {
+  const e = safeEnv({ CI: '1', MY_API_KEY: 'x' }, { PATH: 'p', GEMINI_API_KEY: 'secret', HOME: 'h', RANDOM_VAR: 'r' });
+  assert.deepEqual(Object.keys(e).sort(), ['CI', 'DOTENV_CONFIG_PATH', 'HOME', 'PATH']);
+});

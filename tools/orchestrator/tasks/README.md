@@ -1,0 +1,101 @@
+# Delegated tasks
+
+This tooling is **not part of the research**. It hands small, well-scoped coding
+tasks to an agent and decides **by itself** whether the result is acceptable.
+The agent's own report ("done, all tests pass") is stored but never used for
+the verdict.
+
+## Task file: `tasks/T-<id>.md`
+
+A task file is YAML front matter followed by a Markdown body (extra details for
+the agent). The front matter is checked against
+[`../task.schema.json`](../task.schema.json).
+
+```markdown
+---
+id: T-001
+title: Short title
+goal: >
+  One or two sentences: what must be true when the task is done.
+context_files:
+  - web-test-agent/README.md
+allowed_paths:
+  - tools/orchestrator/smoke/**
+forbidden_paths:
+  - web-test-agent/**
+acceptance:
+  - node tools/orchestrator/smoke/check.js
+setup: []
+max_minutes: 10
+max_attempts: 2
+---
+Free-form details for the agent.
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | `T-` followed by letters, digits and dashes. It names the file, the branch `task/<id>` and the run folder. |
+| `goal` | What must be true when the task is done. |
+| `context_files` | Files the agent should read first. |
+| `allowed_paths` | Globs (repo-relative, `/`, `*`, `**`). **Every** changed path must match one. |
+| `forbidden_paths` | Extra globs nothing may touch. Always forbidden, whatever the task says: every file frozen by `web-test-agent/docs/rq3-analysis-plan.md` (as recorded at the base commit), the plan itself, `.env*`, `*.pem`, `*.key`, `.git/**` and `node_modules/**`. |
+| `acceptance` | Shell commands **the runner** runs in the worktree after the agent. Each must exit 0. |
+| `setup` | Optional. Commands the runner runs **after** the agent and **before** acceptance (for example `npm ci --prefix web-test-agent`). |
+| `max_minutes` | Timeout for each attempt. The agent process is killed, or the wait ends. |
+| `max_attempts` | 1 to 5. After a REJECT, the next attempt gets the rejection reasons appended to its prompt. |
+
+Check a file without running anything:
+`node tools/orchestrator/delegate.js --validate tools/orchestrator/tasks/T-000-smoke.md`
+
+## Running a task
+
+```
+node tools/orchestrator/delegate.js tools/orchestrator/tasks/T-000-smoke.md --agent fake --fake-script tools/orchestrator/test/fake-agents/good.js
+node tools/orchestrator/delegate.js tools/orchestrator/tasks/T-001.md --agent queue
+node tools/orchestrator/delegate.js tools/orchestrator/tasks/T-001.md --agent ide-chat --enable-ide-chat
+```
+
+1. The runner refuses to start when any of these holds:
+   - tracked files have uncommitted changes (untracked files do not matter, because the worktree is created from `HEAD`);
+   - `task/<id>` already exists;
+   - an old outbox note is still there.
+2. It creates `git worktree add -b task/<id> ../<repo>-worktrees/<id> HEAD`.
+3. The adapter makes an agent work there. Raw output goes to `tasks/runs/<id>/attempt-N.log`.
+4. Anything the agent left uncommitted is committed by the runner, with a message saying so.
+5. Independent checks (`lib/verify.js`) run. Any failure is a **REJECT**:
+   - the branch still contains the base commit (no rewritten history);
+   - `git diff --name-status <base> HEAD`: every path is in `allowed_paths` and not forbidden;
+   - no git-ignored file was left in the worktree (the diff cannot see it);
+   - the frozen-hash table, read from the plan **at the base commit**, still matches the worktree;
+   - the setup commands, then the acceptance commands, run here with a scrubbed environment. They are skipped when an earlier check already failed, so out-of-scope code is never run.
+6. `tasks/runs/<id>/verdict.json` is written.
+7. The worktree is removed with `git worktree remove` (no force). If that fails, the worktree is kept and the verdict says so. The branch is always kept for review. Nothing is merged or pushed.
+
+## Agent adapters (`lib/adapters/`)
+
+| Adapter | Headless | Completion |
+|---|---|---|
+| `fake` | yes | `node <script>` exits (tests and smoke runs) |
+| `queue` | no | `tasks/inbox/<id>.md` is written. Done when there is a new commit on `task/<id>` (stable for a few seconds), `tasks/outbox/<id>.md` appears, or the timeout passes |
+| `ide-chat` | no | **Disabled by default.** Opens the worktree in the Antigravity IDE and sends the prompt with `chat -m agent`. Completion as for `queue` |
+
+An `agy` adapter can be added once `agy --help` shows its real non-interactive flags. Only `lib/adapters/` changes.
+
+## Secrets
+
+- `.env` is git-ignored, so a worktree never contains it. The runner also refuses to start if it finds any `.env*` file in a new worktree.
+- The agent (fake/queue launcher) and every setup or acceptance command get a scrubbed environment:
+  - a short allow-list (PATH, TEMP, profile folders, …);
+  - no variable whose name looks like a key or token;
+  - `DOTENV_CONFIG_PATH` pointed at the null device.
+- Limit: an agent runs as your OS user. It could still read the main checkout's `.env` by absolute path. Only an OS-level sandbox would stop that, and this tooling does not provide one.
+
+## node_modules in the worktree
+
+- A new worktree has no `node_modules`.
+- A task that needs them lists `npm ci --prefix web-test-agent` (and `--prefix web-test-agent/web` if needed) under `setup`.
+- The runner runs setup **after** the agent finished and **before** acceptance:
+  - `npm ci` deletes any `node_modules` first, then installs exactly `package-lock.json` from the branch. Anything the agent did to `node_modules` cannot affect acceptance.
+  - Nothing is copied or linked from the main checkout. A junction would let the agent modify the main checkout's packages, and git would not see it.
+  - npm runs with the scrubbed environment. It still reads your user-level `.npmrc` as it normally does, but no token is written into the worktree.
+- Tasks whose acceptance needs only `node` and `git` (like `T-000-smoke`) have no setup.
