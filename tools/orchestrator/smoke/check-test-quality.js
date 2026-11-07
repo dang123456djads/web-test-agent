@@ -12,7 +12,9 @@
 //   - in a test file that existed at the base: fewer assertions or a removed test name
 // and, for each --new file: it did NOT exist at the base (so the acceptance command
 // that runs it fails before the change), it imports the --target module, and it has
-// at least --min-tests tests (default 3). Paths are repo-relative. Reads no secret.
+// at least --min-tests tests (default 3). Revision mode (--existing <file>): the file
+// existed at the base and was changed, with no fewer assertions and no removed test.
+// Paths are repo-relative. Reads no secret.
 // ============================================================
 
 const fs = require('fs');
@@ -20,12 +22,13 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const args = process.argv.slice(2);
-const opt = { baseRef: null, news: [], target: null, minTests: 3 };
+const opt = { baseRef: null, news: [], existing: [], target: null, minTests: 3 };
 for (let i = 0; i < args.length; i++) {
   const k = args[i];
   const v = args[++i];
   if (k === '--base-ref') opt.baseRef = v;
   else if (k === '--new') opt.news.push(v);
+  else if (k === '--existing') opt.existing.push(v);
   else if (k === '--target') opt.target = v;
   else if (k === '--min-tests') opt.minTests = Number(v);
   else {
@@ -33,8 +36,8 @@ for (let i = 0; i < args.length; i++) {
     process.exit(2);
   }
 }
-if (!opt.baseRef || !opt.news.length || !opt.target) {
-  console.log('usage: --base-ref <branch> --new <test file> --target <src module> [--min-tests N]');
+if (!opt.baseRef || !(opt.news.length || opt.existing.length) || !opt.target) {
+  console.log('usage: --base-ref <branch> (--new <test file> | --existing <test file>) --target <src module> [--min-tests N]');
   process.exit(2);
 }
 
@@ -63,6 +66,11 @@ const changed = git('diff', '--name-only', base, 'HEAD', '--', 'web-test-agent/t
   .split('\n')
   .filter((f) => /\.test\.ts$/.test(f));
 for (const n of opt.news) if (!changed.includes(n)) fail(`--new file is not among the changed test files: ${n}`);
+// revision mode: the file existed at the base and was changed (assertion count and test names are checked below)
+for (const n of opt.existing) {
+  if (!changed.includes(n)) fail(`--existing file was not changed: ${n}`);
+  if (atBase(n) === null) fail(`--existing file did not exist at the base: ${n}`);
+}
 
 for (const f of changed) {
   const abs = path.join(ROOT, f);
