@@ -38,7 +38,7 @@ Free-form details for the agent.
 | `goal` | What must be true when the task is done. |
 | `context_files` | Files the agent should read first. |
 | `allowed_paths` | Globs (repo-relative, `/`, `*`, `**`). **Every** changed path must match one. |
-| `forbidden_paths` | Extra globs nothing may touch. Always forbidden, whatever the task says: every file frozen by `web-test-agent/docs/rq3-analysis-plan.md` (as recorded at the base commit), the plan itself, `.env*`, `*.pem`, `*.key`, `.git/**` and `node_modules/**`. |
+| `forbidden_paths` | Extra globs nothing may touch. Always forbidden, whatever the task says: every file frozen by `web-test-agent/docs/rq3-analysis-plan.md` (as recorded at the base commit), the plan itself, `.env*`, `*.pem`, `*.key`, `.git/**`, `node_modules/**`, `CLAUDE.md`, `tools/check-frozen.js` and `tools/orchestrator/lib/**` (the project memory, the hash check and the verifier itself). |
 | `acceptance` | Shell commands **the runner** runs in the worktree after the agent. Each must exit 0. |
 | `setup` | Optional. Commands the runner runs **after** the agent and **before** acceptance (for example `npm ci --prefix web-test-agent`). |
 | `max_minutes` | Timeout for each attempt. The agent process is killed, or the wait ends. |

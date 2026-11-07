@@ -15,7 +15,7 @@ It is tooling around the research, not part of it. It never changes
 | No secret in the workspace | A new worktree contains no `.env*` file (git never checks out ignored files). | Refused |
 | Scrubbed environment | Agent, setup and acceptance commands get an allow-listed environment. No variable whose name looks like a key or token is passed, and `DOTENV_CONFIG_PATH` points at the null device. | n/a |
 | History | The task branch still contains the base commit. | REJECT |
-| Diff scope | `git diff --name-status --no-renames <base> HEAD`: every path matches `allowed_paths` and no forbidden glob. Always forbidden: the 22 frozen files (from the plan **at the base commit**), the plan itself, `.env*`, keys, `.git/**`, `node_modules/**`. | REJECT. Acceptance is not run, so out-of-scope code is never executed |
+| Diff scope | `git diff --name-status --no-renames <base> HEAD`: every path matches `allowed_paths` and no forbidden glob. Always forbidden: the 22 frozen files (from the plan **at the base commit**), the plan itself, `.env*`, keys (`*.pem`, `*.key`), `.git/**`, `node_modules/**`, `CLAUDE.md`, `tools/check-frozen.js`, `tools/orchestrator/lib/**`. | REJECT. Acceptance is not run, so out-of-scope code is never executed |
 | Invisible files | No git-ignored file is left in the worktree (the diff cannot see it). | REJECT |
 | Frozen hashes in the worktree | SHA-256 (CRLF → LF) of each frozen file equals the plan's value. | REJECT |
 | Acceptance | The runner runs the task's setup and acceptance commands in the worktree. Each must exit 0. | REJECT |
