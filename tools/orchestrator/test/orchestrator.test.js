@@ -338,3 +338,55 @@ test('scrubbed environment: no key-like variable, dotenv pointed at the null dev
   const e = safeEnv({ CI: '1', MY_API_KEY: 'x' }, { PATH: 'p', GEMINI_API_KEY: 'secret', HOME: 'h', RANDOM_VAR: 'r' });
   assert.deepEqual(Object.keys(e).sort(), ['CI', 'DOTENV_CONFIG_PATH', 'HOME', 'PATH']);
 });
+
+// ─── agy (Antigravity CLI): stubbed launcher only; the real CLI is never run here ──
+
+const { createAgyAdapter, agyArgs } = require('../lib/adapters/agy');
+
+test('agy adapter (stub launcher): only flags from agy --help, safe defaults, prompt as the --print value, scrubbed env', async () => {
+  const env = makeRepo();
+  const calls = [];
+  try {
+    const stub = async (bin, args, o) => {
+      calls.push({ bin, args, o });
+      fs.appendFileSync(path.join(o.cwd, 'tools/orchestrator/smoke/smoke-target.js'), '// smoke: by agy (stub)\n');
+      fs.appendFileSync(o.logFile, '{"result":"Done, all tests pass"}\n');
+      return { exitCode: 0, timedOut: false, durationMs: 5 };
+    };
+    const adapter = createAgyAdapter({ agyPath: 'C:\fake\agy.exe', launcher: stub });
+    process.env.FAKE_GEMINI_API_KEY_FOR_TEST = 'must-not-leak';
+    const v = await delegate(runOpts(env, adapter, writeTask(env, { max_minutes: 2 })));
+    delete process.env.FAKE_GEMINI_API_KEY_FOR_TEST;
+    assert.equal(v.verdict, 'PASS', v.reasons.join('; '));
+    assert.equal(calls.length, 1);
+    const { bin, args, o } = calls[0];
+    assert.equal(bin, 'C:\fake\agy.exe');
+    assert.equal(args[0], '--print');
+    assert.match(args[1], /^# Task T-100: Smoke in a test repo/);
+    assert.deepEqual(args.slice(2), ['--output-format', 'json', '--print-timeout', '120s', '--mode', 'accept-edits', '--sandbox']);
+    assert.ok(!args.includes('--dangerously-skip-permissions'), 'permissions are never skipped by default');
+    assert.equal(o.cwd, v.worktree.path);
+    assert.equal(o.timeoutMs, 120_000 + 30_000); // CLI limit + grace before the orchestrator kills it
+    assert.ok(!Object.keys(o.env).some((k) => /KEY|TOKEN|SECRET|GEMINI/i.test(k)));
+    const log = fs.readFileSync(path.join(env.runsDir, 'T-100', 'attempt-1.log'), 'utf-8');
+    assert.match(log, /agy\.exe --print <prompt> --output-format json/); // the prompt is not duplicated into the command line log
+  } finally {
+    env.cleanup();
+  }
+});
+
+test('agy adapter: options map to the documented flags; bad mode refused; the CLI claim never decides', async () => {
+  const ctx = { prompt: 'p', timeoutMs: 90_500 };
+  assert.deepEqual(agyArgs(ctx, { mode: 'plan', model: 'm1', sandbox: false, skipPermissions: true }), ['--print', 'p', '--output-format', 'json', '--print-timeout', '90s', '--mode', 'plan', '--model', 'm1', '--dangerously-skip-permissions']);
+  assert.throws(() => agyArgs(ctx, { mode: 'yolo' }), /--mode must be one of accept-edits, auto, plan/);
+  const env = makeRepo();
+  try {
+    // agy "succeeds" (exit 0) without doing the task: REJECT
+    const adapter = createAgyAdapter({ agyPath: 'x', launcher: async () => ({ exitCode: 0, timedOut: false, durationMs: 1 }) });
+    const v = await delegate(runOpts(env, adapter, writeTask(env)));
+    assert.equal(v.verdict, 'REJECT');
+    assert.ok(v.reasons.includes('no change at all compared with the base commit'));
+  } finally {
+    env.cleanup();
+  }
+});

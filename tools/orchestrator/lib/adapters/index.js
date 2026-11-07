@@ -33,13 +33,14 @@
 //     detail      string          (anything worth showing in verdict.json)
 //   }
 //
-// A new adapter (e.g. agy, once its real flags are known from its --help)
-// implements run() and is registered here; nothing else changes.
+// A new adapter implements run() and is registered here; nothing else changes.
+// agy (Antigravity CLI) was added this way, with flags read from its own --help.
 // ============================================================
 
 const { createFakeAdapter } = require('./fake');
 const { createQueueAdapter } = require('./queue');
 const { createIdeChatAdapter } = require('./ide-chat');
+const { createAgyAdapter } = require('./agy');
 
 function createAdapter(name, options = {}) {
   switch (name) {
@@ -49,8 +50,10 @@ function createAdapter(name, options = {}) {
       return createQueueAdapter(options);
     case 'ide-chat':
       return createIdeChatAdapter(options);
+    case 'agy':
+      return createAgyAdapter(options);
     default:
-      throw new Error(`Unknown agent adapter "${name}" (available: fake, queue, ide-chat)`);
+      throw new Error(`Unknown agent adapter "${name}" (available: fake, queue, ide-chat, agy)`);
   }
 }
 

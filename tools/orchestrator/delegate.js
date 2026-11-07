@@ -7,6 +7,8 @@
 //   node tools/orchestrator/delegate.js <tasks/T-<id>.md> --agent fake --fake-script <file.js>
 //   node tools/orchestrator/delegate.js <tasks/T-<id>.md> --agent queue [--poll-ms 2000]
 //   node tools/orchestrator/delegate.js <tasks/T-<id>.md> --agent ide-chat --enable-ide-chat [--ide-cmd <path>]
+//   node tools/orchestrator/delegate.js <tasks/T-<id>.md> --agent agy [--agy-path <exe>] [--agy-mode accept-edits|auto|plan]
+//        [--agy-model <id>] [--agy-no-sandbox] [--agy-skip-permissions]
 //   node tools/orchestrator/delegate.js --validate <tasks/T-<id>.md>      (check a task file only)
 //
 // Exit code: 0 = PASS (branch task/<id> left for review), 1 = REJECT,
@@ -21,7 +23,7 @@ const { createAdapter } = require('./lib/adapters');
 const ORCH_DIR = __dirname;
 
 function parseArgs(argv) {
-  const a = { taskFile: null, agent: null, fakeScript: null, enableIdeChat: false, ideCmd: undefined, pollMs: undefined, validateOnly: false };
+  const a = { taskFile: null, agent: null, fakeScript: null, enableIdeChat: false, ideCmd: undefined, pollMs: undefined, validateOnly: false, agyPath: undefined, agyMode: undefined, agyModel: undefined, agySandbox: true, agySkipPermissions: false };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const next = () => {
@@ -34,12 +36,17 @@ function parseArgs(argv) {
     else if (k === '--ide-cmd') a.ideCmd = next();
     else if (k === '--poll-ms') a.pollMs = Number(next());
     else if (k === '--validate') a.validateOnly = true;
+    else if (k === '--agy-path') a.agyPath = next();
+    else if (k === '--agy-mode') a.agyMode = next();
+    else if (k === '--agy-model') a.agyModel = next();
+    else if (k === '--agy-no-sandbox') a.agySandbox = false;
+    else if (k === '--agy-skip-permissions') a.agySkipPermissions = true;
     else if (k.startsWith('--')) throw new Error(`Unknown option ${k}`);
     else if (!a.taskFile) a.taskFile = k;
     else throw new Error(`Unexpected argument ${k}`);
   }
   if (!a.taskFile) throw new Error('Usage: delegate.js <task.md> --agent fake|queue|ide-chat [...]  |  delegate.js --validate <task.md>');
-  if (!a.validateOnly && !a.agent) throw new Error('--agent is required (fake, queue or ide-chat)');
+  if (!a.validateOnly && !a.agent) throw new Error('--agent is required (fake, queue, ide-chat or agy)');
   return a;
 }
 
@@ -56,6 +63,11 @@ async function main() {
     enabled: args.enableIdeChat,
     ideCmd: args.ideCmd,
     pollMs: args.pollMs,
+    agyPath: args.agyPath,
+    mode: args.agyMode,
+    model: args.agyModel,
+    sandbox: args.agySandbox,
+    skipPermissions: args.agySkipPermissions,
   });
   const v = await delegate({ taskFile: args.taskFile, adapter });
   console.log(`${v.verdict}  ${v.task}  branch ${v.branch} @ ${v.headCommit.slice(0, 12)} (base ${v.baseCommit.slice(0, 12)})`);

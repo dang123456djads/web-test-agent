@@ -79,7 +79,23 @@ node tools/orchestrator/delegate.js tools/orchestrator/tasks/T-001.md --agent id
 | `queue` | no | `tasks/inbox/<id>.md` is written. Done when there is a new commit on `task/<id>` (stable for a few seconds), `tasks/outbox/<id>.md` appears, or the timeout passes |
 | `ide-chat` | no | **Disabled by default.** Opens the worktree in the Antigravity IDE and sends the prompt with `chat -m agent`. Completion as for `queue` |
 
-An `agy` adapter can be added once `agy --help` shows its real non-interactive flags. Only `lib/adapters/` changes.
+| `agy` | yes | The Antigravity CLI process exits. It is killed at `max_minutes` plus 30 s |
+
+### `agy` (Antigravity CLI 1.5.1)
+
+`agy` is installed at `%USERPROFILE%\.geminiingy.exe`. It is not on PATH, so the adapter falls back to that location; `--agy-path` overrides it. `agy install` is never run, because it edits PATH and the shell profile.
+
+Every flag comes from the CLI's own `--help`:
+
+```
+agy --print "<prompt>" --output-format json --print-timeout <max_minutes>s --mode accept-edits --sandbox [--model <id>]
+```
+
+- cwd = the task worktree; environment = scrubbed.
+- `--sandbox` is on by default. Turn it off with `--agy-no-sandbox`.
+- `--mode` can be `accept-edits` (default), `auto` or `plan`.
+- `--dangerously-skip-permissions` is passed **only** with `--agy-skip-permissions`.
+- The JSON response is kept in the attempt log and never used for the verdict.
 
 ## Secrets
 
