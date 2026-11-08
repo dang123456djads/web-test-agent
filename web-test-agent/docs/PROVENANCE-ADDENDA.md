@@ -21,3 +21,8 @@ Notes on changes made AFTER a recorded experiment to files that its provenance n
   - jest `tests/unit/mutation-catalog.test.ts`, `tests/unit/project-paths.test.ts`, `tests/unit/scenario-loader-rq3.test.ts`, `tests/e2e/mutation-e2e.test.ts`: 21/21.
 - **Not re-run:** the full RQ2 mutation matrix (`npm run mutations`). The equivalence above is shown on the inputs, not by repeating the experiment.
 - **Delegation.** Made by the Antigravity agent (agy, gemini-3.8-flash-high) through `tools/orchestrator`. The verdict was PASS on attempt 1 (167 321 tokens), and Claude Code reviewed the diff independently.
+
+## 2026-11-08 – RQ2 non-LLM re-run after the tooling merges
+
+- 2026-11-08, main at `3914081` (code; only `CLAUDE.md` changed in `14dba12` during the run): `npm run mutations -- --config all --repeat 3 --no-llm` → baseline 0/23, grounding-only 14/23, full-agent 14/23, controls 2/2, 0 LLM calls (`reports/mutations/mutation-matrix-2026-11-08T02-09-24-352Z.*`).
+- Compared per mutation × configuration × repeat (225 records: verdict, failureKind, healingStatus, healingStrategy) with the 2026-10-29T10-43 re-run: **0 differences**; full npm test on main 685/685.
