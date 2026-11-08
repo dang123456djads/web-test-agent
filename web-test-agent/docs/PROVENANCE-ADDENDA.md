@@ -1,0 +1,23 @@
+# Provenance addenda
+
+Notes on changes made AFTER a recorded experiment to files that its provenance names. The original records (`reports/**`, `data/**`, `experiments/generated*`) are not edited; each addendum says what changed and why the recorded results still hold.
+
+## 2026-11-08 – demo-site start URL placeholder (task T-004-paths)
+
+- **What changed.** The RQ2 inputs below no longer contain the machine path `file:///D:/NCKH_TestWeb/web-test-agent/demo-site`:
+  - `src/mutations/suite-builder.ts`;
+  - `experiments/mutations/mutation-suite.json`;
+  - `experiments/scenarios/login.json`;
+  - `experiments/scenarios/mutation.json`.
+  They now use the repository's existing placeholder `{{DEMO_SITE}}`, which `src/experiment/scenario-loader.ts` resolves with `src/experiment/project-paths.ts`.
+  - `suite-builder.ts` still builds every scenario with a real file URL (`DEMO_SITE_URL`), because the schema rejects the placeholder. It writes the placeholder only when rendering the suite file.
+  - `reports/mutations/PROVENANCE.md` lists `suite-builder.ts` and `mutation-suite.json` as inputs of the recorded RQ2 runs (2026-10-29). That file is not edited; this addendum records the change.
+- **Why the recorded RQ2 results still hold.**
+  - On the original checkout (`D:\NCKH_TestWeb`), `{{DEMO_SITE}}` resolves to exactly the old literal. Every JSON file is deep-equal to its previous version once the placeholder is resolved (`tools/orchestrator/smoke/check-t004.js`). The mutation runner therefore loads the same start URLs as before.
+  - Only the start-URL text changed: 33 lines (25 + 3 + 5), each differing from the old line by that literal alone (line-by-line check), with no other key or value changed.
+- **Verification (2026-11-08).**
+  - `npm run mutations:build` on `task/T-004-paths` regenerated `experiments/mutations/mutation-suite.json` **byte-identical** to the committed blob: 56 451 bytes, SHA-256 `cce661f7f217a7de…`.
+  - `npx tsc --noEmit`: 0 errors.
+  - jest `tests/unit/mutation-catalog.test.ts`, `tests/unit/project-paths.test.ts`, `tests/unit/scenario-loader-rq3.test.ts`, `tests/e2e/mutation-e2e.test.ts`: 21/21.
+- **Not re-run:** the full RQ2 mutation matrix (`npm run mutations`). The equivalence above is shown on the inputs, not by repeating the experiment.
+- **Delegation.** Made by the Antigravity agent (agy, gemini-3.8-flash-high) through `tools/orchestrator`. The verdict was PASS on attempt 1 (167 321 tokens), and Claude Code reviewed the diff independently.
