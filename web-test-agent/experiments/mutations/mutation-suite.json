@@ -12,7 +12,7 @@
       "id": "e7a40000-0001-4000-8000-000000000000",
       "name": "Đổi id nút Đăng nhập",
       "description": "#login-btn → #submit-login. Còn lại: text + aria-label \"Đăng nhập\", class, vị trí",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -86,7 +86,7 @@
       "id": "e7a40000-0002-4000-8000-000000000000",
       "name": "Đổi id ô Email",
       "description": "#email → #user-email (label[for] cập nhật theo). Còn lại: label \"Email\", name, placeholder, type=email",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -160,7 +160,7 @@
       "id": "e7a40000-0003-4000-8000-000000000000",
       "name": "Đổi name ô Password",
       "description": "name=\"password\" → name=\"pwd\". Còn lại: id, label \"Password\", type=password",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -234,7 +234,7 @@
       "id": "e7a40000-0004-4000-8000-000000000000",
       "name": "Đổi class nút Đăng nhập",
       "description": ".btn-primary → .btn-auth. Còn lại: id, text, aria-label",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -309,7 +309,7 @@
       "id": "e7a40000-0005-4000-8000-000000000000",
       "name": "Xoá data-testid nút Đăng xuất",
       "description": "bỏ data-testid=\"logout\". Còn lại: id, text \"Đăng xuất\"",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -394,7 +394,7 @@
       "id": "e7a40000-0006-4000-8000-000000000000",
       "name": "Đổi id nút tăng counter",
       "description": "#increment-btn → #counter-plus. Còn lại: chỉ còn text \"+\" và vị trí cạnh counter",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -480,7 +480,7 @@
       "id": "e7a40000-0007-4000-8000-000000000000",
       "name": "Đổi id dropdown vai trò",
       "description": "#role-select → #user-role (label[for] cập nhật theo). Còn lại: label \"Chọn vai trò\", name=\"role\", là select duy nhất",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -567,7 +567,7 @@
       "id": "e7a40000-0008-4000-8000-000000000000",
       "name": "Đổi type ô Email",
       "description": "type=\"email\" → type=\"text\". Còn lại: id, name, label, placeholder",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -641,7 +641,7 @@
       "id": "e7a40000-0009-4000-8000-000000000000",
       "name": "Đổi chữ trên nút Đăng nhập",
       "description": "text \"Đăng nhập\" → \"Sign in\". Còn lại: id, aria-label \"Đăng nhập\"",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -715,7 +715,7 @@
       "id": "e7a40000-0010-4000-8000-000000000000",
       "name": "Đổi cả text và aria-label nút Đăng nhập",
       "description": "text + aria-label → \"Sign in\". Còn lại: id, là nút duy nhất của form; khác ngôn ngữ với mô tả bước",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -790,7 +790,7 @@
       "id": "e7a40000-0011-4000-8000-000000000000",
       "name": "Việt hoá link About",
       "description": "text \"About\" → \"Giới thiệu\". Còn lại: id about-link, href=\"#about\"; khác ngôn ngữ với mô tả bước",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -875,7 +875,7 @@
       "id": "e7a40000-0012-4000-8000-000000000000",
       "name": "Đổi chữ nút Đăng xuất",
       "description": "text \"Đăng xuất\" → \"Thoát\". Còn lại: id logout-btn, class btn-danger",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -959,7 +959,7 @@
       "id": "e7a40000-0013-4000-8000-000000000000",
       "name": "Đổi placeholder ô Email",
       "description": "placeholder \"admin@example.com\" → \"you@company.com\". Còn lại: id, name, label \"Email\", type=email",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -1033,7 +1033,7 @@
       "id": "e7a40000-0014-4000-8000-000000000000",
       "name": "Đổi aria-label nút Đăng nhập",
       "description": "aria-label \"Đăng nhập\" → \"Submit credentials\". Còn lại: id, text \"Đăng nhập\"",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -1107,7 +1107,7 @@
       "id": "e7a40000-0015-4000-8000-000000000000",
       "name": "Bọc nút Đăng nhập trong container",
       "description": "button được đặt vào <div class=\"form-actions\">. Còn lại: mọi thuộc tính của nút giữ nguyên",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -1181,7 +1181,7 @@
       "id": "e7a40000-0016-4000-8000-000000000000",
       "name": "Đảo thứ tự ô Email và Password",
       "description": "label + input Password chuyển lên trước Email. Còn lại: mọi thuộc tính giữ nguyên, nhưng locator theo vị trí không báo lỗi",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -1255,7 +1255,7 @@
       "id": "e7a40000-0017-4000-8000-000000000000",
       "name": "Đổi thẻ nút Đăng nhập",
       "description": "<button> → <div role=\"button\">. Còn lại: id, text, aria-label, role=button",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -1330,7 +1330,7 @@
       "id": "e7a40000-0018-4000-8000-000000000000",
       "name": "Đảo thứ tự link About / Settings",
       "description": "link Settings chuyển lên trước About. Còn lại: mọi thuộc tính giữ nguyên, nhưng locator theo vị trí không báo lỗi",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -1414,7 +1414,7 @@
       "id": "e7a40000-0019-4000-8000-000000000000",
       "name": "Thêm nút \"Đăng nhập\" SSO giống hệt",
       "description": "#login-btn → #login-submit; chèn nút SSO cùng text \"Đăng nhập\" phía trước (bấm vào báo lỗi). Còn lại: aria-label phân biệt (\"Đăng nhập\" vs \"Đăng nhập bằng SSO\"), class",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -1488,7 +1488,7 @@
       "id": "e7a40000-0020-4000-8000-000000000000",
       "name": "Nút khác chiếm id cũ",
       "description": "#login-btn → #login-submit; nút \"Quên mật khẩu?\" mới nhận id login-btn. Còn lại: text/aria \"Đăng nhập\" vẫn ở nút thật, nhưng locator cũ không báo lỗi",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -1562,7 +1562,7 @@
       "id": "e7a40000-0021-4000-8000-000000000000",
       "name": "Thêm input ẩn trùng name email",
       "description": "chèn <input type=\"hidden\" name=\"email\">. Còn lại: chỉ một ô email hiển thị; id, label giữ nguyên",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -1636,7 +1636,7 @@
       "id": "e7a40000-0022-4000-8000-000000000000",
       "name": "Viết lại toàn bộ nút Đăng nhập",
       "description": "id → btn-x9, class → c-1, text → \"Tiếp tục\", bỏ aria-label. Còn lại: chỉ còn role=button và vị trí cuối form",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -1710,7 +1710,7 @@
       "id": "e7a40000-0023-4000-8000-000000000000",
       "name": "Viết lại toàn bộ ô Email",
       "description": "id → f-1, name → f1, type → text, bỏ placeholder, label → \"Tài khoản\". Còn lại: chỉ còn vị trí (ô đầu tiên của form) và label \"Tài khoản\"",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -1784,7 +1784,7 @@
       "id": "e7a40000-0024-4000-8000-000000000000",
       "name": "[Đối chứng] Đổi class nút Đăng nhập, locator theo id",
       "description": ".btn-primary → .btn-auth-submit. Còn lại: locator #login-btn không bị ảnh hưởng",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {
@@ -1858,7 +1858,7 @@
       "id": "e7a40000-0025-4000-8000-000000000000",
       "name": "[Đối chứng] Đổi giao diện form đăng nhập",
       "description": "đổi màu, bo góc, độ rộng ô nhập và nút. Còn lại: không thuộc tính định danh nào thay đổi",
-      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "startUrl": "{{DEMO_SITE}}/index.html",
       "preconditions": [],
       "steps": [
         {

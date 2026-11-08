@@ -4,6 +4,7 @@ import { TestAction } from '../models/schemas';
 import { TestAssertion, TestStep } from '../generator/types';
 import { ExperimentScenario, ExperimentScenarioSchema } from '../experiment/types';
 import { FlowStepKey, MutationFlow, UI_MUTATIONS, UiMutation } from './catalog';
+import { DEMO_SITE_URL, DEMO_SITE_PLACEHOLDER, demoSiteBaseUrl } from '../experiment/project-paths';
 
 // ============================================================
 // Mutation Suite Builder – web-test-agent / src/mutations/suite-builder.ts
@@ -125,10 +126,11 @@ export function buildMutationSuite(startUrl: string, options: BuildOptions = {})
 
 export const SUITE_PATH = path.resolve(__dirname, '../../experiments/mutations/mutation-suite.json');
 /** Same convention as experiments/scenarios/*.json */
-export const DEFAULT_START_URL = 'file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html';
+export const DEFAULT_START_URL = DEMO_SITE_URL;
 
 export function renderSuiteJson(): string {
-  return JSON.stringify(buildMutationSuite(DEFAULT_START_URL), null, 2) + '\n';
+  const json = JSON.stringify(buildMutationSuite(DEFAULT_START_URL), null, 2) + '\n';
+  return json.split(demoSiteBaseUrl()).join(DEMO_SITE_PLACEHOLDER);
 }
 
 if (require.main === module) {
