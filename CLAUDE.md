@@ -4,6 +4,8 @@
 
 - **Research title:** "Nghiên cứu và xây dựng AI Agent hỗ trợ kiểm thử ứng dụng Web" (source: `web-test-agent/README.md`).
   - Vietnamese student research (NCKH). The code lives in `web-test-agent/`.
+  - **Paths:** the repo has no root `docs/`. Every `docs/…`, `src/…`, `experiments/…` path below is relative to `web-test-agent/`; `tools/…` and `CLAUDE.md` are at the repo root.
+  - **Status map:** `web-test-agent/docs/IMPLEMENTATION-STATUS.md` (status, files, tests and limits of each component). **Provenance notes:** `web-test-agent/docs/PROVENANCE-ADDENDA.md`.
 - **Research questions.** Only RQ1–RQ3 are defined in the repo:
   - **RQ1:** requirement-based test-scenario generation by an LLM (`src/generator/requirement-generator.ts`, validated by `requirement-validator.ts`). Prompts and hashes are in `docs/prompts/README.md`.
   - **RQ2:** locator robustness and self-healing under UI/DOM mutations (`docs/ui_mutations.md`, `src/mutations/catalog.ts`). Sensitivity sweeps are in `reports/sensitivity/`.
