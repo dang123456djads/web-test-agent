@@ -2,205 +2,101 @@
 
 > **Nghiên cứu khoa học**: "Nghiên cứu và xây dựng AI Agent hỗ trợ kiểm thử ứng dụng Web"
 
-Hệ thống AI Agent tự động khám phá, sinh test case và thực thi kiểm thử ứng dụng Web.  
-Sử dụng Claude (Anthropic) làm LLM backbone, Playwright để tương tác browser.
+Hệ thống AI Agent khám phá, sinh kịch bản kiểm thử và thực thi kiểm thử ứng dụng Web.
+LLM: Gemini ([`src/llm/gemini-client.ts`](src/llm/gemini-client.ts), model mặc định `gemini-3.6-flash`, đổi bằng biến môi trường `GEMINI_MODEL`). Trình duyệt: Playwright.
+
+Status: see [docs/](docs/) (đặc biệt [`docs/IMPLEMENTATION-STATUS.md`](docs/IMPLEMENTATION-STATUS.md)) and [CLAUDE.md](../CLAUDE.md).
 
 ---
 
 ## 📐 Tech Stack
 
-| Component | Technology |
-|-----------|-----------|
-| Language | TypeScript 5.x |
-| Runtime | Node.js ≥ 20 (LTS) |
-| Browser Automation | Playwright |
-| LLM | @anthropic-ai/sdk (Claude) |
-| Schema Validation | Zod |
-| Database | SQLite via better-sqlite3 |
-| Logging | pino |
-| Test Runner | Jest + ts-jest |
-
-**Không sử dụng:** LangChain, LangGraph, hay bất kỳ AI framework nào khác.
+- **Ngôn ngữ & Runtime**: TypeScript 5.x, Node.js ≥ 20 (`engines` trong `package.json`)
+- **Browser Automation**: Playwright
+- **LLM**: Gemini qua package npm @google/generative-ai
+- **Thư viện**: Zod, better-sqlite3, pino; test bằng Jest + ts-jest
+- **Dashboard**: Express 5 ([`src/server/`](src/server/)) + React / Vite ([`web/`](web/))
 
 ---
 
-## 🚀 Quick Start
+## 🔄 Pipeline và hiện trạng
 
-### 1. Yêu cầu hệ thống
+`Planner` > `Explorer` > `Test Generator` > `Grounding` > `Executor` > `Observer` > `Evaluator` > `Self-Healing` > `Reporter`
 
-- **Node.js** ≥ 20.0.0 (LTS) — tải tại [nodejs.org](https://nodejs.org)
-- **Git**
+- **Planner**: [`src/planner/planner.ts`](src/planner/planner.ts) mới là khung (TODO). Lập kế hoạch thực tế nằm ở [`src/agent/planner.ts`](src/agent/planner.ts) (agent dùng LLM) và [`src/server/command-planner.ts`](src/server/command-planner.ts) (dashboard: ghép lệnh với thư viện kịch bản theo từ khoá, chỉ gọi LLM khi cần sinh test).
+- **Explorer** ([`src/explorer/`](src/explorer/)): khám phá trạng thái bằng BFS và crawler site map ([`src/explorer/sitemap/`](src/explorer/sitemap/)) ghi lại trang, form, ô nhập và nút (`npm run explore -- --url <url>`).
+- **Test Generator** ([`src/generator/`](src/generator/)): sinh kịch bản từ đặc tả yêu cầu bằng LLM, có validator; chuyển kết quả chạy của agent thành test case; bộ sinh test từ site map nằm ở [`src/product-gen/`](src/product-gen/).
+- **Grounding** ([`src/grounding/`](src/grounding/)): ánh xạ mô tả tự nhiên thành Playwright locator, có LLM fallback.
+- **Executor** ([`src/executor/`](src/executor/)): thực thi hành động qua Playwright.
+- **Observer** ([`src/observer/`](src/observer/)): thu thập DOM, console và network (dựa trên DOM, không phân tích ảnh).
+- **Evaluator** ([`src/evaluator/`](src/evaluator/)): đánh giá theo luật (rule-based). Phần đánh giá ngữ nghĩa bằng LLM ([`src/evaluator/semantic-evaluator.ts`](src/evaluator/semantic-evaluator.ts)) còn là TODO.
+- **Self-Healing** ([`src/healing/`](src/healing/)): tự sửa locator khi giao diện thay đổi.
+- **Reporter** ([`src/report-v2/`](src/report-v2/), báo cáo cũ ở [`src/reporter/`](src/reporter/)): báo cáo HTML, JSON và JUnit.
 
-### 2. Cài đặt dependencies
+---
 
+## 🚀 Cài đặt & Chạy
+
+### 1. Cài dependencies và trình duyệt
 ```bash
-cd web-test-agent
-npm install
-```
-
-### 3. Cài Playwright browsers
-
-```bash
+npm ci
 npx playwright install chromium
-# Hoặc cài tất cả browsers:
-# npx playwright install
 ```
 
-### 4. Cấu hình environment
-
+### 2. Cấu hình môi trường
+Tạo file môi trường từ template [`.env.example`](.env.example) (chỉ cần cho các chế độ gọi LLM):
 ```bash
 cp .env.example .env
-# Chỉnh sửa .env và thêm ANTHROPIC_API_KEY (cần thiết từ M2+)
 ```
 
-### 5. Build TypeScript
-
+### 3. Build & kiểm tra kiểu
 ```bash
 npm run build
-```
-
-Output sẽ nằm trong thư mục `dist/`.
-
-### 6. Chạy test
-
-```bash
-# Chạy tất cả tests
-npm run test
-
-# Chạy smoke test M0
-npm run test:smoke
-
-# Chỉ chạy unit tests
-npm run test:unit
-
-# Chỉ chạy e2e tests
-npm run test:e2e
-```
-
-### 7. Chạy development
-
-```bash
-npm run dev
-```
-
-### 8. Type check (không build)
-
-```bash
 npm run typecheck
 ```
 
----
-
-## 📁 Cấu trúc thư mục
-
-```
-web-test-agent/
-├── src/
-│   ├── orchestrator/       # M1: Điều phối toàn bộ pipeline
-│   │   └── orchestrator.ts
-│   ├── planner/            # M2: Sinh TestPlan từ UserRequest + LLM
-│   │   └── planner.ts
-│   ├── explorer/           # M1: BFS/DFS khám phá trạng thái Web
-│   │   ├── explorer.ts
-│   │   ├── dom-extractor.ts
-│   │   └── state-hash.ts
-│   ├── generator/          # M3: Sinh TestCase từ StateGraph
-│   │   └── test-generator.ts
-│   ├── grounding/          # M3: Ánh xạ mô tả ngôn ngữ tự nhiên → Playwright locator
-│   │   ├── candidate-gen.ts
-│   │   ├── ranking.ts
-│   │   ├── llm-fallback.ts
-│   │   └── grounding-engine.ts
-│   ├── executor/           # M1: Thực thi TestAction qua Playwright
-│   │   └── executor.ts
-│   ├── observer/           # M2: Ghi lại DOM state, network, console
-│   │   └── observer.ts
-│   ├── evaluator/          # M4: Đánh giá kết quả test
-│   │   ├── rule-evaluator.ts
-│   │   ├── semantic-evaluator.ts
-│   │   └── evaluator.ts
-│   ├── reporter/           # M5: Sinh báo cáo HTML/JSON
-│   │   └── reporter.ts
-│   ├── memory/             # M3: Lưu trữ locator thành công (SQLite)
-│   │   └── locator-memory.ts
-│   ├── llm/                # M2: Wrapper cho Anthropic API
-│   │   └── llm-client.ts
-│   ├── models/             # M0: Zod schemas – source of truth
-│   │   └── schemas.ts
-│   ├── db/                 # M0: SQLite connection + migrations
-│   │   └── db.ts
-│   ├── logger.ts           # M0: pino logger
-│   └── main.ts             # Entry point
-├── tests/
-│   ├── unit/               # Unit tests
-│   │   └── smoke.test.ts   # M0 smoke test
-│   ├── grounding-dataset/  # M3: Dataset đánh giá grounding
-│   └── e2e/                # E2E test scenarios
-├── demo-site/              # Demo web app để test
-├── configs/
-│   └── default.json        # Cấu hình mặc định
-├── data/                   # SQLite database (không commit)
-├── reports/                # Báo cáo generated (không commit)
-├── package.json
-├── tsconfig.json
-├── jest.config.ts
-├── .env.example
-├── .gitignore
-└── README.md
+### 4. Chạy kiểm thử
+```bash
+npm test
+npm run test:unit
+npm run test:e2e
+npm run test:safety
 ```
 
----
-
-## ⚙️ Cấu hình
-
-File cấu hình chính: [`configs/default.json`](configs/default.json)
-
-| Key | Default | Mô tả |
-|-----|---------|--------|
-| `explorer.max_depth` | 5 | Độ sâu tối đa khi khám phá |
-| `explorer.max_states` | 200 | Số trạng thái tối đa |
-| `llm.max_llm_calls` | 500 | Giới hạn LLM calls |
-| `grounding.confidence_threshold` | 0.75 | Ngưỡng tin cậy grounding |
-| `grounding.ambiguity_threshold` | 0.15 | Ngưỡng phát hiện mơ hồ |
-| `executor.timeout_ms` | 30000 | Timeout mỗi action (ms) |
-| `executor.retry_count` | 3 | Số lần retry |
+### 5. Dòng lệnh (CLI)
+```bash
+npm run run:command -- --url <url> --command "Kiểm thử trang Login" --mode library
+npm run explore -- --url <url>
+```
+`--mode library` không gọi LLM. Thêm `--db <file>` và `--reports <dir>` để không ghi vào `data/agent.db` và `reports/`.
 
 ---
 
-## 🗺️ Roadmap
+## 🖥️ Web Dashboard
 
-| Milestone | Tên | Nội dung |
-|-----------|-----|----------|
-| **M0** ✅ | Project Setup | Cấu trúc, dependencies, schemas, SQLite, logging |
-| **M1** | Executor thô | Playwright executor cơ bản, chạy hardcoded actions |
-| **M2** | LLM Client + Observer | Anthropic API wrapper, ghi lại DOM/network/console |
-| **M3** | Grounding Engine | Ánh xạ NL → locator, memory, LLM fallback |
-| **M4** | Explorer + State Graph | BFS crawl, state hash, StateGraph builder |
-| **M5** | Planner | LLM-based TestPlan generation |
-| **M6** | Test Generator | Sinh TestCase từ StateGraph + TestPlan |
-| **M7** | Evaluator | Rule + Semantic evaluation |
-| **M8** | Reporter | HTML/JSON reports |
-| **M9** | Self-healing | Tự phục hồi locator khi DOM thay đổi |
-| **M10** | Integration | End-to-end pipeline hoàn chỉnh |
-| **M11** ✅ | Web Dashboard & Experiments | Minimal local web UI, experiment harness, metrics & reports |
+- **API** ([`src/server/`](src/server/), cổng 3001): `npm run dashboard`
+- **Giao diện** ([`web/`](web/), cổng 5173 mặc định của Vite): `npm run web`
+- **Build giao diện**: `npm run web:build`
 
 ---
 
-## 🖥️ M11 Web Dashboard & Execution Architecture
+## 🛡️ Lớp an toàn (Safety Layer)
 
-Hệ thống cung cấp một dashboard web local (`npm run dashboard`, port 3001) phục vụ demo và theo dõi test runs trực quan:
+- **Tài liệu & code**: [`docs/safety.md`](docs/safety.md), [`src/safety/`](src/safety/).
+- **Ngân sách**: giới hạn số thao tác, số lần gọi LLM và thời gian chạy (`SafetyGuard`).
+- **Phân loại hành động**: chặn 5 nhóm rủi ro (destructive, payment, account, publish, download).
+- **Mạng**: chặn điều hướng ra ngoài origin được phép, kể cả redirect. Với mọi site không phải "own site" (không có trong `allowedFileDirs` hay `ownOrigins`), mạng ở chế độ chỉ đọc (`readOnlyNetwork`): mọi request ghi (POST/PUT/DELETE…) bị chặn.
+- **Origin được phép**: [`docs/origin-allowlist.json`](docs/origin-allowlist.json), gồm [`demo-site/`](demo-site/), localhost, 127.0.0.1 và practicetestautomation.com.
 
-- **Khởi chạy dashboard:** `npm run dashboard`
-- **API endpoints:**
-  - `POST /api/runs`: Nhận `{ url, objective }`, sinh `runId` và thực thi bất đồng bộ, phản hồi ngay trạng thái `running`.
-  - `GET /api/runs/:id`: Trả về trạng thái, thời gian chạy, file báo cáo HTML và trường `matchedScenario`.
-  - `GET /api/runs`: Liệt kê lịch sử các test runs đã thực hiện.
-  - `GET /api/scenarios`: Danh sách các scenarios có sẵn để lựa chọn.
-  - `GET /api/runs/:id/stream`: Server-Sent Events (SSE) stream log trực tiếp khi test đang chạy.
+---
 
-> **⚠️ Lưu ý kiến trúc (Architectural Note - M11 Phase 1):**  
-> Trong phiên bản demo hiện tại của Dashboard, runner ánh xạ mục tiêu kiểm thử (`objective`) sang các bộ kịch bản mẫu đã được chuẩn hóa (pre-validated scenarios trong `experiments/scenarios/login.json`) và thực thi qua pipeline `TestCaseReplayer` (tích hợp `GroundingEngine` M3) → `TestEvaluator` (M7) → `TestReporter` (M8).  
-> Cơ chế lập kế hoạch tự động hoàn toàn bằng LLM (`Agent.run` M5) và sinh test case động (`TestGenerator` M6) đòi hỏi cấu hình `ANTHROPIC_API_KEY` hoạt động và là tính năng mở rộng tiếp theo khi tích hợp đầy đủ khóa API. Trường `matchedScenario` trong API và giao diện thể hiện minh bạch kịch bản nào đã được kích hoạt.
+## 📚 Tài liệu nghiên cứu
+
+- **RQ1** (sinh kịch bản từ yêu cầu): system prompt và hash tại [`docs/prompts/README.md`](docs/prompts/README.md).
+- **RQ2** (độ bền locator khi giao diện thay đổi): [`docs/ui_mutations.md`](docs/ui_mutations.md). Chạy `npm run mutations`; kiểm thử `npm run test:mutations`.
+- **RQ3** (phát hiện lỗi cài sẵn): [`docs/seeded_defects.md`](docs/seeded_defects.md) và kế hoạch phân tích đăng ký trước [`docs/rq3-analysis-plan.md`](docs/rq3-analysis-plan.md). Chạy `npm run defects`, `npm run rq3:analyze`, `npm run test:defects`.
+  - ⚠️ `npm run rq3:generate` **gọi Gemini thật** (tốn quota) và chỉ chạy theo đúng quy trình trong kế hoạch phân tích.
+- Ghi chú nguồn gốc dữ liệu: [`docs/PROVENANCE-ADDENDA.md`](docs/PROVENANCE-ADDENDA.md).
 
 ---
 
