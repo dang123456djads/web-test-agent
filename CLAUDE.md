@@ -73,6 +73,8 @@
 
 ## 4. Delegation protocol (tools/orchestrator)
 
+> **Delegation to Antigravity is PAUSED (since 2026-11-11, author's decision).** Claude Code does the work directly and does not run agy. `tools/orchestrator/` stays in the repo unchanged; the protocol below applies only if the author resumes delegation.
+
 Read `tools/orchestrator/tasks/README.md` and `tools/orchestrator/SAFETY.md` first.
 
 1. Write `tools/orchestrator/tasks/T-<id>.md` from `tasks/TEMPLATE.md`:
