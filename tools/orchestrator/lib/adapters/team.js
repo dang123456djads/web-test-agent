@@ -6,8 +6,9 @@
 //   2. Developer = agy --mode accept-edits --sandbox: does the task, with the Analyst's notes.
 //   3. Tester    = the orchestrator itself runs a test command in the worktree (deterministic;
 //                  agy in headless mode cannot be relied on to run commands).
-//   4. Fix       = on a failing test, the Developer gets the exact output tail in the SAME agy
-//                  conversation (--conversation <id>), up to `fixRounds` times.
+//   4. Fix       = on a failing check, a NEW agy conversation gets a compact brief (task spec, last 80
+//                  lines of the check, changed-file list), up to `fixRounds` times; per-round input cap
+//                  100k, total cap 300k Gemini tokens per task, checked before every call (BLOCKED at the cap).
 //
 // The runner then verifies independently (diff scope, frozen hashes, acceptance, main-checkout
 // guard) exactly as for the single-agent adapters. Nothing here can make a PASS on its own:
@@ -51,7 +52,42 @@ function mutationGate(task) {
   return touchesTests && !hasMutant ? 'team-agy: the task may add tests but has no check-mutant.js acceptance command (every new test needs a mutation check)' : null;
 }
 
-function createTeamAgyAdapter({ agyPath, testCommand, fixRounds = 3, analyst = true, testerAgent = false, launcher = launch, shell = runShell, graceMs = 30_000, maxAnalysisChars = 12_000, maxTestChars = 6_000 } = {}) {
+/** tokens of one agy call: total_tokens, else the sum of the parts; null when agy reported no usage */
+function usageTokens(usage) {
+  if (!usage) return null;
+  if (typeof usage.total_tokens === 'number') return usage.total_tokens;
+  const parts = ['input_tokens', 'output_tokens', 'thinking_tokens'].map((k) => usage[k]).filter((v) => typeof v === 'number');
+  return parts.length ? parts.reduce((x, y) => x + y, 0) : null;
+}
+
+/** raw denied_actions objects of agy's final JSON (kept whole: they may name the path that was denied) */
+function rawDenied(output) {
+  let last = null;
+  for (const line of output.split(/\r?\n/)) {
+    if (!/^\s*\{/.test(line)) continue;
+    try {
+      const v = JSON.parse(line);
+      if (v && typeof v === 'object' && ('status' in v || 'conversation_id' in v)) last = v;
+    } catch {
+      /* not JSON */
+    }
+  }
+  return Array.isArray(last?.denied_actions) ? last.denied_actions : [];
+}
+
+const lastLines = (s, n) => s.split(/\r?\n/).slice(-n).join('\n');
+const estimateTokens = (text) => Math.ceil(text.length / 4); // rough: ~4 characters per token
+
+function changedFilesIn(worktree) {
+  try {
+    // through lib/git.js (its deny-list applies; it is the only module that runs git)
+    return require('../git').git(worktree, ['status', '--porcelain', '--untracked-files=all']).trim() || '(no changes yet)';
+  } catch {
+    return '(file list unavailable)';
+  }
+}
+
+function createTeamAgyAdapter({ agyPath, testCommand, fixRounds = 3, analyst = true, testerAgent = false, launcher = launch, shell = runShell, graceMs = 30_000, maxAnalysisChars = 12_000, maxTestChars = 6_000, tokenCap = 300_000, roundInputCap = 100_000, tailLines = 80 } = {}) {
   const bin = agyPath ?? findAgy();
   if (!bin) throw new Error('agy not found on PATH nor at %USERPROFILE%\\.gemini\\bin\\agy.exe (pass --agy-path)');
   if (!testCommand) throw new Error('team-agy needs a Tester command (--team-test "<command>")');
@@ -65,7 +101,9 @@ function createTeamAgyAdapter({ agyPath, testCommand, fixRounds = 3, analyst = t
     const r = await launcher(bin, args, { cwd: ctx.worktree, env: ctx.env, stdin: '', timeoutMs: ctx.timeoutMs + graceMs, logFile: ctx.logFile });
     // `from` is a byte offset: slice the bytes, not the decoded string (earlier replies may hold multi-byte characters)
     const output = fs.readFileSync(ctx.logFile).subarray(from).toString('utf-8').replace(/^\[orchestrator\].*$/gm, '');
-    return { r, out: parseAgyResult(output), text: responseText(output), model: reportedModel(output) };
+    const denied = rawDenied(output);
+    if (denied.length) fs.appendFileSync(ctx.logFile, `[orchestrator] DENIED by agy (${role}): ${JSON.stringify(denied).slice(0, 2000)}\n`);
+    return { r, out: parseAgyResult(output), text: responseText(output), model: reportedModel(output), deniedRaw: denied, prompt };
   }
 
   return {
@@ -75,11 +113,26 @@ function createTeamAgyAdapter({ agyPath, testCommand, fixRounds = 3, analyst = t
     promptClosing: 'Do not run shell commands and do not commit: the orchestrator runs the tests and commits what is on disk.',
     async run(ctx) {
       const calls = [];
+      let spent = 0; // Gemini tokens used by this task so far
+      let blocked = null;
       const record = (role, c) => {
-        calls.push({ role, exitCode: c.r.exitCode, timedOut: !!c.r.timedOut, durationMs: c.r.durationMs, status: c.out?.status ?? null, deniedActions: c.out?.deniedActions ?? [], usage: c.out?.usage ?? null, model: c.model });
+        const reported = usageTokens(c.out?.usage);
+        const tokens = reported ?? estimateTokens(c.prompt); // no usage reported: count at least the prompt
+        spent += tokens;
+        calls.push({ role, exitCode: c.r.exitCode, timedOut: !!c.r.timedOut, durationMs: c.r.durationMs, status: c.out?.status ?? null, deniedActions: c.out?.deniedActions ?? [], deniedRaw: c.deniedRaw, usage: c.out?.usage ?? null, tokens, tokensEstimated: reported === null, spentAfter: spent, model: c.model });
         return c;
       };
       const failed = (c) => c.r.timedOut || c.r.error;
+      /** (a) the cap is checked BEFORE every call; at or over it the task is BLOCKED and no call is made */
+      const call = async (role, prompt, opts) => {
+        if (blocked) return null;
+        if (spent >= tokenCap) {
+          blocked = `token cap reached before ${role}: ${spent} >= ${tokenCap} Gemini tokens`;
+          fs.appendFileSync(ctx.logFile, `\n[orchestrator] BLOCKED: ${blocked}\n`);
+          return null;
+        }
+        return record(role, await agy(ctx, role.toUpperCase(), prompt, opts));
+      };
 
       // 0. gate before any agent call: tests need a mutation check
       const gate = mutationGate(ctx.task);
@@ -89,21 +142,20 @@ function createTeamAgyAdapter({ agyPath, testCommand, fixRounds = 3, analyst = t
       }
 
       // 1. Analyst (optional; plan mode = agy's read-only mode)
-      const a = analyst ? record('analyst', await agy(ctx, 'ANALYST', `${ctx.prompt}\n\n${ANALYST_ROLE}`, { mode: 'plan', sandbox: true })) : null;
+      const a = analyst ? await call('analyst', `${ctx.prompt}\n\n${ANALYST_ROLE}`, { mode: 'plan', sandbox: true }) : null;
       const analysis = tail(a?.text ?? '', maxAnalysisChars);
 
       // 2. Developer
       const devPrompt = `${ctx.prompt}\n\n${DEVELOPER_ROLE}\n\n## Analyst's notes\n${analysis || '(no Analyst notes; work from the code)'}`;
-      let d = a && failed(a) ? null : record('developer', await agy(ctx, 'DEVELOPER', devPrompt, { mode: 'accept-edits', sandbox: true }));
+      let d = a && failed(a) ? null : await call('developer', devPrompt, { mode: 'accept-edits', sandbox: true });
 
       // 2b. Tester agent (optional): writes / extends tests in the same worktree
       if (testerAgent && d && !failed(d)) {
-        const t = record('tester', await agy(ctx, 'TESTER', `${ctx.prompt}\n\n${TESTER_ROLE}`, { mode: 'accept-edits', sandbox: true }));
-        if (failed(t)) d = null;
+        const t = await call('tester', `${ctx.prompt}\n\n${TESTER_ROLE}`, { mode: 'accept-edits', sandbox: true });
+        if (!t || failed(t)) d = null;
       }
-      const conversation = d?.out?.conversationId ?? null;
 
-      // 3./4. Tester + fix rounds in the Developer's conversation
+      // 3./4. Tester run + fix rounds. (b) every fix round is a NEW agy conversation with a compact brief.
       const tests = [];
       if (d && !failed(d)) {
         for (let round = 0; round <= fixRounds; round++) {
@@ -112,16 +164,31 @@ function createTeamAgyAdapter({ agyPath, testCommand, fixRounds = 3, analyst = t
           const text = `${t.stdoutTail ?? ''}\n${t.stderrTail ?? ''}`;
           tests.push({ round, exitCode: t.exitCode, timedOut: !!t.timedOut });
           fs.appendFileSync(ctx.logFile, `\n[orchestrator] --- TESTER round ${round}: ${testCommand} -> exit ${t.exitCode} ---\n${tail(text, maxTestChars)}\n`);
-          if (t.exitCode === 0 || round === fixRounds || !conversation) break;
-          const fixPrompt = [
-            `## Tester report (round ${round}): \`${testCommand}\` exited ${t.exitCode}${t.timedOut ? ' (timeout)' : ''}`,
-            'Exact output (tail):',
+          if (t.exitCode === 0 || round === fixRounds) break;
+          const brief = [
+            ctx.prompt,
+            '',
+            `## Fix round ${round + 1}: the check below FAILED (exit ${t.exitCode}${t.timedOut ? ', timeout' : ''})`,
+            `Command: \`${testCommand}\``,
+            `Last ${tailLines} lines of its output:`,
             '```',
-            tail(text, maxTestChars),
+            lastLines(text.trim(), tailLines),
             '```',
-            'Fix your change so this passes. Same rules as before: change only the allowed paths; do not change the code under test to fit a test.',
+            '## Files changed in the worktree so far (git status --porcelain)',
+            '```',
+            changedFilesIn(ctx.worktree),
+            '```',
+            'Read those files from disk, then fix them so the check passes. Change only the allowed paths; do not change the code under test to fit a test.',
           ].join('\n');
-          d = record(`developer-fix-${round + 1}`, await agy(ctx, `DEVELOPER fix ${round + 1}`, fixPrompt, { mode: 'accept-edits', sandbox: true, conversation }));
+          const est = estimateTokens(brief);
+          if (est > roundInputCap) {
+            blocked = `fix round ${round + 1} brief over the per-round input cap: ~${est} > ${roundInputCap} tokens`;
+            fs.appendFileSync(ctx.logFile, `\n[orchestrator] BLOCKED: ${blocked}\n`);
+            break;
+          }
+          const f = await call(`developer-fix-${round + 1}`, brief, { mode: 'accept-edits', sandbox: true }); // no conversation id: fresh context
+          if (!f) break;
+          d = f;
           if (failed(d)) break;
         }
       }
@@ -131,7 +198,7 @@ function createTeamAgyAdapter({ agyPath, testCommand, fixRounds = 3, analyst = t
       const denied = calls.flatMap((c) => c.deniedActions);
       const lastTest = tests[tests.length - 1];
       return {
-        completion: anyTimeout ? 'timeout' : !d ? 'error' : 'process-exit',
+        completion: blocked ? 'error' : anyTimeout ? 'timeout' : !d ? 'error' : 'process-exit',
         exitCode: last?.exitCode ?? null,
         timedOut: anyTimeout,
         durationMs: calls.reduce((s, c) => s + (c.durationMs ?? 0), 0),
@@ -139,11 +206,13 @@ function createTeamAgyAdapter({ agyPath, testCommand, fixRounds = 3, analyst = t
         modelRequested: ctx.task.model ?? null,
         modelReported: calls.map((c) => c.model).filter(Boolean).pop() ?? null,
         // only facts that can ADD reasons to reject; the response text is not kept here
-        agentOutput: { status: d?.out?.status ?? null, responseLength: d?.out?.responseLength ?? null, deniedActions: denied, conversationId: conversation, team: { calls, tests } },
-        detail: `team-agy: analyst ${a ? (a.out?.status ?? `exit ${a.r.exitCode}`) : "off"}, developer ${d ? (d.out?.status ?? `exit ${d.r.exitCode}`) : 'not run'}, tester ${tests.length} round(s)${lastTest ? `, last exit ${lastTest.exitCode}` : ''}`,
+        agentOutput: { status: d?.out?.status ?? null, responseLength: d?.out?.responseLength ?? null, deniedActions: denied, team: { calls, tests, tokensSpent: spent, tokenCap, blocked } },
+        detail: blocked
+          ? `team-agy BLOCKED: ${blocked}`
+          : `team-agy: analyst ${a ? (a.out?.status ?? `exit ${a.r.exitCode}`) : 'off'}, developer ${d ? (d.out?.status ?? `exit ${d.r.exitCode}`) : 'not run'}, tester ${tests.length} round(s)${lastTest ? `, last exit ${lastTest.exitCode}` : ''}, ${spent} tokens`,
       };
     },
   };
 }
 
-module.exports = { createTeamAgyAdapter, mutationGate, ANALYST_ROLE, DEVELOPER_ROLE, TESTER_ROLE };
+module.exports = { createTeamAgyAdapter, mutationGate, usageTokens, rawDenied, ANALYST_ROLE, DEVELOPER_ROLE, TESTER_ROLE };
