@@ -63,6 +63,18 @@ test('team-agy: failing test goes back to the developer in the same conversation
   fs.rmSync(s.dir, { recursive: true, force: true });
 });
 
+test('team-agy: multi-byte text in an earlier reply does not break parsing of the next one (conversation id kept)', async () => {
+  // regression: the log offset is in bytes; slicing the decoded string cut the Developer's JSON (real T-010-r2 run)
+  const s = setup({ testExits: [1, 0], analystResponse: 'CHECKLIST – “TEST REPORT” ≥ 98 % – ' + 'é'.repeat(500) });
+  const adapter = createTeamAgyAdapter({ agyPath: 'agy.exe', testCommand: 'npx jest x', fixRounds: 1, launcher: s.launcher, shell: s.shell });
+  const run = await adapter.run(s.ctx);
+  assert.equal(run.agentOutput.conversationId, 'conv-dev');
+  assert.equal(run.agentOutput.status, 'SUCCESS');
+  assert.deepEqual(s.calls.map((c) => c.conv), [null, null, 'conv-dev']);
+  assert.match(s.calls[1].prompt, /CHECKLIST – “TEST REPORT” ≥ 98 %/);
+  fs.rmSync(s.dir, { recursive: true, force: true });
+});
+
 test('team-agy: stops after fixRounds even if the tests still fail (runner then REJECTs on acceptance)', async () => {
   const s = setup({ testExits: [1, 1, 1, 1] });
   const adapter = createTeamAgyAdapter({ agyPath: 'agy.exe', testCommand: 'npx jest x', fixRounds: 1, launcher: s.launcher, shell: s.shell });

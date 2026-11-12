@@ -48,7 +48,8 @@ function createTeamAgyAdapter({ agyPath, testCommand, fixRounds = 2, launcher = 
     fs.appendFileSync(ctx.logFile, `\n[orchestrator] --- ${role} ---\n[orchestrator] ${bin} ${args.map((a) => (a === prompt ? '<prompt>' : a)).join(' ')}\n`);
     const from = fs.statSync(ctx.logFile).size;
     const r = await launcher(bin, args, { cwd: ctx.worktree, env: ctx.env, stdin: '', timeoutMs: ctx.timeoutMs + graceMs, logFile: ctx.logFile });
-    const output = fs.readFileSync(ctx.logFile, 'utf-8').slice(from).replace(/^\[orchestrator\].*$/gm, '');
+    // `from` is a byte offset: slice the bytes, not the decoded string (earlier replies may hold multi-byte characters)
+    const output = fs.readFileSync(ctx.logFile).subarray(from).toString('utf-8').replace(/^\[orchestrator\].*$/gm, '');
     return { r, out: parseAgyResult(output), text: responseText(output), model: reportedModel(output) };
   }
 
