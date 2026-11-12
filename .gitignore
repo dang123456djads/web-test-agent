@@ -9,3 +9,6 @@
 .mcp.json
 .gemini/
 .multiagents/
+
+# Supervisor MASTER state/journal (tools/orchestrator/master-log.js)
+tools/research/runs/

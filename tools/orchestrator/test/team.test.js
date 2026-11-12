@@ -85,6 +85,32 @@ test('team-agy: stops after fixRounds even if the tests still fail (runner then 
   fs.rmSync(s.dir, { recursive: true, force: true });
 });
 
+test('team-agy: a task that may add tests without a check-mutant acceptance is refused before any agent call', async () => {
+  const s = setup({ testExits: [0] });
+  s.ctx.task = { id: 'T-x', allowed_paths: ['web-test-agent/tests/unit/x.test.ts'], acceptance: ['cd web-test-agent && npx jest tests/unit/x.test.ts'] };
+  const adapter = createTeamAgyAdapter({ agyPath: 'agy.exe', testCommand: 'npx jest x', launcher: s.launcher, shell: s.shell });
+  const run = await adapter.run(s.ctx);
+  assert.equal(run.completion, 'error');
+  assert.match(run.detail, /check-mutant/);
+  assert.equal(s.calls.length, 0);
+  assert.equal(s.shellCalls.length, 0);
+  s.ctx.task.acceptance.push('node tools/orchestrator/smoke/check-mutant.js --file a --find b --replace c --test d');
+  await adapter.run(s.ctx);
+  assert.equal(s.calls.length, 2, 'with a mutation check the team runs');
+  fs.rmSync(s.dir, { recursive: true, force: true });
+});
+
+test('team-agy: optional Tester agent writes tests after the Developer; Analyst can be switched off', async () => {
+  const s = setup({ testExits: [0] });
+  const adapter = createTeamAgyAdapter({ agyPath: 'agy.exe', testCommand: 'npx jest x', analyst: false, testerAgent: true, launcher: s.launcher, shell: s.shell });
+  const run = await adapter.run(s.ctx);
+  assert.deepEqual(run.agentOutput.team.calls.map((c) => c.role), ['developer', 'tester']);
+  assert.ok(s.calls.every((c) => c.mode === 'accept-edits' && c.sandbox));
+  assert.match(s.calls[1].prompt, /TESTER \(Agent 3\)/);
+  assert.match(run.detail, /analyst off/);
+  fs.rmSync(s.dir, { recursive: true, force: true });
+});
+
 test('team-agy: refuses to start without a Tester command or with too many fix rounds', () => {
   assert.throws(() => createTeamAgyAdapter({ agyPath: 'agy.exe' }), /--team-test/);
   assert.throws(() => createTeamAgyAdapter({ agyPath: 'agy.exe', testCommand: 'x', fixRounds: 9 }), /fix-rounds/);
