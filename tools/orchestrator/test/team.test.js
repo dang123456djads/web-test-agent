@@ -26,7 +26,8 @@ function setup({ testExits, analystResponse = 'CHECKLIST: branch A, branch B' })
   const shell = async (command) => {
     const exitCode = testExits[shellCalls.length] ?? 0;
     shellCalls.push(command);
-    return { exitCode, stdout: exitCode ? `FAIL expected "[FAIL]" received "[SKIP]" (round ${shellCalls.length})` : 'Tests: 9 passed', stderr: '', timedOut: false };
+    // same shape as lib/proc.js runShell (stdoutTail / stderrTail)
+    return { command, exitCode, timedOut: false, stdoutTail: exitCode ? `FAIL expected "[FAIL]" received "[SKIP]" (round ${shellCalls.length})` : 'Tests: 9 passed', stderrTail: '' };
   };
   const ctx = { task: { id: 'T-x', model: 'gemini-4-argon-high' }, prompt: '# Task T-x', worktree: dir, logFile, timeoutMs: 60_000, env: {} };
   return { dir, ctx, calls, shellCalls, launcher, shell };
@@ -108,6 +109,19 @@ test('team-agy: optional Tester agent writes tests after the Developer; Analyst 
   assert.ok(s.calls.every((c) => c.mode === 'accept-edits' && c.sandbox));
   assert.match(s.calls[1].prompt, /TESTER \(Agent 3\)/);
   assert.match(run.detail, /analyst off/);
+  fs.rmSync(s.dir, { recursive: true, force: true });
+});
+
+test('team-agy: the fake shell has the same result shape as the real runShell (regression: empty Tester reports)', async () => {
+  const { runShell } = require('../lib/proc');
+  const real = await runShell('node -e "console.log(123)"', { cwd: os.tmpdir(), env: process.env, timeoutMs: 30_000 });
+  const s = setup({ testExits: [0] });
+  const fake = await s.shell('x');
+  for (const k of ['stdoutTail', 'stderrTail', 'exitCode', 'timedOut']) {
+    assert.ok(k in real, `runShell returns ${k}`);
+    assert.ok(k in fake, `fake shell returns ${k}`);
+  }
+  assert.match(real.stdoutTail, /123/);
   fs.rmSync(s.dir, { recursive: true, force: true });
 });
 

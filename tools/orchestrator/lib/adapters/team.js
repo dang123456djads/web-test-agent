@@ -108,7 +108,8 @@ function createTeamAgyAdapter({ agyPath, testCommand, fixRounds = 3, analyst = t
       if (d && !failed(d)) {
         for (let round = 0; round <= fixRounds; round++) {
           const t = await shell(testCommand, { cwd: ctx.worktree, env: ctx.env, timeoutMs: 10 * 60_000 });
-          const text = `${t.stdout ?? ''}\n${t.stderr ?? ''}`;
+          // lib/proc.js runShell returns stdoutTail / stderrTail (reading stdout/stderr sent EMPTY reports in the real T-G2 run)
+          const text = `${t.stdoutTail ?? ''}\n${t.stderrTail ?? ''}`;
           tests.push({ round, exitCode: t.exitCode, timedOut: !!t.timedOut });
           fs.appendFileSync(ctx.logFile, `\n[orchestrator] --- TESTER round ${round}: ${testCommand} -> exit ${t.exitCode} ---\n${tail(text, maxTestChars)}\n`);
           if (t.exitCode === 0 || round === fixRounds || !conversation) break;
