@@ -43,12 +43,13 @@ function findAgy(env = process.env) {
   return fs.existsSync(def) ? def : null;
 }
 
-function agyArgs(ctx, { mode = 'accept-edits', model = null, sandbox = true, skipPermissions = false } = {}) {
+function agyArgs(ctx, { mode = 'accept-edits', model = null, sandbox = true, skipPermissions = false, conversation = null } = {}) {
   if (!AGY_MODES.includes(mode)) throw new Error(`agy --mode must be one of ${AGY_MODES.join(', ')}`);
   const seconds = Math.max(1, Math.floor(ctx.timeoutMs / 1000));
   const args = ['--print', ctx.prompt, '--output-format', 'json', '--print-timeout', `${seconds}s`, '--mode', mode];
   if (sandbox) args.push('--sandbox');
   if (model) args.push('--model', model);
+  if (conversation) args.push('--conversation', conversation); // continue an earlier agy conversation (team fix rounds)
   if (skipPermissions) args.push('--dangerously-skip-permissions');
   return args;
 }
@@ -91,6 +92,13 @@ function parseAgyResult(output) {
     numTurns: typeof last.num_turns === 'number' ? last.num_turns : null,
     conversationId: typeof last.conversation_id === 'string' ? last.conversation_id : null,
   };
+}
+
+/** The final response text (team-agy forwards the Analyst's notes to the Developer; never used for a verdict) */
+function responseText(output) {
+  let last = null;
+  for (const v of jsonValues(output)) if (v && typeof v === 'object' && !Array.isArray(v) && ('status' in v || 'conversation_id' in v)) last = v;
+  return last && typeof last.response === 'string' ? last.response : null;
 }
 
 /** The model the agy output names (the last one found), or null when it does not say */
@@ -140,4 +148,4 @@ function createAgyAdapter({ agyPath, mode, sandbox = true, skipPermissions = fal
   };
 }
 
-module.exports = { createAgyAdapter, agyArgs, findAgy, reportedModel, parseAgyResult, AGY_MODES, AGY_PROMPT_CLOSING };
+module.exports = { createAgyAdapter, agyArgs, findAgy, reportedModel, parseAgyResult, responseText, AGY_MODES, AGY_PROMPT_CLOSING };

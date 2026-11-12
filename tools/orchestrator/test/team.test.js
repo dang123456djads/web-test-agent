@@ -1,0 +1,79 @@
+'use strict';
+// Unit tests for the team-agy adapter (lib/adapters/team.js). No real agy, no LLM:
+// a fake launcher prints agy-like JSON into the log, a fake shell plays the Tester.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { createTeamAgyAdapter } = require('../lib/adapters/team');
+
+function setup({ testExits, analystResponse = 'CHECKLIST: branch A, branch B' }) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'team-test-'));
+  const logFile = path.join(dir, 'attempt-1.log');
+  fs.writeFileSync(logFile, '[orchestrator] start\n');
+  const calls = [];
+  const launcher = async (bin, args, opts) => {
+    const prompt = args[args.indexOf('--print') + 1];
+    const mode = args[args.indexOf('--mode') + 1];
+    const conv = args.includes('--conversation') ? args[args.indexOf('--conversation') + 1] : null;
+    calls.push({ mode, conv, prompt, model: args.includes('--model') ? args[args.indexOf('--model') + 1] : null, sandbox: args.includes('--sandbox') });
+    const response = mode === 'plan' ? analystResponse : `wrote file (call ${calls.length})`;
+    fs.appendFileSync(opts.logFile, `${JSON.stringify({ conversation_id: mode === 'plan' ? 'conv-analyst' : 'conv-dev', status: 'SUCCESS', response, num_turns: 3, model: 'gemini-4-argon-high' })}\n`);
+    return { exitCode: 0, timedOut: false, durationMs: 10 };
+  };
+  const shellCalls = [];
+  const shell = async (command) => {
+    const exitCode = testExits[shellCalls.length] ?? 0;
+    shellCalls.push(command);
+    return { exitCode, stdout: exitCode ? `FAIL expected "[FAIL]" received "[SKIP]" (round ${shellCalls.length})` : 'Tests: 9 passed', stderr: '', timedOut: false };
+  };
+  const ctx = { task: { id: 'T-x', model: 'gemini-4-argon-high' }, prompt: '# Task T-x', worktree: dir, logFile, timeoutMs: 60_000, env: {} };
+  return { dir, ctx, calls, shellCalls, launcher, shell };
+}
+
+test('team-agy: analyst in plan mode, developer in accept-edits with the notes, tester passes first time', async () => {
+  const s = setup({ testExits: [0] });
+  const adapter = createTeamAgyAdapter({ agyPath: 'agy.exe', testCommand: 'npx jest x', launcher: s.launcher, shell: s.shell });
+  const run = await adapter.run(s.ctx);
+  assert.deepEqual(s.calls.map((c) => c.mode), ['plan', 'accept-edits']);
+  assert.ok(s.calls.every((c) => c.sandbox && c.model === 'gemini-4-argon-high'));
+  assert.match(s.calls[0].prompt, /ANALYST \(read-only\)/);
+  assert.match(s.calls[1].prompt, /DEVELOPER[\s\S]*CHECKLIST: branch A, branch B/);
+  assert.equal(s.calls[1].conv, null);
+  assert.deepEqual(s.shellCalls, ['npx jest x']);
+  assert.equal(run.completion, 'process-exit');
+  assert.equal(run.modelReported, 'gemini-4-argon-high');
+  assert.deepEqual(run.agentOutput.team.tests.map((t) => t.exitCode), [0]);
+  assert.equal('response' in run.agentOutput, false, 'response text must not be carried into the verdict');
+  fs.rmSync(s.dir, { recursive: true, force: true });
+});
+
+test('team-agy: failing test goes back to the developer in the same conversation with the exact output', async () => {
+  const s = setup({ testExits: [1, 1, 0] });
+  const adapter = createTeamAgyAdapter({ agyPath: 'agy.exe', testCommand: 'npx jest x', fixRounds: 2, launcher: s.launcher, shell: s.shell });
+  const run = await adapter.run(s.ctx);
+  assert.deepEqual(s.calls.map((c) => c.mode), ['plan', 'accept-edits', 'accept-edits', 'accept-edits']);
+  assert.deepEqual(s.calls.map((c) => c.conv), [null, null, 'conv-dev', 'conv-dev']);
+  assert.match(s.calls[2].prompt, /exited 1[\s\S]*received "\[SKIP\]" \(round 1\)/);
+  assert.equal(s.shellCalls.length, 3);
+  assert.deepEqual(run.agentOutput.team.calls.map((c) => c.role), ['analyst', 'developer', 'developer-fix-1', 'developer-fix-2']);
+  const log = fs.readFileSync(s.ctx.logFile, 'utf-8');
+  assert.match(log, /TESTER round 2: npx jest x -> exit 0/);
+  fs.rmSync(s.dir, { recursive: true, force: true });
+});
+
+test('team-agy: stops after fixRounds even if the tests still fail (runner then REJECTs on acceptance)', async () => {
+  const s = setup({ testExits: [1, 1, 1, 1] });
+  const adapter = createTeamAgyAdapter({ agyPath: 'agy.exe', testCommand: 'npx jest x', fixRounds: 1, launcher: s.launcher, shell: s.shell });
+  const run = await adapter.run(s.ctx);
+  assert.equal(s.calls.length, 3); // analyst, developer, one fix
+  assert.equal(s.shellCalls.length, 2);
+  assert.deepEqual(run.agentOutput.team.tests.map((t) => t.exitCode), [1, 1]);
+  fs.rmSync(s.dir, { recursive: true, force: true });
+});
+
+test('team-agy: refuses to start without a Tester command or with too many fix rounds', () => {
+  assert.throws(() => createTeamAgyAdapter({ agyPath: 'agy.exe' }), /--team-test/);
+  assert.throws(() => createTeamAgyAdapter({ agyPath: 'agy.exe', testCommand: 'x', fixRounds: 9 }), /fix-rounds/);
+});

@@ -41,6 +41,7 @@ const { createFakeAdapter } = require('./fake');
 const { createQueueAdapter } = require('./queue');
 const { createIdeChatAdapter } = require('./ide-chat');
 const { createAgyAdapter } = require('./agy');
+const { createTeamAgyAdapter } = require('./team');
 
 function createAdapter(name, options = {}) {
   switch (name) {
@@ -52,8 +53,10 @@ function createAdapter(name, options = {}) {
       return createIdeChatAdapter(options);
     case 'agy':
       return createAgyAdapter(options);
+    case 'team-agy':
+      return createTeamAgyAdapter(options);
     default:
-      throw new Error(`Unknown agent adapter "${name}" (available: fake, queue, ide-chat, agy)`);
+      throw new Error(`Unknown agent adapter "${name}" (available: fake, queue, ide-chat, agy, team-agy)`);
   }
 }
 

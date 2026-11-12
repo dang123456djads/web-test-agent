@@ -8,6 +8,8 @@
 //   node tools/orchestrator/delegate.js <tasks/T-<id>.md> --agent queue [--poll-ms 2000]
 //   node tools/orchestrator/delegate.js <tasks/T-<id>.md> --agent ide-chat --enable-ide-chat [--ide-cmd <path>]
 //   node tools/orchestrator/delegate.js <tasks/T-<id>.md> --agent agy [--agy-path <exe>] [--agy-mode accept-edits|auto|plan]
+//   node tools/orchestrator/delegate.js <tasks/T-<id>.md> --agent team-agy --team-test "<cmd>" [--fix-rounds 0..5]
+//        (Analyst agy plan -> Developer agy accept-edits -> orchestrator runs <cmd> -> Developer fixes in the same conversation)
 //        [--agy-no-sandbox] [--agy-skip-permissions]
 //   (the model is chosen only by the task file's `model:` field, passed to agy as --model)
 //   node tools/orchestrator/delegate.js --validate <tasks/T-<id>.md>      (check a task file only)
@@ -41,6 +43,8 @@ function parseArgs(argv) {
     else if (k === '--agy-mode') a.agyMode = next();
     else if (k === '--agy-no-sandbox') a.agySandbox = false;
     else if (k === '--agy-skip-permissions') a.agySkipPermissions = true;
+    else if (k === '--team-test') a.teamTest = next();
+    else if (k === '--fix-rounds') a.fixRounds = Number(next());
     else if (k.startsWith('--')) throw new Error(`Unknown option ${k}`);
     else if (!a.taskFile) a.taskFile = k;
     else throw new Error(`Unexpected argument ${k}`);
@@ -67,6 +71,8 @@ async function main() {
     mode: args.agyMode,
     sandbox: args.agySandbox,
     skipPermissions: args.agySkipPermissions,
+    testCommand: args.teamTest,
+    fixRounds: args.fixRounds,
   });
   const v = await delegate({ taskFile: args.taskFile, adapter });
   console.log(`${v.verdict}  ${v.task}  branch ${v.branch} @ ${v.headCommit.slice(0, 12)} (base ${v.baseCommit.slice(0, 12)})`);

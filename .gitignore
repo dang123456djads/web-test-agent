@@ -3,3 +3,9 @@
 .env
 .env.*
 !.env.example
+
+# multiagents (local Claude + Gemini team tool): machine-specific config and
+# files it writes into each agent worktree. Never commit them.
+.mcp.json
+.gemini/
+.multiagents/
