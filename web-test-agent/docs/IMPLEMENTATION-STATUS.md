@@ -132,3 +132,20 @@ Statuses: **implemented** = working code exercised by tests; **partial** = works
 3. **Failure classification from error text:** `TestEvaluator.classifyFailure(errorMessage, isAssertion)` in `src/evaluator/evaluator.ts`, line 34.
    - `navigation_failure`, `grounding_failure`, `assertion_failure`, `locator_failure`, `execution_error`, `unexpected_state`, `unknown`.
    - It works by substring rules on the error message *(heuristic; unverified on all error texts)*.
+
+## Supervisor / worker tooling and Phase-1 pipeline (facts, 2026-11-12, branch `auto/20261112`)
+
+Paths in this section are relative to the repository root.
+
+| Item | Status | Where | Tests / evidence |
+|---|---|---|---|
+| `team-agy` adapter: Analyst (agy `--mode plan`, optional) → Developer (agy `accept-edits --sandbox`) → Tester agent (optional) → orchestrator runs `--team-test` → up to 3 fix rounds in the same agy conversation; a task that may add tests is refused without a `check-mutant.js` acceptance | done | `tools/orchestrator/lib/adapters/team.js`, `delegate.js` | `tools/orchestrator/test/team.test.js` (63/63 orchestrator suite) |
+| Supervisor state + append-only journal | done | `tools/orchestrator/master-log.js`; data in `tools/research/runs/MASTER/` (git-ignored) | `tools/orchestrator/test/master-log.test.js` |
+| Phase-1 wrapper for RQ3 (plan v1.3 sections 7, 9, 10) | done (not run beyond `plan-check`) | `tools/research/run-phase1.js` | `tools/research/test/run-phase1.test.js` (8 stub tests); `plan-check`: 30 units, 30 expected calls, 90 HTTP worst case |
+| Pilot T-P01: `tests/unit/state-hash.test.ts` | APPROVED, merged into `auto/20261112` | worker-written, supervisor-verified | coverage 100/100; mutant detected |
+| T-G2: `tests/unit/llm-usage.test.ts` (stub LLM client) | APPROVED, merged into `auto/20261112` | worker-written, supervisor-verified | coverage 100/100; mutant detected |
+| T-010: `tests/unit/console-reporter.test.ts` | PASS on `task/T-010-r2-team`; **not merged** (author's decision) | branch only | supervisor re-check: tsc 0 errors, mutant detected |
+| Class G: README/status fact-check, testData UI e2e, dashboard AI-path tests, npm audit triage, `scratch/*.ts` proposal | TODO | `tools/orchestrator/tasks/MASTER-BACKLOG.md` | worker runs paused after a harness anomaly (fixed in `71883d5`) |
+| RQ1/RQ3 official generation, RQ2 LLM repeats | blocked | needs the author's "approve-official" and a new key | none run |
+| RQ4 measurement scripts | blocked | needs the advisor to approve `docs/rq4-protocol-DRAFT.md` | – |
+| `multiagents` tool (local install) | not used | `.mcp.json` renamed to `.mcp.json.disabled` | Gemini CLI login refused (`IneligibleTierError`) |
