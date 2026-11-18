@@ -14,13 +14,17 @@
 // ============================================================
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const { spawnSync } = require('child_process');
 
 const REPO = path.resolve(__dirname, '..', '..', '..', '..');
 const WTA = path.join(REPO, 'web-test-agent');
 const DIST = path.join(WTA, 'src', 'server', 'public', 'dist');
-// jest.config.ts ignores this file in the default suite; the CLI flag replaces that ignore list for this run
-const DEFAULT_CMD = ['npx', 'jest', '--testPathIgnorePatterns', '/node_modules/', 'tests/e2e/testdata-ui-e2e.test.ts', '--runInBand'];
+// The default suite ignores the UI e2e; jest.ui-e2e.config.ts selects exactly that file. The JSON result is read
+// back so the run fails unless jest reports exactly EXPECTED_TESTS tests, all passed.
+const RESULT_FILE = path.join(os.tmpdir(), 'run-g4-e2e-result.json');
+const EXPECTED_TESTS = 2;
+const DEFAULT_CMD = ['npx', 'jest', '-c', 'jest.ui-e2e.config.ts', '--runInBand', '--json', '--outputFile', RESULT_FILE];
 
 function parse(argv) {
   const sep = argv.indexOf('--');
@@ -66,8 +70,20 @@ function main(argv, d = realDeps, dist = DIST) {
       d.log(`UI build failed (exit ${b}); the e2e was not run`);
       return code;
     }
+    if (cmd === DEFAULT_CMD) fs.rmSync(RESULT_FILE, { force: true });
     code = d.run(cmd[0], cmd.slice(1), cwd);
     d.log(`command exited ${code}`);
+    if (cmd === DEFAULT_CMD && code === 0) {
+      let r = null;
+      try {
+        r = JSON.parse(fs.readFileSync(RESULT_FILE, 'utf-8'));
+      } catch {
+        /* no result file */
+      }
+      const ok = r && r.numTotalTests === EXPECTED_TESTS && r.numPassedTests === EXPECTED_TESTS && r.numFailedTests === 0;
+      d.log(`jest reported ${r ? `${r.numPassedTests}/${r.numTotalTests} passed` : 'no result file'} (expected ${EXPECTED_TESTS}/${EXPECTED_TESTS})`);
+      if (!ok) code = 1;
+    }
     return code;
   } finally {
     d.rm(dist);
@@ -89,4 +105,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { main, parse, realDeps, DIST, DEFAULT_CMD };
+module.exports = { main, parse, realDeps, DIST, DEFAULT_CMD, RESULT_FILE, EXPECTED_TESTS };

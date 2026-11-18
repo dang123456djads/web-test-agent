@@ -32,8 +32,8 @@ forbidden_paths:
 acceptance:
   - node tools/orchestrator/smoke/check-test-quality.js --base-ref main --new web-test-agent/tests/e2e/testdata-ui-e2e.test.ts --target src/server/product-gen-api.ts --min-tests 2
   - node tools/orchestrator/tasks/context/run-g4-e2e.js
-  - node tools/orchestrator/tasks/context/run-g4-e2e.js --cwd . -- node tools/orchestrator/smoke/check-mutant.js --file src/server/product-gen-api.ts --find "job.result.cases[idx] = completed;" --replace "void completed;" --test tests/e2e/testdata-ui-e2e.test.ts
-  - node tools/orchestrator/tasks/context/run-g4-e2e.js --cwd . -- node tools/orchestrator/smoke/check-mutant.js --file src/server/product-gen-api.ts --find "testData: req.body?.testData ?? {}" --replace "testData: {}" --test tests/e2e/testdata-ui-e2e.test.ts
+  - node tools/orchestrator/tasks/context/run-g4-e2e.js --cwd . -- node tools/orchestrator/smoke/check-mutant.js --jest-config jest.ui-e2e.config.ts --file src/server/product-gen-api.ts --find "job.result.cases[idx] = completed;" --replace "void completed;" --test tests/e2e/testdata-ui-e2e.test.ts
+  - node tools/orchestrator/tasks/context/run-g4-e2e.js --cwd . -- node tools/orchestrator/smoke/check-mutant.js --jest-config jest.ui-e2e.config.ts --file src/server/product-gen-api.ts --find "testData: req.body?.testData ?? {}" --replace "testData: {}" --test tests/e2e/testdata-ui-e2e.test.ts
   - cd web-test-agent && npx jest tests/unit/product-gen-api.test.ts
 setup:
   - npm ci --prefix web-test-agent
