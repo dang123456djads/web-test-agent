@@ -4,6 +4,7 @@ import LampSwitch from './components/LampSwitch'
 import RunDetails from './components/RunDetails'
 import ExploreTab from './components/ExploreTab'
 import GeneratePanel from './components/GeneratePanel'
+import Overview, { CatCard, useLabStats } from './components/Overview'
 import { useTheme } from './theme'
 
 interface Scenario {
@@ -128,7 +129,24 @@ function App() {
   const [errorMsg, setErrorMsg] = useState('')
   // Derived from the existing /api fetches only (no extra requests)
   const [apiOnline, setApiOnline] = useState<boolean | null>(null)
-  const [tab, setTab] = useState<'run' | 'explore'>('run')
+  type Tab = 'overview' | 'run' | 'explore'
+  const tabFromHash = (): Tab => {
+    try {
+      const h = window.location.hash.replace('#', '')
+      return h === 'overview' || h === 'explore' ? h : 'run'
+    } catch {
+      return 'run'
+    }
+  }
+  const [tab, setTabState] = useState<Tab>(tabFromHash)
+  const setTab = (t: Tab) => {
+    setTabState(t)
+    try {
+      window.history.replaceState(null, '', t === 'run' ? window.location.pathname + window.location.search : `#${t}`)
+    } catch {
+      /* history unavailable: the tab still switches */
+    }
+  }
   const [demoSiteUrl, setDemoSiteUrl] = useState('')
 
   // Current Run state
@@ -343,6 +361,14 @@ function App() {
     fetchPastRuns()
   }
 
+  const labStats = useLabStats(pastRuns)
+  const openRunFromOverview = (id: string) => {
+    const run = pastRuns.find((r) => r.id === id)
+    if (!run) return
+    setTab('run')
+    viewRunDetail(run)
+  }
+
   const viewRunDetail = (run: RunRecord) => {
     setCurrentRun(run)
     setLogs([])
@@ -413,6 +439,10 @@ function App() {
         <aside className="lab-sidebar">
           <nav aria-label="Điều hướng chính">
             <div className="side-nav" role="tablist" aria-label="Chức năng" aria-orientation="vertical">
+              <button type="button" role="tab" id="tab-overview" className="side-nav__item" aria-selected={tab === 'overview'} aria-controls="panel-overview" onClick={() => setTab('overview')}>
+                <svg className="side-nav__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z" /></svg>
+                Tổng quan
+              </button>
               <button type="button" role="tab" id="tab-run" className="side-nav__item" aria-selected={tab === 'run'} aria-controls="panel-run" onClick={() => setTab('run')}>
                 <svg className="side-nav__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z" /></svg>
                 Kiểm thử
@@ -423,9 +453,15 @@ function App() {
               </button>
             </div>
           </nav>
+          <CatCard stats={labStats} runCount={pastRuns.length} />
         </aside>
 
       <main className="dashboard-container lab-content">
+        {tab === 'overview' && (
+          <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+            <Overview runs={pastRuns} stats={labStats} onOpenRun={openRunFromOverview} />
+          </div>
+        )}
         {tab === 'explore' && (
           <div role="tabpanel" id="panel-explore" aria-labelledby="tab-explore">
             <ExploreTab defaultUrl={demoSiteUrl} onRunsStarted={fetchPastRuns} />
