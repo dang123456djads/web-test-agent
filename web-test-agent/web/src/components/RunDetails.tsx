@@ -278,7 +278,12 @@ export default function RunDetails({ runId, finished }: { runId: string; finishe
   }, [report, filter])
 
   if (!finished) return null
-  if (missing) return <p className="rd-muted">Lượt chạy này không có báo cáo chi tiết (chạy trước khi có báo cáo v2, hoặc dừng trước khi chạy test).</p>
+  if (missing)
+    return (
+      <p className="rd-missing" role="status">
+        <strong>Run này chưa có report v2.</strong> Lượt chạy này được tạo trước khi có báo cáo v2, hoặc đã dừng trước khi chạy test; xem báo cáo HTML cũ ở dòng Report phía trên nếu có.
+      </p>
+    )
   if (!report || !files) return <p className="rd-muted">Đang tải báo cáo chi tiết…</p>
 
   const s = report.summary

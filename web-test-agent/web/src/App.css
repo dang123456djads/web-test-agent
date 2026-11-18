@@ -1039,8 +1039,6 @@ h1, h2, h3,
 }
 
 .lab-sidebar {
-  position: sticky;
-  top: 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
