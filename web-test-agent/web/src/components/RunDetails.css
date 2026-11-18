@@ -220,3 +220,15 @@
   .rd-card b { font-size: 17px; }
   .rd-shot img { max-width: 100%; }
 }
+
+/* no report v2 for this run: an explicit notice, not an empty area */
+.rd-missing {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--warn-bg);
+  border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+  border-left: 4px solid var(--warn);
+  border-radius: var(--radius-sm);
+}
