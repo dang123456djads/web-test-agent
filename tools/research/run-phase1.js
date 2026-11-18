@@ -57,6 +57,52 @@ function parseArgs(argv) {
   return a;
 }
 
+/** Stages that drive a browser / generation: they need a quiet machine (timeouts under load, see mutation-e2e). */
+const QUIET_STAGES = new Set(['generate', 'defects-baseline', 'defects-full-agent']);
+
+/**
+ * Processes that would compete with a generate / matrix stage: node, jest, vite and Playwright's Chromium.
+ * Excluded: this process, its ancestors (e.g. the npm / shell that started it) and its descendants.
+ * The desktop Chrome / Edge of the user is not counted (only browsers from the ms-playwright cache or a
+ * headless shell are). list: [{ pid, ppid, name, cmd, exe }].
+ */
+function blockingProcesses(list, selfPid = process.pid) {
+  const byPid = new Map(list.map((p) => [p.pid, p]));
+  const ancestors = new Set();
+  for (let cur = byPid.get(selfPid); cur && !ancestors.has(cur.ppid); cur = byPid.get(cur.ppid)) ancestors.add(cur.ppid);
+  const descendants = new Set([selfPid]);
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const p of list) if (!descendants.has(p.pid) && descendants.has(p.ppid)) { descendants.add(p.pid); grew = true; }
+  }
+  const isBlocking = (p) => {
+    const name = String(p.name ?? '').toLowerCase();
+    const text = `${p.cmd ?? ''} ${p.exe ?? ''}`.toLowerCase();
+    if (/^node(\.exe)?$/.test(name)) return true; // node itself: jest, vite, ts-node, npm all run on it
+    if (/jest|vite/.test(name)) return true;
+    if (/ms-playwright|headless_shell|chrome-headless-shell/.test(text)) return true; // Playwright browsers only
+    if (/^chromium(\.exe)?$/.test(name)) return true;
+    return false;
+  };
+  return list.filter((p) => p.pid !== selfPid && !ancestors.has(p.pid) && !descendants.has(p.pid) && isBlocking(p));
+}
+
+/** Snapshot of running processes (Windows: CIM; elsewhere: ps). */
+function listProcesses() {
+  if (process.platform === 'win32') {
+    const ps = "Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,Name,CommandLine,ExecutablePath | ConvertTo-Json -Compress";
+    const r = spawnSync('powershell', ['-NoProfile', '-Command', ps], { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 });
+    const data = JSON.parse(r.stdout || '[]');
+    return (Array.isArray(data) ? data : [data]).map((x) => ({ pid: x.ProcessId, ppid: x.ParentProcessId, name: x.Name, cmd: x.CommandLine, exe: x.ExecutablePath }));
+  }
+  const r = spawnSync('ps', ['-eo', 'pid=,ppid=,comm=,args='], { encoding: 'utf-8' });
+  return r.stdout.split('\n').filter(Boolean).map((l) => {
+    const m = l.trim().match(/^(\d+)\s+(\d+)\s+(\S+)\s*(.*)$/);
+    return m ? { pid: Number(m[1]), ppid: Number(m[2]), name: m[3], cmd: m[4], exe: '' } : null;
+  }).filter(Boolean);
+}
+
 /** default system hooks; tests replace them */
 function realDeps(repo = REPO) {
   const run = (cmd, args, cwd) => {
@@ -83,6 +129,7 @@ function realDeps(repo = REPO) {
     npm: (script, args) => run('npm', ['run', '-s', script, '--', ...args], wta),
     listJson: (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => path.join(dir, f)) : []),
     exists: (p) => fs.existsSync(p),
+    otherProcesses: () => blockingProcesses(listProcesses()),
     readRunsLog: (sv) => {
       const f = path.join(wta, GEN_DIR, sv, '_runs.jsonl');
       return fs.existsSync(f) ? fs.readFileSync(f, 'utf-8') : '';
@@ -235,6 +282,16 @@ function runPhase1(argv, d = realDeps()) {
       continue;
     }
     if (LLM_STAGES.has(stage) && !a.approveLlm) throw new Stop(`stage ${stage} makes real LLM calls: it needs --approve-llm`, { exitCode: 4 });
+    // quiet-machine guard (no override flag): other node / jest / vite / Playwright-browser processes running
+    if (QUIET_STAGES.has(stage) && !a.dryRun) {
+      const others = d.otherProcesses();
+      if (others.length) {
+        throw new Stop(
+          `stage ${stage} refused: the machine is not quiet; stop these processes first:\n${others.map((p) => `  pid ${p.pid} ${p.name} ${String(p.cmd ?? '').slice(0, 120)}`).join('\n')}`,
+          { exitCode: 6 },
+        );
+      }
+    }
     if (a.dryRun) {
       done.push(`${stage} (dry-run: not executed)`);
       continue;
@@ -277,4 +334,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { runPhase1, parseArgs, STAGES, LLM_STAGES, Stop, stageImpl, invalidAttempts, MAX_INVALID_PER_UNIT };
+module.exports = { runPhase1, parseArgs, STAGES, LLM_STAGES, QUIET_STAGES, Stop, stageImpl, invalidAttempts, MAX_INVALID_PER_UNIT, blockingProcesses, listProcesses };

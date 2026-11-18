@@ -5,18 +5,19 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { runPhase1, STAGES } = require('../run-phase1');
+const { runPhase1, STAGES, blockingProcesses } = require('../run-phase1');
 
 const FROZEN = /(rq3-analysis-plan\.md|src[\\/]rq3[\\/]|experiments[\\/]specs|experiments[\\/]generated|data[\\/]|reports[\\/](mutations|sensitivity|defects)[\\/])/;
 const BASE = ['--max-calls', '20', '--i-confirm-preflight'];
 
-function fakeDeps({ npmResults = {}, frozenOkSeq = null, dirty = '', runsLog = {} } = {}) {
+function fakeDeps({ npmResults = {}, frozenOkSeq = null, dirty = '', runsLog = {}, others = [] } = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'phase1-'));
   const calls = [];
   let frozenN = 0;
   const d = {
     repo: tmp,
     readRunsLog: (sv) => runsLog[sv] ?? '',
+    otherProcesses: () => others,
     stateDir: path.join(tmp, 'state'),
     trackedChanges: () => dirty,
     frozen: () => ({ ok: frozenOkSeq ? frozenOkSeq[frozenN++] ?? true : true, line: 'effective rows: 22, mismatches: 0' }),
@@ -128,4 +129,34 @@ test('per-unit cap: 3 quota/api attempts on one unit stop the generate stage; 2 
   const ok = fakeDeps({ runsLog: { 'demo-site-v1': two + '\nnot json\n' + logLine({ specId: 'login', repeat: 1, status: 'completed' }) } });
   runPhase1([...BASE, '--approve-llm'], ok.d);
   assert.equal(ok.calls.filter((c) => c.script === 'rq3:generate' && !c.args.includes('--dry-run')).length, 1);
+});
+
+test('quiet-machine guard: another node / jest / vite / Playwright process refuses the generate stage, no call made', () => {
+  const others = [{ pid: 4242, name: 'node.exe', cmd: 'node node_modules/jest/bin/jest.js' }];
+  const { d, calls } = fakeDeps({ others });
+  assert.throws(() => runPhase1([...BASE, '--approve-llm'], d), (e) => e.exitCode === 6 && /machine is not quiet/.test(e.message) && /pid 4242 node\.exe/.test(e.message));
+  assert.equal(calls.filter((c) => c.script === 'rq3:generate' && !c.args.includes('--dry-run')).length, 0);
+  // the earlier, non-browser stages still ran
+  assert.equal(calls.filter((c) => c.args.includes('--dry-run')).length, 1);
+});
+
+test('quiet-machine guard: it also blocks the matrix stages; a quiet machine runs everything', () => {
+  const { d, calls } = fakeDeps({ others: [{ pid: 7, name: 'chrome.exe', cmd: '', exe: 'C:/Users/x/AppData/Local/ms-playwright/chromium-1200/chrome-win/chrome.exe' }] });
+  assert.throws(() => runPhase1([...BASE, '--approve-llm', '--only', 'defects-baseline'], d), /defects-baseline refused/);
+  assert.equal(calls.length, 0);
+  const quiet = fakeDeps();
+  assert.deepEqual(runPhase1([...BASE, '--approve-llm'], quiet.d).done, STAGES);
+});
+
+test('blockingProcesses: excludes self, ancestors and descendants; ignores the desktop browser', () => {
+  const list = [
+    { pid: 1, ppid: 0, name: 'explorer.exe' },
+    { pid: 10, ppid: 1, name: 'node.exe', cmd: 'npm run phase1' }, // ancestor (npm)
+    { pid: 20, ppid: 10, name: 'node.exe', cmd: 'node tools/research/run-phase1.js' }, // self
+    { pid: 30, ppid: 20, name: 'node.exe', cmd: 'ts-node src/rq3/generate-cli.ts' }, // child
+    { pid: 40, ppid: 1, name: 'chrome.exe', cmd: '"C:/Program Files/Google/Chrome/Application/chrome.exe"', exe: 'C:/Program Files/Google/Chrome/Application/chrome.exe' },
+    { pid: 50, ppid: 1, name: 'node.exe', cmd: 'node vite preview' },
+    { pid: 60, ppid: 1, name: 'chrome-headless-shell.exe', cmd: '', exe: 'C:/x/ms-playwright/chromium_headless_shell-1200/chrome-headless-shell.exe' },
+  ];
+  assert.deepEqual(blockingProcesses(list, 20).map((p) => p.pid), [50, 60]);
 });
