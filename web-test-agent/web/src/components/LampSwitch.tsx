@@ -221,7 +221,7 @@ export default function LampSwitch({ on, onToggle }: LampSwitchProps) {
         <button
           type="button"
           className="lamp__handle"
-          aria-label="Toggle light"
+          aria-label="Đèn phòng lab: bật cho giao diện sáng, tắt cho giao diện tối"
           aria-pressed={on}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}

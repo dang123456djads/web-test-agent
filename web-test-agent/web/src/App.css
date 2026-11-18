@@ -834,3 +834,343 @@
   font-size: 13px;
   color: var(--text-muted);
 }
+
+/* ============================================================
+   Research Lab shell (2026-11-18): wall header with brand, neon sign
+   and the hanging lamp; greeting row; sidebar + content.
+   Overrides the earlier header / layout rules above.
+   ============================================================ */
+
+body {
+  font-size: 15px;
+  background-image: none;
+}
+
+h1, h2, h3,
+.brand__title,
+.panel__label {
+  font-family: var(--font-head);
+}
+
+.lab-header {
+  position: relative;
+  overflow: hidden;
+  background: var(--wall);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: none;
+}
+
+.lab-header__glow {
+  position: absolute;
+  right: -60px;
+  top: -90px;
+  width: 460px;
+  height: 460px;
+  background: var(--lamp-glow);
+  pointer-events: none;
+}
+
+.lab-header__inner {
+  position: relative;
+  max-width: 1440px;
+  min-height: 150px;
+  margin: 0 auto;
+  padding: 22px 176px 22px clamp(16px, 3vw, 32px); /* right side reserved for the lamp */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px 40px;
+}
+
+.brand__mark {
+  width: 48px;
+  height: 48px;
+  filter: none;
+}
+
+.robot__stroke { stroke: var(--violet); stroke-width: 3; stroke-linecap: round; }
+.robot__bulb { fill: var(--btn); }
+.robot__ear { fill: var(--violet); }
+.robot__head { fill: var(--bg-elev); stroke: var(--violet); stroke-width: 2.5; }
+.robot__face { fill: #0c0a1a; }
+.robot__eye { fill: #5fe3f0; }
+.robot__mouth { fill: none; stroke: #5fe3f0; stroke-width: 2; stroke-linecap: round; }
+
+.brand__title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.brand__subtitle {
+  margin: 2px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+.neon-sign {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 22px;
+  border: 2px solid var(--neon-border);
+  border-radius: 16px;
+  box-shadow: var(--neon-box);
+  background: var(--sign-bg);
+  color: var(--neon-text);
+}
+
+.neon-sign__icon {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.neon-sign__bar {
+  width: 2px;
+  height: 36px;
+  background: var(--neon-border);
+}
+
+.neon-sign__text {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: var(--neon-shadow);
+}
+
+.neon-sign__sub {
+  margin: 5px 0 0;
+  font-size: 0.82rem;
+  text-shadow: var(--neon-shadow-soft);
+}
+
+/* greeting row */
+.lab-greeting {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 22px clamp(16px, 3vw, 32px) 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.lab-greeting__title {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.lab-greeting__sub {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+}
+
+.lab-greeting__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+}
+
+/* primary buttons use the lamp amber; text links keep --accent */
+.btn--primary {
+  color: var(--btn-ink);
+  background: var(--btn);
+  border-color: var(--btn);
+  box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--btn) 80%, transparent);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--btn-hover);
+  border-color: var(--btn-hover);
+}
+
+.btn--secondary {
+  color: var(--text);
+  background: var(--panel);
+  border-color: var(--border-strong);
+}
+
+/* body: sidebar + content */
+.lab-body {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px clamp(16px, 3vw, 32px) 56px;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.lab-content.dashboard-container {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.lab-sidebar {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.side-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease),
+    color 150ms var(--ease);
+}
+
+.side-nav__item:hover {
+  color: var(--text);
+  background: var(--bg-elev);
+}
+
+/* selected: shape + weight + colour, never colour alone */
+.side-nav__item[aria-selected='true'] {
+  color: var(--text);
+  background: var(--violet-soft);
+  border-left-color: var(--violet);
+}
+
+.side-nav__item:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.side-nav__icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.panel {
+  border-radius: var(--radius);
+}
+
+.panel__label {
+  font-size: 1.05rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--violet);
+}
+
+@media (max-width: 960px) {
+  .lab-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-sidebar {
+    position: static;
+  }
+
+  .side-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .side-nav__item {
+    flex: 1 1 140px;
+    border-left: 0;
+    border-bottom: 3px solid transparent;
+  }
+
+  .side-nav__item[aria-selected='true'] {
+    border-bottom-color: var(--violet);
+  }
+}
+
+@media (max-width: 640px) {
+  .lab-header__inner {
+    min-height: 120px;
+    padding: 16px 96px 16px 16px;
+    gap: 12px;
+  }
+
+  .neon-sign {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  .neon-sign__icon,
+  .neon-sign__bar {
+    display: none;
+  }
+
+  .neon-sign__text {
+    font-size: 1.2rem;
+  }
+
+  .lab-greeting {
+    padding: 16px 16px 4px;
+  }
+
+  .lab-greeting__title {
+    font-size: 1.35rem;
+  }
+
+  .lab-body {
+    padding: 12px 16px 40px;
+  }
+}

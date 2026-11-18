@@ -350,54 +350,82 @@ function App() {
   }
 
   const apiLabel = apiOnline === null ? 'checking' : apiOnline ? 'online' : 'offline'
+  const hour = new Date().getHours()
+  const greeting = hour < 11 ? 'Chào buổi sáng' : hour < 13 ? 'Chào buổi trưa' : hour < 18 ? 'Chào buổi chiều' : 'Chào buổi tối'
+  const statusText = apiOnline === null ? 'Đang kiểm tra kết nối…' : apiOnline ? 'Hệ thống sẵn sàng' : 'Mất kết nối tới API'
 
   return (
     <div className="lab-app">
       <header className="lab-header">
+        <div className="lab-header__glow" aria-hidden="true" />
         <div className="lab-header__inner">
           <div className="brand">
-            <svg className="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-              <rect x="1.5" y="1.5" width="29" height="29" rx="6" />
-              <path d="M8 21 L13 13 L18 18 L24 9" />
-              <circle cx="24" cy="9" r="2.2" />
+            <svg className="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <line x1="32" y1="19" x2="32" y2="10" className="robot__stroke" />
+              <circle cx="32" cy="8" r="4.5" className="robot__bulb" />
+              <rect x="6" y="31" width="6" height="14" rx="3" className="robot__ear" />
+              <rect x="52" y="31" width="6" height="14" rx="3" className="robot__ear" />
+              <rect x="11" y="19" width="42" height="35" rx="12" className="robot__head" />
+              <rect x="16" y="26" width="32" height="21" rx="8" className="robot__face" />
+              <circle cx="25" cy="36" r="3.4" className="robot__eye" />
+              <circle cx="39" cy="36" r="3.4" className="robot__eye" />
+              <path d="M27 42 q5 3.5 10 0" className="robot__mouth" />
             </svg>
             <div>
-              <h1 className="brand__title">Web Test Agent</h1>
-              <p className="brand__subtitle">Smart Lab / AI Testing Dashboard</p>
+              <p className="brand__title">Web Test Agent</p>
+              <p className="brand__subtitle">Phòng lab kiểm thử E2E</p>
             </div>
           </div>
 
-          <dl className="status-strip" aria-label="System status">
-            <div className="status-strip__item">
-              <dt>Dashboard API</dt>
-              <dd>
-                <span className={`signal signal--${apiLabel}`} aria-hidden="true" />
-                {apiLabel}
-              </dd>
+          <div className="neon-sign">
+            <svg className="neon-sign__icon" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+              <path d="M10 3h8 M12 3v8L5 23a2 2 0 001.8 3h14.4a2 2 0 001.8-3L16 11V3 M8.5 19h11" />
+            </svg>
+            <span className="neon-sign__bar" aria-hidden="true" />
+            <div>
+              <p className="neon-sign__text">Research Lab</p>
+              <p className="neon-sign__sub">Kiểm thử ứng dụng web</p>
             </div>
-            <div className="status-strip__item">
-              <dt>Test library</dt>
-              <dd className="mono">{scenarios.length}</dd>
-            </div>
-            <div className="status-strip__item">
-              <dt>Runs</dt>
-              <dd className="mono">{pastRuns.length}</dd>
-            </div>
-            <div className="status-strip__item">
-              <dt>Active</dt>
-              <dd className="mono">{currentRun ? currentRun.status : 'none'}</dd>
-            </div>
-          </dl>
+          </div>
 
           <LampSwitch on={theme === 'light'} onToggle={toggleTheme} />
         </div>
       </header>
 
-      <main className="dashboard-container">
-        <div className="tabs" role="tablist" aria-label="Chức năng">
-          <button type="button" role="tab" id="tab-run" className="tabs__tab" aria-selected={tab === 'run'} aria-controls="panel-run" onClick={() => setTab('run')}>Kiểm thử</button>
-          <button type="button" role="tab" id="tab-explore" className="tabs__tab" aria-selected={tab === 'explore'} aria-controls="panel-explore" onClick={() => setTab('explore')}>Khám phá</button>
+      <div className="lab-greeting">
+        <div className="lab-greeting__text">
+          <h1 className="lab-greeting__title">{greeting}</h1>
+          <p className="lab-greeting__sub">
+            {scenarios.length} kịch bản trong thư viện · {pastRuns.length} lượt chạy đã ghi
+          </p>
         </div>
+        <div className="lab-greeting__actions">
+          <span className={`status-pill status-pill--${apiLabel}`} role="status">
+            <span className={`signal signal--${apiLabel}`} aria-hidden="true" />
+            {statusText}
+          </span>
+          <button type="button" className="btn btn--primary" onClick={() => setTab('run')}>Chạy kiểm thử mới</button>
+          <button type="button" className="btn btn--secondary" onClick={() => setTab('explore')}>Khám phá trang web</button>
+        </div>
+      </div>
+
+      <div className="lab-body">
+        <aside className="lab-sidebar">
+          <nav aria-label="Điều hướng chính">
+            <div className="side-nav" role="tablist" aria-label="Chức năng" aria-orientation="vertical">
+              <button type="button" role="tab" id="tab-run" className="side-nav__item" aria-selected={tab === 'run'} aria-controls="panel-run" onClick={() => setTab('run')}>
+                <svg className="side-nav__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z" /></svg>
+                Kiểm thử
+              </button>
+              <button type="button" role="tab" id="tab-explore" className="side-nav__item" aria-selected={tab === 'explore'} aria-controls="panel-explore" onClick={() => setTab('explore')}>
+                <svg className="side-nav__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M15.5 8.5l-2 5-5 2 2-5z" /></svg>
+                Khám phá
+              </button>
+            </div>
+          </nav>
+        </aside>
+
+      <main className="dashboard-container lab-content">
         {tab === 'explore' && (
           <div role="tabpanel" id="panel-explore" aria-labelledby="tab-explore">
             <ExploreTab defaultUrl={demoSiteUrl} onRunsStarted={fetchPastRuns} />
@@ -655,6 +683,7 @@ function App() {
           </section>
         </div>
       </main>
+      </div>
     </div>
   )
 }
