@@ -73,7 +73,7 @@
 
 ## 4. Delegation protocol (tools/orchestrator)
 
-> **Delegation to Antigravity is PAUSED (since 2026-11-11, author's decision).** Claude Code does the work directly and does not run agy. `tools/orchestrator/` stays in the repo unchanged; the protocol below applies only if the author resumes delegation.
+> **State (2026-11-12): delegation RESUMED on branch `auto/20261112` with the `team-agy` adapter (author's decision), Claude Code as supervisor.** Workers (agy, model `gemini-4-argon-high`) run only in worktrees; Claude verifies with scripts, reviews, and merges only into `auto/<date>` (never `main` without approval). State: `tools/research/runs/MASTER/` (git-ignored). Backlog: `tools/orchestrator/tasks/MASTER-BACKLOG.md`. Worker runs are paused until the author resumes them (harness anomaly in T-G2, fixed). The `multiagents` tool is not used. The protocol below (single-agent `--agent agy`) still applies; `--agent team-agy` adds roles and fix rounds.
 
 Read `tools/orchestrator/tasks/README.md` and `tools/orchestrator/SAFETY.md` first.
 

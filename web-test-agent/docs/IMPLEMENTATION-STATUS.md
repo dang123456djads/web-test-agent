@@ -1,4 +1,4 @@
-# Implementation status (read-only facts, 2026-11-08)
+# Implementation status (read-only facts, 2026-11-08; corrections 2026-11-18)
 
 Each entry gives:
 - the status;
@@ -17,7 +17,7 @@ Statuses: **implemented** = working code exercised by tests; **partial** = works
   - `src/agent/planner.ts`, the LLM step planner of the autonomous agent;
   - `src/server/command-planner.ts`, the dashboard command planner (see below).
 - **Tests:** `tests/unit/planner.test.ts` (imports `src/agent/planner`), `tests/e2e/agent-e2e.test.ts`.
-- **RQ:** support for RQ1/RQ3 runs *(unverified which runs use the agent planner)*.
+- **RQ:** support for RQ1/RQ3 runs (only `Agent`, `src/agent/agent.ts`, imports `src/agent/planner.ts`; the RQ1 generator and the RQ3 generate / defects / experiment drivers do not — checked 2026-11-18).
 - **Limits:** `src/orchestrator/orchestrator.ts` is also a skeleton (`// TODO M1: Wire full pipeline`).
 
 ### Explorer
@@ -72,7 +72,7 @@ Statuses: **implemented** = working code exercised by tests; **partial** = works
 - **Status:** **partial.**
 - **Rule-based part, implemented:**
   - `src/evaluator/evaluator.ts` (`TestEvaluator`);
-  - `rule-evaluator.ts`;
+  - *(not `rule-evaluator.ts`: `RuleEvaluator` there is a skeleton, `// TODO M4` at line 7; the rule checks live in `TestEvaluator`, `src/evaluator/evaluator.ts`, and `evaluateTestAssertion`, `src/generator/replay.ts` line 213 — corrected 2026-11-18 from the G1 fact-check)*;
   - `src/evaluator/flakiness.ts`.
 - **Semantic part, TODO:** `src/evaluator/semantic-evaluator.ts` (`// TODO M5: Implement LLM-based semantic evaluation`).
 - **Tests:** `tests/unit/evaluator.test.ts`, `tests/e2e/evaluator-e2e.test.ts`.
@@ -81,19 +81,19 @@ Statuses: **implemented** = working code exercised by tests; **partial** = works
 ### Self-Healing
 - **Status:** **implemented.** Memory, then semantic grounding, then LLM.
 - **Files:** `src/healing/self-healing-engine.ts`, `healing-strategy.ts`, `healing-memory.ts`, `healing-validator.ts`.
-- **Tests:** `tests/unit/healing.test.ts`, `healing-strategy.test.ts`, `healing-candidates.test.ts`, `tests/e2e/self-healing-e2e.test.ts`.
+- **Tests:** `tests/unit/healing.test.ts`, `healing-strategy.test.ts`, `tests/e2e/self-healing-e2e.test.ts`. (`healing-candidates.test.ts` imports only `src/report-v2/*`: it is a Reporter v2 test.)
 - **RQ:** **RQ2.**
 
 ### Locator Memory
 - **Status:** **implemented.** Successful locators are persisted in SQLite.
-- **Files:** `src/memory/locator-memory.ts`. It is used by grounding, healing and `src/experiment/experiment-runner.ts`.
+- **Files:** `src/memory/locator-memory.ts`. It is imported by grounding (`src/grounding/grounding-engine.ts`) and healing (`src/healing/healing-memory.ts`). `src/experiment/experiment-runner.ts` does not import it: `clearLocatorMemory()` empties the `locator_memory` table directly (`DELETE FROM locator_memory`) *(corrected 2026-11-18, G1 fact-check)*.
 - **Tests:** `tests/unit/grounding.test.ts`, `healing.test.ts`, `smoke.test.ts` *(unverified: which assertions target the memory itself)*.
 - **RQ:** **RQ2.**
 
 ### Reporter v2
 - **Status:** **implemented.**
 - **Files:** `src/report-v2/` (builder, html, junit, evidence, compare, healing, writer). The v1 reporter `src/reporter/` is kept.
-- **Tests:** `tests/unit/report-v2.test.ts`, `healing-candidates.test.ts`, `report-builder.test.ts`, `reporter.test.ts`, `html-reporter.test.ts`, `tests/e2e/report-v2-e2e.test.ts`.
+- **Tests:** `tests/unit/report-v2.test.ts`, `healing-candidates.test.ts`, `llm-usage.test.ts`, `tests/e2e/report-v2-e2e.test.ts`. `report-builder.test.ts`, `reporter.test.ts`, `html-reporter.test.ts` and `console-reporter.test.ts` import only `src/reporter/` (v1). The experiment and defects CLIs (`src/experiment/cli.ts`, `src/defects/cli.ts`) do not use `src/report-v2/` *(corrected 2026-11-18, G1 fact-check)*.
 - **RQ:** reporting for all runs.
 
 ### Dashboard command planner
@@ -130,5 +130,77 @@ Statuses: **implemented** = working code exercised by tests; **partial** = works
    - a failed step, then FAIL with `failureKind` from the evaluator, default `'locator_failure'`;
    - a failed assertion, then FAIL with `'assertion_failure'`.
 3. **Failure classification from error text:** `TestEvaluator.classifyFailure(errorMessage, isAssertion)` in `src/evaluator/evaluator.ts`, line 34.
-   - `navigation_failure`, `grounding_failure`, `assertion_failure`, `locator_failure`, `execution_error`, `unexpected_state`, `unknown`.
+   - Eight values, checked in this order: `timeout` (first: message contains "timeout" or "timed out"), `navigation_failure`, `grounding_failure`, `assertion_failure`, `locator_failure`, `execution_error`, `unexpected_state`; otherwise `assertion_failure` when `isAssertion`, else `unknown` *(corrected 2026-11-18, G1 fact-check)*.
    - It works by substring rules on the error message *(heuristic; unverified on all error texts)*.
+
+## Supervisor / worker tooling and Phase-1 pipeline (facts, 2026-11-12, branch `auto/20261112`)
+
+Paths in this section are relative to the repository root.
+
+| Item | Status | Where | Tests / evidence |
+|---|---|---|---|
+| `team-agy` adapter: Analyst (agy `--mode plan`, optional) → Developer (agy `accept-edits --sandbox`) → Tester agent (optional) → orchestrator runs `--team-test` → up to 3 fix rounds, each a NEW agy conversation with a compact brief (spec, last 80 lines of the failing check, changed files); hard cap 300k Gemini tokens per task checked before every call, 100k per fix-round brief (`f91ff83`); a task that may add tests is refused without a `check-mutant.js` acceptance | done | `tools/orchestrator/lib/adapters/team.js`, `delegate.js` | `tools/orchestrator/test/team.test.js` (63/63 orchestrator suite) |
+| Supervisor state + append-only journal | done | `tools/orchestrator/master-log.js`; data in `tools/research/runs/MASTER/` (git-ignored) | `tools/orchestrator/test/master-log.test.js` |
+| Phase-1 wrapper for RQ3 (plan v1.3 sections 7, 9, 10) | done (not run beyond `plan-check`) | `tools/research/run-phase1.js` | `tools/research/test/run-phase1.test.js` (8 stub tests); `plan-check`: 30 units, 30 expected calls, 90 HTTP worst case |
+| Pilot T-P01: `tests/unit/state-hash.test.ts` | APPROVED, merged into `auto/20261112` | worker-written, supervisor-verified | coverage 100/100; mutant detected |
+| T-G2: `tests/unit/llm-usage.test.ts` (stub LLM client) | APPROVED, merged into `auto/20261112` | worker-written, supervisor-verified | coverage 100/100; mutant detected |
+| T-010: `tests/unit/console-reporter.test.ts` | APPROVED, merged into `auto/20261112` (`0ac9485`, author's decision) | worker-written, supervisor-verified | tsc 0 errors; 3 mutants detected |
+| Class G | G1 fact-check (worker, `tools/orchestrator/reports/G1-factcheck.md`) and G3 AI-path tests (worker, `tests/unit/product-gen-ai-path.test.ts`): APPROVED, merged; G5 npm audit and G6 scratch proposal: reports written by the supervisor (`tools/orchestrator/reports/`); G6 worker attempt BLOCKED (cost over cap, before the cap existed); G4 testData UI e2e: TODO | `tools/orchestrator/tasks/MASTER-BACKLOG.md` | G3: mutants at `product-gen-api.ts` 220/225 detected |
+| RQ1/RQ3 official generation, RQ2 LLM repeats | blocked | needs the author's "approve-official" and a new key | none run |
+| RQ4 measurement scripts | blocked | needs the advisor to approve `docs/rq4-protocol-DRAFT.md` | – |
+| `multiagents` tool (local install) | not used | `.mcp.json` renamed to `.mcp.json.disabled` | Gemini CLI login refused (`IneligibleTierError`) |
+
+## Browser e2e of the dashboard testData UI (not in `npm test`)
+
+- **File:** `tests/e2e/testdata-ui-e2e.test.ts` (G4). `jest.config.ts` excludes it from the default suite via `testPathIgnorePatterns`.
+- **Run:** from `web-test-agent/`, `npm run test:ui-e2e`. This calls `tools/orchestrator/tasks/context/run-g4-e2e.js`, which:
+  1. installs `web/` dependencies if `web/node_modules` is missing;
+  2. builds the UI (`npm run web:build`);
+  3. runs `jest -c jest.ui-e2e.config.ts --runInBand` (a config that selects only this file) and fails unless jest reports exactly 2 tests, all passed;
+  4. always deletes `src/server/public/dist` afterwards;
+  5. exits with jest's exit code.
+- **Needs:**
+  - `web/node_modules` (or network access for `npm ci`);
+  - the UI build;
+  - Playwright Chromium (`npx playwright install chromium`).
+  The test itself uses a temp DB, a random free port and no LLM.
+- **Mutation checks of this e2e** pass `--jest-config jest.ui-e2e.config.ts` to `tools/orchestrator/smoke/check-mutant.js`, through the same runner. Two server-side mutants in the complete endpoint of `src/server/product-gen-api.ts` were each detected (1 of 2 tests fails). UI-side regressions are not covered by them.
+- **Guard tests:** `tools/orchestrator/test/ui-e2e-config.test.js` (`jest --listTests`) checks that the default config does not list the file and the e2e config lists only it.
+
+## Dashboard UI: "Research Lab" redesign (frontend only, 2026-11-18)
+
+- **Tokens:**
+  - dark and light themes in `web/src/index.css`;
+  - fonts: Inter, Space Grotesk, JetBrains Mono and Patrick Hand, with system fallbacks.
+- **Shell:** header with the hanging-lamp theme button, greeting and sidebar.
+- **Tabs:** Tổng quan, Kiểm thử, Khám phá. The default tab stays Kiểm thử because `scripts/ui-*.ts` use it directly; `#overview` opens Tổng quan.
+- **Overview** (`web/src/components/Overview.tsx`): data from `GET /api/runs` and, for the 12 most recent finished runs, `GET /api/runs/:id/report` (report v2).
+  - KPIs, a pass-rate / failed-tests chart, recent runs, a healing log (confidence bar, 0.75 mark), the pipeline whiteboard (Planner "sắp có") and a cat whose state follows the failure rate.
+  - Each report-based figure states its basis: "trong N run gần nhất có report v2".
+  - Missing data shows "Chưa có dữ liệu".
+  - No endpoint was added. Runs created before report v2 have no report, so client calls to `/report` return 404.
+- **Run details:** a run without report v2 shows "Run này chưa có report v2".
+- **Contrast:** `node tools/check-contrast.js` checks 72 token pairs (both themes) against WCAG 4.5:1 for text and 3:1 for large text and UI elements. All pass after darkening `--border-strong`.
+- **Screenshots:** `docs/ui/*.png` were regenerated with `scripts/ui-screenshots.ts`, which uses its own temp DB.
+
+## Phase-1 wrapper: quiet-machine guard ("máy đang rảnh")
+
+`tools/research/run-phase1.js` refuses the `generate`, `defects-baseline` and `defects-full-agent` stages (exit 6, no override flag) when other node, jest, vite or Playwright-browser processes are running, and prints them.
+- Not counted: the wrapper itself, its ancestors (npm / shell) and its descendants.
+- The desktop Chrome / Edge is not counted.
+- Tests: `tools/research/test/run-phase1.test.js`.
+
+## Timeout facts (2026-11-18)
+
+- `tests/e2e/mutation-e2e.test.ts:31` hard-codes `timeoutMs: 1500, retryCount: 1`.
+  - On 2026-11-18 its clean-page check failed once in a full `npm test`: a `click('#login-btn')` timed out at 1500 ms while the element was present.
+  - It passed 3/3 when run alone, and in the next full run.
+- **The RQ2 / RQ3 harnesses use other values:**
+  - `npm run mutations` and `npm run defects` default to `timeoutMs` 3000 (`--timeout`);
+  - `retryCount` is the `ExperimentRunner` default of 3;
+  - the runner's own default timeout is 30 000 ms.
+- **Recorded results:**
+  - The 46 result JSON files under `reports/mutations`, `reports/defects` and `reports/sensitivity*` contain no "Timeout" / "timed out" text.
+  - All 124 RQ2 control records are PASS.
+  - Their `failureKind` field is only `'step' | 'assertion' | null` by construction (`src/mutations/mutation-metrics.ts`, `src/defects/defect-metrics.ts`). The records keep no error messages, so a timeout cannot be told apart from another step failure. "0 timeout records" is therefore not evidence of 0 timeouts.
+- `TestEvaluator.classifyFailure` (`src/evaluator/evaluator.ts:38`) does classify Playwright messages such as "locator.click: Timeout 3000ms exceeded" as `timeout` (lower-cased `includes('timeout')`; tests in `tests/unit/evaluator.test.ts:123-124`). That classification is not stored in the RQ2 / RQ3 matrix records.

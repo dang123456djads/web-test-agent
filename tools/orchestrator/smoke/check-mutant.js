@@ -25,6 +25,7 @@ const file = get('--file');
 const find = get('--find');
 const replace = get('--replace') ?? '';
 const testFile = get('--test');
+const jestConfig = get('--jest-config'); // optional: e.g. jest.ui-e2e.config.ts for an e2e the default config ignores
 if (!file || !find || !testFile) {
   console.log('usage: --file <src file> --find "<text>" --replace "<text>" --test <test file>');
   process.exit(2);
@@ -40,7 +41,7 @@ if (count !== 1) {
   process.exit(1);
 }
 const jest = () =>
-  spawnSync(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['jest', testFile], { cwd: PROJECT, encoding: 'utf-8', shell: process.platform === 'win32', timeout: 5 * 60_000 });
+  spawnSync(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['jest', ...(jestConfig ? ['-c', jestConfig, '--runInBand'] : []), testFile], { cwd: PROJECT, encoding: 'utf-8', shell: process.platform === 'win32', timeout: 5 * 60_000 });
 const summary = (r) => (`${r.stderr}\n${r.stdout}`.split(/\r?\n/).find((l) => /^Tests:/.test(l)) ?? `exit ${r.status}`).trim();
 
 let ok = true;

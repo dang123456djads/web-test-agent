@@ -132,7 +132,8 @@ function createAgyAdapter({ agyPath, mode, sandbox = true, skipPermissions = fal
       const from = fs.statSync(ctx.logFile).size;
       const r = await launcher(bin, args, { cwd: ctx.worktree, env: ctx.env, stdin: '', timeoutMs: ctx.timeoutMs + graceMs, logFile: ctx.logFile });
       // what agy printed in this attempt (the log also holds orchestrator lines, which are not JSON)
-      const output = fs.readFileSync(ctx.logFile, 'utf-8').slice(from).replace(/^\[orchestrator\].*$/gm, '');
+      // `from` is a byte offset: slice the bytes, not the decoded string (the log may hold multi-byte characters)
+      const output = fs.readFileSync(ctx.logFile).subarray(from).toString('utf-8').replace(/^\[orchestrator\].*$/gm, '');
       return {
         completion: r.timedOut ? 'timeout' : r.error ? 'error' : 'process-exit',
         exitCode: r.exitCode,
