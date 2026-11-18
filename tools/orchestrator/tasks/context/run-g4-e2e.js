@@ -19,7 +19,8 @@ const { spawnSync } = require('child_process');
 const REPO = path.resolve(__dirname, '..', '..', '..', '..');
 const WTA = path.join(REPO, 'web-test-agent');
 const DIST = path.join(WTA, 'src', 'server', 'public', 'dist');
-const DEFAULT_CMD = ['npx', 'jest', 'tests/e2e/testdata-ui-e2e.test.ts', '--runInBand'];
+// jest.config.ts ignores this file in the default suite; the CLI flag replaces that ignore list for this run
+const DEFAULT_CMD = ['npx', 'jest', '--testPathIgnorePatterns', '/node_modules/', 'tests/e2e/testdata-ui-e2e.test.ts', '--runInBand'];
 
 function parse(argv) {
   const sep = argv.indexOf('--');

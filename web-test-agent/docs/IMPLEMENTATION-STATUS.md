@@ -149,3 +149,18 @@ Paths in this section are relative to the repository root.
 | RQ1/RQ3 official generation, RQ2 LLM repeats | blocked | needs the author's "approve-official" and a new key | none run |
 | RQ4 measurement scripts | blocked | needs the advisor to approve `docs/rq4-protocol-DRAFT.md` | – |
 | `multiagents` tool (local install) | not used | `.mcp.json` renamed to `.mcp.json.disabled` | Gemini CLI login refused (`IneligibleTierError`) |
+
+## Browser e2e of the dashboard testData UI (not in `npm test`)
+
+- **File:** `tests/e2e/testdata-ui-e2e.test.ts` (G4). `jest.config.ts` excludes it from the default suite via `testPathIgnorePatterns`.
+- **Run:** from `web-test-agent/`, `npm run test:ui-e2e`. This calls `tools/orchestrator/tasks/context/run-g4-e2e.js`, which:
+  1. installs `web/` dependencies if `web/node_modules` is missing;
+  2. builds the UI (`npm run web:build`);
+  3. runs the e2e with jest, overriding the ignore list;
+  4. always deletes `src/server/public/dist` afterwards;
+  5. exits with jest's exit code.
+- **Needs:**
+  - `web/node_modules` (or network access for `npm ci`);
+  - the UI build;
+  - Playwright Chromium (`npx playwright install chromium`).
+  The test itself uses a temp DB, a random free port and no LLM.
