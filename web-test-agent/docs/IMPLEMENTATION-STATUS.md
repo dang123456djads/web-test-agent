@@ -1,4 +1,4 @@
-# Implementation status (read-only facts, 2026-11-08)
+# Implementation status (read-only facts, 2026-11-08; corrections 2026-11-18)
 
 Each entry gives:
 - the status;
@@ -17,7 +17,7 @@ Statuses: **implemented** = working code exercised by tests; **partial** = works
   - `src/agent/planner.ts`, the LLM step planner of the autonomous agent;
   - `src/server/command-planner.ts`, the dashboard command planner (see below).
 - **Tests:** `tests/unit/planner.test.ts` (imports `src/agent/planner`), `tests/e2e/agent-e2e.test.ts`.
-- **RQ:** support for RQ1/RQ3 runs *(unverified which runs use the agent planner)*.
+- **RQ:** support for RQ1/RQ3 runs (only `Agent`, `src/agent/agent.ts`, imports `src/agent/planner.ts`; the RQ1 generator and the RQ3 generate / defects / experiment drivers do not — checked 2026-11-18).
 - **Limits:** `src/orchestrator/orchestrator.ts` is also a skeleton (`// TODO M1: Wire full pipeline`).
 
 ### Explorer
@@ -72,7 +72,7 @@ Statuses: **implemented** = working code exercised by tests; **partial** = works
 - **Status:** **partial.**
 - **Rule-based part, implemented:**
   - `src/evaluator/evaluator.ts` (`TestEvaluator`);
-  - `rule-evaluator.ts`;
+  - *(not `rule-evaluator.ts`: `RuleEvaluator` there is a skeleton, `// TODO M4` at line 7; the rule checks live in `TestEvaluator`, `src/evaluator/evaluator.ts`, and `evaluateTestAssertion`, `src/generator/replay.ts` line 213 — corrected 2026-11-18 from the G1 fact-check)*;
   - `src/evaluator/flakiness.ts`.
 - **Semantic part, TODO:** `src/evaluator/semantic-evaluator.ts` (`// TODO M5: Implement LLM-based semantic evaluation`).
 - **Tests:** `tests/unit/evaluator.test.ts`, `tests/e2e/evaluator-e2e.test.ts`.
@@ -81,19 +81,19 @@ Statuses: **implemented** = working code exercised by tests; **partial** = works
 ### Self-Healing
 - **Status:** **implemented.** Memory, then semantic grounding, then LLM.
 - **Files:** `src/healing/self-healing-engine.ts`, `healing-strategy.ts`, `healing-memory.ts`, `healing-validator.ts`.
-- **Tests:** `tests/unit/healing.test.ts`, `healing-strategy.test.ts`, `healing-candidates.test.ts`, `tests/e2e/self-healing-e2e.test.ts`.
+- **Tests:** `tests/unit/healing.test.ts`, `healing-strategy.test.ts`, `tests/e2e/self-healing-e2e.test.ts`. (`healing-candidates.test.ts` imports only `src/report-v2/*`: it is a Reporter v2 test.)
 - **RQ:** **RQ2.**
 
 ### Locator Memory
 - **Status:** **implemented.** Successful locators are persisted in SQLite.
-- **Files:** `src/memory/locator-memory.ts`. It is used by grounding, healing and `src/experiment/experiment-runner.ts`.
+- **Files:** `src/memory/locator-memory.ts`. It is imported by grounding (`src/grounding/grounding-engine.ts`) and healing (`src/healing/healing-memory.ts`). `src/experiment/experiment-runner.ts` does not import it: `clearLocatorMemory()` empties the `locator_memory` table directly (`DELETE FROM locator_memory`) *(corrected 2026-11-18, G1 fact-check)*.
 - **Tests:** `tests/unit/grounding.test.ts`, `healing.test.ts`, `smoke.test.ts` *(unverified: which assertions target the memory itself)*.
 - **RQ:** **RQ2.**
 
 ### Reporter v2
 - **Status:** **implemented.**
 - **Files:** `src/report-v2/` (builder, html, junit, evidence, compare, healing, writer). The v1 reporter `src/reporter/` is kept.
-- **Tests:** `tests/unit/report-v2.test.ts`, `healing-candidates.test.ts`, `report-builder.test.ts`, `reporter.test.ts`, `html-reporter.test.ts`, `tests/e2e/report-v2-e2e.test.ts`.
+- **Tests:** `tests/unit/report-v2.test.ts`, `healing-candidates.test.ts`, `llm-usage.test.ts`, `tests/e2e/report-v2-e2e.test.ts`. `report-builder.test.ts`, `reporter.test.ts`, `html-reporter.test.ts` and `console-reporter.test.ts` import only `src/reporter/` (v1). The experiment and defects CLIs (`src/experiment/cli.ts`, `src/defects/cli.ts`) do not use `src/report-v2/` *(corrected 2026-11-18, G1 fact-check)*.
 - **RQ:** reporting for all runs.
 
 ### Dashboard command planner
@@ -130,7 +130,7 @@ Statuses: **implemented** = working code exercised by tests; **partial** = works
    - a failed step, then FAIL with `failureKind` from the evaluator, default `'locator_failure'`;
    - a failed assertion, then FAIL with `'assertion_failure'`.
 3. **Failure classification from error text:** `TestEvaluator.classifyFailure(errorMessage, isAssertion)` in `src/evaluator/evaluator.ts`, line 34.
-   - `navigation_failure`, `grounding_failure`, `assertion_failure`, `locator_failure`, `execution_error`, `unexpected_state`, `unknown`.
+   - Eight values, checked in this order: `timeout` (first: message contains "timeout" or "timed out"), `navigation_failure`, `grounding_failure`, `assertion_failure`, `locator_failure`, `execution_error`, `unexpected_state`; otherwise `assertion_failure` when `isAssertion`, else `unknown` *(corrected 2026-11-18, G1 fact-check)*.
    - It works by substring rules on the error message *(heuristic; unverified on all error texts)*.
 
 ## Supervisor / worker tooling and Phase-1 pipeline (facts, 2026-11-12, branch `auto/20261112`)
@@ -139,13 +139,13 @@ Paths in this section are relative to the repository root.
 
 | Item | Status | Where | Tests / evidence |
 |---|---|---|---|
-| `team-agy` adapter: Analyst (agy `--mode plan`, optional) → Developer (agy `accept-edits --sandbox`) → Tester agent (optional) → orchestrator runs `--team-test` → up to 3 fix rounds in the same agy conversation; a task that may add tests is refused without a `check-mutant.js` acceptance | done | `tools/orchestrator/lib/adapters/team.js`, `delegate.js` | `tools/orchestrator/test/team.test.js` (63/63 orchestrator suite) |
+| `team-agy` adapter: Analyst (agy `--mode plan`, optional) → Developer (agy `accept-edits --sandbox`) → Tester agent (optional) → orchestrator runs `--team-test` → up to 3 fix rounds, each a NEW agy conversation with a compact brief (spec, last 80 lines of the failing check, changed files); hard cap 300k Gemini tokens per task checked before every call, 100k per fix-round brief (`f91ff83`); a task that may add tests is refused without a `check-mutant.js` acceptance | done | `tools/orchestrator/lib/adapters/team.js`, `delegate.js` | `tools/orchestrator/test/team.test.js` (63/63 orchestrator suite) |
 | Supervisor state + append-only journal | done | `tools/orchestrator/master-log.js`; data in `tools/research/runs/MASTER/` (git-ignored) | `tools/orchestrator/test/master-log.test.js` |
 | Phase-1 wrapper for RQ3 (plan v1.3 sections 7, 9, 10) | done (not run beyond `plan-check`) | `tools/research/run-phase1.js` | `tools/research/test/run-phase1.test.js` (8 stub tests); `plan-check`: 30 units, 30 expected calls, 90 HTTP worst case |
 | Pilot T-P01: `tests/unit/state-hash.test.ts` | APPROVED, merged into `auto/20261112` | worker-written, supervisor-verified | coverage 100/100; mutant detected |
 | T-G2: `tests/unit/llm-usage.test.ts` (stub LLM client) | APPROVED, merged into `auto/20261112` | worker-written, supervisor-verified | coverage 100/100; mutant detected |
-| T-010: `tests/unit/console-reporter.test.ts` | PASS on `task/T-010-r2-team`; **not merged** (author's decision) | branch only | supervisor re-check: tsc 0 errors, mutant detected |
-| Class G: README/status fact-check, testData UI e2e, dashboard AI-path tests, npm audit triage, `scratch/*.ts` proposal | TODO | `tools/orchestrator/tasks/MASTER-BACKLOG.md` | worker runs paused after a harness anomaly (fixed in `71883d5`) |
+| T-010: `tests/unit/console-reporter.test.ts` | APPROVED, merged into `auto/20261112` (`0ac9485`, author's decision) | worker-written, supervisor-verified | tsc 0 errors; 3 mutants detected |
+| Class G | G1 fact-check (worker, `tools/orchestrator/reports/G1-factcheck.md`) and G3 AI-path tests (worker, `tests/unit/product-gen-ai-path.test.ts`): APPROVED, merged; G5 npm audit and G6 scratch proposal: reports written by the supervisor (`tools/orchestrator/reports/`); G6 worker attempt BLOCKED (cost over cap, before the cap existed); G4 testData UI e2e: TODO | `tools/orchestrator/tasks/MASTER-BACKLOG.md` | G3: mutants at `product-gen-api.ts` 220/225 detected |
 | RQ1/RQ3 official generation, RQ2 LLM repeats | blocked | needs the author's "approve-official" and a new key | none run |
 | RQ4 measurement scripts | blocked | needs the advisor to approve `docs/rq4-protocol-DRAFT.md` | – |
 | `multiagents` tool (local install) | not used | `.mcp.json` renamed to `.mcp.json.disabled` | Gemini CLI login refused (`IneligibleTierError`) |
