@@ -144,7 +144,7 @@ function RateChart({ reports }: { reports: RunReport[] }) {
   const barBase = H - 14
   const barMax = 44
   const maxF = Math.max(1, ...pts.map((p) => p.summary.failed))
-  const x = (i: number) => (pts.length === 1 ? W / 2 : 24 + (i * (W - 48)) / (pts.length - 1))
+  const x = (i: number) => (pts.length === 1 ? W / 2 : 52 + (i * (W - 76)) / (pts.length - 1)) // left margin keeps the axis labels clear of the first point
   const y = (rate: number) => top + lineH - (rate / 100) * lineH
   const line = pts.map((p, i) => `${x(i).toFixed(1)},${y(p.summary.passRate).toFixed(1)}`).join(' ')
   return (
