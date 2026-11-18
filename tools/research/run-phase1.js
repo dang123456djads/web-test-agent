@@ -83,6 +83,10 @@ function realDeps(repo = REPO) {
     npm: (script, args) => run('npm', ['run', '-s', script, '--', ...args], wta),
     listJson: (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => path.join(dir, f)) : []),
     exists: (p) => fs.existsSync(p),
+    readRunsLog: (sv) => {
+      const f = path.join(wta, GEN_DIR, sv, '_runs.jsonl');
+      return fs.existsSync(f) ? fs.readFileSync(f, 'utf-8') : '';
+    },
   };
 }
 
@@ -116,6 +120,30 @@ function newestJson(d, dir) {
   return files[files.length - 1];
 }
 
+/** invalid_* attempts per unit "<specVersion>/<specId>/r<repeat>", from the driver's _runs.jsonl files (read-only) */
+const MAX_INVALID_PER_UNIT = 3;
+function invalidAttempts(d) {
+  const counts = {};
+  for (const sv of SPEC_VERSIONS) {
+    const text = d.readRunsLog(sv);
+    if (!text) continue;
+    for (const line of text.split(/\r?\n/)) {
+      if (!line.trim()) continue;
+      let e;
+      try {
+        e = JSON.parse(line);
+      } catch {
+        continue;
+      }
+      if (!/^invalid_/.test(e.status ?? '')) continue;
+      const key = `${e.specVersion ?? sv}/${e.specId}/r${e.repeat}`;
+      counts[key] ??= { invalid_quota: 0, invalid_api: 0, invalid_truncated: 0 };
+      if (e.status in counts[key]) counts[key][e.status]++;
+    }
+  }
+  return counts;
+}
+
 const stageImpl = {
   preflight(d) {
     const tags = Object.fromEntries(TAGS.map((t) => [t, d.tagExists(t)]));
@@ -130,6 +158,17 @@ const stageImpl = {
     return { units: total ? Number(total[1]) : null, expectedCalls: total ? Number(total[2]) : null, worstCaseHttp: total ? Number(total[3]) : null };
   },
   generate(d, a, st) {
+    // Per-unit attempt cap (the frozen driver has none: an invalid_* unit writes no _run.meta.json, so every
+    // --resume tries it again). Read the driver's own _runs.jsonl logs before any call.
+    const counts = invalidAttempts(d);
+    const truncated = Object.entries(counts).filter(([, c]) => c.invalid_truncated > 0);
+    if (truncated.length) {
+      throw new Stop(`invalid_truncated recorded for ${truncated.map(([u]) => u).join(', ')}: plan v1.3 section 7 / A13 - a rerun at the same output limit is not useful and raising it needs a new plan version; not retried`, { exitCode: 5 });
+    }
+    const over = Object.entries(counts).filter(([, c]) => c.invalid_quota + c.invalid_api >= MAX_INVALID_PER_UNIT);
+    if (over.length) {
+      throw new Stop(`unit(s) with ${MAX_INVALID_PER_UNIT}+ invalid attempts (quota/api): ${over.map(([u, c]) => `${u} (quota ${c.invalid_quota}, api ${c.invalid_api})`).join(', ')}; stopped for a human decision instead of retrying again`, { exitCode: 5 });
+    }
     const resume = !!st.stages.generate?.started;
     const args = ['--spec-set', 'detailed,vague', '--repeats', '3', '--order', 'repeat-first', '--max-calls', String(a.maxCalls), ...(resume ? ['--resume'] : [])];
     st.stages.generate = { ...(st.stages.generate ?? {}), started: true };
@@ -238,4 +277,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { runPhase1, parseArgs, STAGES, LLM_STAGES, Stop, stageImpl };
+module.exports = { runPhase1, parseArgs, STAGES, LLM_STAGES, Stop, stageImpl, invalidAttempts, MAX_INVALID_PER_UNIT };

@@ -10,12 +10,13 @@ const { runPhase1, STAGES } = require('../run-phase1');
 const FROZEN = /(rq3-analysis-plan\.md|src[\\/]rq3[\\/]|experiments[\\/]specs|experiments[\\/]generated|data[\\/]|reports[\\/](mutations|sensitivity|defects)[\\/])/;
 const BASE = ['--max-calls', '20', '--i-confirm-preflight'];
 
-function fakeDeps({ npmResults = {}, frozenOkSeq = null, dirty = '' } = {}) {
+function fakeDeps({ npmResults = {}, frozenOkSeq = null, dirty = '', runsLog = {} } = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'phase1-'));
   const calls = [];
   let frozenN = 0;
   const d = {
     repo: tmp,
+    readRunsLog: (sv) => runsLog[sv] ?? '',
     stateDir: path.join(tmp, 'state'),
     trackedChanges: () => dirty,
     frozen: () => ({ ok: frozenOkSeq ? frozenOkSeq[frozenN++] ?? true : true, line: 'effective rows: 22, mismatches: 0' }),
@@ -107,4 +108,24 @@ test('--dry-run executes nothing (no npm script, no hash check)', () => {
   const r = runPhase1([...BASE, '--approve-llm', '--dry-run'], d);
   assert.equal(calls.length, 0);
   assert.equal(r.done.length, STAGES.length);
+});
+
+const logLine = (o) => JSON.stringify({ at: '2026-11-18T00:00:00Z', specSet: 'detailed', specVersion: 'demo-site-v1', ...o });
+
+test('per-unit cap: an invalid_truncated unit is never retried (plan section 7 / A13); no generate call is made', () => {
+  const runsLog = { 'demo-site-v1': [logLine({ specId: 'login', repeat: 1, status: 'invalid_truncated' })].join('\n') };
+  const { d, calls } = fakeDeps({ runsLog });
+  assert.throws(() => runPhase1([...BASE, '--approve-llm'], d), (e) => /invalid_truncated recorded for demo-site-v1\/login\/r1/.test(e.message) && e.exitCode === 5);
+  assert.equal(calls.filter((c) => c.script === 'rq3:generate' && !c.args.includes('--dry-run')).length, 0);
+});
+
+test('per-unit cap: 3 quota/api attempts on one unit stop the generate stage; 2 attempts still run', () => {
+  const three = [1, 2, 3].map((i) => logLine({ specId: 'counter', repeat: 2, status: i === 2 ? 'invalid_api' : 'invalid_quota' })).join('\n');
+  const { d, calls } = fakeDeps({ runsLog: { 'demo-site-v1': three } });
+  assert.throws(() => runPhase1([...BASE, '--approve-llm'], d), (e) => /demo-site-v1\/counter\/r2 \(quota 2, api 1\)/.test(e.message) && e.exitCode === 5);
+  assert.equal(calls.filter((c) => c.script === 'rq3:generate' && !c.args.includes('--dry-run')).length, 0);
+  const two = [1, 2].map(() => logLine({ specId: 'counter', repeat: 2, status: 'invalid_quota' })).join('\n');
+  const ok = fakeDeps({ runsLog: { 'demo-site-v1': two + '\nnot json\n' + logLine({ specId: 'login', repeat: 1, status: 'completed' }) } });
+  runPhase1([...BASE, '--approve-llm'], ok.d);
+  assert.equal(ok.calls.filter((c) => c.script === 'rq3:generate' && !c.args.includes('--dry-run')).length, 1);
 });
