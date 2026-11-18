@@ -41,7 +41,7 @@ class Stop extends Error {
 }
 
 function parseArgs(argv) {
-  const a = { maxCalls: null, confirm: false, approveLlm: false, only: null, dryRun: false };
+  const a = { maxCalls: null, confirm: false, approveLlm: false, only: null, dryRun: false, maxAttemptsPerUnit: MAX_INVALID_PER_UNIT };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     if (k === '--max-calls') a.maxCalls = Number(argv[++i]);
@@ -49,11 +49,13 @@ function parseArgs(argv) {
     else if (k === '--approve-llm') a.approveLlm = true;
     else if (k === '--only') a.only = argv[++i];
     else if (k === '--dry-run') a.dryRun = true;
+    else if (k === '--max-attempts-per-unit') a.maxAttemptsPerUnit = Number(argv[++i]);
     else throw new Stop(`unknown option ${k}`, { exitCode: 2 });
   }
   if (!Number.isInteger(a.maxCalls) || a.maxCalls < 1 || a.maxCalls > 30) throw new Stop('--max-calls <1..30> is required (no unlimited default)', { exitCode: 2 });
   if (!a.confirm) throw new Stop('--i-confirm-preflight is required', { exitCode: 2 });
   if (a.only && !STAGES.includes(a.only)) throw new Stop(`--only must be one of ${STAGES.join(', ')}`, { exitCode: 2 });
+  if (!Number.isInteger(a.maxAttemptsPerUnit) || a.maxAttemptsPerUnit < 1 || a.maxAttemptsPerUnit > 10) throw new Stop('--max-attempts-per-unit must be an integer 1..10 (default 3)', { exitCode: 2 });
   return a;
 }
 
@@ -157,7 +159,8 @@ function journal(d, line) {
 }
 
 function resumeCommand(a) {
-  return `node tools/research/run-phase1.js --max-calls ${a.maxCalls} --i-confirm-preflight --approve-llm`;
+  const att = a.maxAttemptsPerUnit !== MAX_INVALID_PER_UNIT ? ` --max-attempts-per-unit ${a.maxAttemptsPerUnit}` : '';
+  return `node tools/research/run-phase1.js --max-calls ${a.maxCalls} --i-confirm-preflight --approve-llm${att}`;
 }
 
 /** newest matrix json written into a stage folder */
@@ -212,9 +215,10 @@ const stageImpl = {
     if (truncated.length) {
       throw new Stop(`invalid_truncated recorded for ${truncated.map(([u]) => u).join(', ')}: plan v1.3 section 7 / A13 - a rerun at the same output limit is not useful and raising it needs a new plan version; not retried`, { exitCode: 5 });
     }
-    const over = Object.entries(counts).filter(([, c]) => c.invalid_quota + c.invalid_api >= MAX_INVALID_PER_UNIT);
+    const cap = a.maxAttemptsPerUnit ?? MAX_INVALID_PER_UNIT;
+    const over = Object.entries(counts).filter(([, c]) => c.invalid_quota + c.invalid_api >= cap);
     if (over.length) {
-      throw new Stop(`unit(s) with ${MAX_INVALID_PER_UNIT}+ invalid attempts (quota/api): ${over.map(([u, c]) => `${u} (quota ${c.invalid_quota}, api ${c.invalid_api})`).join(', ')}; stopped for a human decision instead of retrying again`, { exitCode: 5 });
+      throw new Stop(`unit(s) with ${cap}+ invalid attempts (quota/api): ${over.map(([u, c]) => `${u} (quota ${c.invalid_quota}, api ${c.invalid_api})`).join(', ')}; stopped for a human decision instead of retrying again`, { exitCode: 5 });
     }
     const resume = !!st.stages.generate?.started;
     const args = ['--spec-set', 'detailed,vague', '--repeats', '3', '--order', 'repeat-first', '--max-calls', String(a.maxCalls), ...(resume ? ['--resume'] : [])];

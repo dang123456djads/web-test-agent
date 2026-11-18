@@ -160,3 +160,15 @@ test('blockingProcesses: excludes self, ancestors and descendants; ignores the d
   ];
   assert.deepEqual(blockingProcesses(list, 20).map((p) => p.pid), [50, 60]);
 });
+
+test('--max-attempts-per-unit: default 3 blocks a unit with 3 invalid attempts; 4 allows exactly one more', () => {
+  const three = [1, 2, 3].map(() => logLine({ specId: 'logout', repeat: 1, status: 'invalid_api' })).join('\n');
+  const dflt = fakeDeps({ runsLog: { 'demo-site-v1': three } });
+  assert.throws(() => runPhase1([...BASE, '--approve-llm'], dflt.d), (e) => e.exitCode === 5 && /3\+ invalid attempts/.test(e.message));
+  const four = fakeDeps({ runsLog: { 'demo-site-v1': three } });
+  runPhase1([...BASE, '--approve-llm', '--max-attempts-per-unit', '4'], four.d);
+  assert.equal(four.calls.filter((c) => c.script === 'rq3:generate' && !c.args.includes('--dry-run')).length, 1);
+  const fourFailed = fakeDeps({ runsLog: { 'demo-site-v1': three + '\n' + logLine({ specId: 'logout', repeat: 1, status: 'invalid_api' }) } });
+  assert.throws(() => runPhase1([...BASE, '--approve-llm', '--max-attempts-per-unit', '4'], fourFailed.d), /4\+ invalid attempts/);
+  assert.throws(() => runPhase1([...BASE, '--max-attempts-per-unit', '0'], fakeDeps().d), /--max-attempts-per-unit/);
+});
