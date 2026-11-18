@@ -1172,3 +1172,18 @@ h1, h2, h3,
     padding: 12px 16px 40px;
   }
 }
+
+/* With the sidebar, two run-tab columns are too narrow below ~1400 px (report tables and the
+   past-runs table were clipped in the 1280 px screenshots): stack them. */
+@media (max-width: 1399px) {
+  .main-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .new-run-panel,
+  .current-run-panel,
+  .past-runs-panel,
+  .new-run-panel + .past-runs-panel {
+    grid-column: 1 / 2;
+  }
+}
