@@ -299,7 +299,8 @@ export default function Overview({ runs, stats, onOpenRun }: { runs: OverviewRun
   const running = runs.filter((r) => r.status === 'running').length
   const t = stats.totals
   const recent = [...runs].sort((a, b) => b.startedAt - a.startedAt).slice(0, 8)
-  const windowNote = stats.reports.length ? `trên ${stats.reports.length} lượt chạy gần nhất có báo cáo` : 'chưa có báo cáo nào'
+  // every report-based figure states its basis: only the most recent runs that have a report v2
+  const windowNote = stats.reports.length ? `trong ${stats.reports.length} run gần nhất có report v2` : 'chưa có run nào có report v2'
 
   return (
     <div className="overview">
@@ -309,15 +310,16 @@ export default function Overview({ runs, stats, onOpenRun }: { runs: OverviewRun
       </div>
 
       <div className="ov-kpis">
-        <Kpi label="Lượt chạy" value={runs.length ? runs.length.toLocaleString('vi-VN') : null} sub={runs.length ? `${completed} hoàn tất · ${failed} lỗi · ${running} đang chạy` : 'chưa có lượt chạy nào'} />
-        <Kpi label="Tỷ lệ đạt" value={t && t.tests ? pct((t.passed / t.tests) * 100) : null} sub={t ? `${t.passed}/${t.tests} ca, ${windowNote}` : windowNote} />
-        <Kpi label="Ca lỗi" value={t ? t.failed.toLocaleString('vi-VN') : null} sub={stats.failureRate !== null ? `tỷ lệ lỗi ${pct(stats.failureRate)}` : windowNote} />
-        <Kpi label="Tự sửa locator" value={t && t.healing ? `${t.healed}/${t.healing}` : t ? '0' : null} sub={t ? (t.healing ? `được chấp nhận, ${windowNote}` : `không có lần tự sửa nào, ${windowNote}`) : windowNote} />
+        <Kpi label="Lượt chạy" value={runs.length ? runs.length.toLocaleString('vi-VN') : null} sub={runs.length ? `tất cả lượt chạy đã ghi: ${completed} hoàn tất · ${failed} lỗi · ${running} đang chạy` : 'chưa có lượt chạy nào'} />
+        <Kpi label="Tỷ lệ đạt" value={t && t.tests ? pct((t.passed / t.tests) * 100) : null} sub={t ? `${t.passed}/${t.tests} ca, ${windowNote} (không phải mọi lượt chạy)` : windowNote} />
+        <Kpi label="Ca lỗi" value={t ? t.failed.toLocaleString('vi-VN') : null} sub={stats.failureRate !== null ? `tỷ lệ lỗi ${pct(stats.failureRate)}, ${windowNote}` : windowNote} />
+        <Kpi label="Tự sửa locator" value={t && t.healing ? `${t.healed}/${t.healing}` : t ? '0' : null} sub={t ? (t.healing ? `lần được chấp nhận / lần tự sửa, ${windowNote}` : `không có lần tự sửa nào, ${windowNote}`) : windowNote} />
       </div>
 
       <div className="ov-grid">
         <section className="panel ov-panel" aria-labelledby="ov-chart-h">
           <h3 id="ov-chart-h" className="panel__label">Tỷ lệ đạt và ca lỗi</h3>
+          <p className="ov-basis">{windowNote}</p>
           <RateChart reports={stats.reports} />
         </section>
         <Whiteboard />
@@ -357,7 +359,7 @@ export default function Overview({ runs, stats, onOpenRun }: { runs: OverviewRun
         </section>
         <section className="panel ov-panel" aria-labelledby="ov-heal-h">
           <h3 id="ov-heal-h" className="panel__label">Nhật ký tự sửa locator</h3>
-          <p className="ov-heal__legend">Vạch dọc là ngưỡng tin cậy mặc định {HEAL_THRESHOLD.toLocaleString('vi-VN')}.</p>
+          <p className="ov-heal__legend">Vạch dọc là ngưỡng tin cậy mặc định {HEAL_THRESHOLD.toLocaleString('vi-VN')}; {windowNote}.</p>
           <HealingLog reports={stats.reports} />
         </section>
       </div>

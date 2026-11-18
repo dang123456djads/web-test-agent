@@ -454,3 +454,10 @@
     padding: 10px 10px;
   }
 }
+
+/* basis line under a panel title (which runs a figure is computed on) */
+.ov-basis {
+  margin: -12px 0 12px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
