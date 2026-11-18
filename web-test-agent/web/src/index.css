@@ -19,7 +19,7 @@
   --panel: #ffffff;
   --panel-highlight: rgba(255, 255, 255, 0.9);
   --border: #e3d8c4;
-  --border-strong: #c9b996;
+  --border-strong: #9a8868;
   --text: #251f36;
   --text-muted: #5c5570;
   --accent: #9a4607;
@@ -86,7 +86,7 @@
   --panel: #1a1730;
   --panel-highlight: rgba(255, 255, 255, 0.04);
   --border: #352f5c;
-  --border-strong: #4a4278;
+  --border-strong: #7369a8;
   --text: #f3f0ff;
   --text-muted: #b2add3;
   --accent: #ffb454;
