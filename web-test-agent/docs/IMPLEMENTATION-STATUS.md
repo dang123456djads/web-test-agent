@@ -156,7 +156,7 @@ Paths in this section are relative to the repository root.
 - **Run:** from `web-test-agent/`, `npm run test:ui-e2e`. This calls `tools/orchestrator/tasks/context/run-g4-e2e.js`, which:
   1. installs `web/` dependencies if `web/node_modules` is missing;
   2. builds the UI (`npm run web:build`);
-  3. runs the e2e with jest, overriding the ignore list;
+  3. runs `jest -c jest.ui-e2e.config.ts --runInBand` (a config that selects only this file) and fails unless jest reports exactly 2 tests, all passed;
   4. always deletes `src/server/public/dist` afterwards;
   5. exits with jest's exit code.
 - **Needs:**
@@ -164,3 +164,43 @@ Paths in this section are relative to the repository root.
   - the UI build;
   - Playwright Chromium (`npx playwright install chromium`).
   The test itself uses a temp DB, a random free port and no LLM.
+- **Mutation checks of this e2e** pass `--jest-config jest.ui-e2e.config.ts` to `tools/orchestrator/smoke/check-mutant.js`, through the same runner. Two server-side mutants in the complete endpoint of `src/server/product-gen-api.ts` were each detected (1 of 2 tests fails). UI-side regressions are not covered by them.
+- **Guard tests:** `tools/orchestrator/test/ui-e2e-config.test.js` (`jest --listTests`) checks that the default config does not list the file and the e2e config lists only it.
+
+## Dashboard UI: "Research Lab" redesign (frontend only, 2026-11-18)
+
+- **Tokens:**
+  - dark and light themes in `web/src/index.css`;
+  - fonts: Inter, Space Grotesk, JetBrains Mono and Patrick Hand, with system fallbacks.
+- **Shell:** header with the hanging-lamp theme button, greeting and sidebar.
+- **Tabs:** Tổng quan, Kiểm thử, Khám phá. The default tab stays Kiểm thử because `scripts/ui-*.ts` use it directly; `#overview` opens Tổng quan.
+- **Overview** (`web/src/components/Overview.tsx`): data from `GET /api/runs` and, for the 12 most recent finished runs, `GET /api/runs/:id/report` (report v2).
+  - KPIs, a pass-rate / failed-tests chart, recent runs, a healing log (confidence bar, 0.75 mark), the pipeline whiteboard (Planner "sắp có") and a cat whose state follows the failure rate.
+  - Each report-based figure states its basis: "trong N run gần nhất có report v2".
+  - Missing data shows "Chưa có dữ liệu".
+  - No endpoint was added. Runs created before report v2 have no report, so client calls to `/report` return 404.
+- **Run details:** a run without report v2 shows "Run này chưa có report v2".
+- **Contrast:** `node tools/check-contrast.js` checks 72 token pairs (both themes) against WCAG 4.5:1 for text and 3:1 for large text and UI elements. All pass after darkening `--border-strong`.
+- **Screenshots:** `docs/ui/*.png` were regenerated with `scripts/ui-screenshots.ts`, which uses its own temp DB.
+
+## Phase-1 wrapper: quiet-machine guard ("máy đang rảnh")
+
+`tools/research/run-phase1.js` refuses the `generate`, `defects-baseline` and `defects-full-agent` stages (exit 6, no override flag) when other node, jest, vite or Playwright-browser processes are running, and prints them.
+- Not counted: the wrapper itself, its ancestors (npm / shell) and its descendants.
+- The desktop Chrome / Edge is not counted.
+- Tests: `tools/research/test/run-phase1.test.js`.
+
+## Timeout facts (2026-11-18)
+
+- `tests/e2e/mutation-e2e.test.ts:31` hard-codes `timeoutMs: 1500, retryCount: 1`.
+  - On 2026-11-18 its clean-page check failed once in a full `npm test`: a `click('#login-btn')` timed out at 1500 ms while the element was present.
+  - It passed 3/3 when run alone, and in the next full run.
+- **The RQ2 / RQ3 harnesses use other values:**
+  - `npm run mutations` and `npm run defects` default to `timeoutMs` 3000 (`--timeout`);
+  - `retryCount` is the `ExperimentRunner` default of 3;
+  - the runner's own default timeout is 30 000 ms.
+- **Recorded results:**
+  - The 46 result JSON files under `reports/mutations`, `reports/defects` and `reports/sensitivity*` contain no "Timeout" / "timed out" text.
+  - All 124 RQ2 control records are PASS.
+  - Their `failureKind` field is only `'step' | 'assertion' | null` by construction (`src/mutations/mutation-metrics.ts`, `src/defects/defect-metrics.ts`). The records keep no error messages, so a timeout cannot be told apart from another step failure. "0 timeout records" is therefore not evidence of 0 timeouts.
+- `TestEvaluator.classifyFailure` (`src/evaluator/evaluator.ts:38`) does classify Playwright messages such as "locator.click: Timeout 3000ms exceeded" as `timeout` (lower-cased `includes('timeout')`; tests in `tests/unit/evaluator.test.ts:123-124`). That classification is not stored in the RQ2 / RQ3 matrix records.
