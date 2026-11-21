@@ -34,3 +34,5 @@ Notes on changes made AFTER a recorded experiment to files that its provenance n
 - Commit `d8ff9910d47ea129fd4b01b1dc1bb18168921087` on branch `docs/rq3-v1.4`, tag `rq3-plan-v1.4-registered`; date 2026-11-22.
 - Registered before any hand-written baseline was run.
 - The v1.3 plan and its 22 frozen rows are unchanged. `tools/check-frozen.js` now also reports the future freeze table `docs/rq3-baseline-freeze-v1.md` on a separate line (commit `cb8cdef`); until that file exists it prints `addendum rows: 0 (no freeze file yet)`.
+
+- 2026-11-22 – merge into main: `tool/agy-bridge`, `tool/baseline-runner`, `docs/rq3-v1.4` (`--no-ff`), final merge commit `6ef72e2`, pre-merge tag `pre-merge-bridge-v1` (`10a00f7`). Main HEAD changed while the official generation was paused; frozen hashes unchanged (`effective rows: 22, mismatches: 0`); run records carry no git hash.
