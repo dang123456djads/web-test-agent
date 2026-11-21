@@ -1,0 +1,16 @@
+{
+  "id": "T-BRIDGE-SMOKE",
+  "title": "Bridge smoke: one comment line in the smoke target",
+  "goal": "Add exactly one line that starts with \"// smoke:\" to tools/orchestrator/smoke/smoke-target.js. Change nothing else.",
+  "context_files": ["tools/orchestrator/smoke/smoke-target.js"],
+  "allowed_paths": ["tools/orchestrator/smoke/smoke-target.js"],
+  "forbidden_paths": ["web-test-agent/**"],
+  "acceptance": [
+    "node tools/orchestrator/smoke/smoke-target.js",
+    "node -e \"const t=require('fs').readFileSync('tools/orchestrator/smoke/smoke-target.js','utf8');process.exit(t.split(/\\r?\\n/).filter(l=>l.startsWith('// smoke:')).length===1?0:1)\""
+  ],
+  "max_minutes": 10,
+  "max_attempts": 1,
+  "model": "gemini-3.8-flash-high",
+  "bridge": { "class": "G", "fixRounds": 1 }
+}
