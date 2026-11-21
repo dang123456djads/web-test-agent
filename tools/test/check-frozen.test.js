@@ -56,7 +56,8 @@ for (const [name, c] of Object.entries(CASES)) {
       const o = run(oldRoot);
       const n = run(newRoot);
       assert.ok(n.stdout.startsWith(o.stdout), `new output must start with the old output byte for byte\nOLD:\n${o.stdout}\nNEW:\n${n.stdout}`);
-      assert.equal(n.code, o.code, 'exit code unchanged');
+      const freezeMismatch = /^addendum rows: \d+, mismatches: [1-9]/m.test(n.stdout);
+      assert.equal(n.code, freezeMismatch ? 1 : o.code, freezeMismatch ? 'a freeze mismatch exits 1' : 'exit code unchanged');
       const extra = n.stdout.slice(o.stdout.length);
       assert.match(extra, /addendum rows: /);
     } finally {
@@ -100,4 +101,27 @@ test('the fixture is the pre-change script (it has no addendum code)', () => {
   const old = fs.readFileSync(OLD, 'utf-8');
   assert.doesNotMatch(old, /addendum/);
   assert.ok(fs.readFileSync(NEW, 'utf-8').startsWith(old.slice(0, old.indexOf("process.exit(bad ? 1 : 0);"))), 'the new script keeps every old line before the exit, in order');
+});
+
+test('exit code: no freeze file -> as before; freeze file matching -> 0; one tampered module -> 1', () => {
+  const roots = [];
+  const go = (c) => {
+    const r = tree({ ...c, script: NEW });
+    roots.push(r);
+    return run(r);
+  };
+  try {
+    const none = go(CASES['all match, no freeze file']);
+    assert.equal(none.code, 0);
+    assert.match(none.stdout, /addendum rows: 0 \(no freeze file yet\)\n$/);
+    assert.equal(go(CASES['plan mismatch, no freeze file']).code, 1, 'plan mismatch alone still exits 1');
+    const ok = go(CASES['all match, freeze file matches']);
+    assert.equal(ok.code, 0);
+    assert.match(ok.stdout, /addendum rows: 1, mismatches: 0\n$/);
+    const tampered = go({ files: { 'src/a.ts': A, 'experiments/baseline-independent/m.js': B + '// tampered\n' }, planRows: [['src/a.ts', h(A)]], freezeRows: [['experiments/baseline-independent/m.js', h(B)]] });
+    assert.equal(tampered.code, 1);
+    assert.match(tampered.stdout, /effective rows: 1, mismatches: 0\naddendum MISMATCH experiments\/baseline-independent\/m\.js\naddendum rows: 1, mismatches: 1\n$/);
+  } finally {
+    for (const r of roots) fs.rmSync(r, { recursive: true, force: true });
+  }
 });
