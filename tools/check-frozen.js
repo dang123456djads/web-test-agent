@@ -28,4 +28,26 @@ for (const [file, want] of rows) {
   console.log(`${ok ? 'MATCH   ' : 'MISMATCH'} ${file}`);
 }
 console.log(`effective rows: ${rows.size}, mismatches: ${bad}`);
-process.exit(bad ? 1 : 0);
+
+// ── Addendum (plan addendum v1.4, section 3): the hand-written baseline freeze table ──
+// Added after the lines above, which stay byte-identical. Same row format and parser as the plan;
+// paths relative to web-test-agent/. Reported on separate lines. Exit 1 also when this file exists and
+// has a mismatch; without the file, or with no mismatch, output and exit code are as before.
+const FREEZE = 'docs/rq3-baseline-freeze-v1.md';
+const freezeAbs = path.join(PROJECT, FREEZE);
+let addendumBad = 0;
+if (fs.existsSync(freezeAbs)) {
+  const extra = parsePlanHashes(fs.readFileSync(freezeAbs, 'utf-8'), FREEZE);
+  let extraBad = 0;
+  for (const [file, want] of extra) {
+    const abs = path.join(PROJECT, file);
+    const got = fs.existsSync(abs) ? sha256Lf(fs.readFileSync(abs, 'utf-8')) : 'missing';
+    if (got !== want) extraBad++;
+    console.log(`addendum ${got === want ? 'MATCH   ' : 'MISMATCH'} ${file}`);
+  }
+  console.log(`addendum rows: ${extra.size}, mismatches: ${extraBad}`);
+  addendumBad = extraBad;
+} else {
+  console.log('addendum rows: 0 (no freeze file yet)');
+}
+process.exit(bad || addendumBad ? 1 : 0);

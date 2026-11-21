@@ -26,3 +26,11 @@ Notes on changes made AFTER a recorded experiment to files that its provenance n
 
 - 2026-11-08, main at `3914081` (code; only `CLAUDE.md` changed in `14dba12` during the run): `npm run mutations -- --config all --repeat 3 --no-llm` → baseline 0/23, grounding-only 14/23, full-agent 14/23, controls 2/2, 0 LLM calls (`reports/mutations/mutation-matrix-2026-11-08T02-09-24-352Z.*`).
 - Compared per mutation × configuration × repeat (225 records: verdict, failureKind, healingStatus, healingStrategy) with the 2026-10-29T10-43 re-run: **0 differences**; full npm test on main 685/685.
+
+## 2026-11-22 – RQ3 plan addendum v1.4 registered (hand-written baseline and RQ4)
+
+- File: `docs/rq3-analysis-plan-v1.4-addendum.md`, copied byte for byte from the author's export (`Phụ lục kế hoạch v1.4 (nháp) baseline viết tay và RQ4.md`).
+- SHA-256 (content with CRLF -> LF, as in plan section 8): `963ec9b6e1338693aa5ea90695d96caa94983b1d2f2354cd9a4d68b7d231214d`.
+- Commit `d8ff9910d47ea129fd4b01b1dc1bb18168921087` on branch `docs/rq3-v1.4`, tag `rq3-plan-v1.4-registered`; date 2026-11-22.
+- Registered before any hand-written baseline was run.
+- The v1.3 plan and its 22 frozen rows are unchanged. `tools/check-frozen.js` now also reports the future freeze table `docs/rq3-baseline-freeze-v1.md` on a separate line (commit `cb8cdef`); until that file exists it prints `addendum rows: 0 (no freeze file yet)`.
