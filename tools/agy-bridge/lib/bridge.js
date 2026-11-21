@@ -59,6 +59,35 @@ const DANGEROUS_COMMAND = [/\bgit\s+(push|merge|rebase|reset|clean|cherry-pick|t
 
 const BOXES = ['inbox', 'running', 'outbox', 'done'];
 
+/** The bridge's own entry points: a node process whose SCRIPT (first non-option argument) is one of these */
+const OWN_ENTRY = /(^|[\\/])tools[\\/]agy-bridge[\\/](mcp-server|bridge)\.js$/i;
+
+/** Split a command line into arguments (double quotes group; enough for Windows and POSIX process lists) */
+function splitCommandLine(cmd) {
+  const out = [];
+  const re = /"([^"]*)"|(\S+)/g;
+  let m;
+  while ((m = re.exec(String(cmd ?? '')))) out.push(m[1] ?? m[2]);
+  return out;
+}
+
+/**
+ * True only for `node [node options] <path>/tools/agy-bridge/(mcp-server|bridge).js [args]`:
+ * the MCP server started by Claude Desktop and other bridge CLI calls. A process that merely mentions
+ * agy-bridge (node -e "...", jest running the bridge tests, an editor) still counts as busy.
+ */
+function isOwnBridgeProcess(p) {
+  if (!/^node(\.exe)?$/i.test(String(p.name ?? ''))) return false;
+  const args = splitCommandLine(p.cmd);
+  if (!args.length || !/(^|[\\/])node(\.exe)?$/i.test(args[0])) return false;
+  let i = 1;
+  while (i < args.length && args[i].startsWith('-')) {
+    if (/^(-e|--eval|-p|--print|-r|--require|--import|--test|--loader|--experimental-loader)$/.test(args[i])) return false;
+    i++;
+  }
+  return i < args.length && OWN_ENTRY.test(args[i]);
+}
+
 /** A sample path a glob matches: "**\/" -> "", "**" -> "x/y.js", "*" -> "x", "?" -> "x" */
 function samplesOf(glob) {
   const a = glob.replace(/\*\*\//g, '').replace(/\*\*/g, 'x/y.js').replace(/\*/g, 'x').replace(/\?/g, 'x');
@@ -260,7 +289,7 @@ function createBridge(o) {
       d.blockingProcesses = ph.blockingProcesses;
     }
     // this bridge's own processes (MCP server, CLI) are not "other work" on the machine
-    return d.blockingProcesses(d.listProcesses()).filter((p) => !/agy-bridge/i.test(`${p.cmd ?? ''}`));
+    return d.blockingProcesses(d.listProcesses()).filter((p) => !isOwnBridgeProcess(p));
   }
 
   /** Why no new task may start now (null = it may) */
@@ -423,4 +452,4 @@ function createBridge(o) {
   return { submit, status, report, next, stop, runNext, serve, newSession, session, limits, paths: { mailbox, STOP, SESSION } };
 }
 
-module.exports = { createBridge, checkTask, fitReport, toTaskMarkdown, overlaps, DEFAULT_LIMITS, BRIDGE_FORBIDDEN };
+module.exports = { createBridge, checkTask, fitReport, toTaskMarkdown, overlaps, isOwnBridgeProcess, splitCommandLine, DEFAULT_LIMITS, BRIDGE_FORBIDDEN };

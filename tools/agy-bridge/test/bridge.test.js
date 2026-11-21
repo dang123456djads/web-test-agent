@@ -361,6 +361,66 @@ test('busy machine: no task starts; the bridge\'s own processes do not count', a
   }
 });
 
+test('own-process rule: only node <path>/tools/agy-bridge/(mcp-server|bridge).js counts as the bridge', () => {
+  const { isOwnBridgeProcess } = require('../lib/bridge');
+  const own = [
+    { name: 'node.exe', cmd: '"C:\\Program Files\\nodejs\\node.exe" D:\\NCKH_TestWeb\\tools\\agy-bridge\\mcp-server.js' },
+    { name: 'node.exe', cmd: 'node "D:\\a b\\tools\\agy-bridge\\bridge.js" status' },
+    { name: 'node', cmd: 'node --max-old-space-size=512 /repo/tools/agy-bridge/bridge.js next' },
+    { name: 'node', cmd: '/usr/bin/node tools/agy-bridge/bridge.js stop' },
+  ];
+  const others = [
+    { name: 'node.exe', cmd: 'node -e "require(\'./tools/agy-bridge/bridge.js\')"' },
+    { name: 'node.exe', cmd: 'node --test tools/agy-bridge/test/bridge.test.js' },
+    { name: 'node.exe', cmd: 'node D:\\x\\tools\\agy-bridge\\test\\bridge.test.js' },
+    { name: 'node.exe', cmd: 'node D:\\x\\node_modules\\jest\\bin\\jest.js tools/agy-bridge/bridge.js' },
+    { name: 'node.exe', cmd: 'node D:\\evil\\agy-bridge\\bridge.js' },
+    { name: 'node.exe', cmd: 'node D:\\x\\tools\\agy-bridge\\bridge.js.bak' },
+    { name: 'chrome.exe', cmd: 'chrome D:\\x\\tools\\agy-bridge\\bridge.js' },
+    { name: 'node.exe', cmd: '' },
+  ];
+  for (const p of own) assert.equal(isOwnBridgeProcess(p), true, p.cmd);
+  for (const p of others) assert.equal(isOwnBridgeProcess(p), false, p.cmd);
+});
+
+/** Spawn a long-lived child, then run one bridge task with the REAL process list limited to that child */
+async function serveBesides(args) {
+  const ph = require('../../research/run-phase1');
+  const child = spawn(process.execPath, args, { stdio: ['pipe', 'ignore', 'ignore'] });
+  const env = setup();
+  // seen as a stranger: not this test process's descendant, exactly like Claude Desktop's MCP server for serve
+  const deps = { listProcesses: () => ph.listProcesses().filter((p) => p.pid === child.pid), blockingProcesses: (l) => ph.blockingProcesses(l, -1) };
+  try {
+    let seen = [];
+    for (let i = 0; i < 50 && !seen.some((p) => p.cmd); i++) {
+      await new Promise((r) => setTimeout(r, 200));
+      seen = deps.listProcesses();
+    }
+    assert.ok(seen.length === 1 && seen[0].cmd, 'the child shows up in the real process list with its command line');
+    const bridge = createBridge({ mailbox: path.join(env.root, 'mailbox'), repo: env.root, deps: { ...deps, frozenPaths: () => FROZEN, diffStat: () => '', createAdapter: () => ({ name: 'x', async run() { return {}; } }), delegate: async () => verdict() } });
+    bridge.submit(goodTask());
+    return await bridge.serve({ once: true });
+  } finally {
+    child.kill();
+    env.cleanup();
+  }
+}
+
+test('busy guard, real processes: a running mcp-server.js does not block serve', async () => {
+  const mb = fs.mkdtempSync(path.join(os.tmpdir(), 'agy-bridge-mb-'));
+  try {
+    const r = await serveBesides([path.join(BRIDGE_DIR, 'mcp-server.js'), '--mailbox', mb]);
+    assert.match(r.ended, /inbox empty/, JSON.stringify(r));
+  } finally {
+    fs.rmSync(mb, { recursive: true, force: true });
+  }
+});
+
+test('busy guard, real processes: an unrelated node process blocks serve', async () => {
+  const r = await serveBesides(['-e', 'setInterval(() => {}, 1000)']);
+  assert.match(r.ended, /busy machine: node(\.exe)? pid \d+/, JSON.stringify(r));
+});
+
 test('one task at a time: a second runNext while one runs is skipped, and a leftover running/ file blocks', async () => {
   let release;
   const gate = new Promise((r) => (release = r));
