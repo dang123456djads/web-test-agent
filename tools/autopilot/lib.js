@@ -57,6 +57,34 @@ const PROTECTED = [
 const PROMPT_RE = /^(\d{3})-[A-Za-z0-9._-]+\.md$/;
 const DAY = 24 * 3600_000;
 
+/** The script a node command line runs: the first argument after the node binary and its options */
+function scriptOf(cmd) {
+  const args = [];
+  const re = /"([^"]*)"|(\S+)/g;
+  let m;
+  while ((m = re.exec(String(cmd ?? '')))) args.push(m[1] ?? m[2]);
+  let i = 1;
+  while (i < args.length && args[i].startsWith('-')) {
+    if (/^(-e|--eval|-p|--print|--test|-r|--require|--import)$/.test(args[i])) return ''; // not a script entry point
+    i++;
+  }
+  return args[i] ?? '';
+}
+/** node tools/autopilot/(driver|ack|probe-job).js in any spelling: back or forward slashes, relative or absolute */
+const isAutopilotProcess = (p) => /(^|[\\/])tools[\\/]autopilot[\\/](driver|ack|probe-job)\.js$/i.test(scriptOf(p.cmd));
+const isBridgeProcess = (p) => /(^|[\\/])tools[\\/]agy-bridge[\\/](mcp-server|bridge)\.js$/i.test(scriptOf(p.cmd));
+/** Work whose timings an unattended run could disturb (the only blockers under a relaxed guard) */
+function isTimingSensitive(p) {
+  const name = String(p.name ?? '').toLowerCase();
+  const text = `${p.cmd ?? ''} ${p.exe ?? ''}`.toLowerCase();
+  if (/jest|vite|chrom|headless_shell|playwright/.test(name)) return true;
+  if (/jest|playwright|headless_shell|chromium|vite/.test(text)) return true;
+  if (/run-phase1\.js/.test(text)) return true;
+  if (/src[\\/](rq3|experiment|defects|mutations)[\\/]|rq3:(generate|analyze|secondary)|npm(\.cmd)?\s+run\s+(defects|mutations|experiment|rq3)/.test(text)) return true;
+  if (isBridgeProcess(p) && /\sserve(\s|$)/.test(text)) return true;
+  return false;
+}
+
 /** Never let a key-like string reach a log line */
 function scrub(text) {
   return String(text ?? '')
@@ -124,10 +152,17 @@ function createDriver(opts = {}) {
   };
   const writeStatus = (s) => fs.writeFileSync(STATUS, JSON.stringify(s, null, 2) + '\n');
 
-  function busy() {
+  /**
+   * Busy-machine guard. strict (default, unchanged): every other node / jest / vite / Playwright process blocks,
+   * except the autopilot's and the bridge's own entry points. relaxed (prompt line `GUARD: relaxed`): only
+   * timing-sensitive work blocks (jest, Playwright or its Chromium, vite, run-phase1, the rq3 / experiment /
+   * defects / mutations CLIs, agy-bridge serve); other node processes are ignored.
+   */
+  function busy(level = 'strict') {
     const ph = opts.processes ?? require(path.join(REPO, 'tools', 'research', 'run-phase1.js'));
-    const own = /(^|[\\/])tools[\\/](autopilot[\\/](driver|ack|probe-job)|agy-bridge[\\/](mcp-server|bridge))\.js/i;
-    return ph.blockingProcesses(ph.listProcesses()).filter((p) => !own.test(String(p.cmd ?? '')));
+    const others = ph.blockingProcesses(ph.listProcesses()).filter((p) => !isAutopilotProcess(p));
+    if (level === 'relaxed') return others.filter(isTimingSensitive);
+    return others.filter((p) => !isBridgeProcess(p));
   }
 
   /** check-frozen output of the repo: { ok, effective, addendum } */
@@ -150,7 +185,10 @@ function createDriver(opts = {}) {
     const first = fs.readFileSync(mb('to-claude-code', file), 'utf-8').split(/\r?\n/).map((l) => l.trim()).find(Boolean) ?? '';
     const m = /^CLASS:\s*(SAFE|APPROVAL:([A-Za-z0-9_-]{1,40}))\s*$/.exec(first);
     if (!m) return { kind: 'blocked', reason: first ? `first line is not a runnable class: "${first.slice(0, 60)}"` : 'no CLASS line' };
-    return m[2] ? { kind: 'approval', name: m[2] } : { kind: 'safe' };
+    // the SECOND non-empty line may relax the busy guard; anything else keeps it strict
+    const second = fs.readFileSync(mb('to-claude-code', file), 'utf-8').split(/\r?\n/).map((l) => l.trim()).filter(Boolean)[1] ?? '';
+    const guard = /^GUARD:\s*relaxed\s*$/i.test(second) ? 'relaxed' : 'strict';
+    return m[2] ? { kind: 'approval', name: m[2], guard } : { kind: 'safe', guard };
   }
 
   const writeReport = (file, lines) => {
@@ -229,9 +267,9 @@ function createDriver(opts = {}) {
       log(`${file}: refused, ${recent.length} runs in the last 24 h`);
       return { action: 'refused', file, reason: '24 h cap' };
     }
-    const others = busy();
+    const others = busy(cls.guard);
     if (others.length) {
-      log(`${file}: refused, busy machine (${others.slice(0, 3).map((p) => p.name).join(', ')})`);
+      log(`${file}: refused, busy machine, guard ${cls.guard} (${others.slice(0, 3).map((p) => p.name).join(', ')})`);
       return { action: 'refused', file, reason: 'busy machine' };
     }
     // branch isolation: start from a clean main
@@ -303,4 +341,4 @@ function createDriver(opts = {}) {
   return { cycle, watch, ack, readStatus, nextPrompt, classOf, config: c };
 }
 
-module.exports = { createDriver, claudeArgs, scrub, lowerOnly, DEFAULTS, PROTECTED, PROMPT_RE };
+module.exports = { createDriver, claudeArgs, scrub, lowerOnly, DEFAULTS, PROTECTED, PROMPT_RE, scriptOf, isAutopilotProcess, isBridgeProcess, isTimingSensitive };

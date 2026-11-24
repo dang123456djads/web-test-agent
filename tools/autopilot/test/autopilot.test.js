@@ -388,3 +388,70 @@ test('c) node -e / --eval / -p / --print / --input-type are denied; README state
   assert.match(readme, /Write plus node can still execute arbitrary code at user level/);
   assert.ok(readme.split('\n').length <= 30);
 });
+
+// ─── prompt 006: guard levels and the own-process pattern ──
+
+const { isAutopilotProcess, isTimingSensitive } = require('../lib');
+const proc = (name, cmd) => ({ pid: Math.floor(Math.random() * 1e6), name, cmd });
+/** Windows spelling of a path written with forward slashes (keeps the source free of backslash escapes) */
+const win = (s) => s.split('/').join(String.fromCharCode(92));
+const NODE_EXE = `"${win('C:/Program Files/nodejs/node.exe')}"`;
+const OTHER_NODE = [proc('node.exe', `${NODE_EXE} server.js`), proc('node.exe', `${NODE_EXE} bots.js 7184 7`)];
+
+test('006 c) own-process pattern: every spelling of node tools/autopilot/<entry>.js, nothing else', () => {
+  const own = [
+    `node ${win('tools/autopilot/driver.js')} --watch`,
+    'node tools/autopilot/driver.js --once',
+    `${NODE_EXE} ${win('D:/NCKH_TestWeb/tools/autopilot/driver.js')} --watch`,
+    'node "D:/a b/tools/autopilot/ack.js"',
+    `node --max-old-space-size=256 ${win('tools/autopilot/probe-job.js')}`,
+  ];
+  const notOwn = [`node -e "require('./tools/autopilot/driver.js')"`, 'node --test tools/autopilot/test/autopilot.test.js', `node ${win('tools/autopilot/lib.js')}`, `node ${win('evil/autopilot/driver.js')}`, 'node server.js'];
+  for (const c of own) assert.equal(isAutopilotProcess({ cmd: c }), true, c);
+  for (const c of notOwn) assert.equal(isAutopilotProcess({ cmd: c }), false, c);
+});
+
+test('006 b) relaxed counts only timing-sensitive work', () => {
+  const sensitive = [
+    proc('node.exe', `node ${win('node_modules/jest/bin/jest.js')}`),
+    proc('chrome-headless-shell.exe', win('C:/Users/x/AppData/Local/ms-playwright/chromium_headless_shell-1/chrome-headless-shell.exe')),
+    proc('node.exe', 'node node_modules/vite/bin/vite.js'),
+    proc('node.exe', 'node tools/research/run-phase1.js --max-calls 3'),
+    proc('node.exe', 'node web-test-agent/node_modules/ts-node/dist/bin.js src/defects/cli.ts'),
+    proc('node.exe', `node ${win('D:/r/tools/agy-bridge/bridge.js')} serve --once`),
+  ];
+  for (const p of sensitive) assert.equal(isTimingSensitive(p), true, p.cmd);
+  for (const p of [...OTHER_NODE, proc('node.exe', 'node tools/agy-bridge/bridge.js status')]) assert.equal(isTimingSensitive(p), false, p.cmd);
+});
+
+test('006 a/b) strict (default) refuses on any other node process; GUARD: relaxed ignores them but still refuses on jest', async () => {
+  const strict = setup({ prompts: { '020-s.md': SAFE }, busy: OTHER_NODE });
+  try {
+    assert.equal(strict.d.classOf('020-s.md').guard, 'strict');
+    assert.deepEqual([(await strict.d.cycle()).reason], ['busy machine']);
+    assert.equal(strict.spawns().length, 0);
+  } finally {
+    strict.cleanup();
+  }
+  const relaxed = setup({ prompts: { '021-r.md': 'CLASS: SAFE\nGUARD: relaxed\nDo a safe thing.\n' }, busy: OTHER_NODE });
+  try {
+    assert.equal(relaxed.d.classOf('021-r.md').guard, 'relaxed');
+    assert.equal((await relaxed.d.cycle()).action, 'ran');
+  } finally {
+    relaxed.cleanup();
+  }
+  const jest = setup({ prompts: { '022-r.md': 'CLASS: SAFE\n\nGUARD: relaxed\n' }, busy: [...OTHER_NODE, proc('node.exe', `node ${win('node_modules/jest/bin/jest.js')}`)] });
+  try {
+    assert.equal((await jest.d.cycle()).reason, 'busy machine');
+  } finally {
+    jest.cleanup();
+  }
+  // only the SECOND non-empty line counts; a GUARD line elsewhere keeps strict
+  const late = setup({ prompts: { '023-x.md': 'CLASS: SAFE\ntext\nGUARD: relaxed\n' }, busy: OTHER_NODE });
+  try {
+    assert.equal(late.d.classOf('023-x.md').guard, 'strict');
+    assert.equal((await late.d.cycle()).reason, 'busy machine');
+  } finally {
+    late.cleanup();
+  }
+});
