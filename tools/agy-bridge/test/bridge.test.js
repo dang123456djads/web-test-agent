@@ -574,3 +574,20 @@ test('source scan: bridge sources never run git themselves and never ask for pus
     assert.doesNotMatch(src, /\.env['"`]\)|dotenv|process\.env\.GEMINI/, `${f} reads a key or .env`);
   }
 });
+
+test('worker side: ai-mailbox/** and tools/autopilot/** are refused, and every task text says shell commands are not available', async () => {
+  for (const p of ['ai-mailbox/to-claude-code/004-x.md', 'ai-mailbox/**', 'tools/autopilot/lib.js', 'tools/autopilot/test/x.test.js', 'tools/agy-bridge/node-check-mutant.js']) {
+    assert.ok(checkTask(goodTask({ allowed_paths: [p] }), { frozen: FROZEN }).errors.some((e) => /always-forbidden/.test(e)), p);
+  }
+  const { NO_SHELL_LINE } = require('../lib/bridge');
+  assert.equal(NO_SHELL_LINE, 'You cannot run shell commands; do not attempt Bash; read files and write only the allowed files');
+  const env = setup();
+  try {
+    env.bridge.submit(goodTask());
+    await env.bridge.runNext();
+    const md = parseTaskFile(fs.readFileSync(path.join(env.root, 'mailbox', 'done', 'T-B1.md'), 'utf-8'));
+    assert.ok(md.body.startsWith(NO_SHELL_LINE), md.body);
+  } finally {
+    env.cleanup();
+  }
+});

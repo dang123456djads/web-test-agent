@@ -46,11 +46,16 @@ const BRIDGE_FORBIDDEN = [
   'web-test-agent/data/**',
   'web-test-agent/reports/**',
   'tools/agy-bridge/**',
+  'tools/autopilot/**',
+  'ai-mailbox/**',
   'tools/research/**',
   'tools/orchestrator/delegate*.js',
   'tools/orchestrator/SAFETY.md',
   'tools/orchestrator/task.schema.json',
 ];
+
+/** Added to every task text the worker sees (team-agy runs agy headless: shell commands are denied) */
+const NO_SHELL_LINE = 'You cannot run shell commands; do not attempt Bash; read files and write only the allowed files';
 
 /** Text that must never reach a worker: .env files and key-like strings */
 const SECRET_TEXT = [/(^|[\s"'`/\\(])\.env(\.[A-Za-z0-9_-]+)?\b/i, /\bAIza[0-9A-Za-z_-]{20,}/, /\bAQ\.[0-9A-Za-z_-]{10,}/, /\b[A-Z0-9_]*(API_KEY|SECRET|TOKEN|PASSWORD)\s*=/, /\bGEMINI_API_KEY\b/];
@@ -347,7 +352,9 @@ function createBridge(o) {
       }
       const clamped = { ...task, max_minutes: Math.min(task.max_minutes, limits.taskMinutes), max_attempts: 1, setup: task.setup ?? [] };
       const mdFile = box('running', `${task.id}.md`);
-      fs.writeFileSync(mdFile, toTaskMarkdown(clamped, `(written by tools/agy-bridge from ${first}; max_minutes clamped to ${clamped.max_minutes}, fix rounds ${bridge.fixRounds ?? limits.fixRounds})`));
+      fs.writeFileSync(mdFile, toTaskMarkdown(clamped, `${NO_SHELL_LINE}
+
+(written by tools/agy-bridge from ${first}; max_minutes clamped to ${clamped.max_minutes}, fix rounds ${bridge.fixRounds ?? limits.fixRounds})`));
       if (stopped()) {
         fs.rmSync(mdFile, { force: true });
         fs.renameSync(box('running', first), box('inbox', first));
@@ -452,4 +459,4 @@ function createBridge(o) {
   return { submit, status, report, next, stop, runNext, serve, newSession, session, limits, paths: { mailbox, STOP, SESSION } };
 }
 
-module.exports = { createBridge, checkTask, fitReport, toTaskMarkdown, overlaps, isOwnBridgeProcess, splitCommandLine, DEFAULT_LIMITS, BRIDGE_FORBIDDEN };
+module.exports = { createBridge, checkTask, fitReport, toTaskMarkdown, overlaps, isOwnBridgeProcess, splitCommandLine, DEFAULT_LIMITS, BRIDGE_FORBIDDEN, NO_SHELL_LINE };
