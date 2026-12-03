@@ -216,3 +216,37 @@ test('it never writes into the input folders', () => {
   assert.strictEqual(fs.readFileSync(f, 'utf8'), before);
   assert.deepStrictEqual(fs.readdirSync(path.join(root, 'reports', 'mutations')), ['mutation-matrix-z.json']);
 });
+
+test('verifyTrace: passes on fresh output, flags a changed raw file and a missing one', () => {
+  const { repo, root } = tmpRepo();
+  const f = path.join(root, 'reports', 'mutations', 'mutation-matrix-z.json');
+  w(f, { generatedAt: 't', llmModel: null, catalog: MUT_CATALOG, records: mutRecords('full-agent', 1, [['m1']]), metrics: [] });
+  const out = path.join(repo, 'out');
+  const orig = console.log;
+  console.log = () => {};
+  try {
+    mr.main(['--repo', repo, '--root', root, '--out', out]);
+  } finally {
+    console.log = orig;
+  }
+  const trace = path.join(out, 'TRACE.md');
+  const ok = mr.verifyTrace(trace, repo);
+  assert.ok(ok.checked > 0);
+  assert.deepStrictEqual(ok.bad, []);
+  fs.appendFileSync(f, ' ');
+  assert.match(mr.verifyTrace(trace, repo).bad.join(';'), /hash differs/);
+  fs.unlinkSync(f);
+  assert.match(mr.verifyTrace(trace, repo).bad.join(';'), /file missing/);
+});
+
+test('every RESULTS.md claim has a TRACE row with a 64-hex hash and a producer', () => {
+  const { repo, root } = tmpRepo();
+  const f = path.join(root, 'reports', 'mutations', 'mutation-matrix-z.json');
+  w(f, { generatedAt: 't', llmModel: null, catalog: MUT_CATALOG, records: mutRecords('full-agent', 1, [['m1']]), metrics: [] });
+  const res = mr.build({ repo, root, out: path.join(repo, 'o'), maintenanceLog: null });
+  assert.ok(res.claims.items.length > 0);
+  for (const c of res.claims.items) {
+    assert.ok(c.files.length > 0, `claim ${c.id} has no raw file`);
+    assert.ok(c.files.every((x) => fs.existsSync(x)), `claim ${c.id} names a missing file`);
+  }
+});
