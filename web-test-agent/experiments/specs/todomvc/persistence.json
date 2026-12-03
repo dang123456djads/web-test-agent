@@ -1,0 +1,52 @@
+{
+  "specVersion": "todomvc-v1",
+  "id": "persistence",
+  "feature": "Giữ dữ liệu sau khi tải lại trang",
+  "startUrl": "http://127.0.0.1:8282/",
+  "requirement": "Kiểm thử dữ liệu còn nguyên sau khi tải lại trang.",
+  "testData": "không cần đăng nhập; việc mẫu: Mua sữa, Viết báo cáo, Học bài",
+  "expectedOutcomes": [
+    "Thêm Mua sữa và Viết báo cáo, hoàn thành Mua sữa, tải lại trang -> vẫn có 2 việc",
+    "Mua sữa vẫn ở trạng thái hoàn thành",
+    "Hiển thị 1 item left"
+  ],
+  "notes": "Drafted by an AI assistant from the public TodoMVC specification, to be reviewed by the author; not derived from the app source. Uses the 'reload' action, which the frozen checker (src/rq3/check-specs.ts) does not support; checked by tools/research/check-todomvc-specs.js. CHECK RESULT ON THE CLEAN APP: these outcomes do NOT hold for the vendored javascript-es5 example (the list is empty after a reload); see the README of this folder.",
+  "verification": [
+    {
+      "outcome": 0,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "click": ".todo-list li:nth-child(1) .toggle" },
+        { "reload": true }
+      ],
+      "checks": [
+        { "type": "visible", "target": ".todo-list li:nth-child(2)" },
+        { "type": "hidden", "target": ".todo-list li:nth-child(3)" }
+      ]
+    },
+    {
+      "outcome": 1,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "click": ".todo-list li:nth-child(1) .toggle" },
+        { "reload": true }
+      ],
+      "checks": [{ "type": "text", "target": ".todo-list li.completed label", "expected": "Mua sữa" }]
+    },
+    {
+      "outcome": 2,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "click": ".todo-list li:nth-child(1) .toggle" },
+        { "reload": true }
+      ],
+      "checks": [{ "type": "text", "target": ".todo-count", "expected": "1 item left" }]
+    }
+  ]
+}

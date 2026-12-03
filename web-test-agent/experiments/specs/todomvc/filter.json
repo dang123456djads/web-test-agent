@@ -1,0 +1,117 @@
+{
+  "specVersion": "todomvc-v1",
+  "id": "filter",
+  "feature": "Bộ lọc All / Active / Completed",
+  "startUrl": "http://127.0.0.1:8282/",
+  "requirement": "Kiểm thử bộ lọc All, Active, Completed với ba việc, trong đó một việc đã hoàn thành.",
+  "testData": "không cần đăng nhập; việc mẫu: Mua sữa, Viết báo cáo, Học bài",
+  "expectedOutcomes": [
+    "Có 3 việc, hoàn thành Viết báo cáo",
+    "Chọn All -> hiển thị cả 3 việc",
+    "Chọn Active -> chỉ hiển thị 2 việc chưa hoàn thành",
+    "Chọn Completed -> chỉ hiển thị Viết báo cáo",
+    "Bộ lọc đang chọn được làm nổi bật",
+    "Quay lại All -> hiển thị lại 3 việc"
+  ],
+  "notes": "Drafted by an AI assistant from the public TodoMVC specification, to be reviewed by the author; not derived from the app source. Observed on the clean app: the filter links read 'All', 'Active', 'Completed' and change the URL hash (#/, #/active, #/completed); the selected link carries the class 'selected' (the highlight); filtered-out todos are removed from the list, not just hidden.",
+  "verification": [
+    {
+      "outcome": 0,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
+        { "click": ".todo-list li:nth-child(2) .toggle" }
+      ],
+      "checks": [
+        { "type": "visible", "target": ".todo-list li:nth-child(3)" },
+        { "type": "hidden", "target": ".todo-list li:nth-child(4)" },
+        { "type": "text", "target": ".todo-list li.completed label", "expected": "Viết báo cáo" },
+        { "type": "text", "target": ".todo-count", "expected": "2 items left" }
+      ]
+    },
+    {
+      "outcome": 1,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
+        { "click": ".todo-list li:nth-child(2) .toggle" },
+        { "click": ".filters a[href=\"#/\"]" }
+      ],
+      "checks": [
+        { "type": "hash", "expected": "#/" },
+        { "type": "visible", "target": ".todo-list li:nth-child(3)" },
+        { "type": "hidden", "target": ".todo-list li:nth-child(4)" }
+      ]
+    },
+    {
+      "outcome": 2,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
+        { "click": ".todo-list li:nth-child(2) .toggle" },
+        { "click": ".filters a[href=\"#/active\"]" }
+      ],
+      "checks": [
+        { "type": "hash", "expected": "#/active" },
+        { "type": "text", "target": ".todo-list li:nth-child(1) label", "expected": "Mua sữa" },
+        { "type": "text", "target": ".todo-list li:nth-child(2) label", "expected": "Học bài" },
+        { "type": "hidden", "target": ".todo-list li:nth-child(3)" },
+        { "type": "hidden", "target": ".todo-list li.completed" }
+      ]
+    },
+    {
+      "outcome": 3,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
+        { "click": ".todo-list li:nth-child(2) .toggle" },
+        { "click": ".filters a[href=\"#/completed\"]" }
+      ],
+      "checks": [
+        { "type": "hash", "expected": "#/completed" },
+        { "type": "text", "target": ".todo-list li:nth-child(1) label", "expected": "Viết báo cáo" },
+        { "type": "hidden", "target": ".todo-list li:nth-child(2)" }
+      ]
+    },
+    {
+      "outcome": 4,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
+        { "click": ".todo-list li:nth-child(2) .toggle" },
+        { "click": ".filters a[href=\"#/active\"]" }
+      ],
+      "checks": [
+        { "type": "text", "target": ".filters a.selected", "expected": "Active" },
+        { "type": "hidden", "target": ".filters a.selected:not([href=\"#/active\"])" }
+      ]
+    },
+    {
+      "outcome": 5,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
+        { "click": ".todo-list li:nth-child(2) .toggle" },
+        { "click": ".filters a[href=\"#/completed\"]" },
+        { "click": ".filters a[href=\"#/\"]" }
+      ],
+      "checks": [
+        { "type": "visible", "target": ".todo-list li:nth-child(3)" },
+        { "type": "hidden", "target": ".todo-list li:nth-child(4)" },
+        { "type": "text", "target": ".filters a.selected", "expected": "All" }
+      ]
+    }
+  ]
+}

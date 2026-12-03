@@ -1,0 +1,73 @@
+{
+  "specVersion": "todomvc-v1",
+  "id": "toggle-all-counter",
+  "feature": "Chọn tất cả và bộ đếm",
+  "startUrl": "http://127.0.0.1:8282/",
+  "requirement": "Kiểm thử ô chọn tất cả và bộ đếm số việc còn lại với ba việc.",
+  "testData": "không cần đăng nhập; việc mẫu: Mua sữa, Viết báo cáo, Học bài",
+  "expectedOutcomes": [
+    "Có 3 việc chưa hoàn thành -> hiển thị 3 items left",
+    "Chọn tất cả -> cả 3 việc hoàn thành và hiển thị 0 items left",
+    "Bỏ chọn tất cả -> cả 3 việc chưa hoàn thành và hiển thị 3 items left",
+    "Chỉ còn 1 việc chưa hoàn thành -> hiển thị 1 item (số ít)"
+  ],
+  "notes": "Drafted by an AI assistant from the public TodoMVC specification, to be reviewed by the author; not derived from the app source. Observed on the clean app: the 'select all' control is the arrow left of the input (label 'Mark all as complete', its checkbox is visually hidden); the counter reads '3 items left', '0 items left' and, in the singular, '1 item left'.",
+  "verification": [
+    {
+      "outcome": 0,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" }
+      ],
+      "checks": [
+        { "type": "hidden", "target": ".todo-list li.completed" },
+        { "type": "text", "target": ".todo-count", "expected": "3 items left" }
+      ]
+    },
+    {
+      "outcome": 1,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
+        { "click": ".toggle-all-label" }
+      ],
+      "checks": [
+        { "type": "visible", "target": ".todo-list li.completed:nth-child(3)" },
+        { "type": "hidden", "target": ".todo-list li:not(.completed)" },
+        { "type": "text", "target": ".todo-count", "expected": "0 items left" }
+      ]
+    },
+    {
+      "outcome": 2,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
+        { "click": ".toggle-all-label" },
+        { "click": ".toggle-all-label" }
+      ],
+      "checks": [
+        { "type": "visible", "target": ".todo-list li:nth-child(3)" },
+        { "type": "hidden", "target": ".todo-list li.completed" },
+        { "type": "text", "target": ".todo-count", "expected": "3 items left" }
+      ]
+    },
+    {
+      "outcome": 3,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
+        { "click": ".todo-list li:nth-child(1) .toggle" },
+        { "click": ".todo-list li:nth-child(2) .toggle" }
+      ],
+      "checks": [{ "type": "text", "target": ".todo-count", "expected": "1 item left" }]
+    }
+  ]
+}
