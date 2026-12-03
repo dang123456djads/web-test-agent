@@ -1,0 +1,13 @@
+matrix,configuration,condition,repeats,records,breaking,healed_per_repeat,mean,min,max,stable,controls_pass,controls_total,llm_calls
+mutation-matrix-2026-10-29T03-44-44-812Z.json,baseline,baseline,1,25,23,0,0,0,0,0,2,2,0
+mutation-matrix-2026-10-29T04-01-58-110Z.json,grounding-only,heuristic,2,50,23,14;14,14,14,14,14,4,4,0
+mutation-matrix-2026-10-29T04-01-58-110Z.json,full-agent,heuristic,2,50,23,14;14,14,14,14,14,4,4,0
+mutation-matrix-2026-10-29T07-20-04-866Z.json,grounding-only,heuristic+LLM,1,25,23,20,20,20,20,20,2,2,6
+mutation-matrix-2026-10-29T07-20-04-866Z.json,full-agent,heuristic+LLM,1,25,23,20,20,20,20,20,2,2,6
+mutation-matrix-2026-10-29T10-43-22-631Z.json,baseline,baseline,3,75,23,0;0;0,0,0,0,0,6,6,0
+mutation-matrix-2026-10-29T10-43-22-631Z.json,grounding-only,heuristic,3,75,23,14;14;14,14,14,14,14,6,6,0
+mutation-matrix-2026-10-29T10-43-22-631Z.json,full-agent,heuristic,3,75,23,14;14;14,14,14,14,14,6,6,0
+mutation-matrix-2026-11-08T02-09-24-352Z.json,baseline,baseline,3,75,23,0;0;0,0,0,0,0,6,6,0
+mutation-matrix-2026-11-08T02-09-24-352Z.json,grounding-only,heuristic,3,75,23,14;14;14,14,14,14,14,6,6,0
+mutation-matrix-2026-11-08T02-09-24-352Z.json,full-agent,heuristic,3,75,23,14;14;14,14,14,14,14,6,6,0
+(all control records),,control,,124,,,,,,,124,124,

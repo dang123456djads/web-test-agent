@@ -1,0 +1,12 @@
+id,claim,expected,actual,result,source
+rq2.baseline.pilot,baseline pilot recovered 0/23,0/23,0/23,OK,reports/mutations/mutation-matrix-2026-10-29T03-44-44-812Z.json
+rq2.baseline.rerun,baseline re-run (3 repeats) recovered 0/23,0/23,0/23,OK,reports/mutations/mutation-matrix-2026-10-29T10-43-22-631Z.json
+rq2.heuristic.pilot,heuristic pilot full-agent 14/23,14/23,14/23,OK,reports/mutations/mutation-matrix-2026-10-29T04-01-58-110Z.json
+rq2.heuristic.rerun,heuristic re-run full-agent (3 repeats) 14/23,14/23,14/23,OK,reports/mutations/mutation-matrix-2026-10-29T10-43-22-631Z.json
+rq2.llm.n1,heuristic+LLM N=1 full-agent 20/23,20/23,20/23,OK,reports/mutations/mutation-matrix-2026-10-29T07-20-04-866Z.json
+rq2.rerun.records,the 3-repeat re-run has 225 records,225,225,OK,reports/mutations/mutation-matrix-2026-10-29T10-43-22-631Z.json
+rq2.rerun.diff,the re-run differs from the pilot in 0 mutations (full-agent),0,0,OK,reports/mutations/mutation-matrix-2026-10-29T10-43-22-631Z.json
+rq2.controls.count,control records total 124,124,124,OK,reports/mutations + reports/sensitivity*
+rq2.controls.pass,every control record PASS,124,124,OK,reports/mutations + reports/sensitivity*
+rq3.reference,reference suite detects 25/25,25/25,25/25,OK,reports/defects/defect-matrix-2026-10-28T17-32-59-944Z.json
+rq3.pilot,pilot (2026-10-29) detects 7/25,7/25,7/25,OK,reports/defects/defect-matrix-2026-10-29T02-36-37-269Z.json

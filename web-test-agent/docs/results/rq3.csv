@@ -1,0 +1,6 @@
+matrix,kind,scenarios,repeats,valid,detected,total_defects,ddr,ddr_union,ddr_per_generation_mean,ddr_per_generation_min,ddr_per_generation_max
+defect-matrix-2026-10-28T17-32-59-944Z.json,recorded-run,15,1,15,25,25,1,,,,
+defect-matrix-2026-10-29T02-36-37-269Z.json,recorded-run,12,1,9,7,25,0.28,,,,
+demo-site-v1,generated-set,,,,,,,no data yet,no data yet,,
+demo-site-vague-v1,generated-set,,,,,,,no data yet,no data yet,,
+baseline,baseline,,,,no data yet,,,,,,
