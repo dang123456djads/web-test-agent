@@ -9,7 +9,7 @@
 // does not support: { "dblclick": sel }, { "hover": sel }, { "reload": true }. Exit code 1 when any check fails.
 const path = require('path');
 const fs = require('fs');
-const { spawnSync } = require('child_process');
+const { spawn } = require('child_process');
 
 const WTA = path.join(__dirname, '..', '..', 'web-test-agent');
 const DIR = path.join(WTA, 'experiments', 'specs', 'todomvc');
@@ -95,9 +95,12 @@ async function ownCheck() {
   return outcomesOk === outcomes;
 }
 
+// Async spawn: a synchronous one would block this process's event loop and with it the in-process server
 function officialCheck() {
-  const r = spawnSync('npm', ['run', 'specs:check', '--', '--dir', 'experiments/specs/todomvc'], { cwd: WTA, stdio: 'inherit', shell: true });
-  return r.status === 0;
+  return new Promise((resolve) => {
+    const child = spawn('npm', ['run', 'specs:check', '--', '--dir', 'experiments/specs/todomvc'], { cwd: WTA, stdio: 'inherit', shell: true });
+    child.on('close', (code) => resolve(code === 0));
+  });
 }
 
 (async () => {
@@ -105,7 +108,7 @@ function officialCheck() {
   await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
   let ok = false;
   try {
-    ok = process.argv.includes('--official') ? officialCheck() : await ownCheck();
+    ok = process.argv.includes('--official') ? await officialCheck() : await ownCheck();
   } finally {
     server.close();
   }
