@@ -49,6 +49,56 @@ test('killRule: valid needs PASS clean in all repeats; kill needs FAIL in all re
   assert.strictEqual(only2.detectedCount, 0);
 });
 
+test('killRule with repeats: a short clean history is not valid, a short FAIL cell is not a kill, llm_error is not counted', () => {
+  const rec = (scenarioId, defectId, repeat, verdict, extra = {}) => ({ scenarioId, defectId, repeat, verdict, ...extra });
+  const records = [
+    // s1: clean only 2 of 3 runs recorded -> not valid under --repeat 3
+    rec('s1', null, 1, 'PASS'), rec('s1', null, 2, 'PASS'),
+    ...[1, 2, 3].map((r) => rec('s1', 'd1', r, 'FAIL')),
+    // s2: valid; d1 only 2 FAIL runs recorded (incomplete), d2 has an LLM error, d3 is a real kill
+    ...[1, 2, 3].map((r) => rec('s2', null, r, 'PASS')),
+    rec('s2', 'd1', 1, 'FAIL'), rec('s2', 'd1', 2, 'FAIL'),
+    ...[1, 2, 3].map((r) => rec('s2', 'd2', r, 'FAIL', r === 2 ? { llmErrors: 1 } : {})),
+    ...[1, 2, 3].map((r) => rec('s2', 'd3', r, 'FAIL')),
+  ];
+  const k = mr.killRule(records, ['s1', 's2'], ['d1', 'd2', 'd3'], () => true, 3);
+  assert.strictEqual(k.valid, 1);
+  assert.deepStrictEqual([...k.detected], ['d3']);
+  assert.strictEqual(k.llmErrorCells, 1);
+  assert.strictEqual(k.incompleteCells, 1);
+  // legacy call (no repeats) keeps the old behaviour for 1-repeat pilots
+  assert.strictEqual(mr.killRule(records, ['s1', 's2'], ['d1', 'd2', 'd3']).valid, 2);
+});
+
+test('A5: an incomplete generation is excluded from DDR_union and per-generation; generation_error counts as a unit', () => {
+  const { repo, root } = tmpRepo();
+  for (const id of ['a', 'b']) w(path.join(root, 'experiments', 'specs', 'set-a', `${id}.json`), { specVersion: 'set-a-v1', id });
+  const setDir = path.join(root, 'experiments', 'generated-rq3-v1.3', 'set-a-v1');
+  const lines = [
+    { specId: 'a', repeat: 1, status: 'completed', accepted: 1, generated: 1 },
+    { specId: 'b', repeat: 1, status: 'generation_error' },
+    { specId: 'a', repeat: 2, status: 'completed', accepted: 1, generated: 1 },
+    { specId: 'b', repeat: 2, status: 'invalid_quota' },
+  ].map((x, i) => JSON.stringify({ at: `2026-01-01T0${i}:00:00Z`, ...x }));
+  w(path.join(setDir, '_runs.jsonl'), lines.join('\n') + '\n');
+  const records = [];
+  for (const [id, r, d] of [['g1', 1, 'd1'], ['g2', 2, 'd2']]) {
+    w(path.join(setDir, 'a', `r${r}`, `${id}.json`), {});
+    for (const rep of [1, 2, 3]) {
+      records.push({ scenarioId: id, defectId: null, configuration: 'baseline', repeat: rep, verdict: 'PASS' });
+      for (const def of ['d1', 'd2']) records.push({ scenarioId: id, defectId: def, configuration: 'baseline', repeat: rep, verdict: d === def ? 'FAIL' : 'PASS' });
+    }
+  }
+  w(path.join(root, 'reports', 'defects', 'defect-matrix-1.json'), { generatedAt: 't', scenariosPath: setDir.replace(/\\/g, '/'), repeat: 3, catalog: [{ id: 'd1' }, { id: 'd2' }], scenarioIds: ['g1', 'g2'], records, metrics: [] });
+  const res = mr.build({ repo, root, out: path.join(repo, 'o'), maintenanceLog: null });
+  assert.strictEqual(res.out.rq1[0].units_completed, 3); // generation_error is a result, invalid_quota is not
+  const row = res.out.rq3.find((x) => x.kind === 'generated-set');
+  assert.deepStrictEqual(row.generations, [1]);
+  assert.strictEqual(row.ddr_union, 0.5); // d2 is killed only by the excluded generation 2
+  assert.strictEqual(row.ddr_per_generation_mean, 0.5);
+  assert.match(res.md.join('\n'), /excluded, incomplete: r2, r3/);
+});
+
 test('analyzeMutationMatrix: per-repeat healed, mean/min/max, stable, controls', () => {
   const { root } = tmpRepo();
   const f = path.join(root, 'reports', 'mutations', 'mutation-matrix-x.json');
@@ -132,9 +182,10 @@ test('RQ3 per generation: DDR_union and per-generation come from the r<k> folder
   assert.strictEqual(row.ddr_per_generation_max, 0.5);
 });
 
-test('incomplete generation => DDR for the set is "no data yet" even when a matrix exists', () => {
+test('no complete generation => DDR for the set is "no data yet" even when a matrix exists', () => {
   const { repo, root } = tmpRepo();
   w(path.join(root, 'experiments', 'specs', 'set-a', 'a.json'), { specVersion: 'set-a-v1', id: 'a' });
+  w(path.join(root, 'experiments', 'specs', 'set-a', 'b.json'), { specVersion: 'set-a-v1', id: 'b' });
   const setDir = path.join(root, 'experiments', 'generated-rq3-v1.3', 'set-a-v1');
   w(path.join(setDir, '_runs.jsonl'), JSON.stringify({ at: '2026-01-01T00:00:00Z', specId: 'a', repeat: 1, status: 'completed', accepted: 1, generated: 1 }) + '\n');
   w(path.join(root, 'reports', 'defects', 'defect-matrix-1.json'), { generatedAt: 't', scenariosPath: setDir.replace(/\\/g, '/'), repeat: 1, catalog: [{ id: 'd1' }], scenarioIds: [], records: [{ scenarioId: 's', defectId: null, configuration: 'baseline', repeat: 1, verdict: 'PASS' }], metrics: [] });
