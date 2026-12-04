@@ -1,0 +1,84 @@
+{
+  "specVersion": "todomvc-v1",
+  "id": "add-complete",
+  "feature": "Thêm việc và đánh dấu hoàn thành",
+  "startUrl": "http://127.0.0.1:8282/",
+  "requirement": "Kiểm thử thêm việc mới và đánh dấu hoàn thành: nhập tên việc rồi nhấn Enter, thêm nhiều việc, đánh dấu một việc hoàn thành và bỏ đánh dấu, và nhập khoảng trắng thì không thêm việc.",
+  "testData": "không cần đăng nhập; việc mẫu: Mua sữa, Viết báo cáo",
+  "expectedOutcomes": [
+    "Ban đầu danh sách trống",
+    "Nhập Mua sữa rồi nhấn Enter -> danh sách có 1 việc Mua sữa, ô nhập trống và hiển thị 1 item left",
+    "Thêm Viết báo cáo -> danh sách có 2 việc và hiển thị 2 items left",
+    "Đánh dấu Mua sữa hoàn thành -> việc đó bị gạch ngang và hiển thị 1 item left",
+    "Bỏ đánh dấu Mua sữa -> hiển thị 2 items left",
+    "Chỉ nhập khoảng trắng rồi nhấn Enter -> không thêm việc mới"
+  ],
+  "notes": "Drafted by an AI assistant from the public TodoMVC specification, to be reviewed by the author; not derived from the app source. Observed on the clean app: the list and footer are hidden while there is no todo; the counter reads '1 item left' / '2 items left'; a completed todo gets the class 'completed' (its label is drawn with line-through); after Enter on a whitespace-only entry no todo is added but the spaces stay in the input. The verification of outcome #4 checks the computed style (text-decoration-line: line-through) of the label, not the class (review R2 T3).",
+  "verification": [
+    {
+      "outcome": 0,
+      "login": false,
+      "actions": [],
+      "checks": [{ "type": "hidden", "target": ".todo-list li" }]
+    },
+    {
+      "outcome": 1,
+      "login": false,
+      "actions": [{ "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" }],
+      "checks": [
+        { "type": "text", "target": ".todo-list li:nth-child(1) label", "expected": "Mua sữa" },
+        { "type": "hidden", "target": ".todo-list li:nth-child(2)" },
+        { "type": "value", "target": ".new-todo", "expected": "" },
+        { "type": "text", "target": ".todo-count", "expected": "1 item left" }
+      ]
+    },
+    {
+      "outcome": 2,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" }
+      ],
+      "checks": [
+        { "type": "text", "target": ".todo-list li:nth-child(2) label", "expected": "Viết báo cáo" },
+        { "type": "hidden", "target": ".todo-list li:nth-child(3)" },
+        { "type": "text", "target": ".todo-count", "expected": "2 items left" }
+      ]
+    },
+    {
+      "outcome": 3,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "click": ".todo-list li:nth-child(1) .toggle" }
+      ],
+      "checks": [
+        { "type": "text", "target": ".todo-list li:nth-child(1) label", "expected": "Mua sữa" },
+        { "type": "style", "target": ".todo-list li:nth-child(1) label", "property": "text-decoration-line", "expected": "line-through" },
+        { "type": "style", "target": ".todo-list li:nth-child(2) label", "property": "text-decoration-line", "expected": "none" },
+        { "type": "text", "target": ".todo-count", "expected": "1 item left" }
+      ]
+    },
+    {
+      "outcome": 4,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "click": ".todo-list li:nth-child(1) .toggle" },
+        { "click": ".todo-list li:nth-child(1) .toggle" }
+      ],
+      "checks": [
+        { "type": "hidden", "target": ".todo-list li.completed" },
+        { "type": "text", "target": ".todo-count", "expected": "2 items left" }
+      ]
+    },
+    {
+      "outcome": 5,
+      "login": false,
+      "actions": [{ "fill": ".new-todo", "value": "   " }, { "press": ".new-todo", "key": "Enter" }],
+      "checks": [{ "type": "hidden", "target": ".todo-list li" }]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "specVersion": "todomvc-v1",
+  "id": "edit-delete",
+  "feature": "Sửa, xoá việc và Clear completed",
+  "startUrl": "http://127.0.0.1:8282/",
+  "requirement": "Kiểm thử sửa việc bằng nhấp đúp, hủy sửa bằng Escape, xoá một việc, và nút Clear completed.",
+  "testData": "không cần đăng nhập; việc mẫu: Mua sữa, Viết báo cáo, Học bài",
+  "expectedOutcomes": [
+    "Nhấp đúp Mua sữa, sửa thành Mua sữa tươi rồi nhấn Enter -> việc hiển thị Mua sữa tươi",
+    "Nhấp đúp Mua sữa, sửa thành Mua sữa tươi rồi nhấn Escape -> việc vẫn hiển thị Mua sữa",
+    "Có 3 việc, xoá Viết báo cáo -> việc đó biến khỏi danh sách, còn Mua sữa và Học bài, và hiển thị 2 items left",
+    "Hoàn thành một việc rồi bấm Clear completed -> việc đã hoàn thành bị xoá, việc chưa hoàn thành còn lại",
+    "Khi không có việc hoàn thành thì không thấy nút Clear completed"
+  ],
+  "notes": "Drafted by an AI assistant from the public TodoMVC specification, to be reviewed by the author; not derived from the app source. Observed on the clean app: double-clicking a todo opens an edit box; the delete button (x) appears only while the pointer is over the todo; the button reads 'Clear completed' and is hidden while no todo is completed. Outcomes 1-3 use actions the frozen checker (src/rq3/check-specs.ts) does not support (dblclick, hover); they are checked by tools/research/check-todomvc-specs.js.",
+  "verification": [
+    {
+      "outcome": 0,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
+        { "dblclick": ".todo-list li:nth-child(1) label" },
+        { "fill": ".todo-list li.editing .edit", "value": "Mua sữa tươi" },
+        { "press": ".todo-list li.editing .edit", "key": "Enter" }
+      ],
+      "checks": [
+        { "type": "text", "target": ".todo-list li:nth-child(1) label", "expected": "Mua sữa tươi" },
+        { "type": "hidden", "target": ".todo-list li.editing" }
+      ]
+    },
+    {
+      "outcome": 1,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
+        { "dblclick": ".todo-list li:nth-child(1) label" },
+        { "fill": ".todo-list li.editing .edit", "value": "Mua sữa tươi" },
+        { "press": ".todo-list li.editing .edit", "key": "Escape" }
+      ],
+      "checks": [
+        { "type": "text", "target": ".todo-list li:nth-child(1) label", "expected": "Mua sữa" },
+        { "type": "hidden", "target": ".todo-list li.editing" }
+      ]
+    },
+    {
+      "outcome": 2,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
+        { "hover": ".todo-list li:nth-child(2)" },
+        { "click": ".todo-list li:nth-child(2) .destroy" }
+      ],
+      "checks": [
+        { "type": "text", "target": ".todo-list li:nth-child(2) label", "expected": "Học bài" },
+        { "type": "hidden", "target": ".todo-list li:nth-child(3)" },
+        { "type": "text", "target": ".todo-count", "expected": "2 items left" }
+      ]
+    },
+    {
+      "outcome": 3,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
+        { "click": ".todo-list li:nth-child(1) .toggle" },
+        { "click": ".clear-completed" }
+      ],
+      "checks": [
+        { "type": "text", "target": ".todo-list li:nth-child(1) label", "expected": "Viết báo cáo" },
+        { "type": "text", "target": ".todo-list li:nth-child(2) label", "expected": "Học bài" },
+        { "type": "hidden", "target": ".todo-list li:nth-child(3)" },
+        { "type": "hidden", "target": ".todo-list li.completed" }
+      ]
+    },
+    {
+      "outcome": 4,
+      "login": false,
+      "actions": [
+        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
+        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" }
+      ],
+      "checks": [{ "type": "hidden", "target": ".clear-completed" }]
+    }
+  ]
+}

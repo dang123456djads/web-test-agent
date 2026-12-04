@@ -16,7 +16,7 @@ Missing: the generation (RQ1), then `npm run defects -- --config baseline --no-l
 
 ## RQ4 - maintenance effort
 Data: interventions can be counted from RQ2 only for the agent arm: unresolved breaking mutations = **9/23 without LLM, 3/23 with the LLM (N=1)**. Baseline interventions and every minute of repair time: no data yet. The protocol is a DRAFT (`docs/rq4-protocol-DRAFT.md`), not pre-registered, so no RQ4 claim can be made yet. The stopwatch tool exists (branch `tool/maintenance-timer`, 8 tests) but nothing was timed.
-Missing: advisor sign-off on the protocol, the frozen baseline and its mutation matrix, at least 3 human repairers. Who: advisor, baseline writer, repairers. Next: `node tools/baseline-runner/maintenance-timer.js init --summary <summarize output>` once the baseline exists.
+Missing: advisor sign-off on the protocol, the frozen baseline and its mutation matrix, and the repair sessions. Addendum v1.4 §5 fixes one repairer, the author, who is also the baseline writer and the measurer (a stated bias in favour of the baseline). Who: advisor, the author. Next: `node tools/baseline-runner/maintenance-timer.js init --summary <summarize output>` once the baseline exists.
 
 ## Branches ready for `approve-merge-main <branch>` (nothing merged)
 - `tool/results-builder` (make-results.js, docs/results/*, NEXT-RUNS.md, FINAL-STATUS.md; 14 node tests)
