@@ -47,6 +47,28 @@ function frozenSpecIds(project) {
   return [...rows.keys()].filter((f) => /^experiments\/specs\/[^/]+\/[^/]+\.json$/.test(f)).map((f) => f.replace(/^experiments\/specs\//, '').replace(/\.json$/, '')).sort();
 }
 
+/**
+ * The clean page exposes the study's own hooks on window (applyDefect / listDefects / applyMutation / listMutations,
+ * demo-site/index.html). A module that touches them would read the defect or mutation lists or switch a fault off at
+ * run time, so freeze refuses it. Generic escape hatches (page.evaluate, addInitScript, exposeFunction) are only
+ * listed for the author to review: they have legitimate uses.
+ */
+// also the URL switches ?defect= / ?mutation= read by the page (honoured when the runner opens it as file://)
+const STUDY_HOOKS = /\b(applyDefect|listDefects|applyMutation|listMutations|activeDefect|KNOWN_DEFECTS|MUTATIONS)\b|[?&](defect|mutation)=/;
+const ESCAPE_HATCHES = /\b(evaluate|evaluateHandle|addInitScript|exposeFunction|exposeBinding|\$eval|\$\$eval)\s*\(/;
+
+function scanModules(dir, files) {
+  const hooks = [];
+  const review = [];
+  for (const f of files) {
+    fs.readFileSync(path.join(dir, f), 'utf-8').split(/\r?\n/).forEach((line, i) => {
+      if (STUDY_HOOKS.test(line)) hooks.push(`${f}:${i + 1}`);
+      else if (ESCAPE_HATCHES.test(line)) review.push(`${f}:${i + 1}`);
+    });
+  }
+  return { hooks, review };
+}
+
 function freeze(a, log = (s) => console.log(s)) {
   const dest = path.join(a.project, DEST_REL);
   const freezeFile = path.join(a.project, FREEZE_REL);
@@ -65,6 +87,9 @@ function freeze(a, log = (s) => console.log(s)) {
   if (dup.length || missing.length || unknown.length) {
     throw new Error(`specIds must map one-to-one to the frozen specs (${want.join(', ')}): ${[dup.length ? `duplicates ${[...new Set(dup)].join(', ')}` : '', missing.length ? `missing ${missing.join(', ')}` : '', unknown.length ? `unknown ${unknown.join(', ')}` : ''].filter(Boolean).join('; ')}`);
   }
+  const scan = scanModules(a.specs, files);
+  if (scan.hooks.length) throw new Error(`refused: module(s) use the study's own page hooks (defect / mutation switches): ${scan.hooks.join(', ')}`);
+  if (scan.review.length) log(`review before tagging: page-script calls at ${scan.review.join(', ')} (allowed, but check they do not read or change the app's state behind the UI)`);
 
   fs.mkdirSync(dest, { recursive: true });
   const rows = [];
@@ -115,4 +140,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { freeze, parseArgs, frozenSpecIds, DEST_REL, FREEZE_REL, TAG };
+module.exports = { freeze, parseArgs, frozenSpecIds, scanModules, DEST_REL, FREEZE_REL, TAG };

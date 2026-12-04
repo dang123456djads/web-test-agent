@@ -183,6 +183,27 @@ test('freeze refuses: not 10 modules, duplicate / unknown / missing specIds, a m
   }
 });
 
+test('freeze refuses a module that touches the page hooks for defects / mutations; page scripts are listed for review', () => {
+  const root = tmp('bl-frzh-');
+  try {
+    const project = fixtureProject(root);
+    const specs = path.join(root, 'specs');
+    writeModules(specs, ALL);
+    fs.writeFileSync(path.join(specs, 'm03.js'), `module.exports = {\n  id: 'm3',\n  specId: '${ALL[3]}',\n  title: 't',\n  async run(page, h) {\n    await page.evaluate(() => window.applyDefect('none'));\n  },\n};\n`);
+    assert.throws(() => freeze({ specs, project }, () => {}), /study's own page hooks.*m03\.js:6/);
+    assert.equal(fs.existsSync(path.join(project, 'experiments')), false, 'nothing copied on refusal');
+    fs.writeFileSync(path.join(specs, 'm03.js'), `module.exports = {\n  id: 'm3',\n  specId: '${ALL[3]}',\n  title: 't',\n  async run(page, h) {\n    await page.goto(h.startUrl + '?defect=none');\n  },\n};\n`);
+    assert.throws(() => freeze({ specs, project }, () => {}), /study's own page hooks.*m03\.js:6/);
+    // a plain page.evaluate without the hooks is allowed but listed
+    fs.writeFileSync(path.join(specs, 'm03.js'), `module.exports = {\n  id: 'm3',\n  specId: '${ALL[3]}',\n  title: 't',\n  async run(page, h) {\n    await page.evaluate(() => document.title);\n  },\n};\n`);
+    const lines = [];
+    freeze({ specs, project }, (s) => lines.push(s));
+    assert.ok(lines.some((l) => /review before tagging: page-script calls at m03\.js:6/.test(l)));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('source scan: summarize and freeze never run git and never write into reports/', () => {
   for (const f of ['summarize.js', 'freeze.js']) {
     const src = fs.readFileSync(path.join(__dirname, '..', f), 'utf-8');
