@@ -13,7 +13,7 @@
     "Bỏ đánh dấu Mua sữa -> hiển thị 2 items left",
     "Chỉ nhập khoảng trắng rồi nhấn Enter -> không thêm việc mới"
   ],
-  "notes": "Drafted by an AI assistant from the public TodoMVC specification, to be reviewed by the author; not derived from the app source. Observed on the clean app: the list and footer are hidden while there is no todo; the counter reads '1 item left' / '2 items left'; a completed todo gets the class 'completed' (its label is drawn with line-through); after Enter on a whitespace-only entry no todo is added but the spaces stay in the input. The verification checks the line-through through the 'completed' class.",
+  "notes": "Drafted by an AI assistant from the public TodoMVC specification, to be reviewed by the author; not derived from the app source. Observed on the clean app: the list and footer are hidden while there is no todo; the counter reads '1 item left' / '2 items left'; a completed todo gets the class 'completed' (its label is drawn with line-through); after Enter on a whitespace-only entry no todo is added but the spaces stay in the input. The verification of outcome #4 checks the computed style (text-decoration-line: line-through) of the label, not the class (review R2 T3).",
   "verification": [
     {
       "outcome": 0,
@@ -54,8 +54,9 @@
         { "click": ".todo-list li:nth-child(1) .toggle" }
       ],
       "checks": [
-        { "type": "text", "target": ".todo-list li.completed label", "expected": "Mua sữa" },
-        { "type": "hidden", "target": ".todo-list li.completed:nth-child(2)" },
+        { "type": "text", "target": ".todo-list li:nth-child(1) label", "expected": "Mua sữa" },
+        { "type": "style", "target": ".todo-list li:nth-child(1) label", "property": "text-decoration-line", "expected": "line-through" },
+        { "type": "style", "target": ".todo-list li:nth-child(2) label", "property": "text-decoration-line", "expected": "none" },
         { "type": "text", "target": ".todo-count", "expected": "1 item left" }
       ]
     },

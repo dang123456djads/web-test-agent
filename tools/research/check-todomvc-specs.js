@@ -56,6 +56,13 @@ async function evaluate(page, c) {
       const pass = visible && (c.type === 'text' ? text === c.expected : text.includes(c.expected));
       return { label: `${c.target} ${c.type === 'text' ? '=' : '∋'} ${JSON.stringify(c.expected)}`, pass, observed: visible ? JSON.stringify(text) : '(not visible)' };
     }
+    case 'style': {
+      // Computed CSS value of the first match, e.g. text-decoration-line = line-through (what the user sees).
+      const loc = page.locator(c.target).first();
+      const v = await loc.evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), c.property, { timeout: 2000 })
+        .catch((e) => `ERROR ${String(e).split('\n')[0]}`);
+      return { label: `${c.target} ${c.property} = ${JSON.stringify(c.expected)}`, pass: v === c.expected, observed: JSON.stringify(v) };
+    }
     default:
       throw new Error(`unknown check ${JSON.stringify(c)}`);
   }

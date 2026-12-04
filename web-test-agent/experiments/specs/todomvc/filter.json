@@ -7,13 +7,11 @@
   "testData": "không cần đăng nhập; việc mẫu: Mua sữa, Viết báo cáo, Học bài",
   "expectedOutcomes": [
     "Có 3 việc, hoàn thành Viết báo cáo",
-    "Chọn All -> hiển thị cả 3 việc",
     "Chọn Active -> chỉ hiển thị 2 việc chưa hoàn thành",
     "Chọn Completed -> chỉ hiển thị Viết báo cáo",
-    "Bộ lọc đang chọn được làm nổi bật",
-    "Quay lại All -> hiển thị lại 3 việc"
+    "Chọn Active rồi quay lại All -> hiển thị lại 3 việc"
   ],
-  "notes": "Drafted by an AI assistant from the public TodoMVC specification, to be reviewed by the author; not derived from the app source. Observed on the clean app: the filter links read 'All', 'Active', 'Completed' and change the URL hash (#/, #/active, #/completed); the selected link carries the class 'selected' (the highlight); filtered-out todos are removed from the list, not just hidden.",
+  "notes": "Drafted by an AI assistant from the public TodoMVC specification, to be reviewed by the author; not derived from the app source. Observed on the clean app: the filter links read 'All', 'Active', 'Completed' and change the URL hash (#/, #/active, #/completed); filtered-out todos are removed from the list, not just hidden. Revised 2026-12-04 after review R2: the outcome on the highlighted filter (T2, checked only through a CSS class) and 'Chọn All' right after setup (T7, All is already selected) were removed.",
   "verification": [
     {
       "outcome": 0,
@@ -39,22 +37,6 @@
         { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
         { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
         { "click": ".todo-list li:nth-child(2) .toggle" },
-        { "click": ".filters a[href=\"#/\"]" }
-      ],
-      "checks": [
-        { "type": "hash", "expected": "#/" },
-        { "type": "visible", "target": ".todo-list li:nth-child(3)" },
-        { "type": "hidden", "target": ".todo-list li:nth-child(4)" }
-      ]
-    },
-    {
-      "outcome": 2,
-      "login": false,
-      "actions": [
-        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
-        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
-        { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
-        { "click": ".todo-list li:nth-child(2) .toggle" },
         { "click": ".filters a[href=\"#/active\"]" }
       ],
       "checks": [
@@ -66,7 +48,7 @@
       ]
     },
     {
-      "outcome": 3,
+      "outcome": 2,
       "login": false,
       "actions": [
         { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
@@ -82,35 +64,21 @@
       ]
     },
     {
-      "outcome": 4,
+      "outcome": 3,
       "login": false,
       "actions": [
         { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
         { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
         { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
         { "click": ".todo-list li:nth-child(2) .toggle" },
-        { "click": ".filters a[href=\"#/active\"]" }
-      ],
-      "checks": [
-        { "type": "text", "target": ".filters a.selected", "expected": "Active" },
-        { "type": "hidden", "target": ".filters a.selected:not([href=\"#/active\"])" }
-      ]
-    },
-    {
-      "outcome": 5,
-      "login": false,
-      "actions": [
-        { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
-        { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
-        { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
-        { "click": ".todo-list li:nth-child(2) .toggle" },
-        { "click": ".filters a[href=\"#/completed\"]" },
+        { "click": ".filters a[href=\"#/active\"]" },
         { "click": ".filters a[href=\"#/\"]" }
       ],
       "checks": [
+        { "type": "hash", "expected": "#/" },
+        { "type": "text", "target": ".todo-list li:nth-child(2) label", "expected": "Viết báo cáo" },
         { "type": "visible", "target": ".todo-list li:nth-child(3)" },
-        { "type": "hidden", "target": ".todo-list li:nth-child(4)" },
-        { "type": "text", "target": ".filters a.selected", "expected": "All" }
+        { "type": "hidden", "target": ".todo-list li:nth-child(4)" }
       ]
     }
   ]
