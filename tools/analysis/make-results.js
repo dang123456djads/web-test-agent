@@ -280,7 +280,21 @@ function readMaintenanceLog(file) {
   const idx = (names) => head.findIndex((h) => names.includes(h));
   const iM = idx(['minutes']);
   const iId = idx(['mutation_id', 'mutation', 'id']);
-  const body = rows.slice(1).map((r) => ({ mutation: iId >= 0 ? r[iId] : '', minutes: iM >= 0 ? Number(r[iM]) : NaN }));
+  const iN = idx(['notes']);
+  const kept = [];
+  for (const r of rows.slice(1)) {
+    const rec = { mutation: iId >= 0 ? r[iId] : '', minutes: iM >= 0 && r[iM] !== '' ? Number(r[iM]) : NaN };
+    if (iN >= 0 && String(r[iN] || '').startsWith('VOID:')) {
+      // a voiding row (maintenance-timer.js --void) cancels the latest earlier row of the same mutation
+      for (let i = kept.length - 1; i >= 0; i--) {
+        if (kept[i].mutation === rec.mutation) {
+          kept.splice(i, 1);
+          break;
+        }
+      }
+    } else kept.push(rec);
+  }
+  const body = kept;
   const valid = body.filter((r) => Number.isFinite(r.minutes));
   return { rows: body, minutes: valid.length ? valid.reduce((a, r) => a + r.minutes, 0) : null, counted: valid.length };
 }

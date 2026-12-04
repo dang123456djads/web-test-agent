@@ -250,3 +250,16 @@ test('every RESULTS.md claim has a TRACE row with a 64-hex hash and a producer',
     assert.ok(c.files.every((x) => fs.existsSync(x)), `claim ${c.id} names a missing file`);
   }
 });
+
+test('maintenance log: a VOID row cancels the latest earlier row of the same mutation (minutes not counted)', () => {
+  const { repo } = tmpRepo();
+  const f = path.join(repo, 'm.csv');
+  w(f, 'mutation_id,order,start,stop,minutes,notes\n' +
+    'm1,1,a,b,5,\n' +
+    'm1,1,,c,,"VOID: timer ran during a call (voids the row started a, 5 min)"\n' +
+    'm1,1,d,e,3,redo\n' +
+    'm2,2,f,g,4,\n');
+  const r = mr.readMaintenanceLog(f);
+  assert.strictEqual(r.minutes, 7);
+  assert.strictEqual(r.counted, 2);
+});

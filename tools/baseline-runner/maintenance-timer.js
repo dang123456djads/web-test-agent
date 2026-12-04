@@ -8,6 +8,8 @@
 //   next                                           which mutation is due
 //   start  <mutationId>                            only the due one; the frozen suite must be restored first
 //   stop   [--notes "text"]                        closes the open repair, appends one row to the log
+//   --void <mutationId> --reason "text"            append a voiding row (never deletes a row): the latest valid row of that
+//                                                  mutation stops counting and the mutation becomes due again
 //   status                                         order, done / due / open, restore check
 //   check                                          restore-frozen-suite check only (exit 1 when a file differs)
 //
@@ -83,15 +85,58 @@ function diffSnapshot(expected, actual) {
 
 const csvCell = (v) => (/[",\n\r]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
 
-/** mutation ids already present in the log (first column) */
+const VOID_PREFIX = 'VOID:';
+
+/** minimal CSV reader (quotes, doubled quotes, newlines inside quotes) */
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') (cell += '"'), i++;
+      else if (c === '"') q = false;
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') (row.push(cell), (cell = ''));
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell);
+      cell = '';
+      if (row.some((x) => x !== '')) rows.push(row);
+      row = [];
+    } else cell += c;
+  }
+  row.push(cell);
+  if (row.some((x) => x !== '')) rows.push(row);
+  return rows;
+}
+
+/** log rows after the header; a voiding row (notes start with "VOID:") cancels the latest valid row of the same mutation */
+function logState(logFile) {
+  if (!fs.existsSync(logFile)) return { valid: [], voided: [] };
+  const rows = parseCsv(fs.readFileSync(logFile, 'utf8').replace(/^﻿/, '')).slice(1);
+  const valid = [];
+  const voided = [];
+  for (const r of rows) {
+    const rec = { id: r[0], order: r[1], start: r[2], stop: r[3], minutes: r[4], notes: r[5] || '' };
+    if (rec.notes.startsWith(VOID_PREFIX)) {
+      for (let i = valid.length - 1; i >= 0; i--) {
+        if (valid[i].id === rec.id) {
+          voided.push(...valid.splice(i, 1));
+          break;
+        }
+      }
+    } else valid.push(rec);
+  }
+  return { valid, voided };
+}
+
+/** mutation ids with a valid (not voided) row in the log */
 function loggedIds(logFile) {
-  if (!fs.existsSync(logFile)) return [];
-  return fs
-    .readFileSync(logFile, 'utf8')
-    .split(/\r?\n/)
-    .slice(1)
-    .filter(Boolean)
-    .map((l) => l.split(',')[0].replace(/^"|"$/g, ''));
+  return logState(logFile).valid.map((r) => r.id);
 }
 
 // ─── commands ────────────────────────────────────────────────
@@ -177,6 +222,22 @@ function stop(o) {
   return { mutation: st.mutation, order: st.order, minutes };
 }
 
+function voidRow(o) {
+  const p = paths(o);
+  const order = readOrder(p);
+  if (!o.voidId) throw new Error('usage: --void <mutationId> --reason "text"');
+  if (!o.reason || !o.reason.trim()) throw new Error('--reason "<text>" is required: say why the measurement is void');
+  const entry = order.mutations.find((m) => m.id === o.voidId);
+  if (!entry) throw new Error(`"${o.voidId}" is not in the order file`);
+  if (fs.existsSync(p.state) && JSON.parse(fs.readFileSync(p.state, 'utf8')).mutation === o.voidId) throw new Error(`a repair of "${o.voidId}" is open; run stop first`);
+  const target = logState(p.log).valid.filter((r) => r.id === o.voidId).pop();
+  if (!target) throw new Error(`"${o.voidId}" has no valid row in the log to void`);
+  const at = (o.now ? o.now() : new Date()).toISOString();
+  const note = `${VOID_PREFIX} ${o.reason.trim()} (voids the row started ${target.start}, ${target.minutes} min)`;
+  fs.appendFileSync(p.log, [o.voidId, entry.order, '', at, '', note].map(csvCell).join(',') + '\n');
+  return { mutation: o.voidId, order: entry.order, voidedStart: target.start, voidedMinutes: target.minutes };
+}
+
 function status(o) {
   const p = paths(o);
   const order = readOrder(p);
@@ -199,8 +260,14 @@ function check(o) {
 // ─── CLI ─────────────────────────────────────────────────────
 
 function parseArgs(argv) {
-  const [cmd, ...rest] = argv;
+  let [cmd, ...rest] = argv;
   const o = {};
+  if (cmd === '--void') {
+    if (rest.length < 1 || rest[0].startsWith('--')) throw new Error('usage: --void <mutationId> --reason "text"');
+    o.voidId = rest[0];
+    rest = rest.slice(1);
+    cmd = 'void';
+  }
   const pos = [];
   for (let i = 0; i < rest.length; i++) {
     const k = rest[i];
@@ -209,7 +276,7 @@ function parseArgs(argv) {
       const v = rest[++i];
       const key = k.slice(2);
       if (['kit', 'specs', 'log', 'order', 'state', 'summary'].includes(key)) o[key] = path.resolve(v);
-      else if (['seed', 'ids', 'notes'].includes(key)) o[key] = v;
+      else if (['seed', 'ids', 'notes', 'reason'].includes(key)) o[key] = v;
       else throw new Error(`unknown option ${k}`);
     } else pos.push(k);
   }
@@ -243,6 +310,11 @@ function main(argv = process.argv.slice(2), log = (s) => console.log(s)) {
       log(`stopped ${r.mutation}: ${r.minutes} minute(s) logged`);
       return r;
     }
+    case 'void': {
+      const r = voidRow(o);
+      log(`voided the row of ${r.mutation} (started ${r.voidedStart}, ${r.voidedMinutes} min); it is due again`);
+      return r;
+    }
     case 'status': {
       const r = status(o);
       for (const m of r.mutations) log(`${String(m.order).padStart(2)}. ${m.id}  ${m.state}`);
@@ -256,11 +328,11 @@ function main(argv = process.argv.slice(2), log = (s) => console.log(s)) {
       return r;
     }
     default:
-      throw new Error('usage: maintenance-timer.js init|next|start <id>|stop|status|check [options]');
+      throw new Error('usage: maintenance-timer.js init|next|start <id>|stop|status|check|--void <id> --reason "text" [options]');
   }
 }
 
-module.exports = { main, init, next, start, stop, status, check, seededOrder, snapshotDir, diffSnapshot, mulberry32, HEADER };
+module.exports = { main, init, next, start, stop, status, check, voidRow, logState, seededOrder, snapshotDir, diffSnapshot, mulberry32, HEADER };
 
 if (require.main === module) {
   try {

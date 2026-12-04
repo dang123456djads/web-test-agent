@@ -129,3 +129,45 @@ test('no timing happens by itself: init/status/next/check never create a log row
   assert.strictEqual(fs.readFileSync(k.log, 'utf8'), t.HEADER + '\n');
   assert.ok(!fs.existsSync(path.join(k.dir, 'maintenance-timer.state.json')));
 });
+
+test('--void appends a voiding row, never deletes a row, and makes the mutation due again', () => {
+  const k = kit();
+  t.init({ ...k.o, ids: 'm1,m2', seed: '1' });
+  const order = t.seededOrder(['m1', 'm2'], 1);
+  t.start({ ...k.o, mutation: order[0], now: clock('2026-01-01T10:00:00.000Z') });
+  t.stop({ ...k.o, now: clock('2026-01-01T10:05:00.000Z') });
+  const before = fs.readFileSync(k.log, 'utf8');
+  assert.deepStrictEqual(t.next(k.o).mutation, order[1]);
+  const lines = [];
+  t.main(['--void', order[0], '--reason', 'phone call, timer ran, not a real repair', '--kit', k.dir], (s) => lines.push(s));
+  const after = fs.readFileSync(k.log, 'utf8');
+  assert.ok(after.startsWith(before), 'existing rows are untouched, the file only grew');
+  const rows = after.trim().split('\n');
+  assert.strictEqual(rows.length, before.trim().split('\n').length + 1);
+  assert.match(rows[rows.length - 1], /^[^,]+,\d+,,2\d{3}-.*,,"VOID: phone call, timer ran, not a real repair \(voids the row started 2026-01-01T10:00:00\.000Z, 5 min\)"$/);
+  assert.match(lines[0], /voided/);
+  assert.strictEqual(t.next(k.o).mutation, order[0]); // due again, earlier than order[1]
+  assert.deepStrictEqual(t.status(k.o).mutations.map((m) => m.state), ['todo', 'todo']);
+  // redo, then void only the latest valid row
+  t.start({ ...k.o, mutation: order[0], now: clock('2026-01-01T11:00:00.000Z') });
+  t.stop({ ...k.o, now: clock('2026-01-01T11:02:00.000Z') });
+  assert.strictEqual(t.logState(k.log).valid.length, 1);
+  assert.strictEqual(t.logState(k.log).valid[0].minutes, '2');
+  assert.strictEqual(t.logState(k.log).voided.length, 1);
+});
+
+test('--void refuses: no reason, unknown mutation, nothing to void, repair open', () => {
+  const k = kit();
+  t.init({ ...k.o, ids: 'm1,m2', seed: '1' });
+  const order = t.seededOrder(['m1', 'm2'], 1);
+  assert.throws(() => t.main(['--void', order[0], '--kit', k.dir], () => {}), /--reason/);
+  assert.throws(() => t.main(['--void', order[0], '--reason', '  ', '--kit', k.dir], () => {}), /--reason/);
+  assert.throws(() => t.main(['--void', 'nope', '--reason', 'x', '--kit', k.dir], () => {}), /not in the order file/);
+  assert.throws(() => t.main(['--void', order[0], '--reason', 'x', '--kit', k.dir], () => {}), /no valid row/);
+  assert.throws(() => t.main(['--void'], () => {}), /usage/);
+  t.start({ ...k.o, mutation: order[0] });
+  assert.throws(() => t.main(['--void', order[0], '--reason', 'x', '--kit', k.dir], () => {}), /is open/);
+  t.stop(k.o);
+  t.main(['--void', order[0], '--reason', 'x', '--kit', k.dir], () => {});
+  assert.throws(() => t.main(['--void', order[0], '--reason', 'again', '--kit', k.dir], () => {}), /no valid row/); // already void
+});
