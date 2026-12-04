@@ -1,98 +1,99 @@
-# RQ4 measurement protocol – DRAFT for discussion with the advisor
+# RQ4 measurement protocol – DRAFT
 
-> **DRAFT. NOT pre-registered.** Written 2026-11-11 by Claude Code for the author, to be discussed with the advisor.
-> Nothing here is binding until it is frozen in a pre-registration document, as was done for RQ3 (`docs/rq3-analysis-plan.md`).
+> **DRAFT, not registered; consistent with addendum v1.4 as of 2026-12-04.**
+> First written 2026-11-11 by Claude Code for the author. Revised 2026-12-04 (second review, task R3) to follow `docs/rq3-analysis-plan-v1.4-addendum.md` (addendum v1.4), which is the registered design for RQ4.
+> Where this draft and the addendum differ, the addendum wins. This file is a working aid, not a pre-registration; it is not copied to a registered location.
 > Every number below already exists in the repository, with its file named. No new result is claimed.
 
 ## 1. Research question
 
 **RQ4:** Does the agent reduce maintenance effort, i.e. the time spent and the number of manual interventions needed to keep tests working?
 
-## 2. Definitions (proposed)
+## 2. Definitions
 
-- **Maintenance event.** A UI/DOM change that breaks at least one test step of a suite that passed before the change. The unit is one *(mutation, test)* pair. In the existing data, this is one of the 23 breaking mutations of `experiments/mutations/mutation-suite.json`; the 2 controls are not maintenance events.
-- **Manual intervention.** Any human edit needed to make a broken test pass again on the mutated page:
-  - edit a locator;
-  - edit a step;
-  - edit an assertion;
-  - re-record a step.
-  The count is per maintenance event: 0 = the test passed without a human, ≥ 1 = the number of distinct edits.
+- **Maintenance event.** One of the 23 breaking mutations of `experiments/mutations/mutation-suite.json`. The 2 controls are not maintenance events; they only confirm that the baseline still passes (addendum §4).
+- **Manual intervention (count).** Addendum §4 defines it per arm:
+  - **Agent:** the mutations the self-healing does not resolve. Today that is 3 with the LLM (N = 1) and 9 for heuristic healing. The number is updated once there are at least 3 repeats.
+  - **Hand-written baseline:** the mutations that make at least one **valid** module fail in **all 3** repeats; there is no self-healing. Flaky cases are recorded separately.
 - **Unsafe repair.** A test that passes or "heals" by acting on the wrong element. It counts as a failure, not a saving. The existing reports count it as "unsafe heals".
-- **Repair time.** The wall-clock time from "the repairer is shown the failing test and the report" to "the test passes again on the mutated page and still passes on the original page". Measured with a stopwatch log, in seconds. Reading time is included; waiting for runs is recorded separately.
-- **Residual manual interventions (agent arm).** The maintenance events the agent does not recover, which still need a human.
+- **Maintenance time.** Addendum §4:
+  - **Agent:** machine time of self-healing plus the manual repair time of the remaining mutations.
+  - **Baseline:** the manual repair time per mutation, measured with a stopwatch (§5).
 
 ## 3. Two arms on the same mutation set
 
 | Arm | What it is | How a break is handled |
 |---|---|---|
-| **H: hand-written Playwright suite** | The same scenarios as fixed locators, without grounding or healing. The existing `baseline` configuration is the closest proxy in the repo. A real hand-written `.spec.ts` suite does not exist yet. | Every break needs a human. |
-| **A: agent** | The same scenarios run through grounding and self-healing (`grounding-only` / `full-agent`, with or without the LLM fallback). | Breaks it recovers need 0 interventions; the rest are residual and go to a human. |
+| **H: hand-written Playwright baseline** | One CommonJS module per frozen spec (10 modules), written from the 10 frozen specs and the clean app only, frozen with its own hash table (`docs/rq3-baseline-freeze-v1.md`, tag `rq3-baseline-freeze-v1`) **before** any run on defects or mutations (addendum §2–§3). It does not exist yet. The `baseline` configuration of the mutation matrices (stored locators, no healing) is only a proxy until then. | Every break needs a human. |
+| **A: agent** | The same specs run through grounding and self-healing (`grounding-only` / `full-agent`, with or without the LLM fallback). | Breaks it recovers need 0 interventions; the rest go to a human. |
 
 Both arms use the same 25 mutations (23 breaking + 2 controls) on the same demo page.
 
-## 4. What can be measured automatically from existing data
+## 4. What can be counted from existing data
 
-Intervention **counts** follow directly from the recovery counts. Time does not (§5).
+Intervention **counts** for the agent follow directly from the recovery counts. Time does not (§5).
 
-| Source (in `web-test-agent/`) | Arm | LLM | Recovered / 23 | Residual interventions (lower bound) | Unsafe heals | Repeats |
+| Source (in `web-test-agent/`) | Arm | LLM | Recovered / 23 | Unresolved (lower bound) | Unsafe heals | Repeats |
 |---|---|---|---|---|---|---|
-| `reports/mutations/mutation-matrix-2026-10-29T10-43-22-631Z.md` | baseline (proxy for H) | no | 0/23 | 23 | 0 | 3 |
+| `reports/mutations/mutation-matrix-2026-10-29T10-43-22-631Z.md` | baseline configuration (proxy for H) | no | 0/23 | 23 | 0 | 3 |
 | same file | grounding-only | no | 14/23 | 9 | 0 | 3 |
 | same file | full-agent | no | 14/23 | 9 | 0 | 3 |
 | `reports/mutations/mutation-matrix-2026-11-08T02-09-24-352Z.md` (re-run on main) | baseline / grounding-only / full-agent | no | 0 / 14 / 14 | 23 / 9 / 9 | 0 | 3 |
 | `reports/mutations/mutation-matrix-2026-10-29T07-20-04-866Z.md` | grounding-only / full-agent | gemini-3.6-flash | 20/23 / 20/23 | 3 / 3 | 0 | **1 (N=1)** |
 
-- The 2026-11-08 re-run is identical, record for record, to the 2026-10-29 baseline. That is 225 records with 0 differences (`docs/PROVENANCE-ADDENDA.md`).
-- **The three residual cases with the LLM** are `inputs_reordered`, `nav_links_reordered` and `decoy_takes_old_id`. All are `wrong_element` breakages, which no configuration recovers (`reports/mutations/PROVENANCE-rerun.md`).
-- **Sensitivity.** The full-agent no-LLM sweep is in `reports/sensitivity/SENSITIVITY.md`. Recovery ranges from 12 to 14 out of 23, and some settings produce one unsafe heal. The grounding-only sweep is in `reports/sensitivity-grounding/SENSITIVITY-GROUNDING.md`.
-- **"Lower bound" means one intervention per residual event.** A real repair may need more than one edit; §5 measures that.
+- **Re-run.** The 2026-11-08 re-run matches the 2026-10-29 run record for record: 225 records, 0 differences (`docs/PROVENANCE-ADDENDA.md`).
+- **The three residual cases with the LLM** are `inputs_reordered`, `nav_links_reordered` and `decoy_takes_old_id`. All are `wrong_element` breakages (`reports/mutations/PROVENANCE-rerun.md`).
+- **The ambiguous decoy.** One of the 9 heuristic failures, `decoy_duplicate_login_btn` (`expectation: ambiguous`), is a deliberate safe refusal (`healingStatus: rejected`), not a missed heal (second review R1).
+- **Sensitivity.** The full-agent no-LLM sweep is in `reports/sensitivity/SENSITIVITY.md`; the grounding-only sweep is in `reports/sensitivity-grounding/SENSITIVITY-GROUNDING.md`.
+- **Baseline counts.** The interventions for the hand-written baseline (arm H) need its frozen mutation matrix. They are "no data yet" until then.
 
-Read as a hypothesis, not a result: on this suite the agent removes 14 of 23 interventions without an LLM (14 of 23 events need no human). With the LLM it removes 20 of 23, in one run only.
+## 5. Stopwatch protocol (arm H, addendum §4)
 
-## 5. What needs a human repair study (stopwatch)
+- **Repairer: one person, the author.** The author is also the baseline writer and the measurer.
+  - Addendum v1.4 fixes a single repairer who is the baseline writer (§5, "Người sửa cũng là người viết").
+  - Who the writer is was left open in the addendum (§6: proposal "Một bạn cùng khóa"; §5: "Nếu tác giả tự viết baseline ..."). The choice of the author as writer must be recorded with a date, as §6 requires, before the baseline is written.
+  - An earlier version of this draft asked for "at least 3 repairers, never the author". That requirement is withdrawn: it was never registered, and the addendum fixes a single repairer.
+- **Material.** Each of the breaking mutations that break the frozen baseline, applied **separately** to the frozen suite.
+- **Order.** Randomised, with the seed written in the log.
+  - `tools/baseline-runner/maintenance-timer.js init` writes a seeded permutation (mulberry32 + Fisher–Yates) once and never overwrites it.
+  - `start` accepts only the mutation that is due.
+- **Clock.** Runs from the moment the repairer sees the spec fail to the moment all 10 specs pass again on that mutated build (`start` / `stop`).
+- **Restore between mutations.** After each repair the suite is restored to the frozen version. `start` refuses to run while any file of the suite differs from the snapshot taken at `init`, or while an extra file exists.
+- **Log.** `baseline-kit/maintenance-log.csv` (header `mutation_id,order,start,stop,minutes,notes`), one row appended per `stop`. The addendum also asks for the files changed and the number of lines changed (§4). The timer has no columns for them yet, so they are written in `notes` until the author decides otherwise (see the review report).
+- **Void rule.** A measurement found to be invalid (a wrong build, an interruption) is never deleted or edited.
+  - `maintenance-timer.js --void <mutationId> --reason "text"` appends a row whose notes start with `VOID:`. That row cancels the latest earlier row of the same mutation, which becomes due again.
+  - Voided rows stay in the file.
+  - The void command is on the unmerged branch `tool/maintenance-timer-void`.
+- **Agent arm.** The agent's maintenance time is the self-healing run time from the mutation matrix plus the manual repair time of its unresolved mutations, measured the same way.
 
-The data cannot say how long a human needs, nor whether a residual case is faster to fix with the agent's report than without it. Proposed design:
+### Known bias
 
-- **Material.**
-  - For arm H: the 23 breaking mutations, each as a failing test plus the v1 failure output.
-  - For arm A: only the residual events, each with the agent's report v2 (healing candidates, screenshots, reason).
-- **Who repairs.** At least 3 repairers, ideally students who did not write the suite or the mutations, never the author. Each repairs events from both arms in a counterbalanced order (half start with H, half with A), so learning effects cancel out.
-- **Sample.** All 23 events in arm H, and all residual events in arm A (9 without LLM; 3 with LLM, if the LLM arm is kept).
-  - With 3 repairers that is about 3 × (23 + 9) = 96 repairs, around 1.5–2.5 hours each repairer at about 3–5 minutes per repair *(estimate, to be checked in a 2-event pilot)*.
-- **Recording.** Per repair:
-  - start/stop timestamps;
-  - number of edits (from the diff);
-  - success on the mutated page;
-  - success on the original page (no regression);
-  - which element was used.
-  A small logging script is enough (no new dependency).
-- **Blinding limits.** Repairers cannot be blind to the arm: an agent report looks different. The person timing must not be the author. The scoring of "repair correct" should be automatic (tests pass on both pages).
-- **Outcome measures.**
-  - Interventions per event (H vs A).
-  - Total repair minutes per suite: H = sum over 23 events; A = sum over residual events plus the agent's run time.
-  - Unsafe repairs in each arm.
+Addendum v1.4 §5 names this bias itself: "Người sửa cũng là người viết nên sửa nhanh hơn thực tế; đây là thiên lệch có lợi cho baseline." The repairer is also the writer, so repairs are faster than they would be for someone else, which favours the baseline. The author also designed the mutations (addendum §5, "Tác giả biết danh sách lỗi"). Repair times are therefore a lower bound for arm H, and any saving attributed to the agent is conservative. This bias is reported next to every RQ4 number.
+
+### Extra repairers (optional)
+
+If more repairers ever become available, their times are reported as an **optional, separate** report, with its own plan and date. They never replace or average into the main RQ4 numbers, which remain the single-repairer measurement of addendum v1.4.
 
 ## 6. Threats to validity
 
-- **Single page.** One demo page and 25 mutations designed by the author: high risk of bias and low generality. A second application and externally designed mutations would reduce this.
-- **No real hand-written suite yet.** `baseline` is a proxy for arm H (stored locators, no healing), not a hand-written Playwright suite.
-- **LLM arm, N=1.** The served model may differ from the requested one, and 503/429 rates were observed earlier. Any LLM claim needs ≥ 3 repeats with the served model recorded.
-- **Counts vs effort.** Counting interventions treats a one-character locator edit like a step rewrite; repair time is needed to weigh them.
-- **Learning and fatigue** in the human study; mitigated by counterbalancing and breaks, not removed.
+- **Single page.** One demo page and 25 mutations designed by the author: high risk of bias and low generality.
+- **One writer, one repairer, one measurer.** The same person writes the baseline, repairs it and times it (§5, Known bias). Blinding is "behavioural" only (addendum §5).
+- **No hand-written suite yet.** Until the frozen baseline exists, `baseline` is a proxy for arm H (stored locators, no healing).
+- **LLM arm, N=1.** The served model may differ from the requested one, and 503/429 rates were observed earlier. Any LLM claim needs at least 3 repeats with the served model recorded.
+- **Counts vs effort.** Counting interventions treats a one-character locator edit like a step rewrite; repair time and the lines changed are needed to weigh them.
+- **Learning and fatigue.** The repairer gets faster over the sequence. The random order spreads this effect but does not remove it.
 - **Ceiling of the scenario set.** The `wrong_element` cases are never recovered. RQ4 must report them as a limit, not hide them.
 
-## 7. Pre-registration plan (before any human study)
+## 7. Status
 
-1. The advisor and the author settle §2–§5: definitions, arms, sample, outcome measures and analysis (descriptive; paired comparison per event if repairers do both arms).
-2. Freeze the plan in `docs/rq4-analysis-plan.md`, with SHA-256 hashes of the mutation suite, the hand-written suite (once it exists) and the logging script, as in `docs/rq3-analysis-plan.md` §8.
-3. Run a 2-event pilot. It may change only timing logistics, recorded as an amendment, not the measures.
-4. Run the study. Report every repair, including failed and unsafe ones.
+- The registered design is addendum v1.4. This draft adds no new rule.
+- Before the first timed repair:
+  - the hand-written baseline must be frozen (addendum §3, step 4);
+  - its defect and mutation runs must be done once (step 5).
+- Every repair is reported, including failed, unsafe and voided ones.
 
-## 8. Open questions for the advisor
+## 8. Open questions
 
-1. Is `baseline` acceptable as arm H, or must a real hand-written Playwright suite be written, and by whom (blind to the mutations)?
-2. Is the intervention **count** from existing data enough for RQ4, or is the stopwatch repair study required?
-3. Who can serve as repairers, and how many? Is 3 enough?
-4. Should the LLM arm be part of RQ4, given N=1 so far and the need for a paid key?
-5. Should RQ4 wait for a second application (e.g. a shop app), or be stated as limited to the demo page?
-6. How should the agent's own run time count against the saved human time?
+1. Should the timer gain `files_changed` / `lines_changed` columns (addendum §4), or are they kept in `notes`?
+2. How should the agent's own run time count against the saved human time? Addendum §4 adds them; the unit (machine seconds vs human minutes) still has to be stated.
+3. Should RQ4 be stated as limited to the demo page? TodoMVC is used for RQ1 only, with no mutations (addendum §6).
