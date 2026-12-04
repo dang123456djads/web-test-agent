@@ -4,7 +4,7 @@
   "feature": "Thêm việc và đánh dấu hoàn thành",
   "startUrl": "http://127.0.0.1:8282/",
   "requirement": "Kiểm thử thêm việc mới và đánh dấu hoàn thành: nhập tên việc rồi nhấn Enter, thêm nhiều việc, đánh dấu một việc hoàn thành và bỏ đánh dấu, và nhập khoảng trắng thì không thêm việc.",
-  "testData": "không cần đăng nhập; việc mẫu: Mua sữa, Viết báo cáo, Học bài",
+  "testData": "không cần đăng nhập; việc mẫu: Mua sữa, Viết báo cáo",
   "expectedOutcomes": [
     "Ban đầu danh sách trống",
     "Nhập Mua sữa rồi nhấn Enter -> danh sách có 1 việc Mua sữa, ô nhập trống và hiển thị 1 item left",

@@ -7,8 +7,8 @@
   "testData": "không cần đăng nhập; việc mẫu: Mua sữa, Viết báo cáo, Học bài",
   "expectedOutcomes": [
     "Nhấp đúp Mua sữa, sửa thành Mua sữa tươi rồi nhấn Enter -> việc hiển thị Mua sữa tươi",
-    "Nhấp đúp, sửa rồi nhấn Escape -> tên việc giữ nguyên",
-    "Xoá một việc -> việc biến khỏi danh sách và số việc còn lại giảm",
+    "Nhấp đúp Mua sữa, sửa thành Mua sữa tươi rồi nhấn Escape -> việc vẫn hiển thị Mua sữa",
+    "Có 3 việc, xoá Viết báo cáo -> việc đó biến khỏi danh sách, còn Mua sữa và Học bài, và hiển thị 2 items left",
     "Hoàn thành một việc rồi bấm Clear completed -> việc đã hoàn thành bị xoá, việc chưa hoàn thành còn lại",
     "Khi không có việc hoàn thành thì không thấy nút Clear completed"
   ],

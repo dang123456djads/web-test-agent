@@ -5,8 +5,10 @@
 //   node tools/research/check-todomvc-specs.js --official  # run the frozen src/rq3/check-specs.ts on the same folder
 // Both modes start web-test-agent/apps/serve-todomvc.js in-process on http://127.0.0.1:8282 first.
 // The check semantics copy src/rq3/check-specs.ts (fresh browser context per verification case, 100 ms after each
-// action, text checks on the first match with whitespace collapsed) and add three actions that the frozen checker
-// does not support: { "dblclick": sel }, { "hover": sel }, { "reload": true }. Exit code 1 when any check fails.
+// action, text checks on the first match with whitespace collapsed) and add what the frozen checker does not
+// support: the actions { "dblclick": sel }, { "hover": sel }, { "reload": true }, { "back": true } (browser Back),
+// and a per-case "startUrl" (same origin only) to open the page directly at a filter address.
+// Exit code 1 when any check fails.
 const path = require('path');
 const fs = require('fs');
 const { spawn } = require('child_process');
@@ -24,6 +26,7 @@ async function act(page, a) {
   else if ('dblclick' in a) await page.dblclick(a.dblclick, { timeout: 3000 });
   else if ('hover' in a) await page.hover(a.hover, { timeout: 3000 });
   else if ('reload' in a) await page.reload({ waitUntil: 'load' });
+  else if ('back' in a) await page.goBack({ waitUntil: 'load' });
   else if ('click' in a) await page.click(a.click, { timeout: 3000 });
   else throw new Error(`unknown action ${JSON.stringify(a)}`);
   await page.waitForTimeout(100);
@@ -73,7 +76,10 @@ async function ownCheck() {
         page.on('request', (r) => { if (!r.url().startsWith(ORIGIN) && !r.url().startsWith('data:')) external++; });
         const rs = [];
         try {
-          await page.goto(spec.startUrl, { waitUntil: 'load' });
+          // A case may open the page directly at another local address (routing spec); never off-origin.
+          const start = v.startUrl ?? spec.startUrl;
+          if (!start.startsWith(`${ORIGIN}/`)) throw new Error(`startUrl off origin: ${start}`);
+          await page.goto(start, { waitUntil: 'load' });
           for (const a of v.actions) await act(page, a);
           for (const c of v.checks) rs.push(await evaluate(page, c));
         } catch (err) {

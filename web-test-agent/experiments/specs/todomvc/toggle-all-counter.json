@@ -9,7 +9,7 @@
     "Có 3 việc chưa hoàn thành -> hiển thị 3 items left",
     "Chọn tất cả -> cả 3 việc hoàn thành và hiển thị 0 items left",
     "Bỏ chọn tất cả -> cả 3 việc chưa hoàn thành và hiển thị 3 items left",
-    "Chỉ còn 1 việc chưa hoàn thành -> hiển thị 1 item (số ít)"
+    "Hoàn thành Mua sữa và Viết báo cáo, chỉ còn Học bài chưa hoàn thành -> hiển thị 1 item left (số ít)"
   ],
   "notes": "Drafted by an AI assistant from the public TodoMVC specification, to be reviewed by the author; not derived from the app source. Observed on the clean app: the 'select all' control is the arrow left of the input (label 'Mark all as complete', its checkbox is visually hidden); the counter reads '3 items left', '0 items left' and, in the singular, '1 item left'.",
   "verification": [
