@@ -166,30 +166,43 @@ function countControlRecords(files) {
 
 // ─── RQ3: defect matrices and the kill rule ──────────────────
 
-/** kill rule of plan v1.3 over one configuration of a defect matrix (or a hand-written baseline matrix) */
-function killRule(records, scenarioIds, catalogIds, filter = () => true) {
+/**
+ * kill rule of plan v1.3 (section 2) over one configuration of a defect matrix (or a hand-written baseline matrix).
+ * `repeats` = the matrix's --repeat: valid needs that many clean runs, all PASS; a kill needs that many runs
+ * under the defect, all FAIL (a cell with missing runs is incomplete, not a kill). A cell with llmErrors > 0
+ * is llm_error and is not counted. Without `repeats` every recorded run must agree (legacy behaviour).
+ */
+function killRule(records, scenarioIds, catalogIds, filter = () => true, repeats = null) {
   const ids = scenarioIds.filter(filter);
   const recs = records.filter((r) => ids.includes(r.scenarioId));
+  const full = (rs) => rs.length > 0 && (repeats === null || rs.length === repeats);
   const valid = new Set();
   for (const s of ids) {
     const clean = recs.filter((r) => r.scenarioId === s && r.defectId === null);
-    if (clean.length && clean.every((r) => r.verdict === 'PASS')) valid.add(s);
+    if (full(clean) && clean.every((r) => r.verdict === 'PASS')) valid.add(s);
   }
   const detected = new Set();
   const killedBy = {};
   let flakyCells = 0;
+  let llmErrorCells = 0;
+  let incompleteCells = 0;
   for (const d of catalogIds) {
     for (const s of valid) {
       const cell = recs.filter((r) => r.scenarioId === s && r.defectId === d);
       if (!cell.length) continue;
+      if (cell.some((r) => (r.llmErrors || 0) > 0)) {
+        llmErrorCells++;
+        continue;
+      }
       const fails = cell.filter((r) => r.verdict === 'FAIL').length;
-      if (fails === cell.length) {
+      if (fails === cell.length && full(cell)) {
         detected.add(d);
         (killedBy[d] = killedBy[d] || []).push(s);
-      } else if (fails > 0) flakyCells++;
+      } else if (fails > 0 && fails < cell.length) flakyCells++;
+      else if (fails > 0) incompleteCells++;
     }
   }
-  return { scenarios: ids.length, valid: valid.size, detected, detectedCount: detected.size, flakyCells, killedBy, validSet: valid };
+  return { scenarios: ids.length, valid: valid.size, detected, detectedCount: detected.size, flakyCells, llmErrorCells, incompleteCells, killedBy, validSet: valid };
 }
 
 function analyzeDefectMatrix(file, root) {
@@ -198,9 +211,9 @@ function analyzeDefectMatrix(file, root) {
   const configs = [...new Set(j.records.map((r) => r.configuration))];
   return configs.map((cfg) => {
     const recs = j.records.filter((r) => r.configuration === cfg);
-    const k = killRule(recs, j.scenarioIds, catalogIds);
+    const repeats = Number(j.repeat) > 0 ? Number(j.repeat) : new Set(recs.map((r) => r.repeat)).size;
+    const k = killRule(recs, j.scenarioIds, catalogIds, () => true, repeats);
     const metric = (j.metrics || []).find((m) => m.configuration === cfg);
-    const repeats = new Set(recs.map((r) => r.repeat)).size;
     return {
       file,
       rel: path.relative(root, file).replace(/\\/g, '/'),
@@ -262,12 +275,19 @@ function analyzeGeneration(root, set, generations = 3) {
     const k = `${r.specId}#${r.repeat}`;
     if (!latest.has(k) || latest.get(k).at <= r.at) latest.set(k, r);
   }
-  const done = [...latest.values()].filter((r) => r.status === 'completed');
+  // plan v1.3 section 7: generation_error is a real result (0 scenarios, never rerun); invalid_* units are not counted
+  const counts = (r) => r.status === 'completed' || r.status === 'generation_error';
+  const done = [...latest.values()].filter(counts);
   const statuses = {};
   for (const r of latest.values()) statuses[r.status] = (statuses[r.status] || 0) + 1;
   const accepted = done.reduce((a, r) => a + (r.accepted || 0), 0);
   const generated = done.reduce((a, r) => a + (r.generated || 0), 0);
-  return { set, runs, found: true, expectedUnits, completed: done.length, statuses, accepted, generated, lines: lines.length, doneUnits: done.map((r) => `${r.specId}#r${r.repeat}`) };
+  // a generation is analysed only with every spec of the set counted (section 7, A5)
+  const completeGenerations = [];
+  for (let k = 1; k <= generations; k++) {
+    if (set.specIds.every((id) => { const u = latest.get(`${id}#${k}`); return u && counts(u); })) completeGenerations.push(k);
+  }
+  return { set, runs, found: true, expectedUnits, completed: done.length, statuses, accepted, generated, lines: lines.length, doneUnits: done.map((r) => `${r.specId}#r${r.repeat}`), completeGenerations };
 }
 
 // ─── RQ4 ─────────────────────────────────────────────────────
@@ -307,8 +327,13 @@ function baselineBreaks(mutFile, defFile) {
   if (defFile) {
     const d = readJson(defFile);
     const clean = d.records.filter((r) => r.defectId === null);
-    validModules = new Set(d.scenarioIds.filter((s) => clean.some((r) => r.scenarioId === s) && clean.filter((r) => r.scenarioId === s).every((r) => r.verdict === 'PASS')));
+    const dRep = Number(d.repeat) > 0 ? Number(d.repeat) : null;
+    validModules = new Set(d.scenarioIds.filter((s) => {
+      const cs = clean.filter((r) => r.scenarioId === s);
+      return cs.length > 0 && (dRep === null || cs.length === dRep) && cs.every((r) => r.verdict === 'PASS');
+    }));
   }
+  const mRep = Number(m.repeat) > 0 ? Number(m.repeat) : null;
   const key = (r) => r.scenarioId || r.specId || r.moduleId || r.module;
   const breaks = {};
   for (const c of m.catalog.filter((x) => !controls.has(x.id))) {
@@ -316,7 +341,7 @@ function baselineBreaks(mutFile, defFile) {
     const mods = [...new Set(recs.map(key))];
     breaks[c.id] = mods.some((mod) => {
       const rs = recs.filter((r) => key(r) === mod);
-      return rs.length > 0 && rs.every((r) => r.verdict === 'FAIL');
+      return rs.length > 0 && (mRep === null || rs.length === mRep) && rs.every((r) => r.verdict === 'FAIL');
     });
   }
   return { breaks, validityKnown: Boolean(validModules) };
@@ -465,21 +490,26 @@ function build(opts) {
     const setDir = path.join(root, 'experiments', 'generated-rq3-v1.3', s.specVersion);
     const matrix = defRows.filter((a) => a.scenariosPath.replace(/\\/g, '/').includes(`generated-rq3-v1.3/${s.specVersion}`) && a.configuration === 'baseline').pop();
     const g = gens[s.specVersion];
-    const complete = g && g.found && g.completed === g.expectedUnits;
-    if (!matrix || !complete) {
-      const why = !matrix ? NO_DATA : `${NO_DATA} (generation incomplete: ${g.completed}/${g.expectedUnits} units)`;
+    // A5: only generations with every spec counted enter DDR_union and DDR_per_generation; the others are listed
+    const gensOk = g && g.found ? g.completeGenerations : [];
+    if (!matrix || !gensOk.length) {
+      const why = !matrix ? NO_DATA : `${NO_DATA} (no complete generation: ${g.completed}/${g.expectedUnits} units)`;
       md.push(`| ${s.specVersion} | ${why} | ${why} |`);
       out.rq3.push({ matrix: s.specVersion, kind: 'generated-set', ddr_union: NO_DATA, ddr_per_generation_mean: NO_DATA });
       continue;
     }
     const gmap = generationOf(setDir);
-    const perGen = [1, 2, 3].map((r) => killRule(matrix.records, matrix.scenarioIds, matrix.catalogIds, (id) => gmap[id] === r).detectedCount / matrix.totalDefects);
-    const union = matrix.kill.detectedCount / matrix.totalDefects;
-    const mean = perGen.reduce((a, b) => a + b, 0) / 3;
+    const kr = (f) => killRule(matrix.records, matrix.scenarioIds, matrix.catalogIds, f, matrix.repeats);
+    const perGen = gensOk.map((r) => kr((id) => gmap[id] === r).detectedCount / matrix.totalDefects);
+    const unionCount = kr((id) => gensOk.includes(gmap[id])).detectedCount;
+    const union = unionCount / matrix.totalDefects;
+    const mean = perGen.reduce((a, b) => a + b, 0) / perGen.length;
+    const excluded = [1, 2, 3].filter((r) => !gensOk.includes(r));
+    const exclTxt = excluded.length ? ` (generations ${gensOk.map((r) => `r${r}`).join(', ')}; excluded, incomplete: ${excluded.map((r) => `r${r}`).join(', ')})` : '';
     claims.add(`rq3.${s.specVersion}.union`, `${s.specVersion} DDR_union`, fix(union, 3), [matrix.file], DEF_CMD);
     claims.add(`rq3.${s.specVersion}.pergen`, `${s.specVersion} DDR_per_generation mean`, fix(mean, 3), [matrix.file], DEF_CMD);
-    md.push(`| ${s.specVersion} | ${matrix.kill.detectedCount}/${matrix.totalDefects} | ${fix(mean, 3)} / ${fix(Math.min(...perGen), 3)} / ${fix(Math.max(...perGen), 3)} |`);
-    out.rq3.push({ matrix: s.specVersion, kind: 'generated-set', ddr_union: union, ddr_per_generation_mean: mean, ddr_per_generation_min: Math.min(...perGen), ddr_per_generation_max: Math.max(...perGen) });
+    md.push(`| ${s.specVersion} | ${unionCount}/${matrix.totalDefects} | ${fix(mean, 3)} / ${fix(Math.min(...perGen), 3)} / ${fix(Math.max(...perGen), 3)}${exclTxt} |`);
+    out.rq3.push({ matrix: s.specVersion, kind: 'generated-set', ddr_union: union, ddr_per_generation_mean: mean, ddr_per_generation_min: Math.min(...perGen), ddr_per_generation_max: Math.max(...perGen), generations: gensOk });
   }
   if (!sets.length) md.push(`| (all) | ${NO_DATA} | ${NO_DATA} |`);
   md.push('');
