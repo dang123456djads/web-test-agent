@@ -9,7 +9,7 @@
     "Nhấp đúp Mua sữa, sửa thành Mua sữa tươi rồi nhấn Enter -> việc hiển thị Mua sữa tươi",
     "Nhấp đúp Mua sữa, sửa thành Mua sữa tươi rồi nhấn Escape -> việc vẫn hiển thị Mua sữa",
     "Có 3 việc, xoá Viết báo cáo -> việc đó biến khỏi danh sách, còn Mua sữa và Học bài, và hiển thị 2 items left",
-    "Hoàn thành một việc rồi bấm Clear completed -> việc đã hoàn thành bị xoá, việc chưa hoàn thành còn lại",
+    "Hoàn thành Học bài rồi bấm Clear completed -> Học bài bị xoá, Mua sữa và Viết báo cáo còn lại",
     "Khi không có việc hoàn thành thì không thấy nút Clear completed"
   ],
   "notes": "Drafted by an AI assistant from the public TodoMVC specification, to be reviewed by the author; not derived from the app source. Observed on the clean app: double-clicking a todo opens an edit box; the delete button (x) appears only while the pointer is over the todo; the button reads 'Clear completed' and is hidden while no todo is completed. Outcomes 1-3 use actions the frozen checker (src/rq3/check-specs.ts) does not support (dblclick, hover); they are checked by tools/research/check-todomvc-specs.js.",
@@ -69,12 +69,12 @@
         { "fill": ".new-todo", "value": "Mua sữa" }, { "press": ".new-todo", "key": "Enter" },
         { "fill": ".new-todo", "value": "Viết báo cáo" }, { "press": ".new-todo", "key": "Enter" },
         { "fill": ".new-todo", "value": "Học bài" }, { "press": ".new-todo", "key": "Enter" },
-        { "click": ".todo-list li:nth-child(1) .toggle" },
+        { "click": ".todo-list li:nth-child(3) .toggle" },
         { "click": ".clear-completed" }
       ],
       "checks": [
-        { "type": "text", "target": ".todo-list li:nth-child(1) label", "expected": "Viết báo cáo" },
-        { "type": "text", "target": ".todo-list li:nth-child(2) label", "expected": "Học bài" },
+        { "type": "text", "target": ".todo-list li:nth-child(1) label", "expected": "Mua sữa" },
+        { "type": "text", "target": ".todo-list li:nth-child(2) label", "expected": "Viết báo cáo" },
         { "type": "hidden", "target": ".todo-list li:nth-child(3)" },
         { "type": "hidden", "target": ".todo-list li.completed" }
       ]
