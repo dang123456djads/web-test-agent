@@ -1,0 +1,75 @@
+# Kế hoạch hoàn thành nghiên cứu
+
+**Đề tài:** Nghiên cứu và xây dựng AI Agent hỗ trợ kiểm thử ứng dụng Web
+**Hạn nộp:** chưa có (điền ở bước A3)
+
+Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell ở thư mục gốc.
+
+**Quyết định 22/12/2026:** tác giả tự quyết các thay đổi (đổi model sang Claude, thu gọn RQ4, phạm vi), không chờ ý kiến giảng viên. Mọi thay đổi vẫn được đăng ký bằng commit trước khi chạy.
+
+## Cách dùng file này
+
+- `[ ]` chưa làm · `[~]` đang làm · `[x]` xong. Bước của bạn thì sửa dấu tại đây, hoặc nhắn Claude "xong A3".
+- Bước có `kiểm: …` được lệnh `00` tự kiểm tra bằng dữ liệu thật, không dựa vào dấu tích.
+- `sau: …` là các bước phải xong trước. `tuỳ chọn` là phần cắt đầu tiên khi gần hạn nộp.
+- Giữ đúng dạng dòng `- [ ] **Mã** (Người; sau: …; kiểm: …; tuỳ chọn) Nội dung`, vì lệnh `00` đọc các dòng này.
+
+## A. Chốt phạm vi và nền tảng
+
+- [ ] **A3** (Bạn) Chốt giải thưởng hoặc hội thảo, điền hạn nộp ở đầu file này; xem thể lệ có bắt buộc giảng viên ký xác nhận không
+- [ ] **A4** (Bạn) Tìm người viết bộ test đối chứng: biết Playwright, chưa biết danh sách lỗi
+- [ ] **A5** (Bạn + Claude) Tổng quan tài liệu: đọc toàn văn Malhotra 2026 và các bài liên quan, lập bảng so sánh, chốt điểm mới
+- [ ] **A6** (Bạn) Sao lưu toàn bộ thư mục dự án ra ổ khác hoặc đám mây (repo chưa push)
+
+## B. RQ1 – Sinh kịch bản
+
+- [ ] **B1** (Claude; kiểm: addendum-v1.5) Đăng ký phụ lục v1.5 trước khi chạy
+- [ ] **B2** (Claude; sau: B1; kiểm: rq1-units) Sinh kịch bản: 5 chức năng × 2 bộ yêu cầu × 3 lần = 30 lượt
+- [x] **B3** (Claude; sau: B2; kiểm: rq1-clean) Chạy mỗi kịch bản 3 lần trên trang sạch
+- [ ] **B4** (Claude; sau: B3; kiểm: rq1-report) Viết bảng kết quả RQ1 và commit cùng dữ liệu gốc
+
+## C. RQ2 – Tự phục hồi
+
+- [ ] **C1** (Bạn) Quyết định model cho phần có LLM: Claude (chạy mới 3 lần) hay Gemini (thêm 2 lần)
+- [ ] **C2** (Claude; sau: C1) Đăng ký phụ lục cho lựa chọn ở C1, nối model vào phần tự phục hồi
+- [ ] **C3** (Claude; sau: C2) Chạy đủ 3 lần có LLM trên 23 thay đổi và 2 đối chứng
+- [ ] **C4** (Claude; sau: C3) Bảng kết quả RQ2: không cơ chế, heuristic, có LLM; số lần sửa nhầm phần tử
+
+## D. RQ3 – Phát hiện lỗi
+
+- [~] **D1** (Claude; sau: B4; kiểm: rq3-matrix) Chạy kịch bản của RQ1 trên 25 lỗi, 3 lần, không tự phục hồi
+- [ ] **D2** (Claude; sau: D1; kiểm: rq3-secondary) Phân tích phụ: chạy lại có tự phục hồi heuristic để xem lỗi có bị che không
+- [ ] **D3** (Bạn + Claude; sau: D1) Tính tỉ lệ phát hiện lỗi, phân loại lỗi bỏ sót; bạn quyết định các nhãn cần xem bằng tay
+
+## E. Đối chứng viết tay và RQ4
+
+- [ ] **E1** (Người viết đối chứng; sau: A4; kiểm: baseline-modules) Viết 10 file test từ yêu cầu, ghi giờ và ký xác nhận
+- [x] **E2** (Claude; kiểm: addendum-v1.6) Đăng ký thay đổi RQ4: chỉ đếm số lần cần người can thiệp, không bấm giờ
+- [ ] **E3** (Claude; sau: E1; kiểm: baseline-freeze) Kiểm tra trên trang sạch rồi đóng băng bộ đối chứng
+- [ ] **E4** (Claude; sau: E2, E3) Chạy bộ đối chứng một lần duy nhất (lặp 3) trên 25 lỗi và 25 thay đổi giao diện
+- [ ] **E5** (Claude; sau: E4, D3, C4) So sánh agent với đối chứng cho RQ3 và RQ4
+
+## F. Phần mở rộng
+
+- [ ] **F1** (Claude; sau: D2; tuỳ chọn) Thiết kế và đăng ký thử nghiệm "tự phục hồi có che lỗi không", thêm lỗi mất hoặc thay nhầm phần tử
+- [ ] **F2** (Claude; sau: F1; tuỳ chọn) Chạy F1. Điểm quyết định: không thấy lỗi bị che thì chỉ báo cáo ngắn, không làm thêm
+- [ ] **F3** (Bạn; kiểm: todomvc-freeze; tuỳ chọn) Duyệt và đóng băng 5 yêu cầu của TodoMVC
+- [ ] **F4** (Claude; sau: F3, B4; tuỳ chọn) Đăng ký rồi sinh 15 lượt RQ1 trên TodoMVC, chạy trên bản sạch
+
+## G. Viết và nộp
+
+- [ ] **G1** (Claude; sau: B4, C4, D3, E5) Cập nhật bảng, biểu đồ và truy vết số liệu từ dữ liệu gốc
+- [ ] **G2** (Bạn + Claude; sau: A3, A5, G1) Viết báo cáo toàn văn theo mẫu của đơn vị tổ chức, nêu rõ hạn chế
+- [ ] **G3** (Claude; sau: G1) Gói tái lập: hướng dẫn chạy lại, kiểm tra trên bản sao sạch
+- [ ] **G4** (Bạn + Claude; sau: G1) Bản demo và video dự phòng
+- [ ] **G5** (Bạn; sau: G2) Tự rà soát hoặc nhờ một người ngoài đề tài đọc, sửa báo cáo
+- [ ] **G6** (Bạn + Claude; sau: G2; tuỳ chọn) Bài báo ngắn cho hội thảo
+- [ ] **G7** (Bạn + Claude; sau: G4, G5) Slide hoặc poster, tập trình bày và trả lời phản biện
+- [ ] **G8** (Bạn; sau: G3, G5) Nộp hồ sơ
+
+## Nguyên tắc không được phá
+
+1. Đăng ký (commit) thay đổi kế hoạch **trước** khi chạy. Không chạy lại một lượt chỉ vì kết quả xấu.
+2. Không sửa 22 file đóng băng. Không gộp số liệu Gemini với Claude.
+3. Không cho người viết đối chứng xem lỗi, mã nguồn hay kết quả.
+4. Khi gần hạn nộp, cắt theo thứ tự: G6, F3–F4, F1–F2. Không cắt B, D, E.
