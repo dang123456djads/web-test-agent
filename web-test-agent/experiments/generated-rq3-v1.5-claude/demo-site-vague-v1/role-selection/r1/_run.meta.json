@@ -1,0 +1,131 @@
+{
+  "specSet": "vague",
+  "specVersion": "demo-site-vague-v1",
+  "specId": "role-selection",
+  "repeat": 1,
+  "specFile": "experiments/specs/demo-site-vague/role-selection.json",
+  "specHash": "ec8cb2dd604c95ec7bfa86334a4e20a6886b4cfa18e2ea188da6722e14829dc3",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 7,
+    "hash": "441fbdb4b2bfb54c45550b840cb22473db8db0ba35054c69890d53eafc2aa6ca"
+  },
+  "label": "rq3_vague_demo-site-vague-v1_role-selection_r1_2026-12-22T09-11-43-429Z",
+  "startedAt": "2026-12-22T09:11:43.430Z",
+  "status": "completed",
+  "generatedAt": "2026-12-22T09:12:04.798Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 5078,
+    "outputTokens": 2913,
+    "thinkingTokens": 0,
+    "totalTokens": 7991
+  },
+  "latencyMs": 21360,
+  "wallMs": 21368,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 5,
+    "acceptedCount": 5,
+    "verifiedCount": 0,
+    "weakOracleCount": 4,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 1,
+      "low": 4
+    },
+    "llmCalls": 1,
+    "inputTokens": 5078,
+    "outputTokens": 2913,
+    "thinkingTokens": 0,
+    "totalTokens": 7991,
+    "latencyMs": 21360
+  },
+  "verdicts": [
+    {
+      "scenarioId": "7b97b52e-d92f-46ac-8e42-554637d3b42d",
+      "name": "Chọn vai trò Admin",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "2c539e21-9cf8-4f2e-a94a-92ef65ea3490",
+      "name": "Chọn vai trò Tester",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "356d0050-2780-4bf3-8895-0deb1b192add",
+      "name": "Chọn vai trò Viewer",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "924aee0e-e060-4e0b-b251-5863c86e0f42",
+      "name": "Thay đổi vai trò từ Admin sang Viewer",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "68ca9729-1de6-4ead-a166-afc66aeb4836",
+      "name": "Bỏ chọn vai trò, quay về tùy chọn mặc định",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq3-v1.5-claude\\_generation-runs\\2026-12-22T09-11-43.430Z_rq1-slice1-v1.4_rq3_vague_demo-site-vague-v1_role-selection_r1_2026-12-22T09-11-43-429Z.json",
+  "runRecordError": null
+}

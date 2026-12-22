@@ -1,0 +1,111 @@
+{
+  "id": "cead3672-fdb1-44c9-9758-177eade434e6",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "cead3672-fdb1-44c9-9758-177eade434e6",
+    "name": "Đăng nhập lại bằng mật khẩu sai sau khi đăng xuất bị từ chối",
+    "description": "Kiểm tra phiên cũ đã kết thúc: sau khi đăng xuất, đăng nhập lại với mật khẩu sai không được vào dashboard.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "80fcad34-b768-4362-ac74-e34637366a4e",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "88657223-2cd1-4fd0-a19e-bd65cdf94dda",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "621fcb85-d4ae-4137-8bf2-b40bae7d2015",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "15997e9d-d40c-4fb2-a71e-92e912e93cbe",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "1ca51235-77ef-4843-a1e1-9f9ae873da3c",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "d1727e5c-1176-4cd2-8f7b-800b7f886aca",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "wrongpassword"
+        },
+        "targetDescription": "Password input",
+        "value": "wrongpassword"
+      },
+      {
+        "order": 7,
+        "action": {
+          "id": "10996309-a375-415f-96dd-0271146551b9",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Thông báo lỗi hiển thị khi mật khẩu sai"
+      },
+      {
+        "type": "element_visible",
+        "target": "#login-btn",
+        "description": "Người dùng vẫn ở trang đăng nhập"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:13:44.925Z",
+      "agentGoal": "Đăng nhập lại bằng mật khẩu sai sau khi đăng xuất bị từ chối",
+      "stepCount": 7,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

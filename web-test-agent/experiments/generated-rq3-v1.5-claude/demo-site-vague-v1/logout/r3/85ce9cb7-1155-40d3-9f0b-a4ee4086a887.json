@@ -1,0 +1,74 @@
+{
+  "id": "85ce9cb7-1155-40d3-9f0b-a4ee4086a887",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "85ce9cb7-1155-40d3-9f0b-a4ee4086a887",
+    "name": "Đăng xuất thành công sau khi đăng nhập hợp lệ",
+    "description": "Kiểm tra người dùng đã đăng nhập có thể đăng xuất từ dashboard bằng nút Đăng xuất.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "617fd8c0-2d33-4737-a9d3-1aa9391f633e",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "f8ed5b43-52e1-4aa4-b369-ffd0cb285b3f",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "5bff98d2-f14f-40c1-9b9d-dc3b8d077797",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "35f8063f-4ff5-49ce-b7f1-1610189a0b17",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Verify the login and logout flow completes without errors"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:20:14.153Z",
+      "agentGoal": "Đăng xuất thành công sau khi đăng nhập hợp lệ",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

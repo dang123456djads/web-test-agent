@@ -1,0 +1,117 @@
+{
+  "specSet": "vague",
+  "specVersion": "demo-site-vague-v1",
+  "specId": "counter",
+  "repeat": 1,
+  "specFile": "experiments/specs/demo-site-vague/counter.json",
+  "specHash": "24055660dbf075e9a86ece901f7d1a64d58333147489d2538593232db8d37040",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 7,
+    "hash": "441fbdb4b2bfb54c45550b840cb22473db8db0ba35054c69890d53eafc2aa6ca"
+  },
+  "label": "rq3_vague_demo-site-vague-v1_counter_r1_2026-12-22T09-10-13-074Z",
+  "startedAt": "2026-12-22T09:10:13.074Z",
+  "status": "completed",
+  "generatedAt": "2026-12-22T09:10:31.477Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 5076,
+    "outputTokens": 2601,
+    "thinkingTokens": 0,
+    "totalTokens": 7677
+  },
+  "latencyMs": 18393,
+  "wallMs": 18403,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 4,
+    "acceptedCount": 4,
+    "verifiedCount": 0,
+    "weakOracleCount": 2,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 2,
+      "low": 2
+    },
+    "llmCalls": 1,
+    "inputTokens": 5076,
+    "outputTokens": 2601,
+    "thinkingTokens": 0,
+    "totalTokens": 7677,
+    "latencyMs": 18393
+  },
+  "verdicts": [
+    {
+      "scenarioId": "b9e7cd19-a49c-467c-b18b-a2e1c20f1749",
+      "name": "Tăng bộ đếm một lần",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "319bce93-6d7e-49b0-95cc-1239a1629e52",
+      "name": "Tăng rồi giảm bộ đếm",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "d11f3670-8fad-40f5-971b-01b7593eb0dc",
+      "name": "Giảm bộ đếm ngay từ giá trị ban đầu",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "877660fb-fc4d-47ed-8e8f-428031b28d93",
+      "name": "Nhấn tăng bộ đếm nhiều lần liên tiếp",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq3-v1.5-claude\\_generation-runs\\2026-12-22T09-10-13.075Z_rq1-slice1-v1.4_rq3_vague_demo-site-vague-v1_counter_r1_2026-12-22T09-10-13-074Z.json",
+  "runRecordError": null
+}

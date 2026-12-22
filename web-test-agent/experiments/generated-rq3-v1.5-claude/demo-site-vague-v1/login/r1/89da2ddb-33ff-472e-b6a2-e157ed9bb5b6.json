@@ -1,0 +1,66 @@
+{
+  "id": "89da2ddb-33ff-472e-b6a2-e157ed9bb5b6",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "89da2ddb-33ff-472e-b6a2-e157ed9bb5b6",
+    "name": "Đăng nhập thất bại với mật khẩu sai",
+    "description": "Kiểm tra hệ thống báo lỗi khi email đúng nhưng mật khẩu sai",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "cd366f77-a652-415f-901f-6ad740093a5e",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "71bb5ed3-b212-4361-99d0-171a6b753862",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "wrongpassword"
+        },
+        "targetDescription": "Password input",
+        "value": "wrongpassword"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "04992546-ed6c-447d-a08f-a2cc84717f90",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Verify the error container becomes visible after a wrong password is submitted"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:10:53.557Z",
+      "agentGoal": "Đăng nhập thất bại với mật khẩu sai",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

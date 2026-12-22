@@ -1,0 +1,77 @@
+{
+  "id": "cd634340-fcbd-4965-b712-54af9a8c4480",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "cd634340-fcbd-4965-b712-54af9a8c4480",
+    "name": "Chọn vai trò Viewer",
+    "description": "Kiểm tra thông báo vai trò khi chọn Viewer sau khi đăng nhập hợp lệ",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "21a6edde-0fa3-4778-9685-a49b53d4f521",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "bcff80f8-2c8e-43ed-a994-3db4eeed1926",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "2c162141-96cb-41e3-bd8b-7c8fb11ae7c2",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "b1c5c026-7b4b-4987-aafe-4b1ab6306e11",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Viewer"
+        },
+        "targetDescription": "Ô Chọn vai trò",
+        "value": "Viewer"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "#role-message",
+        "expected": "Đã chọn vai trò: viewer",
+        "description": "Thông báo hiển thị vai trò viewer"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:14:45.542Z",
+      "agentGoal": "Chọn vai trò Viewer",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

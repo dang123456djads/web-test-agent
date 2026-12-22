@@ -1,0 +1,92 @@
+{
+  "id": "e9205b5d-1224-408c-8da4-8f899026a112",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "e9205b5d-1224-408c-8da4-8f899026a112",
+    "name": "Đăng xuất sau khi điều hướng sang Settings và quay lại Dashboard",
+    "description": "Kiểm tra chức năng đăng xuất vẫn hoạt động sau khi người dùng chuyển section và quay lại dashboard.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "fea3f86f-47c4-4ad3-8d96-0a7095bf8372",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "463ef220-6fc3-4c1d-ad52-3c26d41cf394",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "2925501b-e3f2-4f8d-a17a-60883447ba31",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "30acff8a-76b9-4ec2-869b-f8777846cb18",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Settings link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "555f4e35-d1a2-4e3f-9455-984b595d96f3",
+          "type": "click",
+          "target_description": "#settings-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (Settings section)"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "613654f9-b661-46b5-98da-07a78d75fd1f",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Verify logout after in-app navigation completes without errors"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:20:14.153Z",
+      "agentGoal": "Đăng xuất sau khi điều hướng sang Settings và quay lại Dashboard",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

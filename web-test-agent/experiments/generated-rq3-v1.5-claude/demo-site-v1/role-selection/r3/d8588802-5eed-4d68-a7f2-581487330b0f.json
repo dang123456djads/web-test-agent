@@ -1,0 +1,66 @@
+{
+  "id": "d8588802-5eed-4d68-a7f2-581487330b0f",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "d8588802-5eed-4d68-a7f2-581487330b0f",
+    "name": "Chưa chọn vai trò sau khi đăng nhập",
+    "description": "Đăng nhập hợp lệ và không chọn vai trò nào; ô Chọn vai trò hiển thị và không có thông báo vai trò.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Chưa có vai trò nào được chọn trước đó"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "b9858b45-becb-4ca7-866c-f073b2fff5ec",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "5939d3b4-280f-4132-9cf7-3a49cede691a",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "b61effc5-6a59-4014-8314-7b83e0384103",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#role-select",
+        "description": "Ô Chọn vai trò hiển thị trên Dashboard khi chưa chọn vai trò"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:19:08.189Z",
+      "agentGoal": "Chưa chọn vai trò sau khi đăng nhập",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "boundary",
+        "invalid"
+      ]
+    }
+  }
+}

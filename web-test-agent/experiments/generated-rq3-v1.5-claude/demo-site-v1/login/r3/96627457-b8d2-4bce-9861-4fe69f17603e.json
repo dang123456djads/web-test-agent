@@ -1,0 +1,72 @@
+{
+  "id": "96627457-b8d2-4bce-9861-4fe69f17603e",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "96627457-b8d2-4bce-9861-4fe69f17603e",
+    "name": "Đăng nhập thất bại khi bỏ trống email",
+    "description": "Để trống email và chỉ nhập mật khẩu hợp lệ, kiểm tra thông báo yêu cầu nhập đầy đủ.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang đăng nhập đã được tải tại URL đích",
+      "Người dùng chưa đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "5c991358-ac78-4425-bc8d-dc60265cb773",
+          "type": "fill",
+          "target_description": "#email",
+          "value": ""
+        },
+        "targetDescription": "Ô nhập Email",
+        "value": ""
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "8c1cb202-3c84-47b0-b44a-b02e474ebcbb",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Ô nhập Password",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "c9f27955-e029-4540-b06f-8a70738983a4",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "#error-message",
+        "expected": "Vui lòng nhập đầy đủ email và mật khẩu.",
+        "description": "Hiển thị thông báo yêu cầu nhập đầy đủ thông tin"
+      },
+      {
+        "type": "element_visible",
+        "target": "#login-btn",
+        "description": "Vẫn ở trang đăng nhập, nút Đăng nhập còn hiển thị"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:17:26.065Z",
+      "agentGoal": "Đăng nhập thất bại khi bỏ trống email",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "c26497d1-3317-4d43-b1b8-81b422505d12",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "c26497d1-3317-4d43-b1b8-81b422505d12",
+    "name": "Đăng nhập thất bại khi sai email",
+    "description": "Nhập email không tồn tại với mật khẩu đúng, kiểm tra thông báo lỗi và vẫn ở trang đăng nhập.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang đăng nhập đã được tải tại URL đích",
+      "Người dùng chưa đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "a0ed6073-0bac-465f-87ce-2016de579a59",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "invalid_user@example.test"
+        },
+        "targetDescription": "Ô nhập Email",
+        "value": "invalid_user@example.test"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "49fa4c2d-716f-43c1-abe1-fa5f1cec4982",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Ô nhập Password",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "232ff073-1942-449f-b150-cb78411be405",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "#error-message",
+        "expected": "Email hoặc mật khẩu không đúng.",
+        "description": "Hiển thị thông báo lỗi sai thông tin đăng nhập"
+      },
+      {
+        "type": "element_visible",
+        "target": "#login-btn",
+        "description": "Vẫn ở trang đăng nhập, nút Đăng nhập còn hiển thị"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:17:26.065Z",
+      "agentGoal": "Đăng nhập thất bại khi sai email",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

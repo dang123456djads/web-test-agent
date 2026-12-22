@@ -1,0 +1,83 @@
+{
+  "id": "8d30bd6a-4a27-48b8-b211-2593e44ee8f7",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "8d30bd6a-4a27-48b8-b211-2593e44ee8f7",
+    "name": "Điều hướng Dashboard → About → Dashboard",
+    "description": "Kiểm tra link About và nút quay lại Dashboard từ trang About.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "e797c42e-db0d-4c61-ace6-f4f04b8f4f7c",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "7c05915d-b81d-4115-8395-1a8efc436e60",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "4b19fea5-0ebb-4242-9aaa-b14fecca5b5a",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "c869dfcf-7e36-4f99-be99-c6e59ab517ee",
+          "type": "click",
+          "target_description": "#about-link"
+        },
+        "targetDescription": "About link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "5b902de4-064a-4f81-8438-6c8ae47cfa09",
+          "type": "click",
+          "target_description": "#about-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (About)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "No error occurs during the Dashboard - About - Dashboard round trip"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:20:38.260Z",
+      "agentGoal": "Điều hướng Dashboard → About → Dashboard",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "2ebf36aa-4720-48d2-9143-592a89c71ef4",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "2ebf36aa-4720-48d2-9143-592a89c71ef4",
+    "name": "Đăng nhập thất bại với email không tồn tại",
+    "description": "Kiểm tra hệ thống báo lỗi khi email đúng định dạng nhưng không phải tài khoản hợp lệ",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "7e80f3c9-0edc-4737-9ec3-1a7594b53d7f",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "invalid_user@example.test"
+        },
+        "targetDescription": "Email input",
+        "value": "invalid_user@example.test"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "8a372e70-abb3-4d58-bf24-499f0ccab5df",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "f65eb284-23fc-43f9-b3d6-769338cd1796",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Verify the error container becomes visible after submitting an unknown email"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:15:21.762Z",
+      "agentGoal": "Đăng nhập thất bại với email không tồn tại",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

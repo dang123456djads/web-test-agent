@@ -1,0 +1,106 @@
+{
+  "id": "405ebd9f-ae52-42bf-bb9b-08a485bb970e",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "405ebd9f-ae52-42bf-bb9b-08a485bb970e",
+    "name": "Đăng nhập với các trường trống sau khi đăng xuất",
+    "description": "Kiểm tra sau khi đăng xuất, người dùng không thể vào lại hệ thống khi để trống email và mật khẩu.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "4d67484a-1584-41d8-92e8-2b2aba9f338f",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "fb90fe91-d641-4c6e-9f90-3092a0e7261c",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "2b1a1304-9340-4ae4-bc93-6469fa278b15",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "335bd4ed-c717-4bf9-be7a-dbc1b5524578",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "6362c9c2-def1-4512-96fe-4411625ce706",
+          "type": "fill",
+          "target_description": "#email",
+          "value": ""
+        },
+        "targetDescription": "Email input",
+        "value": ""
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "7995f7c0-6310-4018-8dc6-2b8d47c89f6d",
+          "type": "fill",
+          "target_description": "#password",
+          "value": ""
+        },
+        "targetDescription": "Password input",
+        "value": ""
+      },
+      {
+        "order": 7,
+        "action": {
+          "id": "a1a73f95-0260-4adb-a1ab-d626bc499f8b",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Verify the error container becomes visible when submitting empty credentials after logout"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:11:16.661Z",
+      "agentGoal": "Đăng nhập với các trường trống sau khi đăng xuất",
+      "stepCount": 7,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

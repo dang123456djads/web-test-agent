@@ -1,0 +1,74 @@
+{
+  "id": "91a1de27-7b8c-46a1-9135-e01fdcde7b2f",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "91a1de27-7b8c-46a1-9135-e01fdcde7b2f",
+    "name": "Đăng nhập thành công bằng phím Enter ở ô mật khẩu",
+    "description": "Xác minh nhấn Enter ở ô mật khẩu gửi form và đăng nhập thành công với tài khoản hợp lệ.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "2659a232-fa43-4dd5-88f9-f90e09e30128",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "c755f2ba-33c0-4e69-a8ba-3d8507a06cfc",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "4f389ed8-62fd-43da-84e3-b4e0129e026e",
+          "type": "press",
+          "target_description": "#password",
+          "value": "Enter"
+        },
+        "targetDescription": "Password input",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#dashboard",
+        "description": "URL chứa #dashboard sau khi nhấn Enter"
+      },
+      {
+        "type": "element_text",
+        "target": "h2",
+        "expected": "Xin chào, Admin!",
+        "description": "Hiển thị lời chào Xin chào, Admin!"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:13:05.050Z",
+      "agentGoal": "Đăng nhập thành công bằng phím Enter ở ô mật khẩu",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

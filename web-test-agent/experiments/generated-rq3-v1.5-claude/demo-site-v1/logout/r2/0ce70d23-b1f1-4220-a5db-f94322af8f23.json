@@ -1,0 +1,100 @@
+{
+  "id": "0ce70d23-b1f1-4220-a5db-f94322af8f23",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "0ce70d23-b1f1-4220-a5db-f94322af8f23",
+    "name": "Ô Password không giữ dữ liệu phiên trước sau khi đăng xuất",
+    "description": "Sau khi đăng xuất chỉ nhập Email hợp lệ và để nguyên ô Password. Nếu Password cũ còn lưu thì đăng nhập sẽ thành công, nếu đã trống thì phải báo lỗi.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "fa5c62e4-5a71-40c9-a397-b72d0e8106f3",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "a1e95c65-a4f3-4901-9379-b942fcf9007d",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "aab0ee24-f864-487c-b907-7efba02049de",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "9b7e4388-3c2c-4a04-b02b-924faff9a184",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "6779d83b-1352-46fe-81d1-12dc4ddcc2b6",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "9c306163-5075-4f79-a7cb-7b0a8da322c4",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Thông báo lỗi hiển thị vì ô Password đã trống"
+      },
+      {
+        "type": "element_visible",
+        "target": "#login-btn",
+        "description": "Người dùng vẫn ở trang đăng nhập"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:13:44.925Z",
+      "agentGoal": "Ô Password không giữ dữ liệu phiên trước sau khi đăng xuất",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

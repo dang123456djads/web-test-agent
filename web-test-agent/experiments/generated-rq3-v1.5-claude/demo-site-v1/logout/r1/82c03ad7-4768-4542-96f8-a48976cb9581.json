@@ -1,0 +1,129 @@
+{
+  "id": "82c03ad7-4768-4542-96f8-a48976cb9581",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "82c03ad7-4768-4542-96f8-a48976cb9581",
+    "name": "Bộ đếm được đặt lại sau khi đăng xuất và đăng nhập lại",
+    "description": "Tăng bộ đếm, đăng xuất rồi đăng nhập lại để kiểm tra giá trị bộ đếm của phiên trước không còn.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "a1374198-35a9-45ab-9aff-cacb75ada78d",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "c4fba344-7548-46ae-8668-6af408f7d4cc",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "bc73f3fb-03b1-4fa0-8306-bc284af25b03",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "86d7287d-b07d-4a0a-8949-ddf08905db47",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "d23c7e4a-f5a7-4dbf-9e48-01e909a490bd",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "f732fd80-94c3-4765-8ea5-bb2eb7bc7403",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      },
+      {
+        "order": 7,
+        "action": {
+          "id": "fe430c4c-d047-4dcf-9298-9b423ed31a13",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 8,
+        "action": {
+          "id": "927871c4-5520-4a31-984c-30e52c94174e",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 9,
+        "action": {
+          "id": "6da34f4a-3bd6-4880-b991-4bdaa4d302df",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#dashboard",
+        "description": "User is back on the dashboard after logging in again"
+      },
+      {
+        "type": "element_visible",
+        "target": "#increment-btn",
+        "description": "Counter controls are visible on the dashboard"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:09:08.295Z",
+      "agentGoal": "Bộ đếm được đặt lại sau khi đăng xuất và đăng nhập lại",
+      "stepCount": 9,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

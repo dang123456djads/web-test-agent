@@ -1,0 +1,2853 @@
+{
+  "repeats": 3,
+  "rows": [
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "7c05a8e2-20a8-47d1-b5c8-2158ef62b588",
+      "name": "Bấm + một lần tăng bộ đếm từ 0 lên 1",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "a288f941-19ea-4f09-b019-d10e6103fef8",
+      "name": "Bấm − một lần từ 0 giảm bộ đếm xuống -1",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "b72bdb81-349b-4a49-8f8e-bb1abfc8997e",
+      "name": "Bộ đếm hiển thị giá trị ban đầu 0 sau khi đăng nhập",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "c92d0470-c1c9-434c-89ae-9f91508dd39c",
+      "name": "Bộ đếm giữ giá trị 2 khi sang About rồi quay lại Dashboard",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "d6713e29-5eb2-4689-8e86-cf2fa853d08b",
+      "name": "Bấm + ba lần rồi − một lần cho kết quả 2",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "f1cd8a2d-a5a1-4d7d-ba41-2834e3adee82",
+      "name": "Bấm + ba lần tăng bộ đếm từ 0 lên 3",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "0918e793-9376-4c22-af43-2fd6aead8b25",
+      "name": "Tăng bộ đếm nhiều lần liên tiếp",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "555d719d-7a25-4780-9d9c-bc7887ca2050",
+      "name": "Giảm bộ đếm sau khi tăng",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "61bebd87-7c98-4275-987e-06b6145b958c",
+      "name": "Giảm bộ đếm xuống dưới 0",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "b5b7f88b-8be4-4bb7-a06d-e5fa6e51bf23",
+      "name": "Giá trị ban đầu của bộ đếm sau khi đăng nhập",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "ce313d12-ed47-43ce-a5ef-f28099f72312",
+      "name": "Tăng bộ đếm một lần",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "edcbd787-50d0-4ce9-a848-1ba50776ebd8",
+      "name": "Bộ đếm giữ giá trị khi sang About rồi quay lại",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "614aaf98-1459-4830-a319-e2a5431cc172",
+      "name": "Bấm + ba lần từ 0",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "628aa97b-0eaf-4429-9c5b-95ad4efe6bb4",
+      "name": "Bấm + ba lần rồi bấm − một lần",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "6cdc4bce-0f4c-4de3-b42a-b0ba24e80254",
+      "name": "Giá trị ban đầu của bộ đếm sau khi đăng nhập",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "beca6715-e89f-4db0-914c-f521b7bcd6d5",
+      "name": "Giảm bộ đếm xuống dưới 0",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "f02e209f-4b48-41a1-862a-3d12496410fb",
+      "name": "Bộ đếm giữ giá trị khi sang About rồi quay lại Dashboard",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "fd961be1-9c43-4477-ad8c-bfc504a7c38f",
+      "name": "Bấm + một lần từ 0",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "06b7df72-efbd-493d-9ab8-18355748505a",
+      "name": "Đăng nhập thất bại khi bỏ trống mật khẩu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "1ca7b258-5ab3-4a66-b8dd-6425eda98e8b",
+      "name": "Đăng nhập thành công bằng nút Đăng nhập",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "1f41cc96-be9d-43fc-aa22-d83234aa8110",
+      "name": "Đăng nhập thành công bằng phím Enter ở ô mật khẩu",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "746ca58e-d1cb-47e6-9f0e-8d0192b050c5",
+      "name": "Đăng nhập thất bại khi bỏ trống cả email và mật khẩu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "8ba0cb3f-decd-48b6-b6b5-9dcd07bdc0e0",
+      "name": "Đăng nhập thất bại khi bỏ trống email",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "cc9ab958-abb7-4b6f-b808-6fcd98d76253",
+      "name": "Đăng nhập thất bại khi sai mật khẩu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "f391181a-130e-423d-9dcd-f2b184e987b4",
+      "name": "Đăng nhập thất bại khi sai email",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "092ff44d-e635-4ad5-bcb0-acaf73d560bb",
+      "name": "Đăng nhập thất bại khi sai mật khẩu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "4a6b2b8e-5af6-454d-8a2d-bf1ecae6e758",
+      "name": "Đăng nhập thất bại khi sai email",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "718e1910-98ba-4e47-9cd6-e1ab00dc5b59",
+      "name": "Đăng nhập thất bại khi bỏ trống mật khẩu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "88118c99-6a43-4919-9951-e08e44f372a6",
+      "name": "Đăng nhập thất bại khi bỏ trống email",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "91a1de27-7b8c-46a1-9135-e01fdcde7b2f",
+      "name": "Đăng nhập thành công bằng phím Enter ở ô mật khẩu",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "b0005633-ef8f-4a6b-9de4-367ef9ee2987",
+      "name": "Đăng nhập thành công bằng nút Đăng nhập",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "e759d81b-e9d1-4296-a68b-bc7940ca38ea",
+      "name": "Đăng nhập thất bại khi bỏ trống cả email và mật khẩu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "20bf68e4-b95c-4973-a9f7-65546cce535d",
+      "name": "Đăng nhập thành công bằng phím Enter ở ô mật khẩu",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "370b9a30-b298-4bff-bc98-0554fa6b2d91",
+      "name": "Đăng nhập thành công bằng nút Đăng nhập",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "793c09e7-e332-4226-9785-6eed59a996ee",
+      "name": "Đăng nhập thất bại khi bỏ trống mật khẩu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "96627457-b8d2-4bce-9861-4fe69f17603e",
+      "name": "Đăng nhập thất bại khi bỏ trống email",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "bbbb3e2a-7d5c-4c56-b169-fb14b0078494",
+      "name": "Đăng nhập thất bại khi bỏ trống cả email và mật khẩu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "c26497d1-3317-4d43-b1b8-81b422505d12",
+      "name": "Đăng nhập thất bại khi sai email",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "f84c75a5-cb06-4175-8134-dfc4fde4c248",
+      "name": "Đăng nhập thất bại khi sai mật khẩu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "63c33bcb-531a-464d-b73a-67ebd6d0db81",
+      "name": "Đăng xuất quay về trang đăng nhập",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "7e1ee85c-1385-4b9e-a13e-ce7aacede561",
+      "name": "Ô Password trống sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "82c03ad7-4768-4542-96f8-a48976cb9581",
+      "name": "Bộ đếm được đặt lại sau khi đăng xuất và đăng nhập lại",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "9a7eec08-0198-4a70-8b33-589307b92df6",
+      "name": "Ô Email trống sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "9b0a4fad-3b46-4bc0-894b-5ac9e2c54f7e",
+      "name": "Đăng nhập lại với mật khẩu sai sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "d8c7244c-274c-4a31-987b-256521e92a89",
+      "name": "Đăng nhập lại thành công sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "0ce70d23-b1f1-4220-a5db-f94322af8f23",
+      "name": "Ô Password không giữ dữ liệu phiên trước sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "23602ba2-2c9c-4705-a89d-5c4b29867f41",
+      "name": "Ô Email không giữ dữ liệu phiên trước sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "ae3ad54a-45f5-442e-aee4-d22f5e0ca794",
+      "name": "Đăng xuất sau khi đăng nhập hợp lệ quay về trang đăng nhập",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "b0ca6040-1a33-4bd3-8489-e3bd04894720",
+      "name": "Đăng nhập lại thành công sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "cead3672-fdb1-44c9-9758-177eade434e6",
+      "name": "Đăng nhập lại bằng mật khẩu sai sau khi đăng xuất bị từ chối",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "e84d871e-268e-40a3-a449-2034c4856c5f",
+      "name": "Bộ đếm được đặt lại sau khi đăng xuất và đăng nhập lại",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "3ff48f3e-7383-482e-a0d8-66e5511b550a",
+      "name": "Bộ đếm được đặt lại sau khi đăng xuất và đăng nhập lại",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "62ac9773-cdf5-4709-9e43-fd3fa9809264",
+      "name": "Ô Password bị xóa sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "6c13b3e7-0d1b-41f2-9510-55ddf9781692",
+      "name": "Đăng nhập lại thành công sau khi đăng xuất",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "90f4dc81-de14-48f9-ace6-2ce73c0fa71f",
+      "name": "Ô Email bị xóa sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "a869a2cc-304d-464a-ac3f-f3d3e3b19220",
+      "name": "Đăng xuất quay về trang đăng nhập",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "a9479f17-eb19-4441-83b6-5716dd6c2cab",
+      "name": "Đăng nhập lại với mật khẩu sai sau khi đăng xuất bị từ chối",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "3c671800-fc5d-4adc-9f0b-a3faa673a5e7",
+      "name": "Quay lại Settings từ trang Profile",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "53c14a8b-e165-419c-a06c-85546fe24dba",
+      "name": "Quay lại Dashboard từ trang About",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "65976aaa-d047-47e1-aeac-9d01a9a6bdf0",
+      "name": "Quay lại Dashboard từ trang Settings",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "7e32d763-51ba-4fd0-a89b-721636f58960",
+      "name": "Mở trang Profile từ trang Settings",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "c801a64c-a0cd-4061-983d-95a7e4c51381",
+      "name": "Đăng nhập và mở trang Settings từ Dashboard",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "d746f563-049d-400c-8891-c0af32b0970d",
+      "name": "Đăng nhập và mở trang About từ Dashboard",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "324b087b-75e8-45aa-8cf3-f3363366248f",
+      "name": "Quay lại Settings từ trang Profile",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "8810080f-9dbe-45f1-9110-b4e58d82e487",
+      "name": "Quay lại Dashboard từ trang Settings",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "a1f705f3-6dd9-48d4-b7dc-fac076ca388b",
+      "name": "Mở trang Settings từ Dashboard",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "ba2a7b88-6c3c-473a-8f16-0d74e9a09519",
+      "name": "Quay lại Dashboard từ trang About",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "c7592bed-03d8-4fd2-9978-19c59d014018",
+      "name": "Mở trang Profile từ Settings",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "e555d5d5-6417-4d58-bae6-0a12a8bbe2b3",
+      "name": "Mở trang About từ Dashboard",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "062ef721-8c6e-44d9-ae7c-575945512cfb",
+      "name": "Quay lại Settings từ trang Profile",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "2b96af38-c8e2-465c-ba37-fced40d4ef12",
+      "name": "Quay lại Dashboard từ trang About",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "395deeb1-d6d5-4c0a-a3d9-e7a7d1700ea1",
+      "name": "Mở trang About từ Dashboard sau khi đăng nhập",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "4523d38e-90ea-4322-95ef-437833267b44",
+      "name": "Quay lại Dashboard từ trang Settings",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "661ca36c-f349-407b-bf4e-c20ac2fe5a4e",
+      "name": "Mở trang Profile từ trang Settings",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "bd69f6d1-7844-4270-a67b-51e8ad4c5d3e",
+      "name": "Mở trang Settings từ Dashboard sau khi đăng nhập",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "0ac551eb-84a8-4829-a23d-0b4c55a100c6",
+      "name": "Chọn vai trò Admin",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "2eb021ce-d886-4107-ac08-eb919f33466a",
+      "name": "Chọn vai trò Viewer",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "3847415a-84fc-47a6-8dce-521b51248303",
+      "name": "Chọn vai trò Tester",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "826fe0dc-191d-4ad2-85c8-c91dea222307",
+      "name": "Vai trò Tester vẫn hiển thị sau khi mở About rồi quay lại Dashboard",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "85c9df86-c185-40b6-9ddb-31317138fe19",
+      "name": "Chưa chọn vai trò sau khi đăng nhập",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "a563088b-0a64-41f2-b1ec-6539cd75a177",
+      "name": "Đổi vai trò từ Admin sang Viewer",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "0d1564fa-17ea-426e-b7a8-2457d2504b7a",
+      "name": "Chọn vai trò Tester",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "30058bf1-b475-459f-85c7-675928c72b91",
+      "name": "Đổi vai trò từ Admin sang Viewer",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "51a7520f-a943-4ae4-9f24-f228e2b2f569",
+      "name": "Chọn vai trò Admin",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "b46bf427-3ed3-4190-b750-ca422aaec0df",
+      "name": "Vai trò Tester được giữ khi sang About rồi quay lại Dashboard",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "cd634340-fcbd-4965-b712-54af9a8c4480",
+      "name": "Chọn vai trò Viewer",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "e98448b6-d5ab-4abf-b3db-00726d9cd537",
+      "name": "Đăng nhập hợp lệ và chưa chọn vai trò",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "50891aa4-25ce-4524-9594-92ece6df0652",
+      "name": "Vai trò Tester được giữ khi sang About rồi quay lại Dashboard",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "97f249af-b3fc-4a45-b6e0-8a984300f4fd",
+      "name": "Đổi vai trò từ Admin sang Viewer",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "b657a58c-ced5-438e-9c5a-74c4dcc38786",
+      "name": "Chọn vai trò Tester",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "bde63224-91c6-4260-9f13-7ced7ebb5517",
+      "name": "Chọn vai trò Admin",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "d8588802-5eed-4d68-a7f2-581487330b0f",
+      "name": "Chưa chọn vai trò sau khi đăng nhập",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-v1",
+      "scenarioId": "e459db0c-88ce-4ca9-9ec2-9fb6c29703ca",
+      "name": "Chọn vai trò Viewer",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "319bce93-6d7e-49b0-95cc-1239a1629e52",
+      "name": "Tăng rồi giảm bộ đếm",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "877660fb-fc4d-47ed-8e8f-428031b28d93",
+      "name": "Nhấn tăng bộ đếm nhiều lần liên tiếp",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "b9e7cd19-a49c-467c-b18b-a2e1c20f1749",
+      "name": "Tăng bộ đếm một lần",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "d11f3670-8fad-40f5-971b-01b7593eb0dc",
+      "name": "Giảm bộ đếm ngay từ giá trị ban đầu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "44bd1096-475f-4c61-8037-2b9159efe39e",
+      "name": "Tăng bộ đếm một lần",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "59940c6f-5cd3-4fd3-a1f7-396220a14fb7",
+      "name": "Giảm bộ đếm ngay từ giá trị ban đầu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "dca5ba46-34f8-41dd-afca-957b1a92059c",
+      "name": "Giảm bộ đếm sau khi đã tăng",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "3b026e22-20b3-425e-8f69-7fb072e19d32",
+      "name": "Giảm bộ đếm ngay từ giá trị khởi tạo",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "442836d5-6aef-4a8f-b823-a314b40890cd",
+      "name": "Tăng bộ đếm một lần",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "9f27502f-8f0f-40c6-bb95-63b9ff70cf75",
+      "name": "Bộ đếm sau khi chuyển trang và quay lại Dashboard",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "dd5c8f97-4c45-4e87-926b-0a89fe7c7eef",
+      "name": "Tăng rồi giảm bộ đếm",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "20e3627d-eaf9-4d22-9b3e-b83c6c6fa4e5",
+      "name": "Đăng nhập thành công với thông tin hợp lệ",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "2f0cfad4-a18d-4aae-acfb-9314e4116eeb",
+      "name": "Đăng nhập khi bỏ trống email",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "6c14ed6f-c032-4de7-962d-8ed42fc70ef6",
+      "name": "Đăng nhập thành công bằng phím Enter",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "8325d32c-9329-447f-a80a-537afa8cd259",
+      "name": "Mật khẩu thiếu một ký tự so với mật khẩu hợp lệ",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "89da2ddb-33ff-472e-b6a2-e157ed9bb5b6",
+      "name": "Đăng nhập thất bại với mật khẩu sai",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "bd243d6c-cc98-4ce7-9846-23adb118d4be",
+      "name": "Đăng nhập khi bỏ trống cả email và mật khẩu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "be0c6492-9bb3-479e-bf36-0cf290ea30f0",
+      "name": "Đăng nhập thất bại với email sai định dạng",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "cce6ed09-53ee-42c6-bafe-1a45147975a1",
+      "name": "Đăng nhập thất bại với email không tồn tại",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "fbb6d9c4-bdf2-4ad7-9a28-9e5bd34158c5",
+      "name": "Đăng nhập khi bỏ trống mật khẩu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "1a5792ed-faf3-44e1-9014-529470ec244e",
+      "name": "Mật khẩu thiếu một ký tự so với mật khẩu hợp lệ",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "2ebf36aa-4720-48d2-9143-592a89c71ef4",
+      "name": "Đăng nhập thất bại với email không tồn tại",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "38847143-8651-447e-a46b-2e8709085cf1",
+      "name": "Đăng nhập thành công bằng phím Enter",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "4aac9cfe-5535-4cab-8545-fd1610fefbcb",
+      "name": "Đăng nhập thành công với thông tin hợp lệ",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "539861d7-1331-4e49-99b4-c03be729843b",
+      "name": "Đăng nhập khi bỏ trống mật khẩu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "583e3f46-f772-4566-8978-2025b3634f5c",
+      "name": "Đăng nhập khi bỏ trống email",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "777ef324-f80f-498c-929a-0459ba9f5be3",
+      "name": "Đăng nhập thất bại với mật khẩu sai",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "931aeefd-36e2-4107-afe2-dee68f2526ec",
+      "name": "Đăng nhập thất bại với email sai định dạng",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "f943dfb4-87bb-4569-bf3e-6886cd62c14a",
+      "name": "Đăng nhập khi bỏ trống cả email và mật khẩu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "038bfea9-6d5c-44b7-9922-18089695f246",
+      "name": "Đăng nhập khi để trống mật khẩu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "2282e235-1379-47a4-89fd-d47ed9fb89b3",
+      "name": "Đăng nhập khi để trống email",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "3397772b-41a1-4cdd-a31e-191ef5c2ccd3",
+      "name": "Đăng nhập thành công với thông tin hợp lệ",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "5521fb35-cf11-4757-ade2-9820db5c14ab",
+      "name": "Đăng nhập bằng phím Enter với thông tin hợp lệ",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "6d653046-0133-4e9a-8447-e7799647fd8e",
+      "name": "Đăng nhập thất bại với mật khẩu sai",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "90156e30-4899-4917-a2bf-00d61cfbff41",
+      "name": "Đăng nhập thất bại với email không tồn tại",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "b19537f8-b585-4ef9-b38b-17b91673c000",
+      "name": "Đăng nhập thất bại với email sai định dạng",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "e03edf7b-c467-4c93-b316-84c2f7ee5c47",
+      "name": "Đăng nhập khi để trống cả email và mật khẩu",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "f2a7bff3-bfe7-4ea9-a421-30b8e4f05deb",
+      "name": "Mật khẩu thiếu một ký tự so với mật khẩu hợp lệ",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "08d8e755-3062-43a4-bae7-dcfa09e04c9b",
+      "name": "Đăng nhập lại và đăng xuất lần hai",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "405ebd9f-ae52-42bf-bb9b-08a485bb970e",
+      "name": "Đăng nhập với các trường trống sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "4f4d2f47-7fb3-44d8-8d54-591cabcc3644",
+      "name": "Đăng xuất thành công sau khi đăng nhập hợp lệ",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "7430e6e5-dab6-4986-a93f-5523eb8a42ab",
+      "name": "Đăng xuất sau khi điều hướng sang Settings và quay lại Dashboard",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "d8437045-a338-4a04-899e-0ca9fbec2353",
+      "name": "Đăng nhập với mật khẩu sai sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "34d5aeb0-16e1-4b5d-b565-c427365298e9",
+      "name": "Đăng xuất sau khi điều hướng sang About và quay lại Dashboard",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "4509e4fc-f984-49e7-9929-3c29a8c9234c",
+      "name": "Đăng nhập bằng mật khẩu sai sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "6f8671b3-208a-413b-9c4f-3952253234e6",
+      "name": "Đăng xuất thành công sau khi đăng nhập hợp lệ",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "cd3cd191-84e3-4baa-9a6e-5401115ff7e7",
+      "name": "Đăng nhập lại sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "eb52cde3-1b6a-4889-a633-b9502860556f",
+      "name": "Đăng nhập với trường trống sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "85ce9cb7-1155-40d3-9f0b-a4ee4086a887",
+      "name": "Đăng xuất thành công sau khi đăng nhập hợp lệ",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "c30bfc55-0b94-4457-8e2b-9c0dbc749a65",
+      "name": "Đăng nhập lại với mật khẩu sai sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "cfe8e8e6-6509-451d-b49b-60d0b81f3d14",
+      "name": "Đăng nhập với thông tin trống sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "e9205b5d-1224-408c-8da4-8f899026a112",
+      "name": "Đăng xuất sau khi điều hướng sang Settings và quay lại Dashboard",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "f56bf349-4f8e-4440-a427-a2254e28d1e4",
+      "name": "Đăng nhập lại sau khi đăng xuất",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "705f4b7d-f0da-4e76-95c3-5f6f64e0f601",
+      "name": "Đăng xuất từ Dashboard để quay về Login",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "7aac6e30-6e36-47d6-8667-1dba73218a6b",
+      "name": "Không điều hướng đến Dashboard khi bỏ trống thông tin đăng nhập",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "96885362-6c5e-482a-a399-09194702fec3",
+      "name": "Không điều hướng đến Dashboard khi thông tin đăng nhập sai",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "bef17a82-ed5f-4ca7-8649-d712c6c9bd7a",
+      "name": "Điều hướng Dashboard → Settings → Dashboard",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "c518b062-ba7b-4f3c-a882-2473f264786b",
+      "name": "Điều hướng nhiều cấp Settings → Profile → Settings",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "e8f598a6-c23c-4d1b-a753-e9e43d3fa005",
+      "name": "Điều hướng từ Login đến Dashboard với tài khoản hợp lệ",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "ebae7fd0-de1a-479e-886c-aba9487e5943",
+      "name": "Điều hướng Dashboard → About → Dashboard",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "5b2a838c-44eb-48fd-88ac-182b92284993",
+      "name": "Điều hướng Dashboard → About → Dashboard",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "64e10a70-7139-452d-afca-822fbeb1a459",
+      "name": "Đăng xuất từ Dashboard để quay về Login",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "66995239-a419-4f65-870c-ca46ad3d9d61",
+      "name": "Điều hướng nhiều cấp Settings → Profile và quay lại từng cấp",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "82b80a0a-9ff5-4843-9c2b-f0875797ceaa",
+      "name": "Điều hướng từ Login đến Dashboard bằng tài khoản hợp lệ",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "e1691f07-b893-48d3-88db-380a2ce7b181",
+      "name": "Điều hướng Dashboard → Settings → Dashboard",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "e207c1e6-64d3-46aa-bb35-421ee09a5f79",
+      "name": "Không điều hướng đến Dashboard khi thông tin đăng nhập sai",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "e4aa6411-4643-4769-afa8-f022216a18b9",
+      "name": "Không điều hướng đến Dashboard khi bỏ trống form đăng nhập",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "7bd64a6d-ac44-4c78-9bbf-0cdfd892c249",
+      "name": "Không điều hướng sang Dashboard khi thông tin đăng nhập sai",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "8bd55c1c-1f68-486e-bf00-e9a3a95c2ff3",
+      "name": "Điều hướng từ Login sang Dashboard với tài khoản hợp lệ",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "8d30bd6a-4a27-48b8-b211-2593e44ee8f7",
+      "name": "Điều hướng Dashboard → About → Dashboard",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "96ebf3bc-db84-4344-8784-7f8266ae55c0",
+      "name": "Không điều hướng sang Dashboard khi để trống form đăng nhập",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "a4516485-6b34-4fd7-8eeb-33706a9fad47",
+      "name": "Điều hướng nhiều cấp Settings → Profile → Settings",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "bbec12f0-3174-482b-8d28-a7ea1e34245e",
+      "name": "Đăng xuất điều hướng từ Dashboard về Login",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "ee931764-5183-4848-940a-00770584201c",
+      "name": "Điều hướng Dashboard → Settings → Dashboard",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "2c539e21-9cf8-4f2e-a94a-92ef65ea3490",
+      "name": "Chọn vai trò Tester",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "356d0050-2780-4bf3-8895-0deb1b192add",
+      "name": "Chọn vai trò Viewer",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "68ca9729-1de6-4ead-a166-afc66aeb4836",
+      "name": "Bỏ chọn vai trò, quay về tùy chọn mặc định",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "7b97b52e-d92f-46ac-8e42-554637d3b42d",
+      "name": "Chọn vai trò Admin",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "924aee0e-e060-4e0b-b251-5863c86e0f42",
+      "name": "Thay đổi vai trò từ Admin sang Viewer",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "228b7e7a-4023-4dac-a4ff-68864bdfe377",
+      "name": "Chọn vai trò Admin sau khi đăng nhập",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "26246b96-c5e8-4065-8155-c0cbf2d2c2d3",
+      "name": "Đổi vai trò từ Tester sang Viewer",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "a26efc96-fa38-429b-a95e-2a029c843441",
+      "name": "Bỏ chọn vai trò bằng cách quay về tùy chọn mặc định",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "1c1d17ce-7fca-484a-97e5-d35fa72df46f",
+      "name": "Thay đổi vai trò từ Tester sang Viewer",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "bdf59f31-0d38-4255-a7be-c502d419b51b",
+      "name": "Bỏ chọn vai trò bằng cách quay về tùy chọn mặc định",
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "failureKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ],
+      "valid": false
+    },
+    {
+      "set": "demo-site-vague-v1",
+      "scenarioId": "e5782410-9e4d-483f-99e1-dc66fc6a4db7",
+      "name": "Chọn vai trò Admin sau khi đăng nhập",
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "failureKinds": [
+        null,
+        null,
+        null
+      ],
+      "valid": true
+    }
+  ]
+}

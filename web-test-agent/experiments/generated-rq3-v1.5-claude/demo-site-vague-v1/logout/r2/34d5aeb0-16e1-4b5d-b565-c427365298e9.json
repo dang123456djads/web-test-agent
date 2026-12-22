@@ -1,0 +1,92 @@
+{
+  "id": "34d5aeb0-16e1-4b5d-b565-c427365298e9",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "34d5aeb0-16e1-4b5d-b565-c427365298e9",
+    "name": "Đăng xuất sau khi điều hướng sang About và quay lại Dashboard",
+    "description": "Kiểm tra chức năng đăng xuất vẫn hoạt động sau khi người dùng chuyển section rồi quay lại Dashboard.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "136cd146-ed75-464d-b4d2-bd1a331a70b9",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "388e6a35-81f9-431c-a8ff-c085cdc1c0d4",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "251194fc-ddc8-4d57-8737-323f9d614ffa",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "47ca6819-5626-4dec-9893-2d5a6dcac105",
+          "type": "click",
+          "target_description": "#about-link"
+        },
+        "targetDescription": "About link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "1bb03880-f568-4922-82f6-2beed565b5d5",
+          "type": "click",
+          "target_description": "#about-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (About section)"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "8142349f-7bc6-4ac5-82eb-1474ab2bd883",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Verify no error occurs when logging out after in-page navigation"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:15:43.237Z",
+      "agentGoal": "Đăng xuất sau khi điều hướng sang About và quay lại Dashboard",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

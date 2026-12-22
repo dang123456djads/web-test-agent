@@ -1,0 +1,74 @@
+{
+  "id": "64e10a70-7139-452d-afca-822fbeb1a459",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "64e10a70-7139-452d-afca-822fbeb1a459",
+    "name": "Đăng xuất từ Dashboard để quay về Login",
+    "description": "Kiểm tra nút Đăng xuất điều hướng người dùng rời khỏi Dashboard mà không phát sinh lỗi.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "d2bdc596-47e9-4a75-9370-b3ec2a92f975",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "3aafed36-28cc-4064-b62a-d6cf90ca1c80",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "433423c3-ed4d-4a32-befe-87256aaefd9d",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "d244682c-d2b8-4cec-8b05-f7d2b056df09",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "No error occurs when logging out from Dashboard"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:16:10.508Z",
+      "agentGoal": "Đăng xuất từ Dashboard để quay về Login",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

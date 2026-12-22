@@ -1,0 +1,78 @@
+{
+  "id": "3847415a-84fc-47a6-8dce-521b51248303",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "3847415a-84fc-47a6-8dce-521b51248303",
+    "name": "Chọn vai trò Tester",
+    "description": "Sau khi đăng nhập hợp lệ, chọn Tester và kiểm tra thông báo vai trò.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Chưa đăng nhập và chưa chọn vai trò nào"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "b033f01f-b4e9-45b7-a323-3d5673dda340",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "a01be12e-232d-42c6-a1cf-d385aee9db24",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "df1cf6b1-c8a6-476f-a48a-cc00c0e9edcb",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "be78b9bf-ee03-4a0f-afbe-6cc602f42a43",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Tester"
+        },
+        "targetDescription": "Ô Chọn vai trò",
+        "value": "Tester"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "#role-message",
+        "expected": "Đã chọn vai trò: tester",
+        "description": "Thông báo hiển thị vai trò tester"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:10:13.056Z",
+      "agentGoal": "Chọn vai trò Tester",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

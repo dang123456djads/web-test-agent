@@ -1,0 +1,78 @@
+{
+  "id": "1ca7b258-5ab3-4a66-b8dd-6425eda98e8b",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "1ca7b258-5ab3-4a66-b8dd-6425eda98e8b",
+    "name": "Đăng nhập thành công bằng nút Đăng nhập",
+    "description": "Xác minh người dùng đăng nhập được với tài khoản hợp lệ khi bấm nút Đăng nhập",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "86b0b0e2-aa9d-4373-8ee0-ce3001a65b79",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "f212f06d-31d6-46e0-9473-28b753c80d81",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "cbbf342b-10ec-43de-a7a2-beacb02a2135",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#dashboard",
+        "description": "URL chứa #dashboard sau khi đăng nhập"
+      },
+      {
+        "type": "element_text",
+        "target": "#message",
+        "expected": "Xin chào, Admin!",
+        "description": "Hiển thị lời chào Admin"
+      },
+      {
+        "type": "element_text",
+        "target": "#message",
+        "expected": "Bạn đã đăng nhập thành công.",
+        "description": "Hiển thị thông báo đăng nhập thành công"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:08:32.301Z",
+      "agentGoal": "Đăng nhập thành công bằng nút Đăng nhập",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

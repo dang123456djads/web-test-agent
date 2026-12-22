@@ -1,0 +1,66 @@
+{
+  "id": "2282e235-1379-47a4-89fd-d47ed9fb89b3",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "2282e235-1379-47a4-89fd-d47ed9fb89b3",
+    "name": "Đăng nhập khi để trống email",
+    "description": "Kiểm tra hệ thống báo lỗi khi chỉ nhập mật khẩu.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "9279da95-4e66-42e4-bca3-1d585a7da3ba",
+          "type": "fill",
+          "target_description": "#email",
+          "value": ""
+        },
+        "targetDescription": "Email input",
+        "value": ""
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "9748d5f6-15f4-49bd-abec-29dfe3e980b0",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "238c8433-a083-4144-9569-d6a3356550b7",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Error container becomes visible when email is empty"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:19:50.842Z",
+      "agentGoal": "Đăng nhập khi để trống email",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "705f4b7d-f0da-4e76-95c3-5f6f64e0f601",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "705f4b7d-f0da-4e76-95c3-5f6f64e0f601",
+    "name": "Đăng xuất từ Dashboard để quay về Login",
+    "description": "Kiểm tra nút Đăng xuất đưa người dùng rời Dashboard mà không phát sinh lỗi.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang đã được tải tại URL đích",
+      "Người dùng chưa đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "1dce6d60-e85c-4048-8416-13d395c97a61",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Ô nhập Email",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "0513bc0b-f04f-4316-9f0b-c8405627fd43",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Ô nhập Password",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "9f9aa10f-ce79-487f-a6f4-9ba5bb05d5a8",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "60ea7786-5feb-49fe-8c70-50bb74b2d679",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Nút Đăng xuất"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không có lỗi khi đăng xuất khỏi Dashboard"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:11:43.402Z",
+      "agentGoal": "Đăng xuất từ Dashboard để quay về Login",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

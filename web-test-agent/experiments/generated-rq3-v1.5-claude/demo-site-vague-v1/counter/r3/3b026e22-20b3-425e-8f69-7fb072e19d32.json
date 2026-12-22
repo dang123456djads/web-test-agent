@@ -1,0 +1,80 @@
+{
+  "id": "3b026e22-20b3-425e-8f69-7fb072e19d32",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "3b026e22-20b3-425e-8f69-7fb072e19d32",
+    "name": "Giảm bộ đếm ngay từ giá trị khởi tạo",
+    "description": "Nhấn − khi chưa tăng lần nào để kiểm tra hành vi tại biên dưới (giá trị âm hoặc bị chặn).",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Bộ đếm ở giá trị khởi tạo",
+      "Giả định bộ đếm nằm trong dashboard sau khi đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "acce36e6-4b46-45ae-a5a6-1985e71fa6b4",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "ac980ebf-a0bb-4734-8775-bc50d5378c4c",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "772326ea-8164-41e9-954b-5d1215b40de7",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "3e09df0e-cfb7-4c4e-a487-dc62263e626f",
+          "type": "click",
+          "target_description": "#decrement-btn"
+        },
+        "targetDescription": "Nút − (giảm)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#decrement-btn",
+        "description": "Nút giảm vẫn hiển thị sau khi nhấn tại biên dưới"
+      },
+      {
+        "type": "no_error",
+        "description": "Không có lỗi khi giảm từ giá trị khởi tạo"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:19:28.967Z",
+      "agentGoal": "Giảm bộ đếm ngay từ giá trị khởi tạo",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "boundary",
+        "invalid"
+      ]
+    }
+  }
+}

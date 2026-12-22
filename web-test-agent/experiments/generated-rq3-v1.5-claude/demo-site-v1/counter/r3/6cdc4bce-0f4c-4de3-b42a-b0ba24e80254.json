@@ -1,0 +1,71 @@
+{
+  "id": "6cdc4bce-0f4c-4de3-b42a-b0ba24e80254",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "6cdc4bce-0f4c-4de3-b42a-b0ba24e80254",
+    "name": "Giá trị ban đầu của bộ đếm sau khi đăng nhập",
+    "description": "Đăng nhập bằng tài khoản hợp lệ và kiểm tra trạng thái ban đầu của bộ đếm. Kết quả mong đợi: bộ đếm hiển thị 0.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out and counter state is fresh"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "2a27e9f2-e2cf-4b6b-a1f1-1cd5961986c7",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "0fb61e1b-02b6-4f57-9b34-2e1ab2545989",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "a07660f7-f8a5-4f13-8814-91f3b8419ca9",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#increment-btn",
+        "description": "Counter + button is visible on the Dashboard after login (does not verify the counter value)"
+      },
+      {
+        "type": "element_visible",
+        "target": "#decrement-btn",
+        "description": "Counter − button is visible on the Dashboard after login (does not verify the counter value)"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:16:56.209Z",
+      "agentGoal": "Giá trị ban đầu của bộ đếm sau khi đăng nhập",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

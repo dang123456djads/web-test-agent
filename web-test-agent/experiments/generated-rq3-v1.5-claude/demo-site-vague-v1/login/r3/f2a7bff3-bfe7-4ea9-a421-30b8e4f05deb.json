@@ -1,0 +1,66 @@
+{
+  "id": "f2a7bff3-bfe7-4ea9-a421-30b8e4f05deb",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "f2a7bff3-bfe7-4ea9-a421-30b8e4f05deb",
+    "name": "Mật khẩu thiếu một ký tự so với mật khẩu hợp lệ",
+    "description": "Kiểm tra mật khẩu được so khớp chính xác, không chấp nhận khớp một phần.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "2441696e-b999-42eb-81e5-2447dbd82c1a",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "f9b0ba2d-8386-4024-9fdf-652ea3799718",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password12"
+        },
+        "targetDescription": "Password input",
+        "value": "password12"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "fcd6bfc9-94eb-41f3-8c4f-5cd107d9bc59",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Error container becomes visible when the password is one character short"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:19:50.842Z",
+      "agentGoal": "Mật khẩu thiếu một ký tự so với mật khẩu hợp lệ",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "boundary",
+        "invalid"
+      ]
+    }
+  }
+}

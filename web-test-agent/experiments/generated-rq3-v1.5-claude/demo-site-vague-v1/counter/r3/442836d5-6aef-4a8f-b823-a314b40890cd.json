@@ -1,0 +1,75 @@
+{
+  "id": "442836d5-6aef-4a8f-b823-a314b40890cd",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "442836d5-6aef-4a8f-b823-a314b40890cd",
+    "name": "Tăng bộ đếm một lần",
+    "description": "Đăng nhập bằng tài khoản hợp lệ rồi nhấn nút + một lần để kiểm tra chức năng tăng.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Bộ đếm ở giá trị khởi tạo",
+      "Giả định bộ đếm nằm trong dashboard sau khi đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "d065c1fd-11a8-4669-b5d1-058b0e39c8ee",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "a665ac1d-0b1f-42f3-b650-2151055bb734",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "c862c08b-b119-44c1-adf7-a39fbd91552b",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "5aa9ed3f-93fe-4463-8fc6-a27e3a5b6620",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "Nút + (tăng)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không có lỗi khi nhấn nút tăng"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:19:28.967Z",
+      "agentGoal": "Tăng bộ đếm một lần",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

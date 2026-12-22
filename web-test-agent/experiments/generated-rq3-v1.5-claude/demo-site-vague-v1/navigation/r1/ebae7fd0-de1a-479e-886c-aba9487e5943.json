@@ -1,0 +1,83 @@
+{
+  "id": "ebae7fd0-de1a-479e-886c-aba9487e5943",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "ebae7fd0-de1a-479e-886c-aba9487e5943",
+    "name": "Điều hướng Dashboard → About → Dashboard",
+    "description": "Kiểm tra liên kết About và nút quay lại Dashboard từ trang About.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang đã được tải tại URL đích",
+      "Người dùng chưa đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "b2dfe814-2985-4b6a-a090-e685af9c31f3",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Ô nhập Email",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "89f057c0-525f-46b3-99d4-19e998c38471",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Ô nhập Password",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "e7a4c7d7-3205-4eda-b4c3-1fcfa1d00264",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "e9141ab3-586a-4cfe-a2de-ab74f44efac8",
+          "type": "click",
+          "target_description": "#about-link"
+        },
+        "targetDescription": "Liên kết About"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "110c5a81-b0e9-46ef-b2d6-8cd46e5150d9",
+          "type": "click",
+          "target_description": "#about-back-btn"
+        },
+        "targetDescription": "Nút Quay lại Dashboard (trang About)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không có lỗi khi đi đến About và quay lại Dashboard"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:11:43.401Z",
+      "agentGoal": "Điều hướng Dashboard → About → Dashboard",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "26246b96-c5e8-4065-8155-c0cbf2d2c2d3",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "26246b96-c5e8-4065-8155-c0cbf2d2c2d3",
+    "name": "Đổi vai trò từ Tester sang Viewer",
+    "description": "Kiểm tra người dùng có thể thay đổi vai trò đã chọn sang một vai trò hợp lệ khác, đồng thời bao phủ hai tùy chọn Tester và Viewer.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "eb3807b6-353e-484d-9cd6-2fbce3abc75a",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "8edb4bd5-560c-4f6f-849a-6bdda3f4b8e8",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "a789eb4b-bcfe-46bc-b424-5b6f84f0d1c0",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "9384973a-b0d2-42ae-a267-1c40d1660c61",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Tester"
+        },
+        "targetDescription": "Chọn vai trò dropdown",
+        "value": "Tester"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "dfef43d1-c425-49e0-b57f-e927d9a16735",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Viewer"
+        },
+        "targetDescription": "Chọn vai trò dropdown",
+        "value": "Viewer"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không có lỗi xảy ra khi đổi vai trò từ Tester sang Viewer"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:16:27.395Z",
+      "agentGoal": "Đổi vai trò từ Tester sang Viewer",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

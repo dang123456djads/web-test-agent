@@ -1,0 +1,72 @@
+{
+  "id": "793c09e7-e332-4226-9785-6eed59a996ee",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "793c09e7-e332-4226-9785-6eed59a996ee",
+    "name": "Đăng nhập thất bại khi bỏ trống mật khẩu",
+    "description": "Chỉ nhập email hợp lệ và để trống mật khẩu, kiểm tra thông báo yêu cầu nhập đầy đủ.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang đăng nhập đã được tải tại URL đích",
+      "Người dùng chưa đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "44994893-be59-4085-8cf9-23042052b100",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Ô nhập Email",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "47078676-a5ae-4a9d-a646-69ba7a775306",
+          "type": "fill",
+          "target_description": "#password",
+          "value": ""
+        },
+        "targetDescription": "Ô nhập Password",
+        "value": ""
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "5cd113e3-8e1b-4deb-b975-fa8928dae293",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "#error-message",
+        "expected": "Vui lòng nhập đầy đủ email và mật khẩu.",
+        "description": "Hiển thị thông báo yêu cầu nhập đầy đủ thông tin"
+      },
+      {
+        "type": "element_visible",
+        "target": "#login-btn",
+        "description": "Vẫn ở trang đăng nhập, nút Đăng nhập còn hiển thị"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:17:26.065Z",
+      "agentGoal": "Đăng nhập thất bại khi bỏ trống mật khẩu",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "b9e7cd19-a49c-467c-b18b-a2e1c20f1749",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "b9e7cd19-a49c-467c-b18b-a2e1c20f1749",
+    "name": "Tăng bộ đếm một lần",
+    "description": "Kiểm tra nút + hoạt động sau khi đăng nhập hợp lệ",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang được tải tại URL mục tiêu",
+      "Bộ đếm được giả định nằm trong dashboard sau khi đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "82aad801-78c9-4b26-9afc-7a253558527e",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "c4fdd96b-f6e2-4d5f-934e-9a8f8473fd95",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "d992a39f-9f95-4ef3-a213-78e8e47c24b1",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "c2f13029-7641-4854-a364-ca4e68de0f4c",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không có lỗi khi tăng bộ đếm"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:10:31.469Z",
+      "agentGoal": "Tăng bộ đếm một lần",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

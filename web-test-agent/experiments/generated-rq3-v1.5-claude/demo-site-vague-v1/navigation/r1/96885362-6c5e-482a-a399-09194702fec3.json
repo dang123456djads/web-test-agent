@@ -1,0 +1,66 @@
+{
+  "id": "96885362-6c5e-482a-a399-09194702fec3",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "96885362-6c5e-482a-a399-09194702fec3",
+    "name": "Không điều hướng đến Dashboard khi thông tin đăng nhập sai",
+    "description": "Kiểm tra thông tin đăng nhập không hợp lệ hiển thị lỗi thay vì chuyển sang Dashboard.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang đã được tải tại URL đích",
+      "Người dùng chưa đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "e66cecf7-048d-4c77-846f-4785120d6378",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "invalid_user@example.test"
+        },
+        "targetDescription": "Ô nhập Email",
+        "value": "invalid_user@example.test"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "93c55ce1-d106-457e-80bb-f390f4f38955",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "wrongpassword"
+        },
+        "targetDescription": "Ô nhập Password",
+        "value": "wrongpassword"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "bc953e3b-b55b-4547-b68b-d74976d2dad0",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Vùng thông báo lỗi hiển thị sau khi đăng nhập thất bại"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:11:43.403Z",
+      "agentGoal": "Không điều hướng đến Dashboard khi thông tin đăng nhập sai",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

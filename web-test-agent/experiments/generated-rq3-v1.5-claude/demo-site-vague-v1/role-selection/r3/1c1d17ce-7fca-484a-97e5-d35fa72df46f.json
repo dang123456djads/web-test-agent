@@ -1,0 +1,88 @@
+{
+  "id": "1c1d17ce-7fca-484a-97e5-d35fa72df46f",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "1c1d17ce-7fca-484a-97e5-d35fa72df46f",
+    "name": "Thay đổi vai trò từ Tester sang Viewer",
+    "description": "Kiểm tra người dùng có thể đổi từ một vai trò đã chọn sang vai trò khác, bao phủ hai tùy chọn Tester và Viewer.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in",
+      "The role dropdown is assumed to be usable only after login, because the page initially shows the login heading"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "61d8770c-b06a-447e-ac8c-c39abab856f9",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "fcf19ee9-017e-4aba-b0d2-f74032db3214",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "4a4a32b1-d12f-47d1-b647-59c24e16371e",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "b257d6c3-e5bd-452a-904c-bc9cc8461fc4",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Tester"
+        },
+        "targetDescription": "Chọn vai trò dropdown",
+        "value": "Tester"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "f1d82e74-062a-446d-bb7d-c890dd751c37",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Viewer"
+        },
+        "targetDescription": "Chọn vai trò dropdown",
+        "value": "Viewer"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Verify that changing the role from Tester to Viewer does not cause an error"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:20:56.139Z",
+      "agentGoal": "Thay đổi vai trò từ Tester sang Viewer",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

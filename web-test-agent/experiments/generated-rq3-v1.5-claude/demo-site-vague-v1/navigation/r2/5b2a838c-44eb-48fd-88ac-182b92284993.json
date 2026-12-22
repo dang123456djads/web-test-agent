@@ -1,0 +1,83 @@
+{
+  "id": "5b2a838c-44eb-48fd-88ac-182b92284993",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "5b2a838c-44eb-48fd-88ac-182b92284993",
+    "name": "Điều hướng Dashboard → About → Dashboard",
+    "description": "Kiểm tra liên kết About và nút quay lại Dashboard trên trang About.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "76c673fc-b7f1-4e2b-a6ea-dbddb4ad80c2",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "25d4ebad-ca63-463a-bea3-427fb83c6c07",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "29db6a2a-d218-4a48-9b18-7ab1fb171ab3",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "b897e9fb-1b67-44f1-b786-60fd06c51719",
+          "type": "click",
+          "target_description": "#about-link"
+        },
+        "targetDescription": "About link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "7798c85d-dc63-48c3-8bf3-4df60557c356",
+          "type": "click",
+          "target_description": "#about-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (About)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "No error occurs when opening About and returning to Dashboard"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:16:10.507Z",
+      "agentGoal": "Điều hướng Dashboard → About → Dashboard",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

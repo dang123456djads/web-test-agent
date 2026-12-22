@@ -1,0 +1,78 @@
+{
+  "id": "2eb021ce-d886-4107-ac08-eb919f33466a",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "2eb021ce-d886-4107-ac08-eb919f33466a",
+    "name": "Chọn vai trò Viewer",
+    "description": "Sau khi đăng nhập hợp lệ, chọn Viewer và kiểm tra thông báo vai trò.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Chưa đăng nhập và chưa chọn vai trò nào"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "d750051d-87e0-449b-95f2-58b194b9f76b",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "7844356e-e0fd-43a7-bf7f-19cb9fe9d65d",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "d05bda48-960b-42da-908b-bc1992d7bf21",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "1ae48d51-7747-4c19-aec7-eecf8db65a83",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Viewer"
+        },
+        "targetDescription": "Ô Chọn vai trò",
+        "value": "Viewer"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "#role-message",
+        "expected": "Đã chọn vai trò: viewer",
+        "description": "Thông báo hiển thị vai trò viewer"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:10:13.056Z",
+      "agentGoal": "Chọn vai trò Viewer",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

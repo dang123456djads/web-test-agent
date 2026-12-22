@@ -1,0 +1,128 @@
+{
+  "specSet": "vague",
+  "specVersion": "demo-site-vague-v1",
+  "specId": "logout",
+  "repeat": 1,
+  "specFile": "experiments/specs/demo-site-vague/logout.json",
+  "specHash": "bb6b0b934b81546a8a15bc6943f11388ff696c6aa4f5c9a3af297b530949d1da",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 7,
+    "hash": "441fbdb4b2bfb54c45550b840cb22473db8db0ba35054c69890d53eafc2aa6ca"
+  },
+  "label": "rq3_vague_demo-site-vague-v1_logout_r1_2026-12-22T09-10-53-583Z",
+  "startedAt": "2026-12-22T09:10:53.583Z",
+  "status": "completed",
+  "generatedAt": "2026-12-22T09:11:16.668Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 5077,
+    "outputTokens": 3225,
+    "thinkingTokens": 0,
+    "totalTokens": 8302
+  },
+  "latencyMs": 23076,
+  "wallMs": 23085,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 5,
+    "acceptedCount": 5,
+    "verifiedCount": 2,
+    "weakOracleCount": 3,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 2,
+      "low": 3
+    },
+    "llmCalls": 1,
+    "inputTokens": 5077,
+    "outputTokens": 3225,
+    "thinkingTokens": 0,
+    "totalTokens": 8302,
+    "latencyMs": 23076
+  },
+  "verdicts": [
+    {
+      "scenarioId": "4f4d2f47-7fb3-44d8-8d54-591cabcc3644",
+      "name": "Đăng xuất thành công sau khi đăng nhập hợp lệ",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "7430e6e5-dab6-4986-a93f-5523eb8a42ab",
+      "name": "Đăng xuất sau khi điều hướng sang Settings và quay lại Dashboard",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "08d8e755-3062-43a4-bae7-dcfa09e04c9b",
+      "name": "Đăng nhập lại và đăng xuất lần hai",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "d8437045-a338-4a04-899e-0ca9fbec2353",
+      "name": "Đăng nhập với mật khẩu sai sau khi đăng xuất",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    },
+    {
+      "scenarioId": "405ebd9f-ae52-42bf-bb9b-08a485bb970e",
+      "name": "Đăng nhập với các trường trống sau khi đăng xuất",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "intentional_empty_input"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq3-v1.5-claude\\_generation-runs\\2026-12-22T09-10-53.583Z_rq1-slice1-v1.4_rq3_vague_demo-site-vague-v1_logout_r1_2026-12-22T09-10-53-583Z.json",
+  "runRecordError": null
+}

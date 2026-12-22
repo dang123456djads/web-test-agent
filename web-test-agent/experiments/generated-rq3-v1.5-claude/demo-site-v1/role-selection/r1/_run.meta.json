@@ -1,0 +1,132 @@
+{
+  "specSet": "detailed",
+  "specVersion": "demo-site-v1",
+  "specId": "role-selection",
+  "repeat": 1,
+  "specFile": "experiments/specs/demo-site/role-selection.json",
+  "specHash": "f058797bf161936595d10cac51f9ea6d8839e8445368769b8389ad62d303de0d",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 7,
+    "hash": "441fbdb4b2bfb54c45550b840cb22473db8db0ba35054c69890d53eafc2aa6ca"
+  },
+  "label": "rq3_detailed_demo-site-v1_role-selection_r1_2026-12-22T09-09-47-996Z",
+  "startedAt": "2026-12-22T09:09:47.996Z",
+  "status": "completed",
+  "generatedAt": "2026-12-22T09:10:13.064Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 5403,
+    "outputTokens": 3602,
+    "thinkingTokens": 0,
+    "totalTokens": 9005
+  },
+  "latencyMs": 25058,
+  "wallMs": 25068,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 6,
+    "acceptedCount": 6,
+    "verifiedCount": 4,
+    "weakOracleCount": 0,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 4,
+      "medium": 0,
+      "low": 2
+    },
+    "llmCalls": 1,
+    "inputTokens": 5403,
+    "outputTokens": 3602,
+    "thinkingTokens": 0,
+    "totalTokens": 9005,
+    "latencyMs": 25058
+  },
+  "verdicts": [
+    {
+      "scenarioId": "85c9df86-c185-40b6-9ddb-31317138fe19",
+      "name": "Chưa chọn vai trò sau khi đăng nhập",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "absence_not_assertable"
+      ]
+    },
+    {
+      "scenarioId": "0ac551eb-84a8-4829-a23d-0b4c55a100c6",
+      "name": "Chọn vai trò Admin",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "high",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    },
+    {
+      "scenarioId": "3847415a-84fc-47a6-8dce-521b51248303",
+      "name": "Chọn vai trò Tester",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "high",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    },
+    {
+      "scenarioId": "2eb021ce-d886-4107-ac08-eb919f33466a",
+      "name": "Chọn vai trò Viewer",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "high",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    },
+    {
+      "scenarioId": "a563088b-0a64-41f2-b1ec-6539cd75a177",
+      "name": "Đổi vai trò từ Admin sang Viewer",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "high",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    },
+    {
+      "scenarioId": "826fe0dc-191d-4ad2-85c8-c91dea222307",
+      "name": "Vai trò Tester vẫn hiển thị sau khi mở About rồi quay lại Dashboard",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq3-v1.5-claude\\_generation-runs\\2026-12-22T09-09-47.996Z_rq1-slice1-v1.4_rq3_detailed_demo-site-v1_role-selection_r1_2026-12-22T09-09-47-996Z.json",
+  "runRecordError": null
+}

@@ -1,0 +1,97 @@
+{
+  "id": "614aaf98-1459-4830-a319-e2a5431cc172",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "614aaf98-1459-4830-a319-e2a5431cc172",
+    "name": "Bấm + ba lần từ 0",
+    "description": "Kiểm tra nút + cộng dồn khi bấm nhiều lần. Kết quả mong đợi: bộ đếm hiển thị 3.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out and counter state is fresh"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "f970577f-c3a9-42b8-90fa-8d75aecb0ab0",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "f6c97733-a3a3-43b1-91ba-c9067019169e",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "cd3f863c-1082-45ff-b965-2035d4fbdca1",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "18cef756-92e3-4206-8476-616a77397b4a",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button (1st click)"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "d34ec6c3-8d16-4fe8-8865-a776caab55ec",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button (2nd click)"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "b939de83-9a78-4a64-b058-dac4090efce2",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button (3rd click)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#increment-btn",
+        "description": "Counter + button remains visible after three increments (does not verify the counter value)"
+      },
+      {
+        "type": "no_error",
+        "description": "No error occurs after incrementing three times"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:16:56.210Z",
+      "agentGoal": "Bấm + ba lần từ 0",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

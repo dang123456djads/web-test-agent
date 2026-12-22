@@ -1,0 +1,87 @@
+{
+  "id": "68ca9729-1de6-4ead-a166-afc66aeb4836",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "68ca9729-1de6-4ead-a166-afc66aeb4836",
+    "name": "Bỏ chọn vai trò, quay về tùy chọn mặc định",
+    "description": "Kiểm tra phản hồi của trang khi người dùng chọn lại '-- Chọn --' sau khi đã chọn một vai trò.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "4e67ad5e-7c04-4a5f-b0fe-42215223bdfe",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "75e803bd-e695-49b2-8724-71934843f84e",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "9b3f0787-a26a-494f-acd5-25558c37b99e",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "fcb28ab2-d136-42b6-84a9-a2c91ee4a856",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Tester"
+        },
+        "targetDescription": "Chọn vai trò combobox",
+        "value": "Tester"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "580cca8c-baa7-41b2-bb59-2c6ab19ecb80",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "-- Chọn --"
+        },
+        "targetDescription": "Chọn vai trò combobox",
+        "value": "-- Chọn --"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#role-message",
+        "description": "Verify the role feedback container is visible after the selection is cleared"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:12:04.791Z",
+      "agentGoal": "Bỏ chọn vai trò, quay về tùy chọn mặc định",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

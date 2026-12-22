@@ -1,0 +1,107 @@
+{
+  "id": "d6713e29-5eb2-4689-8e86-cf2fa853d08b",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "d6713e29-5eb2-4689-8e86-cf2fa853d08b",
+    "name": "Bấm + ba lần rồi − một lần cho kết quả 2",
+    "description": "Kiểm tra nút − giảm bộ đếm đúng 1 đơn vị từ giá trị dương. Giá trị mong đợi: 2.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out",
+      "Counter starts at 0"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "a6e1f78f-01d3-421f-87c3-13adf7c339d4",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "5ba61640-c6cb-4f93-9c77-a16f7d7414fd",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "726d2372-1017-46b0-8524-266aae711449",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "3dae9168-c2af-4950-a7d0-d48154d2795b",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "17961954-02e7-4bf2-97c5-121da8e45e9a",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "669d40a3-e939-4482-b6fc-cc21766a021c",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 7,
+        "action": {
+          "id": "c3f3d28d-7434-4183-8fc6-3a3f1a4fe7b1",
+          "type": "click",
+          "target_description": "#decrement-btn"
+        },
+        "targetDescription": "− button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#decrement-btn",
+        "description": "Nút − vẫn hiển thị sau khi bấm (chưa xác minh giá trị bộ đếm; mong đợi: 2)"
+      },
+      {
+        "type": "no_error",
+        "description": "Không phát sinh lỗi khi giảm bộ đếm"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:08:03.676Z",
+      "agentGoal": "Bấm + ba lần rồi − một lần cho kết quả 2",
+      "stepCount": 7,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "c518b062-ba7b-4f3c-a882-2473f264786b",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "c518b062-ba7b-4f3c-a882-2473f264786b",
+    "name": "Điều hướng nhiều cấp Settings → Profile → Settings",
+    "description": "Kiểm tra điều hướng lồng nhau từ Settings vào Profile và quay lại Settings.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang đã được tải tại URL đích",
+      "Người dùng chưa đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "4eacb376-b89c-4924-8cd4-3f8180d523a2",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Ô nhập Email",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "5ff59fa2-b56a-44b9-9e72-8436bf3cb928",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Ô nhập Password",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "1593bd1a-5a59-4d16-becf-a00487e38895",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "c1e5fc6e-2f43-45d9-815c-99c98a42067c",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Liên kết Settings"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "ed4ba819-eedd-4292-b9b3-ebd78c836f8e",
+          "type": "click",
+          "target_description": "#profile-link"
+        },
+        "targetDescription": "Liên kết Xem thông tin Profile"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "9e8dc17a-73c6-4884-8e80-4a5c21adaa37",
+          "type": "click",
+          "target_description": "#profile-back-btn"
+        },
+        "targetDescription": "Nút Quay lại Settings"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không có lỗi khi đi đến Profile và quay lại Settings"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:11:43.402Z",
+      "agentGoal": "Điều hướng nhiều cấp Settings → Profile → Settings",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "bd69f6d1-7844-4270-a67b-51e8ad4c5d3e",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "bd69f6d1-7844-4270-a67b-51e8ad4c5d3e",
+    "name": "Mở trang Settings từ Dashboard sau khi đăng nhập",
+    "description": "Kiểm tra bấm liên kết Settings trên Dashboard sẽ mở trang Settings.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "cf6d1dbd-e8f5-4fcf-9ae2-19694202a853",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "114567bf-e082-4875-9876-dfbdad5e9d2e",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "b70dc5d2-9375-4ca1-af89-fd03e4ddeaf2",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "a7585948-f379-4ad1-9b77-71d8163b7c83",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Settings link"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#settings",
+        "description": "URL chứa #settings"
+      },
+      {
+        "type": "element_text",
+        "target": "#message-dashboard",
+        "expected": "Trang hiện tại: settings",
+        "description": "Dòng trạng thái cho biết trang hiện tại là settings"
+      },
+      {
+        "type": "element_visible",
+        "target": "#profile-link",
+        "description": "Liên kết Xem thông tin Profile trên trang Settings hiển thị"
+      },
+      {
+        "type": "element_visible",
+        "target": "#settings-back-btn",
+        "description": "Nút Quay lại Dashboard của trang Settings hiển thị"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:18:45.351Z",
+      "agentGoal": "Mở trang Settings từ Dashboard sau khi đăng nhập",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

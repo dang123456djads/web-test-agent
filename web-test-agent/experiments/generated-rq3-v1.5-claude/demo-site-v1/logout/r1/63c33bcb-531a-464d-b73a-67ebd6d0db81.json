@@ -1,0 +1,81 @@
+{
+  "id": "63c33bcb-531a-464d-b73a-67ebd6d0db81",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "63c33bcb-531a-464d-b73a-67ebd6d0db81",
+    "name": "Đăng xuất quay về trang đăng nhập",
+    "description": "Sau khi đăng nhập hợp lệ, bấm Đăng xuất phải đưa người dùng về trang đăng nhập.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "a0e5b933-d9fe-4f1c-913c-f4f71606c42b",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "8c4cdd0d-fd6e-44d2-a4b9-09a0953ef8b4",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "fc651ac2-3eac-4de7-95c8-1257f8ab67f7",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "0982f10e-6878-465d-9036-f8b8dc3a1072",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "h2",
+        "expected": "Demo Site – Login",
+        "description": "Login page heading is shown after logout"
+      },
+      {
+        "type": "element_visible",
+        "target": "#login-btn",
+        "description": "Login button is visible again after logout"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:09:08.293Z",
+      "agentGoal": "Đăng xuất quay về trang đăng nhập",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

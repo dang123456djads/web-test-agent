@@ -1,0 +1,87 @@
+{
+  "id": "924aee0e-e060-4e0b-b251-5863c86e0f42",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "924aee0e-e060-4e0b-b251-5863c86e0f42",
+    "name": "Thay đổi vai trò từ Admin sang Viewer",
+    "description": "Kiểm tra người dùng có thể đổi sang vai trò khác sau khi đã chọn một vai trò.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "No role is selected (default option '-- Chọn --')"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "38779f24-e38f-428e-8179-db08c99ee7bc",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "af616542-d139-468e-8c01-6aca823f11b8",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "e5d47ae4-1e8f-4863-a730-36c592539c26",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "d9229285-b102-41f0-a696-4e0c94746729",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Admin"
+        },
+        "targetDescription": "Chọn vai trò combobox",
+        "value": "Admin"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "1ea3bc55-2d44-4b88-b218-71cd391dff95",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Viewer"
+        },
+        "targetDescription": "Chọn vai trò combobox",
+        "value": "Viewer"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Verify no error occurs after changing the role from Admin to Viewer"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:12:04.791Z",
+      "agentGoal": "Thay đổi vai trò từ Admin sang Viewer",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

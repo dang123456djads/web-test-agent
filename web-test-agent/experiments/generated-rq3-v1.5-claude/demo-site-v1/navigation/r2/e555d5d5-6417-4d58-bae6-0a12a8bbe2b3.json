@@ -1,0 +1,92 @@
+{
+  "id": "e555d5d5-6417-4d58-bae6-0a12a8bbe2b3",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "e555d5d5-6417-4d58-bae6-0a12a8bbe2b3",
+    "name": "Mở trang About từ Dashboard",
+    "description": "Đăng nhập hợp lệ, bấm About và kiểm tra trang About được mở.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "6a9bc989-5297-4c80-886b-cb4ba6a7d165",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "eb4c1be2-1274-46b9-84b4-5de5aa3627fb",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "08c894f0-4cbb-42a9-8408-a81c3530a249",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "9d12e757-343c-480f-9af3-ce8fe2418056",
+          "type": "click",
+          "target_description": "#about-link"
+        },
+        "targetDescription": "About link"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#about",
+        "description": "URL chứa #about"
+      },
+      {
+        "type": "element_text",
+        "target": "h3",
+        "expected": "Về chúng tôi",
+        "description": "Tiêu đề trang About hiển thị"
+      },
+      {
+        "type": "element_visible",
+        "target": "#about-back-btn",
+        "description": "Nút Quay lại Dashboard của trang About hiển thị"
+      },
+      {
+        "type": "element_text",
+        "target": "#message-dashboard",
+        "expected": "Trang hiện tại: about",
+        "description": "Dòng trạng thái báo trang hiện tại là about"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:14:21.631Z",
+      "agentGoal": "Mở trang About từ Dashboard",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

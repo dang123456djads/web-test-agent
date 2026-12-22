@@ -1,0 +1,79 @@
+{
+  "id": "fd961be1-9c43-4477-ad8c-bfc504a7c38f",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "fd961be1-9c43-4477-ad8c-bfc504a7c38f",
+    "name": "Bấm + một lần từ 0",
+    "description": "Kiểm tra nút + tăng bộ đếm thêm 1. Kết quả mong đợi: bộ đếm hiển thị 1.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out and counter state is fresh"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "487e5615-35cd-48c9-bd0d-434ac97bdc18",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "c5684476-a953-4382-b0ba-80214ab146cf",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "23584a2f-0232-4d33-acfb-72696f6bd539",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "d936f2f0-79e9-42c7-a4d9-e054693aac65",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#increment-btn",
+        "description": "Counter + button remains visible after one increment (does not verify the counter value)"
+      },
+      {
+        "type": "no_error",
+        "description": "No error occurs after incrementing once"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:16:56.210Z",
+      "agentGoal": "Bấm + một lần từ 0",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

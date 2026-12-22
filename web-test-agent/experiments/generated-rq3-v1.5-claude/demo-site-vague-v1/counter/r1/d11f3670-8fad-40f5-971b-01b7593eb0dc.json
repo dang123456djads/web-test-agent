@@ -1,0 +1,80 @@
+{
+  "id": "d11f3670-8fad-40f5-971b-01b7593eb0dc",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "d11f3670-8fad-40f5-971b-01b7593eb0dc",
+    "name": "Giảm bộ đếm ngay từ giá trị ban đầu",
+    "description": "Kiểm tra hành vi biên khi nhấn − lúc bộ đếm chưa được tăng lần nào",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang được tải tại URL mục tiêu",
+      "Bộ đếm được giả định nằm trong dashboard sau khi đăng nhập",
+      "Bộ đếm đang ở giá trị ban đầu"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "8a497aa9-7574-48ee-9165-b2fb7f6b6be2",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "bf646992-8e12-4c46-b4f3-b58498ad7fc7",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "75f0af05-3353-4c64-81d2-4e1fc6ec6b3d",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "a85589ce-571d-40cb-931d-5d8b8c7fd9a4",
+          "type": "click",
+          "target_description": "#decrement-btn"
+        },
+        "targetDescription": "−"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#decrement-btn",
+        "description": "Nút − vẫn hiển thị sau khi giảm từ giá trị ban đầu"
+      },
+      {
+        "type": "no_error",
+        "description": "Không có lỗi khi giảm từ giá trị ban đầu"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:10:31.470Z",
+      "agentGoal": "Giảm bộ đếm ngay từ giá trị ban đầu",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "boundary",
+        "invalid"
+      ]
+    }
+  }
+}

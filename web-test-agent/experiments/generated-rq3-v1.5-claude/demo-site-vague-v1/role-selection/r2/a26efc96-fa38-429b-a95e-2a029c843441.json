@@ -1,0 +1,88 @@
+{
+  "id": "a26efc96-fa38-429b-a95e-2a029c843441",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "a26efc96-fa38-429b-a95e-2a029c843441",
+    "name": "Bỏ chọn vai trò bằng cách quay về tùy chọn mặc định",
+    "description": "Kiểm tra phản hồi khi người dùng chọn một vai trò rồi quay lại tùy chọn trống \"-- Chọn --\".",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "638b259e-4de2-4483-bde1-5e5ceb7ad597",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "abbaee0e-175d-4a52-bce9-77b0f7ccc9b7",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "65e30c5c-7481-4726-8224-4e9a7444abb5",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "77b202b6-254a-45e5-b2c3-46d17dcbe628",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Admin"
+        },
+        "targetDescription": "Chọn vai trò dropdown",
+        "value": "Admin"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "cc46339d-658f-4cd9-b30b-5663b36fb0aa",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "-- Chọn --"
+        },
+        "targetDescription": "Chọn vai trò dropdown",
+        "value": "-- Chọn --"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#role-message",
+        "description": "Vùng phản hồi vai trò hiển thị sau khi quay về tùy chọn trống"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:16:27.395Z",
+      "agentGoal": "Bỏ chọn vai trò bằng cách quay về tùy chọn mặc định",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

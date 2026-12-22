@@ -1,0 +1,92 @@
+{
+  "id": "319bce93-6d7e-49b0-95cc-1239a1629e52",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "319bce93-6d7e-49b0-95cc-1239a1629e52",
+    "name": "Tăng rồi giảm bộ đếm",
+    "description": "Kiểm tra nút − hoạt động khi bộ đếm đã được tăng trước đó",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang được tải tại URL mục tiêu",
+      "Bộ đếm được giả định nằm trong dashboard sau khi đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "af992f82-d2ee-4e30-8c68-0bd0f00a2829",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "9fac8b94-e986-4e33-aa5d-b0d6cdac684f",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "a959fc09-df45-440c-9fe6-481d265d4197",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "016c511e-8193-4d54-9723-ce3844b1f817",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "30cb0637-4608-4389-acec-5917e12615f2",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "c171800c-0832-4638-ae48-f928e05f9e35",
+          "type": "click",
+          "target_description": "#decrement-btn"
+        },
+        "targetDescription": "−"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không có lỗi khi tăng hai lần rồi giảm một lần"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:10:31.469Z",
+      "agentGoal": "Tăng rồi giảm bộ đếm",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

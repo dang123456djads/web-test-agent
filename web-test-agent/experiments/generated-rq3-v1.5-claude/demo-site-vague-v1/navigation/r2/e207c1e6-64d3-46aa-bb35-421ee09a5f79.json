@@ -1,0 +1,66 @@
+{
+  "id": "e207c1e6-64d3-46aa-bb35-421ee09a5f79",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "e207c1e6-64d3-46aa-bb35-421ee09a5f79",
+    "name": "Không điều hướng đến Dashboard khi thông tin đăng nhập sai",
+    "description": "Kiểm tra đăng nhập bằng tài khoản không hợp lệ bị chặn và hiển thị vùng thông báo lỗi.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "bf4d0f7b-193e-400a-b5bc-6c7b9b065abc",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "invalid_user@example.test"
+        },
+        "targetDescription": "Email input",
+        "value": "invalid_user@example.test"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "7c9f3e9e-2e17-4629-a6ce-fa916f61bfa2",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "wrongpassword"
+        },
+        "targetDescription": "Password input",
+        "value": "wrongpassword"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "4b081699-ceab-4cb4-ae2e-ce624807feca",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Verify the error container becomes visible after a failed login"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:16:10.508Z",
+      "agentGoal": "Không điều hướng đến Dashboard khi thông tin đăng nhập sai",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

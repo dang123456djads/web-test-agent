@@ -1,0 +1,115 @@
+{
+  "id": "877660fb-fc4d-47ed-8e8f-428031b28d93",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "877660fb-fc4d-47ed-8e8f-428031b28d93",
+    "name": "Nhấn tăng bộ đếm nhiều lần liên tiếp",
+    "description": "Kiểm tra bộ đếm ổn định khi nhấn + năm lần liên tiếp",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang được tải tại URL mục tiêu",
+      "Bộ đếm được giả định nằm trong dashboard sau khi đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "b1887c2d-7632-4261-92fa-3115dcda834d",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "98c50cb0-3977-470c-aa5b-4885af060074",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "83e406b2-635e-4f7e-803a-e02c158b712c",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "8e87c8f5-cdcb-483b-b064-355c7090e135",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "af486cbb-dcd2-4c12-a657-ca2939f47ed1",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "8584b88e-edea-4e71-91fa-a0ea4f13030a",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+"
+      },
+      {
+        "order": 7,
+        "action": {
+          "id": "895cffac-1f93-4bfa-9fef-9ce6fc676357",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+"
+      },
+      {
+        "order": 8,
+        "action": {
+          "id": "5e658f26-c93f-4ab4-bba1-5611f57e93c4",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#increment-btn",
+        "description": "Nút + vẫn hiển thị sau nhiều lần nhấn liên tiếp"
+      },
+      {
+        "type": "no_error",
+        "description": "Không có lỗi khi nhấn + nhiều lần"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:10:31.471Z",
+      "agentGoal": "Nhấn tăng bộ đếm nhiều lần liên tiếp",
+      "stepCount": 8,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "boundary",
+        "invalid"
+      ]
+    }
+  }
+}

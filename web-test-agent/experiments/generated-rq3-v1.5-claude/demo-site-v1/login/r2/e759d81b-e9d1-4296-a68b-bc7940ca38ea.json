@@ -1,0 +1,56 @@
+{
+  "id": "e759d81b-e9d1-4296-a68b-bc7940ca38ea",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "e759d81b-e9d1-4296-a68b-bc7940ca38ea",
+    "name": "Đăng nhập thất bại khi bỏ trống cả email và mật khẩu",
+    "description": "Xác minh thông báo bắt buộc nhập khi bấm Đăng nhập mà không điền trường nào.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in",
+      "Email and password fields are empty"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "a1070876-a8e2-456e-8e5e-ef38ec52d2da",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Vùng thông báo lỗi được hiển thị"
+      },
+      {
+        "type": "element_text",
+        "target": "#error-message",
+        "expected": "Vui lòng nhập đầy đủ email và mật khẩu.",
+        "description": "Hiển thị đúng thông báo yêu cầu nhập đầy đủ"
+      },
+      {
+        "type": "element_visible",
+        "target": "#login-btn",
+        "description": "Vẫn ở trang đăng nhập, nút Đăng nhập còn hiển thị"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:13:05.050Z",
+      "agentGoal": "Đăng nhập thất bại khi bỏ trống cả email và mật khẩu",
+      "stepCount": 1,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

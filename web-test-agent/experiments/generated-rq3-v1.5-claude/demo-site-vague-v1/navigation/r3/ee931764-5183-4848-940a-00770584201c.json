@@ -1,0 +1,83 @@
+{
+  "id": "ee931764-5183-4848-940a-00770584201c",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "ee931764-5183-4848-940a-00770584201c",
+    "name": "Điều hướng Dashboard → Settings → Dashboard",
+    "description": "Kiểm tra link Settings và nút quay lại Dashboard từ trang Settings.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "36fcc174-6256-45d0-81f6-89f267a40345",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "10c91b6b-9ac0-4bd4-922e-cfffd73cce5f",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "8e93b681-24f2-4867-9a8f-ddc97eaed92d",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "4a91609a-54b9-41a7-8ea0-ed759f2f59cf",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Settings link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "024942f4-3c9f-414c-b7e2-c70056f0f96c",
+          "type": "click",
+          "target_description": "#settings-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (Settings)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "No error occurs during the Dashboard - Settings - Dashboard round trip"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T09:20:38.260Z",
+      "agentGoal": "Điều hướng Dashboard → Settings → Dashboard",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}
