@@ -32,12 +32,12 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 
 - [x] **C1** (Bạn) Quyết định model cho phần có LLM: dùng Claude, chạy mới 3 lần (chốt 22/12/2026)
 - [x] **C2** (Claude; sau: C1; kiểm: addendum-v1.7) Đăng ký phụ lục cho lựa chọn ở C1, nối model vào phần tự phục hồi
-- [ ] **C3** (Claude; sau: C2, D1; kiểm: rq2-matrix) Chạy đủ 3 lần có LLM trên 23 thay đổi và 2 đối chứng
+- [~] **C3** (Claude; sau: C2, D1; kiểm: rq2-matrix) Chạy đủ 3 lần có LLM trên 23 thay đổi và 2 đối chứng
 - [ ] **C4** (Claude; sau: C3) Bảng kết quả RQ2: không cơ chế, heuristic, có LLM; số lần sửa nhầm phần tử
 
 ## D. RQ3 – Phát hiện lỗi
 
-- [~] **D1** (Claude; sau: B4; kiểm: rq3-matrix) Chạy kịch bản của RQ1 trên 25 lỗi, 3 lần, không tự phục hồi
+- [x] **D1** (Claude; sau: B4; kiểm: rq3-matrix) Chạy kịch bản của RQ1 trên 25 lỗi, 3 lần, không tự phục hồi
 - [ ] **D2** (Claude; sau: D1; kiểm: rq3-secondary) Phân tích phụ: chạy lại có tự phục hồi heuristic để xem lỗi có bị che không
 - [ ] **D3** (Bạn + Claude; sau: D1) Tính tỉ lệ phát hiện lỗi, phân loại lỗi bỏ sót; bạn quyết định các nhãn cần xem bằng tay
 
