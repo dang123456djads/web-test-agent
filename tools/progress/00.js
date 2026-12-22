@@ -47,11 +47,11 @@ const matrices = (suffix) => ['detailed', 'vague'].filter((s) => ls(path.join(AP
 const outOf = (count, total, note) => ({ done: count >= total, count, total, note });
 
 /** Live counter of a running RQ3 matrix, from its console log in the temp folder */
-function matrixRuns() {
+function matrixRuns(prefix) {
   const parts = [];
   for (const [set, name] of [['detailed', 'chi tiết'], ['vague', 'mơ hồ']]) {
     try {
-      const log = path.join(os.tmpdir(), `rq3-${set}.log`);
+      const log = path.join(os.tmpdir(), `${prefix}-${set}.log`);
       const last = fs.readFileSync(log, 'utf-8').match(/^\[ *\d+\/\d+\]/gm).pop().replace(/[[\] ]/g, '');
       parts.push(`${name} ${last} lượt, lúc ${fs.statSync(log).mtime.toLocaleTimeString('vi-VN')}`);
     } catch { /* not started */ }
@@ -78,8 +78,8 @@ const CHECKS = {
   },
   'rq1-clean': () => ({ done: ls(RQ1).some((f) => /^_clean-run-.*\.json$/.test(f)) }),
   'rq1-report': () => ({ done: tracked('web-test-agent/docs/results/RQ1-CLAUDE.md') }),
-  'rq3-matrix': () => outOf(matrices(''), 2, matrixRuns()),
-  'rq3-secondary': () => outOf(matrices('-full-agent'), 2),
+  'rq3-matrix': () => outOf(matrices(''), 2, matrixRuns('rq3')),
+  'rq3-secondary': () => outOf(matrices('-full-agent'), 2, matrixRuns('rq3fa')),
   'baseline-modules': () => outOf(ls(path.join(ROOT, 'baseline-kit', 'specs')).filter((f) => f.endsWith('.js') && f !== 'example.js').length, 10),
   'baseline-freeze': () => ({ done: tracked('web-test-agent/docs/rq3-baseline-freeze-v1.md') }),
   'todomvc-freeze': () => ({ done: tracked('web-test-agent/docs/rq1-todomvc-freeze-v1.md') }),
