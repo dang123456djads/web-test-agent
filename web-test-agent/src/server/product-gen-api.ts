@@ -6,7 +6,7 @@ import { getLogger } from '../logger';
 import { crawlSiteMap, clampBudgets } from '../explorer/sitemap/crawler';
 import type { SiteMap } from '../explorer/sitemap/model';
 import { CaseCompletion, completeCase, CompletionError, generateProductTests, ProductCase, ProductGenOptions, ProductGenResult, ProductMode } from '../product-gen/generate';
-import { createDefaultLlmClient } from '../llm/default-client';
+import { createDashboardLlmClient } from './demo-llm';
 import { PRODUCT_GEN_VERSION } from '../product-gen/context';
 import { provenance } from '../product-gen/provenance';
 import type { LLMClient } from '../llm/types';
@@ -60,7 +60,7 @@ export interface ProductGenDeps {
 const DEFAULT_DEPS: ProductGenDeps = {
   crawl: crawlSiteMap,
   generate: generateProductTests,
-  createLlm: createDefaultLlmClient,
+  createLlm: createDashboardLlmClient,
   startRun: (runId, url, objective, mode, options) => executeRun(runId, url, objective, mode, options),
   // Records go to experiments/generated-product unless PRODUCT_GEN_OUT_ROOT says otherwise (UI scripts use a temp folder)
   ...(process.env['PRODUCT_GEN_OUT_ROOT'] ? { outRoot: process.env['PRODUCT_GEN_OUT_ROOT'] } : {}),

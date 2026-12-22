@@ -39,6 +39,7 @@
     "test:mutations": "jest tests/unit/mutation-catalog.test.ts tests/unit/mutation-metrics.test.ts tests/e2e/mutation-e2e.test.ts --verbose",
     "test:safety": "jest tests/unit/safety.test.ts tests/e2e/safety-e2e.test.ts --verbose",
     "dashboard": "ts-node src/server/app.ts",
+    "dashboard:demo": "ts-node src/server/demo-dashboard.ts",
     "run:command": "ts-node src/server/run-cli.ts",
     "explore": "ts-node src/explorer/sitemap/cli.ts",
     "product:generate": "ts-node src/product-gen/cli.ts",

@@ -13,7 +13,7 @@ import { TestCase, TestReplayResult, ReplayStepResult, AssertionResult } from '.
 import { evaluateTestAssertion } from '../generator/replay';
 import { RequirementTestGenerator } from '../generator/requirement-generator';
 import { withStepLocators } from '../experiment/experiment-runner';
-import { createDefaultLlmClient } from '../llm/default-client';
+import { createDashboardLlmClient, demoGenerationRunsDir } from './demo-llm';
 import { LLMClient } from '../llm/types';
 import { CompactElement, PageSignal } from '../observer/types';
 import { SafetyGuard } from '../safety/safety-guard';
@@ -97,7 +97,7 @@ async function observePage(url: string, guard?: SafetyGuard): Promise<PageSnapsh
 
 const DEFAULT_PLAN_DEPS: PlanDeps = {
   library: () => loadLibrary(),
-  createLlmClient: createDefaultLlmClient,
+  createLlmClient: createDashboardLlmClient,
   observePage,
 };
 
@@ -165,7 +165,7 @@ export async function planTestCases(
   const observation = await deps.observePage(url, guard);
 
   // Labelled so these runs stay apart from the RQ1 records in data/generation-runs
-  const generatorOptions = { saveScenarios: false, label: 'dashboard' };
+  const generatorOptions = { saveScenarios: false, label: 'dashboard', runsDir: demoGenerationRunsDir() };
   const generation = await new RequirementTestGenerator(llmClient).generateFromRequirement(
     url,
     observation.title,
@@ -285,7 +285,7 @@ export async function runTestCase(
     const executor = new GuardedExecutor(guard, EXECUTOR_OPTIONS);
     const observer = new Observer();
     // Library-only mode never calls an LLM, grounding fallback included
-    const rawGroundingLlm = mode === 'library' ? null : createDefaultLlmClient();
+    const rawGroundingLlm = mode === 'library' ? null : createDashboardLlmClient();
     const usageGroundingLlm = rawGroundingLlm && collector ? collector.llmUsage.wrap(rawGroundingLlm) : rawGroundingLlm;
     const groundingLlm = usageGroundingLlm ? new BudgetedLlmClient(usageGroundingLlm, guard) : null;
     const groundingEngine = new GroundingEngine({ enableLlmFallback: groundingLlm !== null }, groundingLlm ?? undefined);

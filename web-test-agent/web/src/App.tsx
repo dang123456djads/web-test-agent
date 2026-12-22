@@ -39,6 +39,8 @@ interface TestPlanPreview {
   topics: string[]
   variants: string[]
   llmAvailable: boolean
+  /** Who answers LLM calls: Gemini, or a Claude session in demo mode */
+  llmName?: string
   originAllowed: boolean
   originMessage: string | null
   tests: { id: string; name: string }[]
@@ -578,8 +580,8 @@ function App() {
                         {!plan.llmAvailable
                           ? 'Cần AI để sinh test nhưng chưa cấu hình LLM. Thử: đăng nhập, đăng xuất, counter, vai trò, điều hướng, toàn bộ.'
                           : plan.mode === 'generate'
-                            ? 'Chế độ AI: Gemini sẽ sinh test cho trang này, không dùng thư viện test có sẵn.'
-                            : 'Không có test sẵn khớp lệnh: AI (Gemini) sẽ tự sinh test cho trang này.'}
+                            ? `Chế độ AI: ${plan.llmName ?? 'Gemini'} sẽ sinh test cho trang này, không dùng thư viện test có sẵn.`
+                            : `Không có test sẵn khớp lệnh: AI (${plan.llmName ?? 'Gemini'}) sẽ tự sinh test cho trang này.`}
                       </p>
                     )}
                   </div>

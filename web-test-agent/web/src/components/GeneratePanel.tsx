@@ -184,7 +184,7 @@ export default function GeneratePanel({ url, mode, onRunStarted }: { url: string
       <p className="plan-preview__title">
         {mode === 'heuristic'
           ? 'Tự sinh test từ cấu trúc form của trang (giá trị biên, lớp tương đương), không gọi AI. Bạn xem lại từng ca trước khi lưu hoặc chạy.'
-          : 'AI (Gemini) đề xuất thêm ca kiểm thử dựa trên các ca tự sinh; mọi ca đều qua validator, ca bị từ chối được sửa lại một lần.'}
+          : 'AI đề xuất thêm ca kiểm thử dựa trên các ca tự sinh; mọi ca đều qua validator, ca bị từ chối được sửa lại một lần.'}
       </p>
       <button type="button" className="btn btn--primary btn--block" onClick={generate} disabled={running || !url.trim()}>
         {running ? 'ĐANG SINH TEST…' : 'SINH TEST'}

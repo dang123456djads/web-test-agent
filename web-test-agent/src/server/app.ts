@@ -8,7 +8,7 @@ import { createRun, getRun, listRuns } from './runs-store';
 import { executeRun } from './runner';
 import { logStreamManager } from './log-stream';
 import { loadLibrary, PLAN_MODES, PlanMode, planFromLibrary } from './command-planner';
-import { createDefaultLlmClient } from '../llm/default-client';
+import { createDashboardLlmClient, dashboardLlmName } from './demo-llm';
 import { checkTargetUrl, loadOriginPolicy } from '../safety/origin-policy';
 import { DEMO_SITE_URL } from '../experiment/project-paths';
 import { loadReportV2 } from '../report-v2/writer';
@@ -222,7 +222,8 @@ app.post('/api/plan', (req: Request, res: Response) => {
     uncoveredTerms: plan.uncoveredTerms,
     topics: plan.command.topics,
     variants: plan.command.variants,
-    llmAvailable: createDefaultLlmClient() !== null,
+    llmAvailable: createDashboardLlmClient() !== null,
+    llmName: dashboardLlmName(),
     tests: plan.scenarios.map((s) => ({ id: s.id, name: s.testCase.name })),
   });
 });
