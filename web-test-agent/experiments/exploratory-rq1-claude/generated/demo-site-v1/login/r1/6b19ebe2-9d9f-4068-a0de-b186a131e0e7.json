@@ -1,0 +1,71 @@
+{
+  "id": "6b19ebe2-9d9f-4068-a0de-b186a131e0e7",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "6b19ebe2-9d9f-4068-a0de-b186a131e0e7",
+    "name": "Sai email",
+    "description": "Unknown email with the valid password",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "4553f2a0-6e58-4794-8daa-1f08e0bfc330",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "invalid_user@example.test"
+        },
+        "targetDescription": "Email input",
+        "value": "invalid_user@example.test"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "714f0975-5725-4668-bb6d-39b9699de8c6",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "2beb28c9-4751-4afb-81e9-846d4899952f",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "#error-message",
+        "expected": "Email hoặc mật khẩu không đúng.",
+        "description": "The expected error message is shown"
+      },
+      {
+        "type": "element_visible",
+        "target": "#login-btn",
+        "description": "The user is still on the login form"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:42:45.602Z",
+      "agentGoal": "Sai email",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

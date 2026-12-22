@@ -1,0 +1,300 @@
+{
+  "scenarios": [
+    {
+      "name": "Mở About rồi quay lại Dashboard",
+      "description": "Dashboard, About, back",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#about-link"
+          },
+          "targetDescription": "About link"
+        },
+        {
+          "order": 5,
+          "action": {
+            "type": "click",
+            "target_description": "#about-back-btn"
+          },
+          "targetDescription": "Quay lại Dashboard button (About)"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "No visible error after the navigation"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "No expected outcome is given for the navigation",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Mở Settings rồi quay lại Dashboard",
+      "description": "Dashboard, Settings, back",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#settings-link"
+          },
+          "targetDescription": "Settings link"
+        },
+        {
+          "order": 5,
+          "action": {
+            "type": "click",
+            "target_description": "#settings-back-btn"
+          },
+          "targetDescription": "Quay lại Dashboard button (Settings)"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "No visible error after the navigation"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "No expected outcome is given for the navigation",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Mở Profile từ Settings rồi quay lại Settings",
+      "description": "Dashboard, Settings, Profile, back",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#settings-link"
+          },
+          "targetDescription": "Settings link"
+        },
+        {
+          "order": 5,
+          "action": {
+            "type": "click",
+            "target_description": "#profile-link"
+          },
+          "targetDescription": "Xem thông tin Profile link"
+        },
+        {
+          "order": 6,
+          "action": {
+            "type": "click",
+            "target_description": "#profile-back-btn"
+          },
+          "targetDescription": "Quay lại Settings button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "No visible error after the navigation"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "No expected outcome is given for the navigation",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Đi qua mọi trang rồi về Dashboard",
+      "description": "Visit every page in one session and return",
+      "category": "other",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#about-link"
+          },
+          "targetDescription": "About link"
+        },
+        {
+          "order": 5,
+          "action": {
+            "type": "click",
+            "target_description": "#about-back-btn"
+          },
+          "targetDescription": "Quay lại Dashboard button (About)"
+        },
+        {
+          "order": 6,
+          "action": {
+            "type": "click",
+            "target_description": "#settings-link"
+          },
+          "targetDescription": "Settings link"
+        },
+        {
+          "order": 7,
+          "action": {
+            "type": "click",
+            "target_description": "#profile-link"
+          },
+          "targetDescription": "Xem thông tin Profile link"
+        },
+        {
+          "order": 8,
+          "action": {
+            "type": "click",
+            "target_description": "#profile-back-btn"
+          },
+          "targetDescription": "Quay lại Settings button"
+        },
+        {
+          "order": 9,
+          "action": {
+            "type": "click",
+            "target_description": "#settings-back-btn"
+          },
+          "targetDescription": "Quay lại Dashboard button (Settings)"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "No visible error after the navigation"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "No expected outcome is given for the navigation",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    }
+  ]
+}

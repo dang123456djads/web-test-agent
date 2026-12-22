@@ -1,0 +1,65 @@
+{
+  "id": "c1237fa4-12c5-4fed-8a12-491f49d3a3b9",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "c1237fa4-12c5-4fed-8a12-491f49d3a3b9",
+    "name": "Chưa chọn vai trò",
+    "description": "No role message before a role is chosen",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "9efaa249-d810-453c-8a29-6a0544114087",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "ed1921ab-14f7-4188-adfc-813fa0382f80",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "8df204fc-0851-4c51-aa44-98df1e1283ce",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#role-select",
+        "description": "The role select is visible on the Dashboard"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:43:17.875Z",
+      "agentGoal": "Chưa chọn vai trò",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

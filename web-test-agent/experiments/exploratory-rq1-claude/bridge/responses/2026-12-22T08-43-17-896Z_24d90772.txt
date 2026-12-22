@@ -1,0 +1,252 @@
+{
+  "scenarios": [
+    {
+      "name": "Tăng bộ đếm",
+      "description": "Log in and click + once",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "+ button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "No visible error after using the counter"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "No expected outcome is given and the element that displays the counter value was not observed",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Giảm bộ đếm sau khi tăng",
+      "description": "Log in, click + then −",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "+ button"
+        },
+        {
+          "order": 5,
+          "action": {
+            "type": "click",
+            "target_description": "#decrement-btn"
+          },
+          "targetDescription": "− button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "No visible error after using the counter"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "No expected outcome is given and the element that displays the counter value was not observed",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Giảm bộ đếm từ giá trị ban đầu",
+      "description": "Log in and click − without increasing first",
+      "category": "boundary",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#decrement-btn"
+          },
+          "targetDescription": "− button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "No visible error after using the counter"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "No expected outcome is given and the element that displays the counter value was not observed",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Tăng bộ đếm nhiều lần",
+      "description": "Log in and click + three times",
+      "category": "other",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "+ button"
+        },
+        {
+          "order": 5,
+          "action": {
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "+ button"
+        },
+        {
+          "order": 6,
+          "action": {
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "+ button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "No visible error after using the counter"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "No expected outcome is given and the element that displays the counter value was not observed",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    }
+  ]
+}

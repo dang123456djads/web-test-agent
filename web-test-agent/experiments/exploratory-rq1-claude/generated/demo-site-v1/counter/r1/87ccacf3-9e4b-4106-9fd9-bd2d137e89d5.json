@@ -1,0 +1,79 @@
+{
+  "id": "87ccacf3-9e4b-4106-9fd9-bd2d137e89d5",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "87ccacf3-9e4b-4106-9fd9-bd2d137e89d5",
+    "name": "Tăng bộ đếm một lần",
+    "description": "Click + once from 0; the counter should show 1",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "4476caae-c5ed-49c2-b253-b331809f23ea",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "e2722d2b-8af6-4f99-ba54-0a8dc63980d4",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "6f2a9fe1-28be-4d62-8f6a-21aa552b8138",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "1e54d215-08cc-479f-931d-f96360ffafab",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#increment-btn",
+        "description": "The counter controls are visible on the Dashboard"
+      },
+      {
+        "type": "element_visible",
+        "target": "#message-dashboard",
+        "description": "The Dashboard section is shown"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:42:32.806Z",
+      "agentGoal": "Tăng bộ đếm một lần",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

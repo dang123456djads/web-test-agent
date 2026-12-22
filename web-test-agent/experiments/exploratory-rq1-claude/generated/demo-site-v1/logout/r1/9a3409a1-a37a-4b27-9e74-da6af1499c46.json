@@ -1,0 +1,88 @@
+{
+  "id": "9a3409a1-a37a-4b27-9e74-da6af1499c46",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "9a3409a1-a37a-4b27-9e74-da6af1499c46",
+    "name": "Ô nhập trống sau khi đăng xuất",
+    "description": "After logout, submitting without typing must not log in, because both fields are empty",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "a2c910b1-032f-4420-bc7c-ab8cc567563e",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "2bc37a92-3a51-4dd9-bd6e-41e7d3ff1c33",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "aadcbb41-7225-4f94-b35a-65f12546ead1",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "9e572fbb-b03f-41fe-b58d-704a8eb399b7",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "6625b00d-d7a4-413b-9e84-cf88f1ccf5b9",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "An error is shown because the fields are empty"
+      },
+      {
+        "type": "element_visible",
+        "target": "#login-btn",
+        "description": "The user stays on the login form"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:42:58.384Z",
+      "agentGoal": "Ô nhập trống sau khi đăng xuất",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

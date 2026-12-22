@@ -1,0 +1,70 @@
+{
+  "id": "d8855808-86ea-40f6-9a62-a70d85b7b8c3",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "d8855808-86ea-40f6-9a62-a70d85b7b8c3",
+    "name": "Đăng nhập hợp lệ bằng nút Đăng nhập",
+    "description": "Valid credentials, submit with the button",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "0503658c-6923-4894-b383-ccbb346c1ac5",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "7ff8b8aa-6d3a-4b6e-b1cc-87a353991b66",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "1729b555-b389-4f6c-abab-cb160e0f2fd6",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#dashboard",
+        "description": "The final URL contains #dashboard"
+      },
+      {
+        "type": "element_visible",
+        "target": "#logout-btn",
+        "description": "The logout button of the Dashboard is visible"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:42:45.601Z",
+      "agentGoal": "Đăng nhập hợp lệ bằng nút Đăng nhập",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

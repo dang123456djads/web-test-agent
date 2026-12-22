@@ -1,0 +1,91 @@
+{
+  "id": "ef9b8b25-6177-4ab4-bb78-dce09d810a47",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "ef9b8b25-6177-4ab4-bb78-dce09d810a47",
+    "name": "Tăng bộ đếm nhiều lần",
+    "description": "Log in and click + three times",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "0f91a525-cf0c-41ca-a152-d0f510651975",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "8e15c0ac-866c-4a26-94d0-12c8c3326162",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "95b8e8f5-b4bb-472f-b404-78411fe3a124",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "afaa1f33-c280-4094-975f-c77285035066",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "5d994137-940b-4220-aa99-45ac6f712532",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "6f918838-e4c7-4a20-82a6-48324b522a76",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "No visible error after using the counter"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:43:26.568Z",
+      "agentGoal": "Tăng bộ đếm nhiều lần",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

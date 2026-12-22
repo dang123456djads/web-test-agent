@@ -1,0 +1,139 @@
+{
+  "specSet": "detailed",
+  "specVersion": "demo-site-v1",
+  "specId": "counter",
+  "repeat": 1,
+  "specFile": "experiments/specs/demo-site/counter.json",
+  "specHash": "868c6fa3a46703415abc9c06a1b0594370c1bead62997e66620143e86c3f2195",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6 via Claude Code session (exploratory, not Gemini)",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 7,
+    "hash": "441fbdb4b2bfb54c45550b840cb22473db8db0ba35054c69890d53eafc2aa6ca"
+  },
+  "label": "rq3_detailed_demo-site-v1_counter_r1_2026-12-22T08-42-06-763Z",
+  "startedAt": "2026-12-22T08:42:06.764Z",
+  "status": "completed",
+  "generatedAt": "2026-12-22T08:42:32.818Z",
+  "servedModelVersion": "claude-opus-5-6 via Claude Code session (exploratory, not Gemini)",
+  "responseModel": "claude-opus-5-6 via Claude Code session (exploratory, not Gemini)",
+  "tokenUsage": {
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "thinkingTokens": 0,
+    "totalTokens": 0
+  },
+  "latencyMs": 26032,
+  "wallMs": 26054,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 6,
+    "acceptedCount": 6,
+    "verifiedCount": 0,
+    "weakOracleCount": 0,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 0,
+      "low": 6
+    },
+    "llmCalls": 1,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "thinkingTokens": 0,
+    "totalTokens": 0,
+    "latencyMs": 26032
+  },
+  "verdicts": [
+    {
+      "scenarioId": "615caa90-cdb2-4514-9453-4266121dd9cd",
+      "name": "Giá trị ban đầu của bộ đếm sau khi đăng nhập",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "87ccacf3-9e4b-4106-9fd9-bd2d137e89d5",
+      "name": "Tăng bộ đếm một lần",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "0b4a1100-910c-48c2-a7ca-832d9cbbd307",
+      "name": "Tăng bộ đếm ba lần",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "ec5e31a7-3ccb-4115-b156-547e1596aee0",
+      "name": "Tăng ba lần rồi giảm một lần",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "b121d639-52f4-4713-a65d-ea9e9c118393",
+      "name": "Giảm xuống dưới 0",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "0fe845e6-d2ba-4bf5-b4db-16835a56dd87",
+      "name": "Giữ giá trị khi sang About rồi quay lại",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\exploratory-rq1-claude\\generation-runs\\2026-12-22T08-42-06.766Z_rq1-slice1-v1.4_rq3_detailed_demo-site-v1_counter_r1_2026-12-22T08-42-06-763Z.json",
+  "runRecordError": null
+}

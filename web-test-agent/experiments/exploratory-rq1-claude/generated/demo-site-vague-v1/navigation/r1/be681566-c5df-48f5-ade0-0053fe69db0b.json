@@ -1,0 +1,82 @@
+{
+  "id": "be681566-c5df-48f5-ade0-0053fe69db0b",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "be681566-c5df-48f5-ade0-0053fe69db0b",
+    "name": "Mở Settings rồi quay lại Dashboard",
+    "description": "Dashboard, Settings, back",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "45488808-5c7b-4768-bbe8-902f15301e6f",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "0ea920cc-b0ba-4a5c-aaf9-53c5e5360fe4",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "407861b4-e641-4317-89b5-a92b0face7ac",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "65829846-89c5-42ad-bf91-a86563058145",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Settings link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "9fa3d325-e13f-4432-80e7-8bd4a4579ec3",
+          "type": "click",
+          "target_description": "#settings-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (Settings)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "No visible error after the navigation"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:43:48.611Z",
+      "agentGoal": "Mở Settings rồi quay lại Dashboard",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

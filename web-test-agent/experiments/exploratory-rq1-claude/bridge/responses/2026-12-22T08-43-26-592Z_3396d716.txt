@@ -1,0 +1,251 @@
+{
+  "scenarios": [
+    {
+      "name": "Đăng nhập với tài khoản hợp lệ",
+      "description": "Valid credentials from TEST DATA",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "No visible error after a valid login"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "No expected outcome is given for a successful login",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Sai mật khẩu",
+      "description": "Valid email with a wrong password",
+      "category": "negative_invalid_input",
+      "isPositive": false,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "wrongpassword"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "An error message is shown"
+        }
+      ],
+      "oracle_confidence": "medium",
+      "oracle_confidence_reason": "#error-message is an observed feedback container; its wording is not known, so only its visibility is asserted",
+      "validationFlags": []
+    },
+    {
+      "name": "Email không tồn tại",
+      "description": "Unknown email",
+      "category": "negative_invalid_input",
+      "isPositive": false,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "invalid_user@example.test"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "An error message is shown"
+        }
+      ],
+      "oracle_confidence": "medium",
+      "oracle_confidence_reason": "#error-message is an observed feedback container; its wording is not known, so only its visibility is asserted",
+      "validationFlags": []
+    },
+    {
+      "name": "Bỏ trống cả hai ô",
+      "description": "Submit an empty form",
+      "category": "negative_empty",
+      "isPositive": false,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "An error message is shown"
+        }
+      ],
+      "oracle_confidence": "medium",
+      "oracle_confidence_reason": "#error-message is an observed feedback container; its wording is not known, so only its visibility is asserted",
+      "validationFlags": []
+    },
+    {
+      "name": "Bỏ trống mật khẩu",
+      "description": "Fill only the email",
+      "category": "negative_empty",
+      "isPositive": false,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "An error message is shown"
+        }
+      ],
+      "oracle_confidence": "medium",
+      "oracle_confidence_reason": "#error-message is an observed feedback container; its wording is not known, so only its visibility is asserted",
+      "validationFlags": []
+    },
+    {
+      "name": "Bỏ trống email",
+      "description": "Fill only the password",
+      "category": "negative_empty",
+      "isPositive": false,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "An error message is shown"
+        }
+      ],
+      "oracle_confidence": "medium",
+      "oracle_confidence_reason": "#error-message is an observed feedback container; its wording is not known, so only its visibility is asserted",
+      "validationFlags": []
+    }
+  ]
+}

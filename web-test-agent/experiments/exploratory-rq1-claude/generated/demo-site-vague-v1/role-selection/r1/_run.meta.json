@@ -1,0 +1,119 @@
+{
+  "specSet": "vague",
+  "specVersion": "demo-site-vague-v1",
+  "specId": "role-selection",
+  "repeat": 1,
+  "specFile": "experiments/specs/demo-site-vague/role-selection.json",
+  "specHash": "ec8cb2dd604c95ec7bfa86334a4e20a6886b4cfa18e2ea188da6722e14829dc3",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6 via Claude Code session (exploratory, not Gemini)",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 7,
+    "hash": "441fbdb4b2bfb54c45550b840cb22473db8db0ba35054c69890d53eafc2aa6ca"
+  },
+  "label": "rq3_vague_demo-site-vague-v1_role-selection_r1_2026-12-22T08-43-48-635Z",
+  "startedAt": "2026-12-22T08:43:48.636Z",
+  "status": "completed",
+  "generatedAt": "2026-12-22T08:43:58.347Z",
+  "servedModelVersion": "claude-opus-5-6 via Claude Code session (exploratory, not Gemini)",
+  "responseModel": "claude-opus-5-6 via Claude Code session (exploratory, not Gemini)",
+  "tokenUsage": {
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "thinkingTokens": 0,
+    "totalTokens": 0
+  },
+  "latencyMs": 9703,
+  "wallMs": 9711,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 4,
+    "acceptedCount": 4,
+    "verifiedCount": 0,
+    "weakOracleCount": 4,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 0,
+      "low": 4
+    },
+    "llmCalls": 1,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "thinkingTokens": 0,
+    "totalTokens": 0,
+    "latencyMs": 9703
+  },
+  "verdicts": [
+    {
+      "scenarioId": "10c3da1d-83d9-44d2-a767-6deda6aa5698",
+      "name": "Chọn vai trò Admin",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "1e07cbcf-4906-4f92-9deb-8a2a040b3ad3",
+      "name": "Chọn vai trò Tester",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "2348de28-d61e-4297-a295-9c9f9d550f30",
+      "name": "Chọn vai trò Viewer",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "bc94e945-c2a9-4a05-a42d-34bd9327634c",
+      "name": "Đổi vai trò sau khi đã chọn",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\exploratory-rq1-claude\\generation-runs\\2026-12-22T08-43-48.636Z_rq1-slice1-v1.4_rq3_vague_demo-site-vague-v1_role-selection_r1_2026-12-22T08-43-48-635Z.json",
+  "runRecordError": null
+}

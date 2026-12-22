@@ -1,0 +1,72 @@
+{
+  "id": "2b1e5ec3-8d7d-4e76-8304-edc07fd788c0",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "2b1e5ec3-8d7d-4e76-8304-edc07fd788c0",
+    "name": "Đăng nhập hợp lệ bằng phím Enter",
+    "description": "Valid credentials, submit with Enter in the password field",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "035d38dd-25b2-492f-b18c-96e7004008b9",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "533aa4bc-cd63-4222-8090-ad1f153838fc",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "24d53524-a695-49af-9a51-587808f3de07",
+          "type": "press",
+          "target_description": "#password",
+          "value": "Enter"
+        },
+        "targetDescription": "Password input",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#dashboard",
+        "description": "The final URL contains #dashboard"
+      },
+      {
+        "type": "element_visible",
+        "target": "#logout-btn",
+        "description": "The logout button of the Dashboard is visible"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:42:45.601Z",
+      "agentGoal": "Đăng nhập hợp lệ bằng phím Enter",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

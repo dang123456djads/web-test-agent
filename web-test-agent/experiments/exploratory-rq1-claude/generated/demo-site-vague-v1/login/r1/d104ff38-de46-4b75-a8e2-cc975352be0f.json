@@ -1,0 +1,43 @@
+{
+  "id": "d104ff38-de46-4b75-a8e2-cc975352be0f",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "d104ff38-de46-4b75-a8e2-cc975352be0f",
+    "name": "Bỏ trống cả hai ô",
+    "description": "Submit an empty form",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "e0c0b94c-4fc0-4556-8884-20503b172dbc",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "An error message is shown"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:43:35.256Z",
+      "agentGoal": "Bỏ trống cả hai ô",
+      "stepCount": 1,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "specSet": "vague",
+  "specVersion": "demo-site-vague-v1",
+  "specId": "navigation",
+  "repeat": 1,
+  "specFile": "experiments/specs/demo-site-vague/navigation.json",
+  "specHash": "9bf9bb84699199034e53e6f3d9143ee289a0d95ff71cfd0c4f1e8667f100c106",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6 via Claude Code session (exploratory, not Gemini)",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 7,
+    "hash": "441fbdb4b2bfb54c45550b840cb22473db8db0ba35054c69890d53eafc2aa6ca"
+  },
+  "label": "rq3_vague_demo-site-vague-v1_navigation_r1_2026-12-22T08-43-45-535Z",
+  "startedAt": "2026-12-22T08:43:45.535Z",
+  "status": "completed",
+  "generatedAt": "2026-12-22T08:43:48.622Z",
+  "servedModelVersion": "claude-opus-5-6 via Claude Code session (exploratory, not Gemini)",
+  "responseModel": "claude-opus-5-6 via Claude Code session (exploratory, not Gemini)",
+  "tokenUsage": {
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "thinkingTokens": 0,
+    "totalTokens": 0
+  },
+  "latencyMs": 3073,
+  "wallMs": 3087,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 4,
+    "acceptedCount": 4,
+    "verifiedCount": 0,
+    "weakOracleCount": 4,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 0,
+      "low": 4
+    },
+    "llmCalls": 1,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "thinkingTokens": 0,
+    "totalTokens": 0,
+    "latencyMs": 3073
+  },
+  "verdicts": [
+    {
+      "scenarioId": "7d6773c7-469d-4822-bd03-c79e83ba5aa2",
+      "name": "Mở About rồi quay lại Dashboard",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "be681566-c5df-48f5-ade0-0053fe69db0b",
+      "name": "Mở Settings rồi quay lại Dashboard",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "0f32ccd8-a03e-467f-b9f4-9faecb304107",
+      "name": "Mở Profile từ Settings rồi quay lại Settings",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "7c9a7c28-0ec2-42b4-979e-922fc75fe884",
+      "name": "Đi qua mọi trang rồi về Dashboard",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\exploratory-rq1-claude\\generation-runs\\2026-12-22T08-43-45.536Z_rq1-slice1-v1.4_rq3_vague_demo-site-vague-v1_navigation_r1_2026-12-22T08-43-45-535Z.json",
+  "runRecordError": null
+}

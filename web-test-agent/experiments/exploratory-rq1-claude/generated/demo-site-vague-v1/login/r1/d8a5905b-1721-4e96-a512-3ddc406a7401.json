@@ -1,0 +1,54 @@
+{
+  "id": "d8a5905b-1721-4e96-a512-3ddc406a7401",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "d8a5905b-1721-4e96-a512-3ddc406a7401",
+    "name": "Bỏ trống email",
+    "description": "Fill only the password",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "3120b62a-b9e5-46ce-b039-06c998a27e32",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "18ad107a-c5d2-435c-aba8-17fae3aab88f",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "An error message is shown"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:43:35.256Z",
+      "agentGoal": "Bỏ trống email",
+      "stepCount": 2,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

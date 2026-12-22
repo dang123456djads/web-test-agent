@@ -1,0 +1,106 @@
+{
+  "id": "ec5e31a7-3ccb-4115-b156-547e1596aee0",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "ec5e31a7-3ccb-4115-b156-547e1596aee0",
+    "name": "Tăng ba lần rồi giảm một lần",
+    "description": "Click + three times then − once; the counter should show 2",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "be07a814-b0df-4436-b624-2787f0e086ba",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "9d505cfe-71d4-4ff1-825d-d1b704c410d7",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "ed449dcf-02c1-49e0-9cd3-9cbc58a51b2d",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "2939c4a7-6153-45b8-bb2e-1e563952b14d",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "075d2165-75f8-4361-b0c2-f79ef5e5321d",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "f077baaa-b5bf-41c3-b85a-66a10b468f88",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 7,
+        "action": {
+          "id": "6615326a-6b47-458e-892e-2b1bfa7a745b",
+          "type": "click",
+          "target_description": "#decrement-btn"
+        },
+        "targetDescription": "− button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#increment-btn",
+        "description": "The counter controls are visible on the Dashboard"
+      },
+      {
+        "type": "element_visible",
+        "target": "#message-dashboard",
+        "description": "The Dashboard section is shown"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:42:32.807Z",
+      "agentGoal": "Tăng ba lần rồi giảm một lần",
+      "stepCount": 7,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

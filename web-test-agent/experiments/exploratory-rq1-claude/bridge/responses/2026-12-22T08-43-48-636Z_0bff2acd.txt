@@ -1,0 +1,241 @@
+{
+  "scenarios": [
+    {
+      "name": "Chọn vai trò Admin",
+      "description": "Log in and select Admin",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "select",
+            "target_description": "#role-select",
+            "value": "Admin"
+          },
+          "targetDescription": "Chọn vai trò select"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "No visible error after choosing a role"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "No expected outcome is given for choosing a role",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Chọn vai trò Tester",
+      "description": "Log in and select Tester",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "select",
+            "target_description": "#role-select",
+            "value": "Tester"
+          },
+          "targetDescription": "Chọn vai trò select"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "No visible error after choosing a role"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "No expected outcome is given for choosing a role",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Chọn vai trò Viewer",
+      "description": "Log in and select Viewer",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "select",
+            "target_description": "#role-select",
+            "value": "Viewer"
+          },
+          "targetDescription": "Chọn vai trò select"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "No visible error after choosing a role"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "No expected outcome is given for choosing a role",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Đổi vai trò sau khi đã chọn",
+      "description": "Select Admin, then change to Viewer",
+      "category": "other",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "select",
+            "target_description": "#role-select",
+            "value": "Admin"
+          },
+          "targetDescription": "Chọn vai trò select"
+        },
+        {
+          "order": 5,
+          "action": {
+            "type": "select",
+            "target_description": "#role-select",
+            "value": "Viewer"
+          },
+          "targetDescription": "Chọn vai trò select"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "No visible error after choosing a role"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "No expected outcome is given for choosing a role",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    }
+  ]
+}

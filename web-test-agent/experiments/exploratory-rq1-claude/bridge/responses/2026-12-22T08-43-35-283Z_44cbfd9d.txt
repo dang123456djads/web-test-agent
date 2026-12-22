@@ -1,0 +1,142 @@
+{
+  "scenarios": [
+    {
+      "name": "Đăng xuất sau khi đăng nhập",
+      "description": "Log in with the valid account, then log out",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#logout-btn"
+          },
+          "targetDescription": "Đăng xuất button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "No visible error after logging out"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "No expected outcome is given for logging out",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Đăng nhập lại sau khi đăng xuất",
+      "description": "Log out, then log in again with the same account",
+      "category": "other",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#logout-btn"
+          },
+          "targetDescription": "Đăng xuất button"
+        },
+        {
+          "order": 5,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 6,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 7,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "no_error",
+          "description": "No visible error after logging out"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "No expected outcome is given for logging out",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    }
+  ]
+}

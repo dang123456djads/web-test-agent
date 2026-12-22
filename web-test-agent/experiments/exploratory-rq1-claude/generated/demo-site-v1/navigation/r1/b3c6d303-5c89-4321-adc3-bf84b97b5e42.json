@@ -1,0 +1,79 @@
+{
+  "id": "b3c6d303-5c89-4321-adc3-bf84b97b5e42",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "b3c6d303-5c89-4321-adc3-bf84b97b5e42",
+    "name": "Mở trang Settings",
+    "description": "Open Settings from the Dashboard",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "752138f2-7adc-423a-8577-3bf0c6e07949",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "cd3664a6-b72e-4167-bf11-cc984681fa2b",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "5455a955-06fc-4f93-a543-d0246e48da6b",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "a0c7cfaf-3cb5-4b5c-827a-1267372645f1",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Settings link"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#settings",
+        "description": "The final URL contains #settings"
+      },
+      {
+        "type": "element_visible",
+        "target": "#profile-link",
+        "description": "The Settings page is visible"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:43:08.112Z",
+      "agentGoal": "Mở trang Settings",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

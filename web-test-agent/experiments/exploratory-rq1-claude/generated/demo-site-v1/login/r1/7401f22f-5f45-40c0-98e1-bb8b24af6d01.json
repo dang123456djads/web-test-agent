@@ -1,0 +1,60 @@
+{
+  "id": "7401f22f-5f45-40c0-98e1-bb8b24af6d01",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "7401f22f-5f45-40c0-98e1-bb8b24af6d01",
+    "name": "Bỏ trống email",
+    "description": "Fill only the password",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "0be85138-6233-4c17-bc33-20ef6c365236",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "c5f941ea-4e62-45f9-a091-9b39cf693277",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "#error-message",
+        "expected": "Vui lòng nhập đầy đủ email và mật khẩu.",
+        "description": "The expected error message is shown"
+      },
+      {
+        "type": "element_visible",
+        "target": "#login-btn",
+        "description": "The user is still on the login form"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:42:45.603Z",
+      "agentGoal": "Bỏ trống email",
+      "stepCount": 2,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

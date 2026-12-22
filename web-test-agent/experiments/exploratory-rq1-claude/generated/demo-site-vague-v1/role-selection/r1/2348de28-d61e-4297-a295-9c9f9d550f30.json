@@ -1,0 +1,75 @@
+{
+  "id": "2348de28-d61e-4297-a295-9c9f9d550f30",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "2348de28-d61e-4297-a295-9c9f9d550f30",
+    "name": "Chọn vai trò Viewer",
+    "description": "Log in and select Viewer",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "6dc90fe0-c321-4b6e-aa39-611031f86038",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "3e54079f-601c-40ff-9168-e8f63b8b0747",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "711f596d-0961-4eb9-bbd0-a589243aca12",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "ec4f2850-c21b-49a4-a2f4-3afadd094528",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Viewer"
+        },
+        "targetDescription": "Chọn vai trò select",
+        "value": "Viewer"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "No visible error after choosing a role"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:43:58.341Z",
+      "agentGoal": "Chọn vai trò Viewer",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "7d6773c7-469d-4822-bd03-c79e83ba5aa2",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "7d6773c7-469d-4822-bd03-c79e83ba5aa2",
+    "name": "Mở About rồi quay lại Dashboard",
+    "description": "Dashboard, About, back",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "657fc975-06c6-432d-88dc-342c337cc29a",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "15c3a6d7-e674-4d57-b779-f967765e65e3",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "b3d574bb-501e-46af-bf41-c31753d20a6e",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "e2225089-9706-4895-8377-220d194f0728",
+          "type": "click",
+          "target_description": "#about-link"
+        },
+        "targetDescription": "About link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "f2cdcd80-3fd6-4864-b812-48efef1f4218",
+          "type": "click",
+          "target_description": "#about-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (About)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "No visible error after the navigation"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:43:48.611Z",
+      "agentGoal": "Mở About rồi quay lại Dashboard",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "cf042a8c-0000-47e8-8edf-901ea6287f7c",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "cf042a8c-0000-47e8-8edf-901ea6287f7c",
+    "name": "Mở trang About",
+    "description": "Open About from the Dashboard",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "9cb3b6bc-45bd-4f60-a522-bd1854950c7c",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "3b22e8b2-b87a-4351-93c1-40262f0be5b1",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "54706101-1485-439d-9fbb-6a65b0ba4e89",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "3e25d763-f369-48be-893f-2752cef0b0d3",
+          "type": "click",
+          "target_description": "#about-link"
+        },
+        "targetDescription": "About link"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#about",
+        "description": "The final URL contains #about"
+      },
+      {
+        "type": "element_text",
+        "target": "h3",
+        "expected": "Về chúng tôi",
+        "description": "The About heading is shown"
+      },
+      {
+        "type": "element_visible",
+        "target": "#about-back-btn",
+        "description": "The About page is visible"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:43:08.112Z",
+      "agentGoal": "Mở trang About",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

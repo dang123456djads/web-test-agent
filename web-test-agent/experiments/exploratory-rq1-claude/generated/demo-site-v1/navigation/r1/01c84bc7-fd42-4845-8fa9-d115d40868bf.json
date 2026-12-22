@@ -1,0 +1,88 @@
+{
+  "id": "01c84bc7-fd42-4845-8fa9-d115d40868bf",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "01c84bc7-fd42-4845-8fa9-d115d40868bf",
+    "name": "Từ About quay lại Dashboard",
+    "description": "Return to the Dashboard with the back button",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "bebd8813-2807-47a9-900b-af307d647cdb",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "9b2b69c0-b504-496c-8bf7-5dc3b1a9740f",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "3a8e8fee-7ced-4e7f-860d-45104d67161e",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "6bfd8149-737d-4ffd-8395-09346253797b",
+          "type": "click",
+          "target_description": "#about-link"
+        },
+        "targetDescription": "About link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "4eae03e5-4767-405d-a314-5497d29e3be8",
+          "type": "click",
+          "target_description": "#about-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (About)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#dashboard",
+        "description": "The final URL contains #dashboard"
+      },
+      {
+        "type": "element_visible",
+        "target": "#about-link",
+        "description": "The Dashboard links are visible"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:43:08.112Z",
+      "agentGoal": "Từ About quay lại Dashboard",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

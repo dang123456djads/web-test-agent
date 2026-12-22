@@ -1,0 +1,49 @@
+{
+  "id": "63d9bea6-d2d5-4b7f-b6ff-faf504a6e37f",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "63d9bea6-d2d5-4b7f-b6ff-faf504a6e37f",
+    "name": "Bỏ trống cả email và mật khẩu",
+    "description": "Submit the form without filling anything",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "96c00e1e-07b5-4e6a-b98f-e903f998bf9a",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "#error-message",
+        "expected": "Vui lòng nhập đầy đủ email và mật khẩu.",
+        "description": "The expected error message is shown"
+      },
+      {
+        "type": "element_visible",
+        "target": "#login-btn",
+        "description": "The user is still on the login form"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:42:45.603Z",
+      "agentGoal": "Bỏ trống cả email và mật khẩu",
+      "stepCount": 1,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

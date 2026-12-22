@@ -1,0 +1,118 @@
+{
+  "id": "7c9a7c28-0ec2-42b4-979e-922fc75fe884",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "7c9a7c28-0ec2-42b4-979e-922fc75fe884",
+    "name": "Đi qua mọi trang rồi về Dashboard",
+    "description": "Visit every page in one session and return",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "6b83718e-6520-4674-bb6e-cc8ed0760b1e",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "de8fdf78-bb14-4898-87ce-31db01e8845f",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "7c95c349-3f18-4eba-ab32-d59a5f4335e6",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "e5bf889f-78c6-4169-ba05-9680ac9b6b5a",
+          "type": "click",
+          "target_description": "#about-link"
+        },
+        "targetDescription": "About link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "0ccafc85-2f69-425c-be42-d7fc1e3abb8b",
+          "type": "click",
+          "target_description": "#about-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (About)"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "9bb9a599-24d8-45df-a5b5-f2f48d0d8934",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Settings link"
+      },
+      {
+        "order": 7,
+        "action": {
+          "id": "16b29305-ef60-417c-94d9-f0f8d3ddbab9",
+          "type": "click",
+          "target_description": "#profile-link"
+        },
+        "targetDescription": "Xem thông tin Profile link"
+      },
+      {
+        "order": 8,
+        "action": {
+          "id": "ebe9e4a9-4b84-42ee-b416-9c66565bc84d",
+          "type": "click",
+          "target_description": "#profile-back-btn"
+        },
+        "targetDescription": "Quay lại Settings button"
+      },
+      {
+        "order": 9,
+        "action": {
+          "id": "389fafe7-32c9-4193-975f-cd714c7a95f8",
+          "type": "click",
+          "target_description": "#settings-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (Settings)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "No visible error after the navigation"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:43:48.613Z",
+      "agentGoal": "Đi qua mọi trang rồi về Dashboard",
+      "stepCount": 9,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "034a0b6e-0c4f-43b8-9b78-1210424820fc",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "034a0b6e-0c4f-43b8-9b78-1210424820fc",
+    "name": "Chọn vai trò Admin",
+    "description": "Select Admin",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "f07e27d6-1440-4bf5-9ad0-ae4e237c7d38",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "67151957-2fd8-4f71-8e12-e204f2d1f94c",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "f5e4160c-d3af-43e7-a48a-4be335bdc8be",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "c626de65-c203-4f64-bed9-6ac58b0a0e36",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Admin"
+        },
+        "targetDescription": "Chọn vai trò select",
+        "value": "Admin"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "#role-message",
+        "expected": "Đã chọn vai trò: admin",
+        "description": "The role message names admin"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:43:17.875Z",
+      "agentGoal": "Chọn vai trò Admin",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

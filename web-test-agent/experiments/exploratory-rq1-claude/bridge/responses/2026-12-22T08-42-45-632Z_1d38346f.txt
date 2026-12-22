@@ -1,0 +1,323 @@
+{
+  "scenarios": [
+    {
+      "name": "Đăng xuất quay về trang đăng nhập",
+      "description": "Log in, then log out; the login page is shown again",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#logout-btn"
+          },
+          "targetDescription": "Đăng xuất button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#login-btn",
+          "description": "The login form is visible again"
+        },
+        {
+          "type": "element_text",
+          "target": "h2",
+          "expected": "Demo Site – Login",
+          "description": "The login page heading is shown"
+        }
+      ],
+      "oracle_confidence": "high",
+      "oracle_confidence_reason": "The heading text is in EXPECTED OUTCOMES and h2 is an observed signal",
+      "validationFlags": []
+    },
+    {
+      "name": "Ô nhập trống sau khi đăng xuất",
+      "description": "After logout, submitting without typing must not log in, because both fields are empty",
+      "category": "other",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#logout-btn"
+          },
+          "targetDescription": "Đăng xuất button"
+        },
+        {
+          "order": 5,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#error-message",
+          "description": "An error is shown because the fields are empty"
+        },
+        {
+          "type": "element_visible",
+          "target": "#login-btn",
+          "description": "The user stays on the login form"
+        }
+      ],
+      "oracle_confidence": "medium",
+      "oracle_confidence_reason": "Emptiness of the inputs is checked indirectly: no assertion type reads an input value",
+      "validationFlags": []
+    },
+    {
+      "name": "Đăng nhập lại sau khi đăng xuất",
+      "description": "A second login works after logout",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#logout-btn"
+          },
+          "targetDescription": "Đăng xuất button"
+        },
+        {
+          "order": 5,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 6,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 7,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "url_contains",
+          "expected": "#dashboard",
+          "description": "The final URL contains #dashboard"
+        },
+        {
+          "type": "element_visible",
+          "target": "#logout-btn",
+          "description": "The Dashboard is shown again"
+        }
+      ],
+      "oracle_confidence": "high",
+      "oracle_confidence_reason": "The URL outcome is given by the user",
+      "validationFlags": []
+    },
+    {
+      "name": "Bộ đếm về 0 sau khi đăng xuất và đăng nhập lại",
+      "description": "Click + twice, log out, log in again; the counter should show 0",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "+ button"
+        },
+        {
+          "order": 5,
+          "action": {
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "+ button"
+        },
+        {
+          "order": 6,
+          "action": {
+            "type": "click",
+            "target_description": "#logout-btn"
+          },
+          "targetDescription": "Đăng xuất button"
+        },
+        {
+          "order": 7,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 8,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 9,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "url_contains",
+          "expected": "#dashboard",
+          "description": "The final URL contains #dashboard"
+        },
+        {
+          "type": "element_visible",
+          "target": "#increment-btn",
+          "description": "The counter controls are visible"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "The element that displays the counter value was not observed, so 0 cannot be asserted",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    }
+  ]
+}

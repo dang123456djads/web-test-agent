@@ -1,0 +1,432 @@
+{
+  "scenarios": [
+    {
+      "name": "Giá trị ban đầu của bộ đếm sau khi đăng nhập",
+      "description": "After a valid login the counter should show 0",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#increment-btn",
+          "description": "The counter controls are visible on the Dashboard"
+        },
+        {
+          "type": "element_visible",
+          "target": "#message-dashboard",
+          "description": "The Dashboard section is shown"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "The element that displays the counter value is not in the observed elements or page signals, so the expected number cannot be asserted without inventing a selector",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Tăng bộ đếm một lần",
+      "description": "Click + once from 0; the counter should show 1",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "+ button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#increment-btn",
+          "description": "The counter controls are visible on the Dashboard"
+        },
+        {
+          "type": "element_visible",
+          "target": "#message-dashboard",
+          "description": "The Dashboard section is shown"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "The element that displays the counter value is not in the observed elements or page signals, so the expected number cannot be asserted without inventing a selector",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Tăng bộ đếm ba lần",
+      "description": "Click + three times from 0; the counter should show 3",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "+ button"
+        },
+        {
+          "order": 5,
+          "action": {
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "+ button"
+        },
+        {
+          "order": 6,
+          "action": {
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "+ button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#increment-btn",
+          "description": "The counter controls are visible on the Dashboard"
+        },
+        {
+          "type": "element_visible",
+          "target": "#message-dashboard",
+          "description": "The Dashboard section is shown"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "The element that displays the counter value is not in the observed elements or page signals, so the expected number cannot be asserted without inventing a selector",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Tăng ba lần rồi giảm một lần",
+      "description": "Click + three times then − once; the counter should show 2",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "+ button"
+        },
+        {
+          "order": 5,
+          "action": {
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "+ button"
+        },
+        {
+          "order": 6,
+          "action": {
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "+ button"
+        },
+        {
+          "order": 7,
+          "action": {
+            "type": "click",
+            "target_description": "#decrement-btn"
+          },
+          "targetDescription": "− button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#increment-btn",
+          "description": "The counter controls are visible on the Dashboard"
+        },
+        {
+          "type": "element_visible",
+          "target": "#message-dashboard",
+          "description": "The Dashboard section is shown"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "The element that displays the counter value is not in the observed elements or page signals, so the expected number cannot be asserted without inventing a selector",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Giảm xuống dưới 0",
+      "description": "Click − once from 0; the counter should show -1",
+      "category": "boundary",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#decrement-btn"
+          },
+          "targetDescription": "− button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#increment-btn",
+          "description": "The counter controls are visible on the Dashboard"
+        },
+        {
+          "type": "element_visible",
+          "target": "#message-dashboard",
+          "description": "The Dashboard section is shown"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "The element that displays the counter value is not in the observed elements or page signals, so the expected number cannot be asserted without inventing a selector",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Giữ giá trị khi sang About rồi quay lại",
+      "description": "Click + twice, open About, go back; the counter should still show 2",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "+ button"
+        },
+        {
+          "order": 5,
+          "action": {
+            "type": "click",
+            "target_description": "#increment-btn"
+          },
+          "targetDescription": "+ button"
+        },
+        {
+          "order": 6,
+          "action": {
+            "type": "click",
+            "target_description": "#about-link"
+          },
+          "targetDescription": "About link"
+        },
+        {
+          "order": 7,
+          "action": {
+            "type": "click",
+            "target_description": "#about-back-btn"
+          },
+          "targetDescription": "Quay lại Dashboard button (About)"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#increment-btn",
+          "description": "The counter controls are visible on the Dashboard"
+        },
+        {
+          "type": "element_visible",
+          "target": "#message-dashboard",
+          "description": "The Dashboard section is shown"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "The element that displays the counter value is not in the observed elements or page signals, so the expected number cannot be asserted without inventing a selector",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    }
+  ]
+}

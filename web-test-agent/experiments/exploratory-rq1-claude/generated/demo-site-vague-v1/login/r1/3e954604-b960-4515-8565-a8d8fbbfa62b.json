@@ -1,0 +1,65 @@
+{
+  "id": "3e954604-b960-4515-8565-a8d8fbbfa62b",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "3e954604-b960-4515-8565-a8d8fbbfa62b",
+    "name": "Sai mật khẩu",
+    "description": "Valid email with a wrong password",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "4f63d064-ca38-42a8-aa94-2a4ffb540948",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "580fa528-7905-46e6-9cfc-8f4f4d204c5b",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "wrongpassword"
+        },
+        "targetDescription": "Password input",
+        "value": "wrongpassword"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "ee9e13de-c306-40ad-b63e-411ad31ca570",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "An error message is shown"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:43:35.256Z",
+      "agentGoal": "Sai mật khẩu",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

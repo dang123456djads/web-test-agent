@@ -1,0 +1,77 @@
+{
+  "id": "0ecaa43d-b1fb-4789-86b2-a30219ea3bfc",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "0ecaa43d-b1fb-4789-86b2-a30219ea3bfc",
+    "name": "Chọn vai trò Viewer",
+    "description": "Select Viewer",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "d74a0ffe-2f9c-4301-a755-d6a5a14e94a8",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "8622a2fd-a3d4-46d2-8690-32330e8208d3",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "eb487eda-3995-435b-bf8f-d7f9679a77ef",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "d7881691-3729-409a-973d-b592042b9cb3",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Viewer"
+        },
+        "targetDescription": "Chọn vai trò select",
+        "value": "Viewer"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "#role-message",
+        "expected": "Đã chọn vai trò: viewer",
+        "description": "The role message names viewer"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:43:17.877Z",
+      "agentGoal": "Chọn vai trò Viewer",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

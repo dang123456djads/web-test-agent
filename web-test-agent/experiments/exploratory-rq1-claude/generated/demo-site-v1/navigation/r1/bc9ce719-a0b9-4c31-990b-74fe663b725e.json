@@ -1,0 +1,88 @@
+{
+  "id": "bc9ce719-a0b9-4c31-990b-74fe663b725e",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "bc9ce719-a0b9-4c31-990b-74fe663b725e",
+    "name": "Từ Settings quay lại Dashboard",
+    "description": "Return to the Dashboard with the back button",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "aec786a7-d1a5-4b57-9d11-05f34fcfbced",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "d80bc446-9b5c-4c98-9ce5-6d7087dfe61d",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "61bb2b80-e44b-45e0-b5e8-4b6344933e7f",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "81ffe286-6e21-4503-a26d-bb8473f4ccf7",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Settings link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "08af9497-9297-489d-9ff6-4695f0672ec5",
+          "type": "click",
+          "target_description": "#settings-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (Settings)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#dashboard",
+        "description": "The final URL contains #dashboard"
+      },
+      {
+        "type": "element_visible",
+        "target": "#settings-link",
+        "description": "The Dashboard links are visible"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-22T08:43:08.113Z",
+      "agentGoal": "Từ Settings quay lại Dashboard",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

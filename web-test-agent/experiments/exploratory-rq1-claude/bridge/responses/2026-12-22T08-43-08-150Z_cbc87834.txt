@@ -1,0 +1,368 @@
+{
+  "scenarios": [
+    {
+      "name": "Chưa chọn vai trò",
+      "description": "No role message before a role is chosen",
+      "category": "other",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "target": "#role-select",
+          "description": "The role select is visible on the Dashboard"
+        }
+      ],
+      "oracle_confidence": "low",
+      "oracle_confidence_reason": "No assertion type can check that a message is absent",
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "name": "Chọn vai trò Admin",
+      "description": "Select Admin",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "select",
+            "target_description": "#role-select",
+            "value": "Admin"
+          },
+          "targetDescription": "Chọn vai trò select"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_text",
+          "target": "#role-message",
+          "expected": "Đã chọn vai trò: admin",
+          "description": "The role message names admin"
+        }
+      ],
+      "oracle_confidence": "high",
+      "oracle_confidence_reason": "The message wording is in EXPECTED OUTCOMES and #role-message is an observed feedback container",
+      "validationFlags": []
+    },
+    {
+      "name": "Chọn vai trò Tester",
+      "description": "Select Tester",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "select",
+            "target_description": "#role-select",
+            "value": "Tester"
+          },
+          "targetDescription": "Chọn vai trò select"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_text",
+          "target": "#role-message",
+          "expected": "Đã chọn vai trò: tester",
+          "description": "The role message names tester"
+        }
+      ],
+      "oracle_confidence": "high",
+      "oracle_confidence_reason": "The message wording is in EXPECTED OUTCOMES and #role-message is an observed feedback container",
+      "validationFlags": []
+    },
+    {
+      "name": "Chọn vai trò Viewer",
+      "description": "Select Viewer",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "select",
+            "target_description": "#role-select",
+            "value": "Viewer"
+          },
+          "targetDescription": "Chọn vai trò select"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_text",
+          "target": "#role-message",
+          "expected": "Đã chọn vai trò: viewer",
+          "description": "The role message names viewer"
+        }
+      ],
+      "oracle_confidence": "high",
+      "oracle_confidence_reason": "The message wording is in EXPECTED OUTCOMES and #role-message is an observed feedback container",
+      "validationFlags": []
+    },
+    {
+      "name": "Đổi từ Admin sang Viewer",
+      "description": "Change the role after a first choice",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "select",
+            "target_description": "#role-select",
+            "value": "Admin"
+          },
+          "targetDescription": "Chọn vai trò select"
+        },
+        {
+          "order": 5,
+          "action": {
+            "type": "select",
+            "target_description": "#role-select",
+            "value": "Viewer"
+          },
+          "targetDescription": "Chọn vai trò select"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_text",
+          "target": "#role-message",
+          "expected": "Đã chọn vai trò: viewer",
+          "description": "The role message names viewer"
+        }
+      ],
+      "oracle_confidence": "high",
+      "oracle_confidence_reason": "The message wording is in EXPECTED OUTCOMES and #role-message is an observed feedback container",
+      "validationFlags": []
+    },
+    {
+      "name": "Vai trò còn giữ khi sang About rồi quay lại",
+      "description": "Select Tester, open About, go back",
+      "category": "positive",
+      "isPositive": true,
+      "preconditions": [
+        "Page is loaded at target URL"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": {
+            "type": "fill",
+            "target_description": "#email",
+            "value": "admin@example.com"
+          },
+          "targetDescription": "Email input"
+        },
+        {
+          "order": 2,
+          "action": {
+            "type": "fill",
+            "target_description": "#password",
+            "value": "password123"
+          },
+          "targetDescription": "Password input"
+        },
+        {
+          "order": 3,
+          "action": {
+            "type": "click",
+            "target_description": "#login-btn"
+          },
+          "targetDescription": "Đăng nhập button"
+        },
+        {
+          "order": 4,
+          "action": {
+            "type": "select",
+            "target_description": "#role-select",
+            "value": "Tester"
+          },
+          "targetDescription": "Chọn vai trò select"
+        },
+        {
+          "order": 5,
+          "action": {
+            "type": "click",
+            "target_description": "#about-link"
+          },
+          "targetDescription": "About link"
+        },
+        {
+          "order": 6,
+          "action": {
+            "type": "click",
+            "target_description": "#about-back-btn"
+          },
+          "targetDescription": "Quay lại Dashboard button (About)"
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_text",
+          "target": "#role-message",
+          "expected": "Đã chọn vai trò: tester",
+          "description": "The role message names tester"
+        },
+        {
+          "type": "element_visible",
+          "target": "#role-message",
+          "description": "The role message is still visible"
+        }
+      ],
+      "oracle_confidence": "high",
+      "oracle_confidence_reason": "The message wording is in EXPECTED OUTCOMES and #role-message is an observed feedback container",
+      "validationFlags": []
+    }
+  ]
+}
