@@ -4,6 +4,7 @@
 // what is running, what comes next and who does it. Read-only: writes nothing, calls no LLM.
 //   node tools/progress/00.js [--all]      shortcuts: .\00 (PowerShell), /00 (Claude Code)
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
@@ -45,9 +46,24 @@ const RQ1 = path.join(APP, 'experiments', 'generated-rq3-v1.5-claude');
 const matrices = (suffix) => ['detailed', 'vague'].filter((s) => ls(path.join(APP, 'reports', 'defects-v1.5-claude', s + suffix)).some((f) => /^defect-matrix-.*\.json$/.test(f))).length;
 const outOf = (count, total, note) => ({ done: count >= total, count, total, note });
 
+/** Live counter of a running RQ3 matrix, from its console log in the temp folder */
+function matrixRuns() {
+  const parts = [];
+  for (const [set, name] of [['detailed', 'chi tiết'], ['vague', 'mơ hồ']]) {
+    try {
+      const log = path.join(os.tmpdir(), `rq3-${set}.log`);
+      const last = fs.readFileSync(log, 'utf-8').match(/^\[ *\d+\/\d+\]/gm).pop().replace(/[[\] ]/g, '');
+      parts.push(`${name} ${last} lượt, lúc ${fs.statSync(log).mtime.toLocaleTimeString('vi-VN')}`);
+    } catch { /* not started */ }
+  }
+  return parts.join('; ') || undefined;
+}
+
 const CHECKS = {
   'addendum-v1.5': () => ({ done: tracked('web-test-agent/docs/rq3-analysis-plan-v1.5-addendum.md') }),
   'addendum-v1.6': () => ({ done: tracked('web-test-agent/docs/rq4-addendum-v1.6.md') }),
+  'addendum-v1.7': () => ({ done: tracked('web-test-agent/docs/rq2-addendum-v1.7.md') }),
+  'rq2-matrix': () => ({ done: ls(path.join(APP, 'reports', 'mutations-v1.7-claude')).some((f) => /^mutation-matrix-.*\.json$/.test(f)) }),
   'rq1-units': () => {
     let n = 0, last = 0;
     for (const set of ['demo-site-v1', 'demo-site-vague-v1'])
@@ -62,7 +78,7 @@ const CHECKS = {
   },
   'rq1-clean': () => ({ done: ls(RQ1).some((f) => /^_clean-run-.*\.json$/.test(f)) }),
   'rq1-report': () => ({ done: tracked('web-test-agent/docs/results/RQ1-CLAUDE.md') }),
-  'rq3-matrix': () => outOf(matrices(''), 2),
+  'rq3-matrix': () => outOf(matrices(''), 2, matrixRuns()),
   'rq3-secondary': () => outOf(matrices('-full-agent'), 2),
   'baseline-modules': () => outOf(ls(path.join(ROOT, 'baseline-kit', 'specs')).filter((f) => f.endsWith('.js') && f !== 'example.js').length, 10),
   'baseline-freeze': () => ({ done: tracked('web-test-agent/docs/rq3-baseline-freeze-v1.md') }),

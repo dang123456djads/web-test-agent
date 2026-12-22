@@ -30,9 +30,9 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 
 ## C. RQ2 – Tự phục hồi
 
-- [ ] **C1** (Bạn) Quyết định model cho phần có LLM: Claude (chạy mới 3 lần) hay Gemini (thêm 2 lần)
-- [ ] **C2** (Claude; sau: C1) Đăng ký phụ lục cho lựa chọn ở C1, nối model vào phần tự phục hồi
-- [ ] **C3** (Claude; sau: C2) Chạy đủ 3 lần có LLM trên 23 thay đổi và 2 đối chứng
+- [x] **C1** (Bạn) Quyết định model cho phần có LLM: dùng Claude, chạy mới 3 lần (chốt 22/12/2026)
+- [x] **C2** (Claude; sau: C1; kiểm: addendum-v1.7) Đăng ký phụ lục cho lựa chọn ở C1, nối model vào phần tự phục hồi
+- [ ] **C3** (Claude; sau: C2, D1; kiểm: rq2-matrix) Chạy đủ 3 lần có LLM trên 23 thay đổi và 2 đối chứng
 - [ ] **C4** (Claude; sau: C3) Bảng kết quả RQ2: không cơ chế, heuristic, có LLM; số lần sửa nhầm phần tử
 
 ## D. RQ3 – Phát hiện lỗi
