@@ -1,0 +1,101 @@
+{
+  "id": "971d02b9-53df-40dc-ae61-1d26eb5c6f54",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "971d02b9-53df-40dc-ae61-1d26eb5c6f54",
+    "name": "Ô Password trống sau khi đăng xuất",
+    "description": "Sau khi đăng xuất chỉ điền Email rồi bấm Đăng nhập; đăng nhập phải thất bại vì mật khẩu của phiên trước không còn được giữ lại.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "2d208059-ab5c-45e7-a082-f9d6a339f77c",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "dab4b931-3b1b-425a-bf48-c3b9752efdc7",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "2457a3ac-1153-462f-a6d4-c74f3d1841f3",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "5a546423-10ae-45d2-afb2-a2c480a9cbc6",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "642406fe-3cdc-44c0-8e3d-40dd5d80fa91",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "fa600a9d-fed3-495d-b98b-ecc9f54266e5",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Error container is visible because the password field is empty"
+      },
+      {
+        "type": "element_text",
+        "target": "#page-indicator",
+        "expected": "Trang hiện tại: login",
+        "description": "User remains on the login page, so the old password was not retained"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:46:16.419Z",
+      "agentGoal": "Ô Password trống sau khi đăng xuất",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

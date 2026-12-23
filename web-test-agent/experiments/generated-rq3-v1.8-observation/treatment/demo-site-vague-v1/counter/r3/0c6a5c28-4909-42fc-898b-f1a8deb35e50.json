@@ -1,0 +1,103 @@
+{
+  "id": "0c6a5c28-4909-42fc-898b-f1a8deb35e50",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "0c6a5c28-4909-42fc-898b-f1a8deb35e50",
+    "name": "Tăng hai lần rồi giảm hai lần đưa bộ đếm về 0",
+    "description": "Kiểm tra nút + và nút − có tác dụng ngược nhau, đưa bộ đếm về giá trị ban đầu.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang đã được tải tại target URL",
+      "Bộ đếm đang ở giá trị ban đầu 0"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "d282425a-e7b0-4541-b729-64550a59faa3",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Ô nhập Email",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "17f87a60-6557-4938-a62b-8ec3b0324419",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Ô nhập Password",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "93c54bc2-4afe-4ce0-97dc-edca95588341",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "2ac493c3-07c4-4e67-be15-6e9e45a49fdc",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "Nút + (tăng)"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "13505aba-c8c5-49c3-8f8a-28ce2a5b2dab",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "Nút + (tăng)"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "8af431c2-4c31-48fa-a12b-112fa14c9902",
+          "type": "click",
+          "target_description": "#decrement-btn"
+        },
+        "targetDescription": "Nút − (giảm)"
+      },
+      {
+        "order": 7,
+        "action": {
+          "id": "27568b00-4c80-4909-9e30-9d56d1d8af0e",
+          "type": "click",
+          "target_description": "#decrement-btn"
+        },
+        "targetDescription": "Nút − (giảm)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "#counter-value",
+        "expected": "0",
+        "description": "Bộ đếm trở về giá trị ban đầu 0 sau số lần tăng và giảm bằng nhau"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:00:38.375Z",
+      "agentGoal": "Tăng hai lần rồi giảm hai lần đưa bộ đếm về 0",
+      "stepCount": 7,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

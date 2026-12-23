@@ -1,0 +1,151 @@
+{
+  "specSet": "detailed",
+  "specVersion": "demo-site-v1",
+  "specId": "navigation",
+  "repeat": 3,
+  "specFile": "experiments/specs/demo-site/navigation.json",
+  "specHash": "d6e61e1ed6d5d2aaec0df71661eac8c41cc1db4363e6526dcd22ff9aae13f2ca",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 7,
+    "hash": "441fbdb4b2bfb54c45550b840cb22473db8db0ba35054c69890d53eafc2aa6ca"
+  },
+  "label": "rq3_detailed_demo-site-v1_navigation_r3_2026-12-23T06-02-52-019Z",
+  "startedAt": "2026-12-23T06:02:52.020Z",
+  "status": "completed",
+  "generatedAt": "2026-12-23T06:03:29.135Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 5581,
+    "outputTokens": 5193,
+    "thinkingTokens": 0,
+    "totalTokens": 10774
+  },
+  "latencyMs": 37090,
+  "wallMs": 37115,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 6,
+    "acceptedCount": 6,
+    "verifiedCount": 0,
+    "weakOracleCount": 0,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 0,
+      "low": 6
+    },
+    "llmCalls": 1,
+    "inputTokens": 5581,
+    "outputTokens": 5193,
+    "thinkingTokens": 0,
+    "totalTokens": 10774,
+    "latencyMs": 37090
+  },
+  "verdicts": [
+    {
+      "scenarioId": "b54a0258-2e77-49f4-b197-bba0c30263ea",
+      "name": "Mở trang About từ Dashboard sau khi đăng nhập",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "status_line_target_inferred",
+        "about_description_selector_unobserved",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "ae75276f-e8c9-4ac2-b652-be1418febee0",
+      "name": "Quay lại Dashboard từ trang About",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "status_line_target_inferred",
+        "hidden_state_not_assertable",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "955c5388-ad90-45fa-b06c-6958269ca48f",
+      "name": "Mở trang Settings từ Dashboard sau khi đăng nhập",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "status_line_target_inferred",
+        "settings_heading_selector_unobserved",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "fb5e55e1-fcb7-4a7b-aa22-bca91647c819",
+      "name": "Mở trang Profile từ trang Settings",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "status_line_target_inferred",
+        "profile_content_selector_unobserved",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "7d10c612-0859-4dc9-be02-22576cc63d83",
+      "name": "Quay lại Settings từ trang Profile",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "status_line_target_inferred",
+        "settings_heading_selector_unobserved",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "5af517f6-2976-49bc-99ef-22d35ebb64a9",
+      "name": "Quay lại Dashboard từ trang Settings",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "status_line_target_inferred",
+        "hidden_state_not_assertable",
+        "outcome_unobservable"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq3-v1.8-observation\\control\\_generation-runs\\2026-12-23T06-02-52.020Z_rq1-slice1-v1.4_rq3_detailed_demo-site-v1_navigation_r3_2026-12-23T06-02-52-019Z.json",
+  "runRecordError": null
+}

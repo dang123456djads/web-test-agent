@@ -1,0 +1,80 @@
+{
+  "id": "e72fb484-8128-40e3-8892-0aa612d12b99",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "e72fb484-8128-40e3-8892-0aa612d12b99",
+    "name": "Giảm bộ đếm ngay từ giá trị ban đầu",
+    "description": "Đăng nhập rồi nhấn − khi chưa tăng lần nào để kiểm tra hành vi tại biên dưới của bộ đếm.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Bộ đếm được giả định nằm trong dashboard, chỉ dùng được sau khi đăng nhập",
+      "Bộ đếm đang ở giá trị ban đầu"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "16813d76-e681-413a-b580-221b61466d4b",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "64f671d6-3054-49da-8afe-be381cf1a4c1",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "d7ef9901-0c50-4088-aac7-ef81936a00d5",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "31c36081-b778-43e1-8527-d02d1d7470f6",
+          "type": "click",
+          "target_description": "#decrement-btn"
+        },
+        "targetDescription": "− button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#decrement-btn",
+        "description": "Nút − vẫn hiển thị sau khi giảm từ giá trị ban đầu"
+      },
+      {
+        "type": "no_error",
+        "description": "Không phát sinh lỗi khi giảm từ giá trị ban đầu"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:03:45.481Z",
+      "agentGoal": "Giảm bộ đếm ngay từ giá trị ban đầu",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "boundary",
+        "invalid"
+      ]
+    }
+  }
+}

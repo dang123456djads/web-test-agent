@@ -1,0 +1,72 @@
+{
+  "id": "5799c4f9-4e1b-4274-8cb2-24af5f9ab0ee",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "5799c4f9-4e1b-4274-8cb2-24af5f9ab0ee",
+    "name": "Không điều hướng khỏi Login khi thông tin đăng nhập sai",
+    "description": "Kiểm tra tài khoản không hợp lệ bị chặn, hiển thị lỗi và giữ người dùng ở trang login.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Người dùng chưa đăng nhập, trang hiện tại là login"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "c20b899c-b184-47f6-aa64-c31b6b8a4b62",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "invalid_user@example.test"
+        },
+        "targetDescription": "Email input",
+        "value": "invalid_user@example.test"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "5420ca93-5831-4ce4-a3a3-533837354c98",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "wrongpassword"
+        },
+        "targetDescription": "Password input",
+        "value": "wrongpassword"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "b1156b52-d06c-4509-89d1-0ac1a25f2735",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Vùng thông báo lỗi được hiển thị"
+      },
+      {
+        "type": "element_text",
+        "target": "#page-indicator",
+        "expected": "Trang hiện tại: login",
+        "description": "Chỉ báo trang vẫn là login, không chuyển sang trang khác"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:01:56.438Z",
+      "agentGoal": "Không điều hướng khỏi Login khi thông tin đăng nhập sai",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

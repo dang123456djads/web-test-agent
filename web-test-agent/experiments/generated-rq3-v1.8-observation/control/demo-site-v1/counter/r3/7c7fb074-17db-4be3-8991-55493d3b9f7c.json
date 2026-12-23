@@ -1,0 +1,108 @@
+{
+  "id": "7c7fb074-17db-4be3-8991-55493d3b9f7c",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "7c7fb074-17db-4be3-8991-55493d3b9f7c",
+    "name": "Bộ đếm giữ giá trị 2 khi sang About rồi quay lại Dashboard",
+    "description": "Kiểm tra giá trị bộ đếm không bị đặt lại khi rời Dashboard sang About và quay lại. Giá trị mong đợi: 2.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in",
+      "Counter starts at 0"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "d77b0b19-3cd7-4da8-8294-dfff659cdab2",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "0a047965-e7cf-4d03-9e13-06c503cd7257",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "07cd044c-a1bb-46ef-a929-c5a130380d48",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "8c4ff48e-d56d-4534-a5f0-637b89888161",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "db421e5b-9397-48c5-95e6-5e323a8da935",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "879bacfe-75a8-4bde-9ae9-9e179bc92c02",
+          "type": "click",
+          "target_description": "#about-link"
+        },
+        "targetDescription": "About link"
+      },
+      {
+        "order": 7,
+        "action": {
+          "id": "b4da083e-0b09-436f-b722-1edc8db072d8",
+          "type": "click",
+          "target_description": "#about-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button on About"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#increment-btn",
+        "description": "Dashboard counter controls are visible again after returning from About (does not verify the value 2)"
+      },
+      {
+        "type": "element_visible",
+        "target": "#about-link",
+        "description": "About link on the Dashboard is visible again after returning"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:02:51.970Z",
+      "agentGoal": "Bộ đếm giữ giá trị 2 khi sang About rồi quay lại Dashboard",
+      "stepCount": 7,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

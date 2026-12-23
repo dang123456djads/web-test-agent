@@ -1,0 +1,45 @@
+{
+  "id": "cffe17ca-2788-451f-8a26-fb11db23e988",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "cffe17ca-2788-451f-8a26-fb11db23e988",
+    "name": "Đăng nhập khi bỏ trống cả email và mật khẩu",
+    "description": "Kiểm tra hệ thống hiển thị lỗi khi nhấn Đăng nhập mà không nhập dữ liệu.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in",
+      "Email and password fields are empty"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "76048133-ba55-4ccd-831b-0a890e4756d2",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Verify the error container becomes visible after submitting an empty form"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:48:05.298Z",
+      "agentGoal": "Đăng nhập khi bỏ trống cả email và mật khẩu",
+      "stepCount": 1,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

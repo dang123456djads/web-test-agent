@@ -1,0 +1,76 @@
+{
+  "id": "cf984ad9-c6ce-46ac-a286-4480d589dd16",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "cf984ad9-c6ce-46ac-a286-4480d589dd16",
+    "name": "Bấm − một lần từ 0, bộ đếm xuống -1",
+    "description": "Kiểm tra biên: bộ đếm có thể giảm xuống dưới 0",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out",
+      "Counter starts at 0"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "cd152d9b-7cc2-4c74-9152-f3a94dc08b08",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "33fa75a6-9e56-4d6c-a543-a4728f7bcb58",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "0ebcf7fe-1966-45ce-838b-4e5489a84d46",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "192be4f2-39f2-4c50-8ba6-e72386ad5f4f",
+          "type": "click",
+          "target_description": "#decrement-btn"
+        },
+        "targetDescription": "− button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#decrement-btn",
+        "description": "Bộ đếm vẫn hiển thị sau khi giảm dưới 0. Giá trị mong đợi là -1, nhưng chưa được assert vì phần tử hiển thị giá trị không có trong danh sách quan sát"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:49:58.253Z",
+      "agentGoal": "Bấm − một lần từ 0, bộ đếm xuống -1",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "boundary",
+        "valid"
+      ]
+    }
+  }
+}

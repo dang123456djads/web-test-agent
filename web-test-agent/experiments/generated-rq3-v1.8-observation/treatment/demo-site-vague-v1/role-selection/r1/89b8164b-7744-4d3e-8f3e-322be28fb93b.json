@@ -1,0 +1,67 @@
+{
+  "id": "89b8164b-7744-4d3e-8f3e-322be28fb93b",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "89b8164b-7744-4d3e-8f3e-322be28fb93b",
+    "name": "Thay đổi vai trò liên tiếp từ Admin sang Tester rồi Viewer",
+    "description": "Kiểm tra danh sách cho phép đổi lựa chọn nhiều lần, đồng thời bao phủ các vai trò còn lại.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang đã được tải tại TARGET URL",
+      "Danh sách vai trò #role-select đang ở giá trị mặc định '-- Chọn --'"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "56098fb5-38a4-46c5-94cc-06e04cd5e4d0",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Admin"
+        },
+        "targetDescription": "Danh sách Chọn vai trò",
+        "value": "Admin"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "83ac06b7-8543-45c6-a12c-0cea0196a8d3",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Tester"
+        },
+        "targetDescription": "Danh sách Chọn vai trò",
+        "value": "Tester"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "e2349d4c-7a09-4ee2-ad33-1d4cfbb74fb9",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Viewer"
+        },
+        "targetDescription": "Danh sách Chọn vai trò",
+        "value": "Viewer"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không có lỗi xảy ra sau khi đổi vai trò nhiều lần"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:49:24.447Z",
+      "agentGoal": "Thay đổi vai trò liên tiếp từ Admin sang Tester rồi Viewer",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

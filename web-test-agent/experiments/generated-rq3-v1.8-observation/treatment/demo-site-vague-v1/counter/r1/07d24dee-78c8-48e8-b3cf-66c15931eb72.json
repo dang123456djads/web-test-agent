@@ -1,0 +1,75 @@
+{
+  "id": "07d24dee-78c8-48e8-b3cf-66c15931eb72",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "07d24dee-78c8-48e8-b3cf-66c15931eb72",
+    "name": "Tăng bộ đếm một lần bằng nút +",
+    "description": "Kiểm tra nút + có thể được nhấn sau khi đăng nhập mà không gây lỗi.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang đã được tải tại URL đích",
+      "Bộ đếm đang ở giá trị 0",
+      "Giả định bộ đếm nằm trong dashboard và cần đăng nhập trước"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "72278cc7-f286-452e-854e-0877b47b4d44",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Ô nhập Email",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "62a5c70f-208f-4532-876d-ad37aee0c881",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Ô nhập Password",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "74f726d8-df7a-4958-a79c-876dae2bc95a",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "925ddd50-7e68-41c0-aa78-2558770c2fc5",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "Nút + (tăng bộ đếm)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không có lỗi xảy ra sau khi nhấn nút +"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:47:39.216Z",
+      "agentGoal": "Tăng bộ đếm một lần bằng nút +",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

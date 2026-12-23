@@ -1,0 +1,101 @@
+{
+  "id": "e21d74af-5e5d-44e7-95e6-d1815eac04d8",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "e21d74af-5e5d-44e7-95e6-d1815eac04d8",
+    "name": "Quay lui từng cấp từ Profile về Settings rồi Dashboard",
+    "description": "Kiểm tra chuỗi nút quay lại đưa người dùng từ Profile về Settings và tiếp tục về Dashboard.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Người dùng chưa đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "278afff0-3052-4174-b901-2ece7e7733f7",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "f71fb17f-c271-48b6-a58b-43e8a5696475",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "6db791e2-eb9a-4861-9a90-5200184f71a1",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "4c3071ff-639d-49a6-b365-670cbce23a18",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Liên kết Settings"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "e0a4c310-d22a-4c2b-a580-ff2b7e5e682f",
+          "type": "click",
+          "target_description": "#profile-link"
+        },
+        "targetDescription": "Liên kết Xem thông tin Profile"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "b1c209c6-f6ee-41d1-82ea-aef3e70609a1",
+          "type": "click",
+          "target_description": "#profile-back-btn"
+        },
+        "targetDescription": "Nút Quay lại Settings"
+      },
+      {
+        "order": 7,
+        "action": {
+          "id": "b2cf8b87-aaeb-48ed-8d39-b8ec697b5656",
+          "type": "click",
+          "target_description": "#settings-back-btn"
+        },
+        "targetDescription": "Nút Quay lại Dashboard (trang Settings)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không phát sinh lỗi khi quay lui từ Profile về Dashboard"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:49:04.011Z",
+      "agentGoal": "Quay lui từng cấp từ Profile về Settings rồi Dashboard",
+      "stepCount": 7,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

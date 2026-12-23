@@ -1,0 +1,94 @@
+{
+  "id": "22e1a97a-2069-42a9-a71f-94c311196262",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "22e1a97a-2069-42a9-a71f-94c311196262",
+    "name": "Bấm + ba lần tăng bộ đếm từ 0 lên 3",
+    "description": "Kiểm tra các lần bấm + liên tiếp được cộng dồn",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out",
+      "Counter starts at 0"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "db488e26-4616-4605-9ae3-f2f8bd4fff84",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "2c5146ae-e66f-46bd-b179-9558d024fbb4",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "3f68eec8-63a8-4676-ab36-f18b3bdf2741",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "bc9fda36-c557-48c7-9849-15894f411dfb",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "c1d6c164-3edb-4cbc-aa1f-975fa88d453c",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "7f064840-7c05-45f5-8f41-56fe4d66bd02",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#increment-btn",
+        "description": "Bộ đếm vẫn hiển thị sau ba lần bấm +. Giá trị mong đợi là 3, nhưng chưa được assert vì phần tử hiển thị giá trị không có trong danh sách quan sát"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:49:58.252Z",
+      "agentGoal": "Bấm + ba lần tăng bộ đếm từ 0 lên 3",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

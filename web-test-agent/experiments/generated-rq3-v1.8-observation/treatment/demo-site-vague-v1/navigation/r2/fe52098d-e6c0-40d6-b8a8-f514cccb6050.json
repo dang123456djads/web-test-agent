@@ -1,0 +1,92 @@
+{
+  "id": "fe52098d-e6c0-40d6-b8a8-f514cccb6050",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "fe52098d-e6c0-40d6-b8a8-f514cccb6050",
+    "name": "Điều hướng nhiều cấp Settings đến Profile và quay lại Settings",
+    "description": "Kiểm tra điều hướng tới trang con Profile từ Settings và nút Quay lại Settings.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "56a46f5c-05a1-4a39-8224-868e18960c43",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "cd13d0d1-7d01-4448-89d6-6f8bf5d59a8c",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "33769e48-829a-43d1-81db-337da834db1f",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "22b0abd3-c8cf-4219-a656-29c589d61f60",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Settings link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "be00a68e-2b31-448d-badc-0d06da2a3bad",
+          "type": "click",
+          "target_description": "#profile-link"
+        },
+        "targetDescription": "Xem thông tin Profile link"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "2151ed9b-fcc6-45d0-82f9-6d0db38dcd7c",
+          "type": "click",
+          "target_description": "#profile-back-btn"
+        },
+        "targetDescription": "Quay lại Settings button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Verify the Settings - Profile - Settings navigation completes without error"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:55:22.868Z",
+      "agentGoal": "Điều hướng nhiều cấp Settings đến Profile và quay lại Settings",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "dcf8facc-4947-4d8c-999f-a59ee2cce750",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "dcf8facc-4947-4d8c-999f-a59ee2cce750",
+    "name": "Chọn vai trò Admin sau khi đăng nhập",
+    "description": "Kiểm tra người dùng đăng nhập hợp lệ có thể chọn vai trò Admin trong danh sách vai trò.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Trang đang ở màn hình login (Trang hiện tại: login)"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "1fdfcd9f-ed16-4252-ad40-1da48f39ce31",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "47197a3a-f85c-453f-9d9f-04d2ceed901d",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "a9477f71-b175-4ea8-8824-1f3d0b1f22b2",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "7bf81f22-5f0e-4aad-a6e8-76bc5160ed0b",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Admin"
+        },
+        "targetDescription": "Chọn vai trò combobox",
+        "value": "Admin"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không phát sinh lỗi khi chọn vai trò Admin"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:02:17.785Z",
+      "agentGoal": "Chọn vai trò Admin sau khi đăng nhập",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

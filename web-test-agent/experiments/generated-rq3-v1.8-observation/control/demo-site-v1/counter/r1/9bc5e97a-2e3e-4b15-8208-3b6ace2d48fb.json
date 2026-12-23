@@ -1,0 +1,76 @@
+{
+  "id": "9bc5e97a-2e3e-4b15-8208-3b6ace2d48fb",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "9bc5e97a-2e3e-4b15-8208-3b6ace2d48fb",
+    "name": "Bấm + một lần tăng bộ đếm từ 0 lên 1",
+    "description": "Kiểm tra nút + tăng bộ đếm đúng 1 đơn vị",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out",
+      "Counter starts at 0"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "569631b8-2e1c-4025-9560-3e5347cd2621",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "d769e11d-8f76-47d0-8419-c8fac8668174",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "30bcc0bb-ccd6-4602-bd3b-206f17da18f7",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "b252ba4d-6201-44b3-a5fe-c02ffeef1288",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#increment-btn",
+        "description": "Bộ đếm vẫn hiển thị sau khi bấm +. Giá trị mong đợi là 1, nhưng chưa được assert vì phần tử hiển thị giá trị không có trong danh sách quan sát"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:49:58.250Z",
+      "agentGoal": "Bấm + một lần tăng bộ đếm từ 0 lên 1",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

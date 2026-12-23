@@ -1,0 +1,83 @@
+{
+  "id": "461fc362-7104-43c8-abd9-3e8c675e05d7",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "461fc362-7104-43c8-abd9-3e8c675e05d7",
+    "name": "Điều hướng Dashboard sang About và quay lại Dashboard",
+    "description": "Kiểm tra liên kết About và nút Quay lại Dashboard trên trang About.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "21e30ce8-12a2-46c7-a986-abe048fbb4c6",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "85ef310d-7e60-49b4-b506-670e06a998ed",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "4020abe9-a4ba-4917-9ed1-4a1cfec4c39e",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "d38dd812-18b4-46d4-906f-a15baac61fe4",
+          "type": "click",
+          "target_description": "#about-link"
+        },
+        "targetDescription": "About link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "03b2f575-58f6-4a84-a7a3-cdb1e4b58f64",
+          "type": "click",
+          "target_description": "#about-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (About)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Verify no error occurs during the Dashboard - About - Dashboard navigation"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:57:35.735Z",
+      "agentGoal": "Điều hướng Dashboard sang About và quay lại Dashboard",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

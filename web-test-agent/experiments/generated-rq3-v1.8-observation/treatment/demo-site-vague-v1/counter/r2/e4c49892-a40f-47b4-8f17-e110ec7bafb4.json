@@ -1,0 +1,72 @@
+{
+  "id": "e4c49892-a40f-47b4-8f17-e110ec7bafb4",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "e4c49892-a40f-47b4-8f17-e110ec7bafb4",
+    "name": "Bộ đếm hiển thị giá trị ban đầu là 0 sau khi đăng nhập",
+    "description": "Đăng nhập bằng tài khoản hợp lệ và kiểm tra bộ đếm có giá trị khởi tạo là 0 khi chưa thao tác.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Counter has not been changed since page load"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "ebeefa2a-8fc8-41ba-a246-7dd6f87f0c0c",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "c7446998-ede4-46ef-8c04-0aa740b80cbc",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "89e75073-d255-44c6-841b-341b6f4a1ca2",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#counter-value",
+        "description": "Verify the counter value is visible"
+      },
+      {
+        "type": "element_text",
+        "target": "#counter-value",
+        "expected": "0",
+        "description": "Verify the initial counter value is 0, as observed in page signals"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:54:08.537Z",
+      "agentGoal": "Bộ đếm hiển thị giá trị ban đầu là 0 sau khi đăng nhập",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

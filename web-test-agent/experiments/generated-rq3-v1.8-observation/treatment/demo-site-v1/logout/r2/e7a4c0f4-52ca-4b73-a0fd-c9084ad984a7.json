@@ -1,0 +1,112 @@
+{
+  "id": "e7a4c0f4-52ca-4b73-a0fd-c9084ad984a7",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "e7a4c0f4-52ca-4b73-a0fd-c9084ad984a7",
+    "name": "Đăng nhập lại với mật khẩu sai sau khi đăng xuất bị từ chối",
+    "description": "Xác minh phiên cũ đã kết thúc: sau khi đăng xuất, thông tin đăng nhập sai không cho phép vào lại dashboard.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Người dùng chưa đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "de2d7b08-6b61-497b-abd8-b01b90159507",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "f8fe807c-be04-4dce-aad7-08cdea1bfb7e",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "6e0d7d33-660f-4e65-8f02-6495945944fc",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "a4758c96-6b05-47b6-be5c-93b1afc1ad9b",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "dac095c1-0088-4731-96dc-e19577b17fe3",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "09e84469-0742-4d3d-98ce-2e5854ecf6a2",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "wrongpassword"
+        },
+        "targetDescription": "Password input",
+        "value": "wrongpassword"
+      },
+      {
+        "order": 7,
+        "action": {
+          "id": "9f7d04c2-291b-483c-ab48-d7dc3a89d5ff",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Vùng thông báo lỗi hiển thị khi mật khẩu sai"
+      },
+      {
+        "type": "element_text",
+        "target": "#page-indicator",
+        "expected": "Trang hiện tại: login",
+        "description": "Người dùng vẫn ở trang đăng nhập"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:52:52.576Z",
+      "agentGoal": "Đăng nhập lại với mật khẩu sai sau khi đăng xuất bị từ chối",
+      "stepCount": 7,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

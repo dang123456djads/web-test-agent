@@ -1,0 +1,77 @@
+{
+  "id": "22ca8d64-0d9c-4a13-a391-95721bec70ea",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "22ca8d64-0d9c-4a13-a391-95721bec70ea",
+    "name": "Kích hoạt nút + bằng bàn phím",
+    "description": "Đăng nhập rồi nhấn phím Enter trên nút + để kiểm tra bộ đếm có thể thao tác bằng bàn phím.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in",
+      "Counter is at its initial value"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "90fc3c71-d6dc-4af5-aaba-beb0ce151cc1",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "ccb44f3c-7bcb-480c-87e7-a3db6c08813a",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "50298bd9-5af5-4596-9761-3b71f3fce1e9",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "622650fc-d6ee-4ba2-9232-3f6d966ad6c5",
+          "type": "press",
+          "target_description": "#increment-btn",
+          "value": "Enter"
+        },
+        "targetDescription": "+ button",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "No error occurs when the + button is activated with the Enter key"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:50:51.574Z",
+      "agentGoal": "Kích hoạt nút + bằng bàn phím",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

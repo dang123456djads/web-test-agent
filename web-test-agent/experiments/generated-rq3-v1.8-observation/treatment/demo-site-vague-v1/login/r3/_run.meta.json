@@ -1,0 +1,144 @@
+{
+  "specSet": "vague",
+  "specVersion": "demo-site-vague-v1",
+  "specId": "login",
+  "repeat": 3,
+  "specFile": "experiments/specs/demo-site-vague/login.json",
+  "specHash": "9eda875e6cff30266685e58850f6ee0992520d8a5267c38bed7df39fece7bb4f",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 10,
+    "hash": "6a2e89e8d7eed20e13737a0c9a12236fd6e115adbdb07c25cfac8294356a903d"
+  },
+  "label": "rq3_vague_demo-site-vague-v1_login_r3_2026-12-23T06-00-38-406Z",
+  "startedAt": "2026-12-23T06:00:38.406Z",
+  "status": "completed",
+  "generatedAt": "2026-12-23T06:01:00.299Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 5238,
+    "outputTokens": 2997,
+    "thinkingTokens": 0,
+    "totalTokens": 8235
+  },
+  "latencyMs": 21871,
+  "wallMs": 21893,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 7,
+    "acceptedCount": 7,
+    "verifiedCount": 6,
+    "weakOracleCount": 1,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 6,
+      "low": 1
+    },
+    "llmCalls": 1,
+    "inputTokens": 5238,
+    "outputTokens": 2997,
+    "thinkingTokens": 0,
+    "totalTokens": 8235,
+    "latencyMs": 21871
+  },
+  "verdicts": [
+    {
+      "scenarioId": "70653e7d-2939-4b00-b705-c313c5f0b076",
+      "name": "Đăng nhập thành công với thông tin hợp lệ",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "290cf53a-4219-46ce-8745-bed75bbc1579",
+      "name": "Đăng nhập thất bại với mật khẩu sai",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    },
+    {
+      "scenarioId": "fc1b1deb-a4cf-43c3-affc-59ca1c95d7ba",
+      "name": "Đăng nhập thất bại với email không tồn tại",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    },
+    {
+      "scenarioId": "feee997e-daf1-4685-a149-3ee94537f011",
+      "name": "Đăng nhập thất bại với email sai định dạng",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    },
+    {
+      "scenarioId": "0d0e27ca-086c-4d2b-812d-d168cdc2c506",
+      "name": "Đăng nhập khi để trống cả email và mật khẩu",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    },
+    {
+      "scenarioId": "7735cfd4-6ba9-4a9e-85f1-fd26135125db",
+      "name": "Đăng nhập khi để trống email",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "intentional_empty_input"
+      ]
+    },
+    {
+      "scenarioId": "42cc3da7-6bfa-4a0c-aabd-365b187ab9a0",
+      "name": "Đăng nhập khi để trống mật khẩu",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "intentional_empty_input"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq3-v1.8-observation\\treatment\\_generation-runs\\2026-12-23T06-00-38.406Z_rq1-slice1-v1.4_rq3_vague_demo-site-vague-v1_login_r3_2026-12-23T06-00-38-406Z.json",
+  "runRecordError": null
+}

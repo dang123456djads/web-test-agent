@@ -1,0 +1,88 @@
+{
+  "id": "f4cf0c39-caab-4fb6-870b-681b2075955d",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "f4cf0c39-caab-4fb6-870b-681b2075955d",
+    "name": "Bỏ chọn vai trò bằng cách quay về tùy chọn mặc định",
+    "description": "Kiểm tra phản hồi của hệ thống khi người dùng đưa danh sách vai trò về tùy chọn trống \"-- Chọn --\" sau khi đã chọn Tester.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Trang đang ở màn hình login (Trang hiện tại: login)"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "369aa272-5863-4b50-a34b-0e75387a949c",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "ae73750a-b337-4944-88d2-25829546efef",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "6327e01f-012a-4b5e-85ab-a789f9fcb195",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "03ab8363-6f14-489f-83e4-9c23a33a7989",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Tester"
+        },
+        "targetDescription": "Chọn vai trò combobox",
+        "value": "Tester"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "21a537e9-d0bd-45c2-88e5-c40fbd0dd1c4",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "-- Chọn --"
+        },
+        "targetDescription": "Chọn vai trò combobox",
+        "value": "-- Chọn --"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#role-message",
+        "description": "Vùng phản hồi của chức năng chọn vai trò được hiển thị"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:02:17.786Z",
+      "agentGoal": "Bỏ chọn vai trò bằng cách quay về tùy chọn mặc định",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

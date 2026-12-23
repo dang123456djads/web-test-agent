@@ -1,0 +1,50 @@
+{
+  "id": "309bf3b0-e39c-4e7e-9e7c-84209196480a",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "309bf3b0-e39c-4e7e-9e7c-84209196480a",
+    "name": "Không điều hướng khỏi Login khi bỏ trống thông tin",
+    "description": "Kiểm tra nhấn Đăng nhập khi chưa nhập email và mật khẩu không chuyển sang trang khác.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Các trường Email và Password đang trống"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "1e8a3122-bd23-4aaa-93a5-3e96c6ee2ac8",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Vùng thông báo lỗi được hiển thị"
+      },
+      {
+        "type": "element_text",
+        "target": "#page-indicator",
+        "expected": "Trang hiện tại: login",
+        "description": "Chỉ báo trang vẫn là login, không chuyển sang trang khác"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:01:56.438Z",
+      "agentGoal": "Không điều hướng khỏi Login khi bỏ trống thông tin",
+      "stepCount": 1,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

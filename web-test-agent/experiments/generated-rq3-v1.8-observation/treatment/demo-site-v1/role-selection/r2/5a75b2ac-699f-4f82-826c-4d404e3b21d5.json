@@ -1,0 +1,78 @@
+{
+  "id": "5a75b2ac-699f-4f82-826c-4d404e3b21d5",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "5a75b2ac-699f-4f82-826c-4d404e3b21d5",
+    "name": "Chọn vai trò Tester",
+    "description": "Đăng nhập hợp lệ, chọn Tester và kiểm tra thông báo vai trò tester.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Chưa đăng nhập và chưa chọn vai trò nào"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "a1d74240-2641-465d-94f6-30d8a2e7fca4",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "180cdb5f-d2cb-4e1f-923d-cf4e28712450",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "af6ccd5c-d04b-44f6-9307-e0768c5a0c21",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "04ff00d8-e0d3-4375-9c32-0ea33d5517a0",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Tester"
+        },
+        "targetDescription": "Chọn vai trò",
+        "value": "Tester"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "#role-message",
+        "expected": "Đã chọn vai trò: tester",
+        "description": "Thông báo vai trò hiển thị tester"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:53:47.173Z",
+      "agentGoal": "Chọn vai trò Tester",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

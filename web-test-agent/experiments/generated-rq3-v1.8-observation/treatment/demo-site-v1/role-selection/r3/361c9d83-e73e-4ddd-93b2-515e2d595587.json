@@ -1,0 +1,83 @@
+{
+  "id": "361c9d83-e73e-4ddd-93b2-515e2d595587",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "361c9d83-e73e-4ddd-93b2-515e2d595587",
+    "name": "Chọn vai trò Tester",
+    "description": "Chọn Tester trên Dashboard hiển thị đúng thông báo vai trò.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "6a1816bb-a5b7-42f2-85a9-146553c37ea1",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "c8016912-0e42-46e9-8846-695eb40db705",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "7f0105a8-900e-42e1-aff6-5508224c5ec4",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "10da3fb2-09f6-47bd-a0df-6bf964435f3a",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Tester"
+        },
+        "targetDescription": "Chọn vai trò dropdown",
+        "value": "Tester"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#role-message",
+        "description": "Verify the role message is visible"
+      },
+      {
+        "type": "element_text",
+        "target": "#role-message",
+        "expected": "Đã chọn vai trò: tester",
+        "description": "Verify the role message shows tester"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:00:12.142Z",
+      "agentGoal": "Chọn vai trò Tester",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

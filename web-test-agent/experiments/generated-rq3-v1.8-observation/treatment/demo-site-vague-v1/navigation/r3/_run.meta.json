@@ -1,0 +1,152 @@
+{
+  "specSet": "vague",
+  "specVersion": "demo-site-vague-v1",
+  "specId": "navigation",
+  "repeat": 3,
+  "specFile": "experiments/specs/demo-site-vague/navigation.json",
+  "specHash": "9bf9bb84699199034e53e6f3d9143ee289a0d95ff71cfd0c4f1e8667f100c106",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 10,
+    "hash": "6a2e89e8d7eed20e13737a0c9a12236fd6e115adbdb07c25cfac8294356a903d"
+  },
+  "label": "rq3_vague_demo-site-vague-v1_navigation_r3_2026-12-23T06-01-24-971Z",
+  "startedAt": "2026-12-23T06:01:24.971Z",
+  "status": "completed",
+  "generatedAt": "2026-12-23T06:01:56.453Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 5242,
+    "outputTokens": 4292,
+    "thinkingTokens": 0,
+    "totalTokens": 9534
+  },
+  "latencyMs": 31462,
+  "wallMs": 31482,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 7,
+    "acceptedCount": 7,
+    "verifiedCount": 2,
+    "weakOracleCount": 5,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 2,
+      "low": 5
+    },
+    "llmCalls": 1,
+    "inputTokens": 5242,
+    "outputTokens": 4292,
+    "thinkingTokens": 0,
+    "totalTokens": 9534,
+    "latencyMs": 31462
+  },
+  "verdicts": [
+    {
+      "scenarioId": "c743a0b5-cd13-426b-ad02-e0819b07e62a",
+      "name": "Điều hướng từ Login sang Dashboard với tài khoản hợp lệ",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "31a15c9c-6bd6-4f51-8f96-f629712afbfb",
+      "name": "Điều hướng Dashboard → About → Dashboard",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "bbbdfcd6-5a54-4484-b8f9-c0999ba7be6f",
+      "name": "Điều hướng Dashboard → Settings → Dashboard",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "61b4a761-d4c1-4c4d-bdc1-50ccc9edf647",
+      "name": "Điều hướng nhiều cấp Settings → Profile → Settings",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "fa3905c9-65dc-458c-8c7e-60364d82e0c9",
+      "name": "Điều hướng từ Dashboard về Login bằng Đăng xuất",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_oracle"
+      ]
+    },
+    {
+      "scenarioId": "5799c4f9-4e1b-4274-8cb2-24af5f9ab0ee",
+      "name": "Không điều hướng khỏi Login khi thông tin đăng nhập sai",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    },
+    {
+      "scenarioId": "309bf3b0-e39c-4e7e-9e7c-84209196480a",
+      "name": "Không điều hướng khỏi Login khi bỏ trống thông tin",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq3-v1.8-observation\\treatment\\_generation-runs\\2026-12-23T06-01-24.972Z_rq1-slice1-v1.4_rq3_vague_demo-site-vague-v1_navigation_r3_2026-12-23T06-01-24-971Z.json",
+  "runRecordError": null
+}

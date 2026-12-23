@@ -1,0 +1,74 @@
+{
+  "id": "4955d557-94ba-48c3-a641-d3fd95adef1e",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "4955d557-94ba-48c3-a641-d3fd95adef1e",
+    "name": "Tăng bộ đếm một lần bằng nút +",
+    "description": "Kiểm tra nút + hoạt động không lỗi khi nhấn một lần từ giá trị ban đầu.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang đã được tải tại target URL",
+      "Bộ đếm đang ở giá trị ban đầu 0"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "cd6fa55c-6356-42d2-8af1-245b52ada678",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Ô nhập Email",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "dd5e5bc4-33c5-465d-9805-db98740785c0",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Ô nhập Password",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "eb01fe21-fa7e-4b4a-b8b4-ea282da02bad",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "b9fb277d-ff57-4b67-abf7-51c812598027",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "Nút + (tăng)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không có lỗi xảy ra sau khi nhấn nút +"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:00:38.375Z",
+      "agentGoal": "Tăng bộ đếm một lần bằng nút +",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

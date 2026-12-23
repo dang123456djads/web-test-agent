@@ -1,0 +1,136 @@
+{
+  "specSet": "detailed",
+  "specVersion": "demo-site-v1",
+  "specId": "logout",
+  "repeat": 1,
+  "specFile": "experiments/specs/demo-site/logout.json",
+  "specHash": "009d44b8040bb52341e565934e70a93d3dbf94ecc1ec10b2d35030f3c1ac0e3a",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 10,
+    "hash": "6a2e89e8d7eed20e13737a0c9a12236fd6e115adbdb07c25cfac8294356a903d"
+  },
+  "label": "rq3_detailed_demo-site-v1_logout_r1_2026-12-23T05-45-38-887Z",
+  "startedAt": "2026-12-23T05:45:38.887Z",
+  "status": "completed",
+  "generatedAt": "2026-12-23T05:46:16.430Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 5541,
+    "outputTokens": 5033,
+    "thinkingTokens": 0,
+    "totalTokens": 10574
+  },
+  "latencyMs": 37526,
+  "wallMs": 37543,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 6,
+    "acceptedCount": 6,
+    "verifiedCount": 4,
+    "weakOracleCount": 0,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 1,
+      "medium": 3,
+      "low": 2
+    },
+    "llmCalls": 1,
+    "inputTokens": 5541,
+    "outputTokens": 5033,
+    "thinkingTokens": 0,
+    "totalTokens": 10574,
+    "latencyMs": 37526
+  },
+  "verdicts": [
+    {
+      "scenarioId": "ab2f818c-1f24-4dfb-a0c1-6692e94e68b3",
+      "name": "Đăng xuất quay về trang đăng nhập",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "97125a2e-4b35-4d2b-ab55-c048a3b701a1",
+      "name": "Đăng nhập lại thành công sau khi đăng xuất",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "welcome_message_target_unconfirmed",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "fb3d5a63-ab60-4087-85cf-d25c41176daa",
+      "name": "Bộ đếm trở về 0 sau khi đăng xuất và đăng nhập lại",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "high",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    },
+    {
+      "scenarioId": "db5d85cf-948c-48d2-948e-6f532a78d0fe",
+      "name": "Ô Email trống sau khi đăng xuất",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "indirect_empty_field_check"
+      ]
+    },
+    {
+      "scenarioId": "971d02b9-53df-40dc-ae61-1d26eb5c6f54",
+      "name": "Ô Password trống sau khi đăng xuất",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "indirect_empty_field_check"
+      ]
+    },
+    {
+      "scenarioId": "c8ca9f93-7d1c-41bc-aaf1-5c4a740f9381",
+      "name": "Đăng nhập lại với mật khẩu sai sau khi đăng xuất",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq3-v1.8-observation\\treatment\\_generation-runs\\2026-12-23T05-45-38.887Z_rq1-slice1-v1.4_rq3_detailed_demo-site-v1_logout_r1_2026-12-23T05-45-38-887Z.json",
+  "runRecordError": null
+}

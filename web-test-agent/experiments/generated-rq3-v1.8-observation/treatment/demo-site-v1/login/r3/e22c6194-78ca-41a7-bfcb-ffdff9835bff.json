@@ -1,0 +1,77 @@
+{
+  "id": "e22c6194-78ca-41a7-bfcb-ffdff9835bff",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "e22c6194-78ca-41a7-bfcb-ffdff9835bff",
+    "name": "Đăng nhập thất bại khi bỏ trống mật khẩu",
+    "description": "Kiểm tra thông báo lỗi khi chỉ nhập email",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Người dùng chưa đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "8a01c582-b5e5-4603-9d54-78371b9abf83",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "afff18df-09a4-4301-829a-f80c7728cd61",
+          "type": "fill",
+          "target_description": "#password",
+          "value": ""
+        },
+        "targetDescription": "Password input",
+        "value": ""
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "63bd80ec-0c39-4a8e-bf2f-15b45b28c415",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Vùng thông báo lỗi hiển thị"
+      },
+      {
+        "type": "element_text",
+        "target": "#error-message",
+        "expected": "Vui lòng nhập đầy đủ email và mật khẩu.",
+        "description": "Hiển thị đúng thông báo yêu cầu nhập đầy đủ"
+      },
+      {
+        "type": "element_visible",
+        "target": "#login-btn",
+        "description": "Vẫn ở trang đăng nhập"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:58:35.343Z",
+      "agentGoal": "Đăng nhập thất bại khi bỏ trống mật khẩu",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

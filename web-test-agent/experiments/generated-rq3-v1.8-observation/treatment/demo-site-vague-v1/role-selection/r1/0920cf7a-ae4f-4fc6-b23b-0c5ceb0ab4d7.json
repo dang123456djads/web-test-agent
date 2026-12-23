@@ -1,0 +1,45 @@
+{
+  "id": "0920cf7a-ae4f-4fc6-b23b-0c5ceb0ab4d7",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "0920cf7a-ae4f-4fc6-b23b-0c5ceb0ab4d7",
+    "name": "Chọn vai trò Admin",
+    "description": "Kiểm tra người dùng có thể chọn một vai trò hợp lệ (Admin) từ danh sách.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang đã được tải tại TARGET URL",
+      "Danh sách vai trò #role-select đang ở giá trị mặc định '-- Chọn --'"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "204ee46d-cdff-48f3-bbdd-7e598e0c7958",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Admin"
+        },
+        "targetDescription": "Danh sách Chọn vai trò",
+        "value": "Admin"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không có lỗi xảy ra sau khi chọn vai trò Admin"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:49:24.446Z",
+      "agentGoal": "Chọn vai trò Admin",
+      "stepCount": 1,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

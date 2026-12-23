@@ -1,0 +1,70 @@
+{
+  "id": "cbb7cbc1-2059-4ac1-a61e-2abf92e5f01c",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "cbb7cbc1-2059-4ac1-a61e-2abf92e5f01c",
+    "name": "Chưa chọn vai trò sau khi đăng nhập",
+    "description": "Đăng nhập hợp lệ và không chọn vai trò; ô Chọn vai trò phải hiển thị và không có thông báo vai trò.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "b0192d09-4e9f-46f6-9e8d-83283606e1d9",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "e5be968c-5086-4e34-8637-c490c76e0b73",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "b4dc806e-c1d2-4590-9694-9f60f7df7fb6",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#role-select",
+        "description": "Ô Chọn vai trò hiển thị trên Dashboard sau khi đăng nhập"
+      },
+      {
+        "type": "no_error",
+        "description": "Không có lỗi khi chưa chọn vai trò"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:47:12.703Z",
+      "agentGoal": "Chưa chọn vai trò sau khi đăng nhập",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

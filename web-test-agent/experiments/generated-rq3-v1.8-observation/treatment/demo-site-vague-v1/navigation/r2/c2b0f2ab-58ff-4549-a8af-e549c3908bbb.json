@@ -1,0 +1,65 @@
+{
+  "id": "c2b0f2ab-58ff-4549-a8af-e549c3908bbb",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "c2b0f2ab-58ff-4549-a8af-e549c3908bbb",
+    "name": "Điều hướng từ Login đến Dashboard với tài khoản hợp lệ",
+    "description": "Kiểm tra đăng nhập hợp lệ cho phép chuyển từ trang Login sang Dashboard.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "cd826334-1566-4e83-9a5c-86fc851a294a",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "4d963e34-e81d-4e8b-99ed-e99c4daa42f9",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "cd29efaa-8b91-409b-a525-54a5a51db660",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Verify navigation from Login to Dashboard completes without error"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:55:22.865Z",
+      "agentGoal": "Điều hướng từ Login đến Dashboard với tài khoản hợp lệ",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

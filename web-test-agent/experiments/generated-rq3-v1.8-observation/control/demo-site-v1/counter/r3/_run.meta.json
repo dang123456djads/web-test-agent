@@ -1,0 +1,151 @@
+{
+  "specSet": "detailed",
+  "specVersion": "demo-site-v1",
+  "specId": "counter",
+  "repeat": 3,
+  "specFile": "experiments/specs/demo-site/counter.json",
+  "specHash": "868c6fa3a46703415abc9c06a1b0594370c1bead62997e66620143e86c3f2195",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 7,
+    "hash": "441fbdb4b2bfb54c45550b840cb22473db8db0ba35054c69890d53eafc2aa6ca"
+  },
+  "label": "rq3_detailed_demo-site-v1_counter_r3_2026-12-23T06-02-22-018Z",
+  "startedAt": "2026-12-23T06:02:22.018Z",
+  "status": "completed",
+  "generatedAt": "2026-12-23T06:02:51.989Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 5393,
+    "outputTokens": 4117,
+    "thinkingTokens": 0,
+    "totalTokens": 9510
+  },
+  "latencyMs": 29946,
+  "wallMs": 29971,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 6,
+    "acceptedCount": 6,
+    "verifiedCount": 0,
+    "weakOracleCount": 0,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 0,
+      "low": 6
+    },
+    "llmCalls": 1,
+    "inputTokens": 5393,
+    "outputTokens": 4117,
+    "thinkingTokens": 0,
+    "totalTokens": 9510,
+    "latencyMs": 29946
+  },
+  "verdicts": [
+    {
+      "scenarioId": "6c8e8619-8d0f-4515-992a-61d5a6360e2e",
+      "name": "Giá trị ban đầu của bộ đếm sau khi đăng nhập là 0",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "counter_display_not_observed",
+        "expected_counter_value:0"
+      ]
+    },
+    {
+      "scenarioId": "1d3641ea-43db-46a5-9098-a315bc631daa",
+      "name": "Bấm + một lần tăng bộ đếm từ 0 lên 1",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "counter_display_not_observed",
+        "expected_counter_value:1"
+      ]
+    },
+    {
+      "scenarioId": "90b7e1a1-ec8b-430c-ad54-e4dc2c05cbff",
+      "name": "Bấm + ba lần tăng bộ đếm từ 0 lên 3",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "counter_display_not_observed",
+        "expected_counter_value:3"
+      ]
+    },
+    {
+      "scenarioId": "c754189a-465d-4fb4-81da-f16c6b468dec",
+      "name": "Bấm + ba lần rồi − một lần cho kết quả 2",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "counter_display_not_observed",
+        "expected_counter_value:2"
+      ]
+    },
+    {
+      "scenarioId": "c65e1040-5120-4856-967c-d416782d777f",
+      "name": "Bấm − một lần từ 0 giảm bộ đếm xuống -1",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "counter_display_not_observed",
+        "expected_counter_value:-1"
+      ]
+    },
+    {
+      "scenarioId": "7c7fb074-17db-4be3-8991-55493d3b9f7c",
+      "name": "Bộ đếm giữ giá trị 2 khi sang About rồi quay lại Dashboard",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "counter_display_not_observed",
+        "expected_counter_value:2"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq3-v1.8-observation\\control\\_generation-runs\\2026-12-23T06-02-22.018Z_rq1-slice1-v1.4_rq3_detailed_demo-site-v1_counter_r3_2026-12-23T06-02-22-018Z.json",
+  "runRecordError": null
+}

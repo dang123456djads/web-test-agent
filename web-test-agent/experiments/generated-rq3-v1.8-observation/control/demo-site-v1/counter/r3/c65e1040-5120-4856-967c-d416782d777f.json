@@ -1,0 +1,80 @@
+{
+  "id": "c65e1040-5120-4856-967c-d416782d777f",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "c65e1040-5120-4856-967c-d416782d777f",
+    "name": "Bấm − một lần từ 0 giảm bộ đếm xuống -1",
+    "description": "Kiểm tra giá trị biên: bộ đếm được phép giảm xuống dưới 0. Giá trị mong đợi: -1.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in",
+      "Counter starts at 0"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "050b1631-02f1-4b88-9fe9-0aa9f053bc82",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "21fcb7e6-4ee2-470a-aa1d-b60ea2804325",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "bf360a8f-a92b-4d98-8b5d-a39b24c41726",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "48ca60d0-a31e-4a64-be9a-bb102a87657c",
+          "type": "click",
+          "target_description": "#decrement-btn"
+        },
+        "targetDescription": "− button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#decrement-btn",
+        "description": "Counter controls remain visible after going below 0 (does not verify the value -1)"
+      },
+      {
+        "type": "no_error",
+        "description": "No error occurs when decrementing below 0"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:02:51.970Z",
+      "agentGoal": "Bấm − một lần từ 0 giảm bộ đếm xuống -1",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "boundary",
+        "valid"
+      ]
+    }
+  }
+}

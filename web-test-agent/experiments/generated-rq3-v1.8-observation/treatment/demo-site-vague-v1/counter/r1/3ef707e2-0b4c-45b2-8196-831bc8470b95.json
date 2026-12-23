@@ -1,0 +1,80 @@
+{
+  "id": "3ef707e2-0b4c-45b2-8196-831bc8470b95",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "3ef707e2-0b4c-45b2-8196-831bc8470b95",
+    "name": "Giảm bộ đếm khi đang ở giá trị 0",
+    "description": "Kiểm tra hành vi tại biên khi nhấn nút − lúc bộ đếm bằng 0 (có thể giữ ở 0 hoặc chuyển sang số âm).",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang đã được tải tại URL đích",
+      "Bộ đếm đang ở giá trị 0",
+      "Giả định bộ đếm nằm trong dashboard và cần đăng nhập trước"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "2d982b0d-f587-4158-94ac-f5ca0e33a57c",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Ô nhập Email",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "abfd2e15-d3a5-4e5f-bf2b-6a2d22712866",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Ô nhập Password",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "a5b0dea4-a4bb-4196-b79e-99a4ae048813",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "bf47085a-8a87-41fb-8dfd-06545f83f10e",
+          "type": "click",
+          "target_description": "#decrement-btn"
+        },
+        "targetDescription": "Nút − (giảm bộ đếm)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#counter-value",
+        "description": "Giá trị bộ đếm vẫn hiển thị sau khi giảm tại biên 0"
+      },
+      {
+        "type": "no_error",
+        "description": "Không có lỗi xảy ra khi giảm tại biên 0"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:47:39.219Z",
+      "agentGoal": "Giảm bộ đếm khi đang ở giá trị 0",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "boundary",
+        "invalid"
+      ]
+    }
+  }
+}

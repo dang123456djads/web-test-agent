@@ -1,0 +1,83 @@
+{
+  "id": "183e46b5-447e-434d-9f4c-665c66d0c01a",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "183e46b5-447e-434d-9f4c-665c66d0c01a",
+    "name": "Điều hướng Dashboard sang Settings và quay lại Dashboard",
+    "description": "Kiểm tra liên kết Settings và nút Quay lại Dashboard trên trang Settings.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "92491799-765c-4d48-810a-43a3f3248ea9",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "8552925d-337b-4f53-9b0d-ad76d25c50d4",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "d3adef43-4335-4833-8acd-35366f48f1b1",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "1efe0c29-7b64-45c7-926f-a61866b50502",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Settings link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "f998f8bb-e007-4d88-b5c9-68d3a90d1446",
+          "type": "click",
+          "target_description": "#settings-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (Settings)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Verify no error occurs during the Dashboard - Settings - Dashboard navigation"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:57:35.735Z",
+      "agentGoal": "Điều hướng Dashboard sang Settings và quay lại Dashboard",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

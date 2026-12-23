@@ -1,0 +1,92 @@
+{
+  "id": "dbea2e0d-34e2-4983-b24a-e3425bb47732",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "dbea2e0d-34e2-4983-b24a-e3425bb47732",
+    "name": "Mở trang About từ Dashboard",
+    "description": "Đăng nhập hợp lệ rồi bấm About, kiểm tra trang About được hiển thị.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "b9766a31-7e95-4aea-a747-b9bf45e263e9",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "75423c1e-5c8b-4de2-bc64-47866f37e15b",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "73a7862e-d850-494e-8383-757591c386a6",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "2e218f9a-1dd9-4304-afa8-854a55a45b7d",
+          "type": "click",
+          "target_description": "#about-link"
+        },
+        "targetDescription": "About link"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#about",
+        "description": "URL contains #about"
+      },
+      {
+        "type": "element_text",
+        "target": "#page-indicator",
+        "expected": "Trang hiện tại: about",
+        "description": "Status line shows the about page"
+      },
+      {
+        "type": "element_text",
+        "target": "h3",
+        "expected": "Về chúng tôi",
+        "description": "About heading is displayed"
+      },
+      {
+        "type": "element_visible",
+        "target": "#about-back-btn",
+        "description": "About section's back button is visible"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:53:22.451Z",
+      "agentGoal": "Mở trang About từ Dashboard",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

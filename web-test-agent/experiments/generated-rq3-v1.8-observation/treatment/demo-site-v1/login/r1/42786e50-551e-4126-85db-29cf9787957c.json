@@ -1,0 +1,74 @@
+{
+  "id": "42786e50-551e-4126-85db-29cf9787957c",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "42786e50-551e-4126-85db-29cf9787957c",
+    "name": "Đăng nhập thành công bằng phím Enter ở ô mật khẩu",
+    "description": "Kiểm tra đăng nhập với tài khoản hợp lệ khi nhấn Enter ở ô mật khẩu",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang được mở tại URL đích",
+      "Người dùng chưa đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "6aedb3be-df45-44c5-98a6-9bee9e338500",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "2247bbde-afcb-4bea-b69e-5ef19192d0ba",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "1aaecfce-64ef-45c3-80bd-75981044a990",
+          "type": "press",
+          "target_description": "#password",
+          "value": "Enter"
+        },
+        "targetDescription": "Password",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#dashboard",
+        "description": "URL chứa #dashboard sau khi nhấn Enter"
+      },
+      {
+        "type": "element_text",
+        "target": "#message",
+        "expected": "Xin chào, Admin!",
+        "description": "Hiển thị lời chào Admin"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:45:38.852Z",
+      "agentGoal": "Đăng nhập thành công bằng phím Enter ở ô mật khẩu",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

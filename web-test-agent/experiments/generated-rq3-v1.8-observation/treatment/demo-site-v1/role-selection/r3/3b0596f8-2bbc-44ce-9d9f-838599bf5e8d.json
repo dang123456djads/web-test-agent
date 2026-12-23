@@ -1,0 +1,94 @@
+{
+  "id": "3b0596f8-2bbc-44ce-9d9f-838599bf5e8d",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "3b0596f8-2bbc-44ce-9d9f-838599bf5e8d",
+    "name": "Đổi vai trò từ Admin sang Viewer",
+    "description": "Đổi vai trò sau khi đã chọn cập nhật thông báo theo vai trò mới nhất.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "447ce109-fcb4-4989-97dc-b601dae1ea08",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "181b4f28-1931-4772-87b8-29201a1805d5",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "b4abb521-3339-4afb-88fc-aec03fa5d9e6",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "1572392c-cac8-4356-862b-345537032020",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Admin"
+        },
+        "targetDescription": "Chọn vai trò dropdown",
+        "value": "Admin"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "08ed9865-2b2f-4bce-9d9c-e9aefaa1b18a",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Viewer"
+        },
+        "targetDescription": "Chọn vai trò dropdown",
+        "value": "Viewer"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#role-message",
+        "description": "Verify the role message is still visible after the change"
+      },
+      {
+        "type": "element_text",
+        "target": "#role-message",
+        "expected": "Đã chọn vai trò: viewer",
+        "description": "Verify the role message is updated to viewer"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:00:12.144Z",
+      "agentGoal": "Đổi vai trò từ Admin sang Viewer",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

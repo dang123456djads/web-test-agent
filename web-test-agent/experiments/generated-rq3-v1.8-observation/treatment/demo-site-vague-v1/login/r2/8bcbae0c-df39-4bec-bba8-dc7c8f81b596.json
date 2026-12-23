@@ -1,0 +1,67 @@
+{
+  "id": "8bcbae0c-df39-4bec-bba8-dc7c8f81b596",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "8bcbae0c-df39-4bec-bba8-dc7c8f81b596",
+    "name": "Đăng nhập thành công bằng phím Enter",
+    "description": "Kiểm tra form đăng nhập có thể được gửi bằng phím Enter tại ô mật khẩu với tài khoản hợp lệ.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "13b8cead-f840-4886-b855-be0a3f66c62c",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "aa1cec87-aec4-44eb-bda9-e69a41d54d73",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "166c3bd9-9d70-4a07-b600-bc244d358fc7",
+          "type": "press",
+          "target_description": "#password",
+          "value": "Enter"
+        },
+        "targetDescription": "Password input",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "No error occurs after submitting valid credentials with the Enter key"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:54:30.901Z",
+      "agentGoal": "Đăng nhập thành công bằng phím Enter",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

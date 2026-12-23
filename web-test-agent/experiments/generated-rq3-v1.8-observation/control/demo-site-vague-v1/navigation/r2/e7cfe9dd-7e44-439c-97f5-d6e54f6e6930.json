@@ -1,0 +1,45 @@
+{
+  "id": "e7cfe9dd-7e44-439c-97f5-d6e54f6e6930",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "e7cfe9dd-7e44-439c-97f5-d6e54f6e6930",
+    "name": "Không điều hướng sang Dashboard khi bỏ trống thông tin đăng nhập",
+    "description": "Kiểm tra việc điều hướng khỏi trang Login bị chặn khi nhấn Đăng nhập mà không nhập dữ liệu.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in",
+      "Email and Password fields are empty"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "d817a7fb-ea67-44f0-890b-5a49e7250844",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Verify the error container becomes visible after submitting empty credentials"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:57:35.736Z",
+      "agentGoal": "Không điều hướng sang Dashboard khi bỏ trống thông tin đăng nhập",
+      "stepCount": 1,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

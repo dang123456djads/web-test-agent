@@ -1,0 +1,103 @@
+{
+  "id": "918ff807-2385-4b3d-8e2d-2a5ad6e56921",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "918ff807-2385-4b3d-8e2d-2a5ad6e56921",
+    "name": "Bấm + ba lần rồi − một lần cho kết quả 2",
+    "description": "Kiểm tra nút − giảm bộ đếm một đơn vị từ giá trị dương. Giá trị kỳ vọng: 2.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Người dùng chưa đăng nhập",
+      "Bộ đếm bắt đầu từ 0"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "d864b2d4-8ce2-44a0-8abe-64fd26aec3a0",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "c8bbf3e4-aa27-4ed7-8b52-b7d830cf3a05",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "3346e500-bd6a-4695-829a-e4217809f8c3",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "785d08a8-740a-4ba7-b8de-c1fbcadb7240",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "Nút + (lần 1)"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "fd595d6c-c028-4537-9f96-85d3a8c5849a",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "Nút + (lần 2)"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "984851a0-2f1c-4253-b91a-31166e298889",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "Nút + (lần 3)"
+      },
+      {
+        "order": 7,
+        "action": {
+          "id": "f4e3f6ac-6e87-461d-a39e-7d2c4521f5b5",
+          "type": "click",
+          "target_description": "#decrement-btn"
+        },
+        "targetDescription": "Nút −"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#decrement-btn",
+        "description": "Bộ đếm vẫn hiển thị sau khi bấm −. Chưa kiểm chứng giá trị kỳ vọng 2 vì phần tử hiển thị số không có trong danh sách quan sát"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:56:15.834Z",
+      "agentGoal": "Bấm + ba lần rồi − một lần cho kết quả 2",
+      "stepCount": 7,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

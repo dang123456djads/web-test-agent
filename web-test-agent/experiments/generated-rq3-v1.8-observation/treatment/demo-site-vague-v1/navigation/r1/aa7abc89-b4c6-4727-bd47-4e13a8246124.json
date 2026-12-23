@@ -1,0 +1,51 @@
+{
+  "id": "aa7abc89-b4c6-4727-bd47-4e13a8246124",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "aa7abc89-b4c6-4727-bd47-4e13a8246124",
+    "name": "Chặn điều hướng khi bỏ trống form đăng nhập",
+    "description": "Kiểm tra nhấn Đăng nhập khi chưa nhập dữ liệu không cho phép rời trang Login.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Người dùng chưa đăng nhập",
+      "Các trường Email và Password đang trống"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "41fb5968-d779-4c3d-a016-8e3815a0479d",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Vùng thông báo lỗi hiển thị khi bỏ trống form"
+      },
+      {
+        "type": "element_text",
+        "target": "#current-page",
+        "expected": "login",
+        "description": "Chỉ báo trang hiện tại vẫn là login"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:49:04.012Z",
+      "agentGoal": "Chặn điều hướng khi bỏ trống form đăng nhập",
+      "stepCount": 1,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "9471b113-acd6-4957-865b-95563cccc860",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "9471b113-acd6-4957-865b-95563cccc860",
+    "name": "Điều hướng Dashboard đến Settings và quay lại",
+    "description": "Kiểm tra link Settings và nút Quay lại Dashboard trên trang Settings.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "130d52b2-eaa4-4fb6-89c0-8a0a36fd3910",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "936d00e1-1fdd-45ec-a523-dccb83bfd014",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "e0b133f6-e9bb-46fb-b628-940813262590",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "562de0af-c612-4e26-96ff-51d66e8fd630",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Settings link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "77bae969-7c5a-456f-821e-02efb5b70af2",
+          "type": "click",
+          "target_description": "#settings-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (Settings)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Verify the Dashboard - Settings - Dashboard round trip completes without error"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:55:22.867Z",
+      "agentGoal": "Điều hướng Dashboard đến Settings và quay lại",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

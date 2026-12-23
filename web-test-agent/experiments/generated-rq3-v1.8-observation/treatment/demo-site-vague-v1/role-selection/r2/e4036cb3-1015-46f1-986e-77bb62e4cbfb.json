@@ -1,0 +1,88 @@
+{
+  "id": "e4036cb3-1015-46f1-986e-77bb62e4cbfb",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "e4036cb3-1015-46f1-986e-77bb62e4cbfb",
+    "name": "Bỏ chọn vai trò bằng cách quay về \"-- Chọn --\"",
+    "description": "Kiểm tra phản hồi của trang khi người dùng đã chọn vai trò rồi đặt lại về tùy chọn trống mặc định.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "cd32da04-3e45-41fe-9213-25266befdfba",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "e8866fb3-54d3-4250-a33b-52077dcfa43d",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "edceb072-94d8-4b14-98ae-666679fa157a",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "be49f6ce-a048-4167-b81b-c07d010002dd",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Admin"
+        },
+        "targetDescription": "Chọn vai trò combobox",
+        "value": "Admin"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "ea744e95-1db3-4c5d-bdae-6646f8122291",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "-- Chọn --"
+        },
+        "targetDescription": "Chọn vai trò combobox",
+        "value": "-- Chọn --"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#role-message",
+        "description": "Verify the role feedback container is visible after resetting to the placeholder option"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:55:39.803Z",
+      "agentGoal": "Bỏ chọn vai trò bằng cách quay về \"-- Chọn --\"",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

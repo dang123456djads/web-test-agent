@@ -1,0 +1,56 @@
+{
+  "id": "c15c52de-587e-42d2-a73d-09cfab86b9cb",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "c15c52de-587e-42d2-a73d-09cfab86b9cb",
+    "name": "Bỏ chọn vai trò bằng cách quay về '-- Chọn --'",
+    "description": "Kiểm tra phản hồi của trang khi người dùng đã chọn vai trò rồi quay về tùy chọn trống mặc định.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Trang đã được tải tại TARGET URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "df3354e7-fc9d-4f56-86d1-7f0e1c1767e7",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Tester"
+        },
+        "targetDescription": "Danh sách Chọn vai trò",
+        "value": "Tester"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "fdbcc9a0-bdd0-4ec1-a39e-e555ad85369d",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "-- Chọn --"
+        },
+        "targetDescription": "Danh sách Chọn vai trò",
+        "value": "-- Chọn --"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#role-message",
+        "description": "Vùng phản hồi vai trò hiển thị sau khi quay về tùy chọn trống"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:49:24.447Z",
+      "agentGoal": "Bỏ chọn vai trò bằng cách quay về '-- Chọn --'",
+      "stepCount": 2,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

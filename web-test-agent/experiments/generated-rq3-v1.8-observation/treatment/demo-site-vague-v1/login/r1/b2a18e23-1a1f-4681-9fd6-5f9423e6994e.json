@@ -1,0 +1,66 @@
+{
+  "id": "b2a18e23-1a1f-4681-9fd6-5f9423e6994e",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "b2a18e23-1a1f-4681-9fd6-5f9423e6994e",
+    "name": "Mật khẩu sai kiểu chữ hoa/thường",
+    "description": "Kiểm tra mật khẩu có phân biệt chữ hoa và chữ thường.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "03a6c9f5-7fcf-4c58-9c81-d20cacf9c543",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "01011846-ca1f-46c4-b73c-2be71c1807db",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "PASSWORD123"
+        },
+        "targetDescription": "Password input",
+        "value": "PASSWORD123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "5db79edd-79ae-48e1-ba58-f08880e9ce9b",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Verify the error container becomes visible when the password has the wrong letter case"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:48:05.299Z",
+      "agentGoal": "Mật khẩu sai kiểu chữ hoa/thường",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "boundary",
+        "invalid"
+      ]
+    }
+  }
+}

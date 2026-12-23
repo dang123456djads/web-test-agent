@@ -1,0 +1,77 @@
+{
+  "id": "7b593d86-194c-4d25-be3b-a65c4016ec29",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "7b593d86-194c-4d25-be3b-a65c4016ec29",
+    "name": "Đăng nhập thất bại khi sai mật khẩu",
+    "description": "Kiểm tra thông báo lỗi khi email đúng nhưng mật khẩu sai",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "e759b451-9052-4db3-b851-ce84ec8da319",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "8bca0d43-5297-44d9-a31b-8770c66bda39",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "wrongpassword"
+        },
+        "targetDescription": "Password input",
+        "value": "wrongpassword"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "9b3a3109-d778-42f6-b0e0-5b245d53ad7b",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Vùng thông báo lỗi được hiển thị"
+      },
+      {
+        "type": "element_text",
+        "target": "#error-message",
+        "expected": "Email hoặc mật khẩu không đúng.",
+        "description": "Hiển thị đúng thông báo sai thông tin đăng nhập"
+      },
+      {
+        "type": "element_visible",
+        "target": "#login-btn",
+        "description": "Vẫn ở trang đăng nhập (nút Đăng nhập còn hiển thị)"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:52:13.417Z",
+      "agentGoal": "Đăng nhập thất bại khi sai mật khẩu",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

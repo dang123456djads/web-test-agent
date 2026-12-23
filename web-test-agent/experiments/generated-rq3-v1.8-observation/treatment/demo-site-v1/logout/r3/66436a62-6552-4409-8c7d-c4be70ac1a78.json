@@ -1,0 +1,101 @@
+{
+  "id": "66436a62-6552-4409-8c7d-c4be70ac1a78",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "66436a62-6552-4409-8c7d-c4be70ac1a78",
+    "name": "Ô Email trống sau khi đăng xuất",
+    "description": "Sau khi đăng xuất chỉ nhập Password rồi bấm Đăng nhập; đăng nhập phải thất bại vì email của phiên trước đã bị xóa.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "1402a9a2-6bc3-4a46-8da7-0b9db6ef701a",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "14dc9879-dde5-4a6b-86e3-1af2781e01a4",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "b6cd715b-0fa6-4bb2-92b3-2e2d3edb5ae3",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "2d841717-a30a-4715-88d3-162a61d9bcd2",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "91556569-dd12-44da-9b1e-852672e90d49",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "2703bd20-a7aa-4590-a966-e564d37f4536",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "#page-indicator",
+        "expected": "Trang hiện tại: login",
+        "description": "User stays on the login page because the email was cleared"
+      },
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Error container is visible after submitting without an email"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:59:15.942Z",
+      "agentGoal": "Ô Email trống sau khi đăng xuất",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

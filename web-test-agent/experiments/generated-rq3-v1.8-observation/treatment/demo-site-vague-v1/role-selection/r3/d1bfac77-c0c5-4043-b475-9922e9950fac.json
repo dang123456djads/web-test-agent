@@ -1,0 +1,87 @@
+{
+  "id": "d1bfac77-c0c5-4043-b475-9922e9950fac",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "d1bfac77-c0c5-4043-b475-9922e9950fac",
+    "name": "Thay đổi vai trò liên tiếp từ Admin sang Viewer",
+    "description": "Kiểm tra người dùng có thể đổi sang vai trò khác sau khi đã chọn một vai trò.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Trang đang ở màn hình login (Trang hiện tại: login)"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "1b556c98-70fb-40c1-a00a-f33a91d8d7fa",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "49096951-25c0-4661-8847-a166b281e9db",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "3dc78edc-892d-44be-84a1-adeec0bb918e",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "de4ea130-c0ae-41b4-9906-f6f6ba493457",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Admin"
+        },
+        "targetDescription": "Chọn vai trò combobox",
+        "value": "Admin"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "53502e2c-7fa8-4711-a8e5-016c69fb93f6",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Viewer"
+        },
+        "targetDescription": "Chọn vai trò combobox",
+        "value": "Viewer"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không phát sinh lỗi khi đổi vai trò liên tiếp"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:02:17.786Z",
+      "agentGoal": "Thay đổi vai trò liên tiếp từ Admin sang Viewer",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

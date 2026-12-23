@@ -1,0 +1,145 @@
+{
+  "specSet": "detailed",
+  "specVersion": "demo-site-v1",
+  "specId": "navigation",
+  "repeat": 2,
+  "specFile": "experiments/specs/demo-site/navigation.json",
+  "specHash": "d6e61e1ed6d5d2aaec0df71661eac8c41cc1db4363e6526dcd22ff9aae13f2ca",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 10,
+    "hash": "6a2e89e8d7eed20e13737a0c9a12236fd6e115adbdb07c25cfac8294356a903d"
+  },
+  "label": "rq3_detailed_demo-site-v1_navigation_r2_2026-12-23T05-52-52-608Z",
+  "startedAt": "2026-12-23T05:52:52.608Z",
+  "status": "completed",
+  "generatedAt": "2026-12-23T05:53:22.467Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 5743,
+    "outputTokens": 4269,
+    "thinkingTokens": 0,
+    "totalTokens": 10012
+  },
+  "latencyMs": 29839,
+  "wallMs": 29859,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 6,
+    "acceptedCount": 6,
+    "verifiedCount": 0,
+    "weakOracleCount": 0,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 0,
+      "low": 6
+    },
+    "llmCalls": 1,
+    "inputTokens": 5743,
+    "outputTokens": 4269,
+    "thinkingTokens": 0,
+    "totalTokens": 10012,
+    "latencyMs": 29839
+  },
+  "verdicts": [
+    {
+      "scenarioId": "dbea2e0d-34e2-4983-b24a-e3425bb47732",
+      "name": "Mở trang About từ Dashboard",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "partial_outcome_coverage",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "97ca89ab-997a-4aac-9bbd-47efe9233a42",
+      "name": "Quay lại Dashboard từ trang About",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "partial_outcome_coverage",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "37d6015d-98ef-499e-8201-9bddac060aed",
+      "name": "Mở trang Settings từ Dashboard",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "partial_outcome_coverage",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "f03a1f99-7ba1-4943-939e-2378158e3e69",
+      "name": "Mở trang Profile từ Settings",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "partial_outcome_coverage",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "566b3c17-0601-4da6-9ff0-eca69566ed19",
+      "name": "Quay lại Settings từ trang Profile",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "partial_outcome_coverage",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "2507d3e1-056c-47d4-9557-6a32b23c5656",
+      "name": "Quay lại Dashboard từ trang Settings",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "partial_outcome_coverage",
+        "outcome_unobservable"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq3-v1.8-observation\\treatment\\_generation-runs\\2026-12-23T05-52-52.608Z_rq1-slice1-v1.4_rq3_detailed_demo-site-v1_navigation_r2_2026-12-23T05-52-52-608Z.json",
+  "runRecordError": null
+}

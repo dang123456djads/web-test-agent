@@ -1,0 +1,51 @@
+{
+  "id": "ac96a110-1060-42eb-9383-243de2643b16",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "ac96a110-1060-42eb-9383-243de2643b16",
+    "name": "Không điều hướng khỏi Login khi bỏ trống thông tin",
+    "description": "Kiểm tra nhấn Đăng nhập khi chưa nhập dữ liệu không chuyển sang Dashboard.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out",
+      "Email and Password fields are empty"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "62f430b2-2fd0-494b-84fd-2e4c3ca8216b",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Verify the error container becomes visible"
+      },
+      {
+        "type": "element_text",
+        "target": "#current-page",
+        "expected": "login",
+        "description": "Verify the current page indicator still shows login"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:55:22.871Z",
+      "agentGoal": "Không điều hướng khỏi Login khi bỏ trống thông tin",
+      "stepCount": 1,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

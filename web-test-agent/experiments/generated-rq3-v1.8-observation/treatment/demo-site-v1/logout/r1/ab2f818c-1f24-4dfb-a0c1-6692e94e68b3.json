@@ -1,0 +1,87 @@
+{
+  "id": "ab2f818c-1f24-4dfb-a0c1-6692e94e68b3",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "ab2f818c-1f24-4dfb-a0c1-6692e94e68b3",
+    "name": "Đăng xuất quay về trang đăng nhập",
+    "description": "Đăng nhập bằng tài khoản hợp lệ, bấm Đăng xuất và kiểm tra người dùng được đưa về trang đăng nhập.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "eed0c251-5e78-4875-8988-1c397c7d5c4f",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "e1a49acc-9b17-49d0-b81c-b14f354e48cd",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "babf36f2-41a5-457b-9ef5-fc6c9a05df0f",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "efcad2ff-04b4-4675-9a68-b62f097a545d",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "#page-indicator",
+        "expected": "Trang hiện tại: login",
+        "description": "Status line shows the login page after logout"
+      },
+      {
+        "type": "element_text",
+        "target": "h2",
+        "expected": "Demo Site – Login",
+        "description": "Login page heading is displayed"
+      },
+      {
+        "type": "element_visible",
+        "target": "#login-btn",
+        "description": "Login button is visible again"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:46:16.417Z",
+      "agentGoal": "Đăng xuất quay về trang đăng nhập",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "70653e7d-2939-4b00-b705-c313c5f0b076",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "70653e7d-2939-4b00-b705-c313c5f0b076",
+    "name": "Đăng nhập thành công với thông tin hợp lệ",
+    "description": "Kiểm tra người dùng có thể gửi form đăng nhập bằng email và mật khẩu hợp lệ được cung cấp trong TEST DATA.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "06211c43-8b62-404b-a632-dc1098bd2b74",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "bb6b03fb-f2a0-4d30-a149-44a04773e609",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "d48e65f5-9893-4277-b06a-bc73701421bf",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Verify no error occurs after submitting valid credentials"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:01:00.279Z",
+      "agentGoal": "Đăng nhập thành công với thông tin hợp lệ",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

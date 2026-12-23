@@ -1,0 +1,83 @@
+{
+  "id": "57cac3c1-db84-4135-97be-3bd7a719cf02",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "57cac3c1-db84-4135-97be-3bd7a719cf02",
+    "name": "Điều hướng nhiều cấp Dashboard, Settings tới Profile",
+    "description": "Kiểm tra có thể đi tới trang Profile thông qua liên kết trong trang Settings.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Người dùng chưa đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "7fe366b6-9773-496f-b466-2e72d0d781c9",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "144b1f45-cfc5-4c6d-aa33-5ef3c1510bcb",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "151987fc-2794-40d1-8eac-83cffcf58651",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Nút Đăng nhập"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "ea836391-2377-4c51-b84f-12be1f826c94",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Liên kết Settings"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "f44cd5ef-616f-461c-81e6-4c59fca6d26a",
+          "type": "click",
+          "target_description": "#profile-link"
+        },
+        "targetDescription": "Liên kết Xem thông tin Profile"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không phát sinh lỗi khi đi từ Settings tới Profile"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:49:04.009Z",
+      "agentGoal": "Điều hướng nhiều cấp Dashboard, Settings tới Profile",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

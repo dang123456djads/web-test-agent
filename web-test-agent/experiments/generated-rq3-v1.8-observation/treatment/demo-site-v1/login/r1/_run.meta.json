@@ -1,0 +1,145 @@
+{
+  "specSet": "detailed",
+  "specVersion": "demo-site-v1",
+  "specId": "login",
+  "repeat": 1,
+  "specFile": "experiments/specs/demo-site/login.json",
+  "specHash": "962367e6724824e722fde5d71e66719ced04c3233dab56538f719b34a99072c5",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 10,
+    "hash": "6a2e89e8d7eed20e13737a0c9a12236fd6e115adbdb07c25cfac8294356a903d"
+  },
+  "label": "rq3_detailed_demo-site-v1_login_r1_2026-12-23T05-45-07-467Z",
+  "startedAt": "2026-12-23T05:45:07.467Z",
+  "status": "completed",
+  "generatedAt": "2026-12-23T05:45:38.866Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 5796,
+    "outputTokens": 4414,
+    "thinkingTokens": 0,
+    "totalTokens": 10210
+  },
+  "latencyMs": 31382,
+  "wallMs": 31399,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 7,
+    "acceptedCount": 7,
+    "verifiedCount": 7,
+    "weakOracleCount": 0,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 7,
+      "low": 0
+    },
+    "llmCalls": 1,
+    "inputTokens": 5796,
+    "outputTokens": 4414,
+    "thinkingTokens": 0,
+    "totalTokens": 10210,
+    "latencyMs": 31382
+  },
+  "verdicts": [
+    {
+      "scenarioId": "39955e84-9779-4e64-9341-4ee1e1bdd284",
+      "name": "Đăng nhập thành công bằng nút Đăng nhập",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "assertion_target_inferred"
+      ]
+    },
+    {
+      "scenarioId": "42786e50-551e-4126-85db-29cf9787957c",
+      "name": "Đăng nhập thành công bằng phím Enter ở ô mật khẩu",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "assertion_target_inferred"
+      ]
+    },
+    {
+      "scenarioId": "d24b2d8f-966f-4413-b92a-71efebc2366a",
+      "name": "Đăng nhập thất bại khi sai mật khẩu",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    },
+    {
+      "scenarioId": "27dc5bcf-e17e-4974-a66b-21b563eddbe3",
+      "name": "Đăng nhập thất bại khi sai email",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    },
+    {
+      "scenarioId": "bd968d0f-3a61-4e0f-ba96-96734dd65e92",
+      "name": "Đăng nhập thất bại khi bỏ trống cả email và mật khẩu",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    },
+    {
+      "scenarioId": "ea7e8a5e-c2df-4b96-84be-6a19e926ff2e",
+      "name": "Đăng nhập thất bại khi bỏ trống mật khẩu",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "intentional_empty_input"
+      ]
+    },
+    {
+      "scenarioId": "21dcfaf6-96a5-4a5b-8425-6c72e14a3fc5",
+      "name": "Đăng nhập thất bại khi bỏ trống email",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "intentional_empty_input"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq3-v1.8-observation\\treatment\\_generation-runs\\2026-12-23T05-45-07.467Z_rq1-slice1-v1.4_rq3_detailed_demo-site-v1_login_r1_2026-12-23T05-45-07-467Z.json",
+  "runRecordError": null
+}

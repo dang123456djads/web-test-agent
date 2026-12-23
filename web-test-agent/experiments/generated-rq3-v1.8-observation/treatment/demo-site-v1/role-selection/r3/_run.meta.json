@@ -1,0 +1,140 @@
+{
+  "specSet": "detailed",
+  "specVersion": "demo-site-v1",
+  "specId": "role-selection",
+  "repeat": 3,
+  "specFile": "experiments/specs/demo-site/role-selection.json",
+  "specHash": "f058797bf161936595d10cac51f9ea6d8839e8445368769b8389ad62d303de0d",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 10,
+    "hash": "6a2e89e8d7eed20e13737a0c9a12236fd6e115adbdb07c25cfac8294356a903d"
+  },
+  "label": "rq3_detailed_demo-site-v1_role-selection_r3_2026-12-23T05-59-48-779Z",
+  "startedAt": "2026-12-23T05:59:48.780Z",
+  "status": "completed",
+  "generatedAt": "2026-12-23T06:00:12.168Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 5565,
+    "outputTokens": 3335,
+    "thinkingTokens": 0,
+    "totalTokens": 8900
+  },
+  "latencyMs": 23359,
+  "wallMs": 23388,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 6,
+    "acceptedCount": 6,
+    "verifiedCount": 0,
+    "weakOracleCount": 0,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 0,
+      "low": 6
+    },
+    "llmCalls": 1,
+    "inputTokens": 5565,
+    "outputTokens": 3335,
+    "thinkingTokens": 0,
+    "totalTokens": 8900,
+    "latencyMs": 23359
+  },
+  "verdicts": [
+    {
+      "scenarioId": "f82c2974-fca9-4adb-ab67-4adf4e8016f3",
+      "name": "Chưa chọn vai trò sau khi đăng nhập",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "absence_not_assertable"
+      ]
+    },
+    {
+      "scenarioId": "56658d27-03fc-4c89-9f72-09efb07c459a",
+      "name": "Chọn vai trò Admin",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "361c9d83-e73e-4ddd-93b2-515e2d595587",
+      "name": "Chọn vai trò Tester",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "1e5b1001-4917-4cfe-ab21-c8228bcc7fef",
+      "name": "Chọn vai trò Viewer",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "3b0596f8-2bbc-44ce-9d9f-838599bf5e8d",
+      "name": "Đổi vai trò từ Admin sang Viewer",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "8dc919fe-f48d-4c5b-96d0-9937ad7f114f",
+      "name": "Giữ vai trò Tester khi sang About rồi quay lại Dashboard",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq3-v1.8-observation\\treatment\\_generation-runs\\2026-12-23T05-59-48.780Z_rq1-slice1-v1.4_rq3_detailed_demo-site-v1_role-selection_r3_2026-12-23T05-59-48-779Z.json",
+  "runRecordError": null
+}

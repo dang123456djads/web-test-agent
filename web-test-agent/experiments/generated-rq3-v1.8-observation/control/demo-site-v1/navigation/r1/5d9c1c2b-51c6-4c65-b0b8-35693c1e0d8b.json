@@ -1,0 +1,95 @@
+{
+  "id": "5d9c1c2b-51c6-4c65-b0b8-35693c1e0d8b",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "5d9c1c2b-51c6-4c65-b0b8-35693c1e0d8b",
+    "name": "Quay lại Dashboard từ trang Settings",
+    "description": "Từ trang Settings bấm Quay lại Dashboard, kiểm tra trở về Dashboard",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "2f511335-3796-4e54-ae0c-39f2d9186553",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "b5280d09-1ad9-4641-a31b-a347330404e4",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "61a69c83-9327-497a-a070-1e9a72aa3237",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "e558d72f-1477-4f6f-b9b5-7e52f4635817",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Settings link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "948c77fd-1381-44af-8429-ae9d50c8ecb4",
+          "type": "click",
+          "target_description": "#settings-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (Settings)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#dashboard",
+        "description": "URL chứa #dashboard"
+      },
+      {
+        "type": "element_visible",
+        "target": "#settings-link",
+        "description": "Link Settings trên Dashboard hiển thị trở lại"
+      },
+      {
+        "type": "element_text",
+        "target": "#message-dashboard",
+        "expected": "Trang hiện tại: dashboard",
+        "description": "Dòng trạng thái cho biết trang hiện tại là dashboard"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:50:34.664Z",
+      "agentGoal": "Quay lại Dashboard từ trang Settings",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

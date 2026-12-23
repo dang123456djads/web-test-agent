@@ -1,0 +1,74 @@
+{
+  "id": "1d2d381a-ed0f-453d-bb77-b1ccd222f84a",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "1d2d381a-ed0f-453d-bb77-b1ccd222f84a",
+    "name": "Đăng xuất từ Dashboard",
+    "description": "Kiểm tra điều hướng rời khỏi Dashboard bằng nút Đăng xuất.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "9029a916-3a57-4a0e-8078-c3908bb24af6",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "a88ba3ef-f1ae-4da5-bda6-fc030cc9df61",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "f4672c7e-5906-4320-8ff0-0f0a21d9b8c3",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "b04a173a-ae4f-4795-8e0b-dcf3ee3584f4",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Verify logging out from Dashboard completes without error"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:55:22.868Z",
+      "agentGoal": "Đăng xuất từ Dashboard",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

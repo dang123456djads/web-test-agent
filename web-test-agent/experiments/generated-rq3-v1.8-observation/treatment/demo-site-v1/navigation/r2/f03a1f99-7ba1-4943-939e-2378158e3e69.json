@@ -1,0 +1,95 @@
+{
+  "id": "f03a1f99-7ba1-4943-939e-2378158e3e69",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "f03a1f99-7ba1-4943-939e-2378158e3e69",
+    "name": "Mở trang Profile từ Settings",
+    "description": "Từ trang Settings bấm Xem thông tin Profile, kiểm tra trang Profile được hiển thị.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "cff9db5a-6dc0-4614-a475-303d7299edd9",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "cadc73c3-940c-4ab3-b7ce-7bc87bf37303",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "e6021c1f-18b4-4e21-8d5f-dff403006d9a",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "0df90627-fc7c-4036-b622-e31c7bf0cc55",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Settings link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "5048f203-20e0-4122-b3a7-58a609e77763",
+          "type": "click",
+          "target_description": "#profile-link"
+        },
+        "targetDescription": "Xem thông tin Profile link"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#profile",
+        "description": "URL contains #profile"
+      },
+      {
+        "type": "element_text",
+        "target": "#page-indicator",
+        "expected": "Trang hiện tại: profile",
+        "description": "Status line shows the profile page"
+      },
+      {
+        "type": "element_visible",
+        "target": "#profile-back-btn",
+        "description": "Profile section's back button is visible"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:53:22.452Z",
+      "agentGoal": "Mở trang Profile từ Settings",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

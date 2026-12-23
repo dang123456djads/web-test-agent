@@ -1,0 +1,66 @@
+{
+  "id": "7041be89-85dd-492f-abf6-0e8c3594e967",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "7041be89-85dd-492f-abf6-0e8c3594e967",
+    "name": "Bộ đếm hiển thị 0 ngay sau khi đăng nhập",
+    "description": "Kiểm tra giá trị ban đầu của bộ đếm trên Dashboard sau khi đăng nhập hợp lệ",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "5815e5cf-cfd6-4c25-bdbc-fc22b285571d",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "c21c9445-9ea9-46d7-b3f3-00f48c88f245",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "d38a88b0-ca89-4d6c-97eb-0ff56c28c6d6",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#increment-btn",
+        "description": "Dashboard với bộ đếm được hiển thị sau đăng nhập. Giá trị mong đợi của bộ đếm là 0, nhưng chưa được assert vì phần tử hiển thị giá trị không có trong danh sách quan sát"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:49:58.249Z",
+      "agentGoal": "Bộ đếm hiển thị 0 ngay sau khi đăng nhập",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

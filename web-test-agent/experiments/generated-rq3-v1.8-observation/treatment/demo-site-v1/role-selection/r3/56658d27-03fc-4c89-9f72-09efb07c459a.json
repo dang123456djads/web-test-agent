@@ -1,0 +1,83 @@
+{
+  "id": "56658d27-03fc-4c89-9f72-09efb07c459a",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "56658d27-03fc-4c89-9f72-09efb07c459a",
+    "name": "Chọn vai trò Admin",
+    "description": "Chọn Admin trên Dashboard hiển thị đúng thông báo vai trò.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "059d32c0-1e9e-431f-8260-732380fc6e62",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "bc7a0dbe-783d-4b81-b30f-af628bbd675c",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "724fefd2-95e8-4d12-b056-570365f81e33",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "ff41618d-b37d-4037-9f2f-3f348c9ff5c2",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Admin"
+        },
+        "targetDescription": "Chọn vai trò dropdown",
+        "value": "Admin"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#role-message",
+        "description": "Verify the role message is visible"
+      },
+      {
+        "type": "element_text",
+        "target": "#role-message",
+        "expected": "Đã chọn vai trò: admin",
+        "description": "Verify the role message shows admin"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:00:12.142Z",
+      "agentGoal": "Chọn vai trò Admin",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

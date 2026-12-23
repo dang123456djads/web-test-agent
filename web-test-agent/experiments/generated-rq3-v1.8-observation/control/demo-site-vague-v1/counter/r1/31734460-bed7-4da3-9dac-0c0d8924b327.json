@@ -1,0 +1,75 @@
+{
+  "id": "31734460-bed7-4da3-9dac-0c0d8924b327",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "31734460-bed7-4da3-9dac-0c0d8924b327",
+    "name": "Giảm bộ đếm ngay từ giá trị ban đầu",
+    "description": "Đăng nhập rồi nhấn − khi chưa tăng lần nào để kiểm tra hành vi tại biên dưới của bộ đếm.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in",
+      "Counter is at its initial value"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "c910a814-b943-484a-b588-8ab3e1115d8b",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "0000fb2b-0cef-43ff-901f-4e9df9d34892",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "33158561-45b4-4572-89fb-9fbe51b796f4",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "1094ed26-41f1-4c9f-b182-94dffa65724a",
+          "type": "click",
+          "target_description": "#decrement-btn"
+        },
+        "targetDescription": "− button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "No error occurs when decrementing from the initial value"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:50:51.574Z",
+      "agentGoal": "Giảm bộ đếm ngay từ giá trị ban đầu",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "boundary",
+        "invalid"
+      ]
+    }
+  }
+}

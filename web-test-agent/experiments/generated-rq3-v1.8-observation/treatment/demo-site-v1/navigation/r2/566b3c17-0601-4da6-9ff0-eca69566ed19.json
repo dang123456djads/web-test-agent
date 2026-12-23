@@ -1,0 +1,104 @@
+{
+  "id": "566b3c17-0601-4da6-9ff0-eca69566ed19",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "566b3c17-0601-4da6-9ff0-eca69566ed19",
+    "name": "Quay lại Settings từ trang Profile",
+    "description": "Từ trang Profile bấm Quay lại Settings, kiểm tra trở về trang Settings.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "eb3f4d87-ad8c-4764-b4ca-fcdc122db06d",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "56112473-be80-421b-8e7c-2aefaade5ec4",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "dc77c217-4e2c-4eab-8476-5fc3e009520f",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "798ba54b-79d7-414d-ad98-0e3a6afa41a9",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Settings link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "dc832a76-27d2-48cd-aea9-245a330c1038",
+          "type": "click",
+          "target_description": "#profile-link"
+        },
+        "targetDescription": "Xem thông tin Profile link"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "de46cd98-6c8b-4472-add9-b25f0a672169",
+          "type": "click",
+          "target_description": "#profile-back-btn"
+        },
+        "targetDescription": "Quay lại Settings button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#settings",
+        "description": "URL contains #settings"
+      },
+      {
+        "type": "element_text",
+        "target": "#page-indicator",
+        "expected": "Trang hiện tại: settings",
+        "description": "Status line shows the settings page"
+      },
+      {
+        "type": "element_visible",
+        "target": "#profile-link",
+        "description": "Xem thông tin Profile link on the Settings page is visible again"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:53:22.453Z",
+      "agentGoal": "Quay lại Settings từ trang Profile",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

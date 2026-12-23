@@ -1,0 +1,76 @@
+{
+  "id": "fdf882b5-9018-409b-97cf-542c9fa56b60",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "fdf882b5-9018-409b-97cf-542c9fa56b60",
+    "name": "Đăng xuất bằng phím Enter",
+    "description": "Kiểm tra nút Đăng xuất có thể kích hoạt bằng bàn phím.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "1cf954c1-3263-4dc6-8db4-3c176f34fb42",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "bbc7ffdd-0efe-4b19-a505-9411ba7bbc54",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "0defe175-dcd8-43b3-b613-2808b49dfe20",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "f944de45-3079-4182-bb95-41c69559d793",
+          "type": "press",
+          "target_description": "#logout-btn",
+          "value": "Enter"
+        },
+        "targetDescription": "Đăng xuất button",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Verify keyboard-triggered logout completes without error"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:54:57.293Z",
+      "agentGoal": "Đăng xuất bằng phím Enter",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

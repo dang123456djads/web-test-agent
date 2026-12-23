@@ -1,0 +1,92 @@
+{
+  "id": "acbb9d8d-7e40-466e-a697-7a12d39d50ee",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "acbb9d8d-7e40-466e-a697-7a12d39d50ee",
+    "name": "Mở trang Settings từ Dashboard",
+    "description": "Đăng nhập hợp lệ rồi bấm Settings, kiểm tra trang Settings được hiển thị",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "40ef2c83-62fa-4adc-ab42-25701143c45a",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "9f75208c-37ee-49f9-ad7e-f2055ee26019",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "220598a2-5629-4bf0-beb6-44143ded2924",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "093dc5ef-b515-4439-97a5-9c653a388afa",
+          "type": "click",
+          "target_description": "#settings-link"
+        },
+        "targetDescription": "Settings link"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#settings",
+        "description": "URL chứa #settings"
+      },
+      {
+        "type": "element_text",
+        "target": "h3",
+        "expected": "Cài đặt hệ thống",
+        "description": "Tiêu đề trang Settings hiển thị"
+      },
+      {
+        "type": "element_visible",
+        "target": "#profile-link",
+        "description": "Link Xem thông tin Profile trên trang Settings hiển thị"
+      },
+      {
+        "type": "element_text",
+        "target": "#message-dashboard",
+        "expected": "Trang hiện tại: settings",
+        "description": "Dòng trạng thái cho biết trang hiện tại là settings"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:50:34.663Z",
+      "agentGoal": "Mở trang Settings từ Dashboard",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

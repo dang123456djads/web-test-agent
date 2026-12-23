@@ -1,0 +1,136 @@
+{
+  "specSet": "detailed",
+  "specVersion": "demo-site-v1",
+  "specId": "logout",
+  "repeat": 2,
+  "specFile": "experiments/specs/demo-site/logout.json",
+  "specHash": "009d44b8040bb52341e565934e70a93d3dbf94ecc1ec10b2d35030f3c1ac0e3a",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 10,
+    "hash": "6a2e89e8d7eed20e13737a0c9a12236fd6e115adbdb07c25cfac8294356a903d"
+  },
+  "label": "rq3_detailed_demo-site-v1_logout_r2_2026-12-23T05-52-13-466Z",
+  "startedAt": "2026-12-23T05:52:13.466Z",
+  "status": "completed",
+  "generatedAt": "2026-12-23T05:52:52.584Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 5540,
+    "outputTokens": 5501,
+    "thinkingTokens": 0,
+    "totalTokens": 11041
+  },
+  "latencyMs": 39107,
+  "wallMs": 39118,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 6,
+    "acceptedCount": 6,
+    "verifiedCount": 5,
+    "weakOracleCount": 0,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 1,
+      "medium": 4,
+      "low": 1
+    },
+    "llmCalls": 1,
+    "inputTokens": 5540,
+    "outputTokens": 5501,
+    "thinkingTokens": 0,
+    "totalTokens": 11041,
+    "latencyMs": 39107
+  },
+  "verdicts": [
+    {
+      "scenarioId": "d386b37e-52a3-4cad-9bca-aa8d4a62ec96",
+      "name": "Đăng xuất sau khi đăng nhập hợp lệ quay về trang đăng nhập",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "url_absence_not_assertable",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "bb05e3ab-2433-487c-a511-2e4acad18027",
+      "name": "Đăng nhập lại thành công sau khi đăng xuất",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "message_container_inferred"
+      ]
+    },
+    {
+      "scenarioId": "74ae0b5e-335e-4eb6-870d-228692372b45",
+      "name": "Bộ đếm được đặt lại về 0 sau khi đăng xuất và đăng nhập lại",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "high",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    },
+    {
+      "scenarioId": "ae14d75a-3117-4fed-b98b-959f28e7b523",
+      "name": "Ô Password bị xóa sau khi đăng xuất",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "indirect_field_value_check"
+      ]
+    },
+    {
+      "scenarioId": "f8d19f8b-5bce-41f9-8c89-63ad6be97c63",
+      "name": "Ô Email bị xóa sau khi đăng xuất",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "indirect_field_value_check"
+      ]
+    },
+    {
+      "scenarioId": "e7a4c0f4-52ca-4b73-a0fd-c9084ad984a7",
+      "name": "Đăng nhập lại với mật khẩu sai sau khi đăng xuất bị từ chối",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq3-v1.8-observation\\treatment\\_generation-runs\\2026-12-23T05-52-13.466Z_rq1-slice1-v1.4_rq3_detailed_demo-site-v1_logout_r2_2026-12-23T05-52-13-466Z.json",
+  "runRecordError": null
+}

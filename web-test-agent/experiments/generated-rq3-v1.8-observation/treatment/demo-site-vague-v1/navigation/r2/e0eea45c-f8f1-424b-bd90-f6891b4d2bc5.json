@@ -1,0 +1,72 @@
+{
+  "id": "e0eea45c-f8f1-424b-bd90-f6891b4d2bc5",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "e0eea45c-f8f1-424b-bd90-f6891b4d2bc5",
+    "name": "Không điều hướng khỏi Login khi thông tin đăng nhập sai",
+    "description": "Kiểm tra thông tin đăng nhập sai bị từ chối và người dùng vẫn ở trang Login.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "77ce0cea-e248-47d4-9f9d-7ec125b7534c",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "invalid_user@example.test"
+        },
+        "targetDescription": "Email input",
+        "value": "invalid_user@example.test"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "a78edca7-4bee-4f83-9d4c-7115008a7c62",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "wrongpassword"
+        },
+        "targetDescription": "Password input",
+        "value": "wrongpassword"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "397bcf98-a84b-4de6-a79c-e141da8aa5a4",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Verify the error container becomes visible"
+      },
+      {
+        "type": "element_text",
+        "target": "#current-page",
+        "expected": "login",
+        "description": "Verify the current page indicator still shows login"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:55:22.871Z",
+      "agentGoal": "Không điều hướng khỏi Login khi thông tin đăng nhập sai",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

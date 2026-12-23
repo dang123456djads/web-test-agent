@@ -1,0 +1,106 @@
+{
+  "id": "9f52a8a5-a658-4012-8ddc-f06551501985",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "9f52a8a5-a658-4012-8ddc-f06551501985",
+    "name": "Vai trò Tester vẫn hiển thị sau khi mở About và quay lại Dashboard",
+    "description": "Chọn Tester, mở About rồi bấm Quay lại Dashboard; thông báo vai trò đã chọn phải được giữ nguyên.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "2e457fe7-3768-4bf9-be4b-da3a186da1e0",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "eb5bfea1-d27e-43c1-8bc6-518ab388b5c6",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "86d66a3d-e806-4bf1-9734-1b13a49b377f",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "b986483e-9bfa-460c-8d22-706ce8a1ee66",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Tester"
+        },
+        "targetDescription": "Chọn vai trò dropdown",
+        "value": "Tester"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "467d50c6-b843-4759-9f5a-a3b58bf400a1",
+          "type": "click",
+          "target_description": "#about-link"
+        },
+        "targetDescription": "About link"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "e0a9d6be-cf0c-48eb-8960-4dd6ff5453bf",
+          "type": "click",
+          "target_description": "#about-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (trang About)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#role-select",
+        "description": "Đã quay lại Dashboard và ô Chọn vai trò hiển thị"
+      },
+      {
+        "type": "element_visible",
+        "target": "#role-message",
+        "description": "Thông báo vai trò vẫn hiển thị sau khi quay lại"
+      },
+      {
+        "type": "element_text",
+        "target": "#role-message",
+        "expected": "Đã chọn vai trò: tester",
+        "description": "Thông báo vẫn giữ vai trò tester"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:47:12.705Z",
+      "agentGoal": "Vai trò Tester vẫn hiển thị sau khi mở About và quay lại Dashboard",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

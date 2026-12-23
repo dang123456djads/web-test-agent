@@ -1,0 +1,92 @@
+{
+  "id": "7ed9fc6f-dcc2-4768-91c7-3e7c6f66a317",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "7ed9fc6f-dcc2-4768-91c7-3e7c6f66a317",
+    "name": "Tăng rồi giảm bộ đếm",
+    "description": "Đăng nhập, nhấn + hai lần rồi nhấn − một lần để kiểm tra hai nút hoạt động phối hợp.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Bộ đếm được giả định nằm trong dashboard, chỉ dùng được sau khi đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "0fda418e-b069-4844-831e-d108e8280cdf",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "f2d97168-d85a-496d-8f32-28113c4fa51e",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "431249f6-0d5e-4c6e-874c-3d50bb14f88d",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "d6094dc1-d27c-4182-af5c-014b3ef728e9",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "b0b9323a-df1c-4932-8662-1ef5b0f39260",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "8efc46ad-aa43-45e9-9e1a-989d119ed3e3",
+          "type": "click",
+          "target_description": "#decrement-btn"
+        },
+        "targetDescription": "− button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không phát sinh lỗi khi tăng và giảm bộ đếm liên tiếp"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:03:45.480Z",
+      "agentGoal": "Tăng rồi giảm bộ đếm",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

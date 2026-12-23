@@ -1,0 +1,102 @@
+{
+  "id": "ae14d75a-3117-4fed-b98b-959f28e7b523",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "ae14d75a-3117-4fed-b98b-959f28e7b523",
+    "name": "Ô Password bị xóa sau khi đăng xuất",
+    "description": "Sau khi đăng xuất chỉ nhập lại Email và bấm Đăng nhập; đăng nhập phải thất bại vì mật khẩu phiên trước không còn.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Người dùng chưa đăng nhập",
+      "Tự động điền của trình duyệt bị tắt"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "d819dac4-35f7-4a42-a7a6-af92712d7690",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "859c5e29-57be-4621-8705-60d72547f5c7",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "3ff20e4b-bd19-4c9d-93e7-a0977be88bad",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "d9d8564e-942b-4e43-a8ab-a5c8aa7861e1",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "290cb235-3104-4ff7-9c5b-e1916af8845a",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "cef3ee78-cb0d-41f9-91e3-69556c0ea293",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Vùng thông báo lỗi hiển thị vì ô Password trống"
+      },
+      {
+        "type": "element_text",
+        "target": "#page-indicator",
+        "expected": "Trang hiện tại: login",
+        "description": "Người dùng vẫn ở trang đăng nhập"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:52:52.575Z",
+      "agentGoal": "Ô Password bị xóa sau khi đăng xuất",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

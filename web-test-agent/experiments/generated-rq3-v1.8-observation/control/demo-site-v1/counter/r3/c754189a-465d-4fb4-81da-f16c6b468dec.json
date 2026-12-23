@@ -1,0 +1,107 @@
+{
+  "id": "c754189a-465d-4fb4-81da-f16c6b468dec",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "c754189a-465d-4fb4-81da-f16c6b468dec",
+    "name": "Bấm + ba lần rồi − một lần cho kết quả 2",
+    "description": "Kiểm tra nút − giảm bộ đếm đi 1 từ một giá trị dương. Giá trị mong đợi: 2.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in",
+      "Counter starts at 0"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "548ec9de-fce8-4151-b170-4c5156196285",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "6f11d429-2b3e-4811-8db4-8670c433481b",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "29440da4-cb29-4396-87c9-edcd813eba87",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "475c2cc4-13dc-4fa1-99a1-d1a84dcb54b2",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "cf7d7af4-b06f-4610-961e-96d594eac1f5",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "7e946914-be56-47a8-92da-a15bd5e4a306",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 7,
+        "action": {
+          "id": "088502c9-04a3-4159-ae65-127a111f728a",
+          "type": "click",
+          "target_description": "#decrement-btn"
+        },
+        "targetDescription": "− button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#decrement-btn",
+        "description": "Counter controls remain visible after decrementing (does not verify the value 2)"
+      },
+      {
+        "type": "no_error",
+        "description": "No error occurs when combining + and −"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:02:51.970Z",
+      "agentGoal": "Bấm + ba lần rồi − một lần cho kết quả 2",
+      "stepCount": 7,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

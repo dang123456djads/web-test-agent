@@ -1,0 +1,72 @@
+{
+  "id": "9d261eba-9087-460f-a8d8-5934f144aea5",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "9d261eba-9087-460f-a8d8-5934f144aea5",
+    "name": "Giá trị ban đầu của bộ đếm sau khi đăng nhập là 0",
+    "description": "Kiểm tra bộ đếm hiển thị 0 ngay sau khi đăng nhập bằng tài khoản hợp lệ",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "7afd60ef-9943-4733-97f8-7823382a939c",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "91f79e9d-54d4-42b4-bdc7-0b5fc8d8c800",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "d4c62ddb-b310-4e1a-af0b-419b3a1805b5",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#counter-value",
+        "description": "Bộ đếm hiển thị trên Dashboard sau khi đăng nhập"
+      },
+      {
+        "type": "element_text",
+        "target": "#counter-value",
+        "expected": "0",
+        "description": "Bộ đếm hiển thị 0 ngay sau khi đăng nhập"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:58:04.570Z",
+      "agentGoal": "Giá trị ban đầu của bộ đếm sau khi đăng nhập là 0",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

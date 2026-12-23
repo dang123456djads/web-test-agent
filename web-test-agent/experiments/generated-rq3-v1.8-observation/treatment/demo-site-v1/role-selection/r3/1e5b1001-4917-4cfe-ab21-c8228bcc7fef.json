@@ -1,0 +1,83 @@
+{
+  "id": "1e5b1001-4917-4cfe-ab21-c8228bcc7fef",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "1e5b1001-4917-4cfe-ab21-c8228bcc7fef",
+    "name": "Chọn vai trò Viewer",
+    "description": "Chọn Viewer trên Dashboard hiển thị đúng thông báo vai trò.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is logged out"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "7b35a69b-8b54-4aef-8915-8c2ac480a2e1",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "21f65aa2-56ea-4c7b-80cc-398466be7029",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "da88c120-5154-4591-b878-3a9fa35c4b50",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "9fb17874-d6ff-41c0-8a39-44fe6c54e9bf",
+          "type": "select",
+          "target_description": "#role-select",
+          "value": "Viewer"
+        },
+        "targetDescription": "Chọn vai trò dropdown",
+        "value": "Viewer"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#role-message",
+        "description": "Verify the role message is visible"
+      },
+      {
+        "type": "element_text",
+        "target": "#role-message",
+        "expected": "Đã chọn vai trò: viewer",
+        "description": "Verify the role message shows viewer"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:00:12.144Z",
+      "agentGoal": "Chọn vai trò Viewer",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

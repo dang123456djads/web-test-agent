@@ -1,0 +1,172 @@
+{
+  "generatedAt": "2026-12-23T09:51:38.540Z",
+  "contentSelectors": [
+    "#page-indicator",
+    "#current-page",
+    "#counter-value"
+  ],
+  "detailed": {
+    "creditedTargets": {
+      "1": [
+        "counter_decrement_noop",
+        "counter_increment_by_two",
+        "counter_not_reset_on_logout",
+        "page_indicator_stale"
+      ],
+      "2": [
+        "counter_decrement_noop",
+        "counter_increment_by_two",
+        "counter_not_reset_on_logout",
+        "page_indicator_stale"
+      ],
+      "3": [
+        "counter_decrement_noop",
+        "counter_increment_by_two",
+        "counter_not_reset_on_logout",
+        "page_indicator_stale"
+      ]
+    },
+    "verdict": "supported",
+    "ddr": {
+      "treatment": 23,
+      "historical": 17,
+      "total": 25,
+      "treatmentPerGeneration": [
+        23,
+        23,
+        23
+      ],
+      "historicalPerGeneration": [
+        17,
+        17,
+        17
+      ]
+    },
+    "gained": [
+      "counter_decrement_noop",
+      "counter_increment_by_two",
+      "counter_not_reset_on_logout",
+      "page_indicator_stale",
+      "settings_back_noop",
+      "profile_link_dead"
+    ],
+    "lost": [],
+    "drift": [],
+    "mechanismCounterNavigation": {
+      "treatment": {
+        "accepted": 36,
+        "valid": 33,
+        "checksContent": 36,
+        "validChecksContent": 33,
+        "outcomeUnobservable": 24
+      },
+      "concurrent": {
+        "accepted": 36,
+        "valid": 18,
+        "checksContent": 0,
+        "validChecksContent": 0,
+        "outcomeUnobservable": 36
+      },
+      "historical": {
+        "accepted": 36,
+        "valid": 18,
+        "checksContent": 0,
+        "validChecksContent": 0,
+        "outcomeUnobservable": 36
+      }
+    },
+    "allSpecs": {
+      "treatment": {
+        "accepted": 93,
+        "valid": 78,
+        "checksContent": 51,
+        "validChecksContent": 45,
+        "outcomeUnobservable": 39
+      },
+      "historical": {
+        "accepted": 93,
+        "valid": 65,
+        "checksContent": 0,
+        "validChecksContent": 0,
+        "outcomeUnobservable": 51
+      }
+    }
+  },
+  "vague": {
+    "creditedTargets": {
+      "1": [
+        "counter_decrement_noop",
+        "counter_increment_by_two"
+      ],
+      "2": [
+        "counter_decrement_noop",
+        "counter_increment_by_two"
+      ],
+      "3": [
+        "counter_decrement_noop",
+        "counter_increment_by_two"
+      ]
+    },
+    "verdict": "supported",
+    "ddr": {
+      "treatment": 17,
+      "historical": 15,
+      "total": 25,
+      "treatmentPerGeneration": [
+        17,
+        17,
+        16
+      ],
+      "historicalPerGeneration": [
+        15,
+        15,
+        15
+      ]
+    },
+    "gained": [
+      "counter_decrement_noop",
+      "counter_increment_by_two"
+    ],
+    "lost": [],
+    "drift": [],
+    "mechanismCounterNavigation": {
+      "treatment": {
+        "accepted": 34,
+        "valid": 34,
+        "checksContent": 15,
+        "validChecksContent": 15,
+        "outcomeUnobservable": 28
+      },
+      "concurrent": {
+        "accepted": 31,
+        "valid": 31,
+        "checksContent": 0,
+        "validChecksContent": 0,
+        "outcomeUnobservable": 25
+      },
+      "historical": {
+        "accepted": 32,
+        "valid": 32,
+        "checksContent": 0,
+        "validChecksContent": 0,
+        "outcomeUnobservable": 26
+      }
+    },
+    "allSpecs": {
+      "treatment": {
+        "accepted": 87,
+        "valid": 82,
+        "checksContent": 15,
+        "validChecksContent": 15,
+        "outcomeUnobservable": 54
+      },
+      "historical": {
+        "accepted": 85,
+        "valid": 82,
+        "checksContent": 0,
+        "validChecksContent": 0,
+        "outcomeUnobservable": 52
+      }
+    }
+  }
+}

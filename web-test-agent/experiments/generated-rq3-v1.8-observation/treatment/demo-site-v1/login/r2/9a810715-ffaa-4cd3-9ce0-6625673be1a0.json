@@ -1,0 +1,77 @@
+{
+  "id": "9a810715-ffaa-4cd3-9ce0-6625673be1a0",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "9a810715-ffaa-4cd3-9ce0-6625673be1a0",
+    "name": "Đăng nhập thất bại khi bỏ trống mật khẩu",
+    "description": "Kiểm tra thông báo lỗi khi chỉ nhập email",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "f4ff1539-8bae-4f58-8a32-0007ff508ece",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "4d6114da-1718-40c7-87c7-00a992e8e2c8",
+          "type": "fill",
+          "target_description": "#password",
+          "value": ""
+        },
+        "targetDescription": "Password input",
+        "value": ""
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "ca994588-06fe-47ab-80db-66a574e6e4e1",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#error-message",
+        "description": "Vùng thông báo lỗi được hiển thị"
+      },
+      {
+        "type": "element_text",
+        "target": "#error-message",
+        "expected": "Vui lòng nhập đầy đủ email và mật khẩu.",
+        "description": "Hiển thị đúng thông báo yêu cầu nhập đầy đủ"
+      },
+      {
+        "type": "element_visible",
+        "target": "#login-btn",
+        "description": "Vẫn ở trang đăng nhập (nút Đăng nhập còn hiển thị)"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:52:13.417Z",
+      "agentGoal": "Đăng nhập thất bại khi bỏ trống mật khẩu",
+      "stepCount": 3,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

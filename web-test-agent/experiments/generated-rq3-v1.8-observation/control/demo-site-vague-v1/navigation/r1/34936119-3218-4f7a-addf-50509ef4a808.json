@@ -1,0 +1,83 @@
+{
+  "id": "34936119-3218-4f7a-addf-50509ef4a808",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "34936119-3218-4f7a-addf-50509ef4a808",
+    "name": "Điều hướng Dashboard → About → Dashboard",
+    "description": "Kiểm tra liên kết About và nút quay lại Dashboard từ trang About.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "bf4b5cd2-9dd8-432d-a6f0-5b1ac5cc742b",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "66ef4c5a-fa41-4f3f-bf15-8f89b4cedd5f",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "cd90bd16-1f76-45a7-913d-7081fe142dc7",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "b452c282-c231-465e-9053-a30f415ac990",
+          "type": "click",
+          "target_description": "#about-link"
+        },
+        "targetDescription": "About link"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "1bae6c19-a549-44ef-9220-ed612a30b119",
+          "type": "click",
+          "target_description": "#about-back-btn"
+        },
+        "targetDescription": "Quay lại Dashboard button (About)"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "No error occurs when navigating to About and back to Dashboard"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:51:17.145Z",
+      "agentGoal": "Điều hướng Dashboard → About → Dashboard",
+      "stepCount": 5,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

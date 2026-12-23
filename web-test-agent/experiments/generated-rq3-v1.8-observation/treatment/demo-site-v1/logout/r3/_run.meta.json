@@ -1,0 +1,137 @@
+{
+  "specSet": "detailed",
+  "specVersion": "demo-site-v1",
+  "specId": "logout",
+  "repeat": 3,
+  "specFile": "experiments/specs/demo-site/logout.json",
+  "specHash": "009d44b8040bb52341e565934e70a93d3dbf94ecc1ec10b2d35030f3c1ac0e3a",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load",
+      "after-login",
+      "after-login > #about",
+      "after-login > #settings",
+      "after-login > #settings > #profile"
+    ],
+    "elementCount": 13,
+    "signalCount": 10,
+    "hash": "6a2e89e8d7eed20e13737a0c9a12236fd6e115adbdb07c25cfac8294356a903d"
+  },
+  "label": "rq3_detailed_demo-site-v1_logout_r3_2026-12-23T05-58-35-375Z",
+  "startedAt": "2026-12-23T05:58:35.375Z",
+  "status": "completed",
+  "generatedAt": "2026-12-23T05:59:15.956Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 5540,
+    "outputTokens": 5478,
+    "thinkingTokens": 0,
+    "totalTokens": 11018
+  },
+  "latencyMs": 40561,
+  "wallMs": 40581,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 6,
+    "acceptedCount": 6,
+    "verifiedCount": 4,
+    "weakOracleCount": 0,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 1,
+      "medium": 3,
+      "low": 2
+    },
+    "llmCalls": 1,
+    "inputTokens": 5540,
+    "outputTokens": 5478,
+    "thinkingTokens": 0,
+    "totalTokens": 11018,
+    "latencyMs": 40561
+  },
+  "verdicts": [
+    {
+      "scenarioId": "b73841b7-8022-4fa9-83ca-e1c95f4f5d21",
+      "name": "Đăng xuất quay về trang đăng nhập",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "url_not_contains_not_assertable",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "b89a23ec-504f-445f-9647-c9b0af077607",
+      "name": "Đăng nhập lại thành công sau khi đăng xuất",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "greeting_container_inferred",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "19da44d9-0d09-45ce-9448-24049b811c0d",
+      "name": "Bộ đếm về 0 sau khi đăng xuất và đăng nhập lại",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "high",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    },
+    {
+      "scenarioId": "9529604d-d245-45b4-b3e1-9d062bfca2e1",
+      "name": "Ô Password trống sau khi đăng xuất",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "indirect_empty_field_check"
+      ]
+    },
+    {
+      "scenarioId": "66436a62-6552-4409-8c7d-c4be70ac1a78",
+      "name": "Ô Email trống sau khi đăng xuất",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "indirect_empty_field_check"
+      ]
+    },
+    {
+      "scenarioId": "5df191e9-da61-46c9-a7ef-1199dbad738b",
+      "name": "Đăng nhập lại bằng mật khẩu sai sau khi đăng xuất",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": []
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq3-v1.8-observation\\treatment\\_generation-runs\\2026-12-23T05-58-35.375Z_rq1-slice1-v1.4_rq3_detailed_demo-site-v1_logout_r3_2026-12-23T05-58-35-375Z.json",
+  "runRecordError": null
+}

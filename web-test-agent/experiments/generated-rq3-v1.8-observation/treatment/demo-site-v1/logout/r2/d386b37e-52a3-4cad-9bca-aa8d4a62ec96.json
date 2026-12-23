@@ -1,0 +1,87 @@
+{
+  "id": "d386b37e-52a3-4cad-9bca-aa8d4a62ec96",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "d386b37e-52a3-4cad-9bca-aa8d4a62ec96",
+    "name": "Đăng xuất sau khi đăng nhập hợp lệ quay về trang đăng nhập",
+    "description": "Xác minh bấm Đăng xuất từ dashboard đưa người dùng về trang đăng nhập và cập nhật dòng trạng thái.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Người dùng chưa đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "c5e4798e-3edc-4d07-be62-5cded59eeaf4",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "3aad72a5-c432-432c-a573-d82fdb81e88c",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "7c80ec57-2fb2-4d1d-842a-17cfb534f840",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "1a7f7ef7-ed46-4824-b443-60ed82461877",
+          "type": "click",
+          "target_description": "#logout-btn"
+        },
+        "targetDescription": "Đăng xuất button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "#page-indicator",
+        "expected": "Trang hiện tại: login",
+        "description": "Dòng trạng thái hiển thị trang hiện tại là login"
+      },
+      {
+        "type": "element_text",
+        "target": "h2",
+        "expected": "Demo Site – Login",
+        "description": "Tiêu đề trang đăng nhập được hiển thị"
+      },
+      {
+        "type": "element_visible",
+        "target": "#login-btn",
+        "description": "Nút Đăng nhập hiển thị trở lại sau khi đăng xuất"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T05:52:52.575Z",
+      "agentGoal": "Đăng xuất sau khi đăng nhập hợp lệ quay về trang đăng nhập",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

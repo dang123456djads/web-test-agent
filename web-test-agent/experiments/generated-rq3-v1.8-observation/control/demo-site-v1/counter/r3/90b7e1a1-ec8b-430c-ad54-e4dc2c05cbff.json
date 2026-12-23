@@ -1,0 +1,98 @@
+{
+  "id": "90b7e1a1-ec8b-430c-ad54-e4dc2c05cbff",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "90b7e1a1-ec8b-430c-ad54-e4dc2c05cbff",
+    "name": "Bấm + ba lần tăng bộ đếm từ 0 lên 3",
+    "description": "Kiểm tra nhiều lần bấm nút + được cộng dồn. Giá trị mong đợi: 3.",
+    "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "User is not logged in",
+      "Counter starts at 0"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "1f60e83d-003c-422e-a8ea-33da3f631589",
+          "type": "fill",
+          "target_description": "#email",
+          "value": "admin@example.com"
+        },
+        "targetDescription": "Email input",
+        "value": "admin@example.com"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "cfbc59df-de52-4f01-884c-126b940a394a",
+          "type": "fill",
+          "target_description": "#password",
+          "value": "password123"
+        },
+        "targetDescription": "Password input",
+        "value": "password123"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "e65358d2-494b-4239-a4fb-b4e68e056e40",
+          "type": "click",
+          "target_description": "#login-btn"
+        },
+        "targetDescription": "Đăng nhập button"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "51548d51-380c-4e8a-9da0-3004ccefb173",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "2c4ea3d3-93e1-4b56-bd83-97526fd85c7f",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "032b0ff7-c325-4bcf-83c9-1f68bf8256c5",
+          "type": "click",
+          "target_description": "#increment-btn"
+        },
+        "targetDescription": "+ button"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "#increment-btn",
+        "description": "Counter controls remain visible after three increments (does not verify the value 3)"
+      },
+      {
+        "type": "no_error",
+        "description": "No error occurs when clicking + repeatedly"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T06:02:51.969Z",
+      "agentGoal": "Bấm + ba lần tăng bộ đếm từ 0 lên 3",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}
