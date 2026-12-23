@@ -44,3 +44,12 @@ Bộ đối chứng độc lập nêu ở mục 5 của kế hoạch v1.3 **vẫ
 - Vì có AI tham gia, đây không phải phép so sánh giữa AI và cách làm thủ công.
 - Các giới hạn khác của v1.4 (một ứng dụng, một người viết, số lần thử lại khác nhau) vẫn áp dụng.
 - Nếu sau này có bộ do người ngoài viết đúng quy trình v1.4, bộ đó được báo cáo riêng, không thay thế hay gộp với bộ này.
+
+## 6. Bổ sung 23/12/2026: vai trò của AI
+
+Ghi trước khi bộ test được chạy trên lỗi hay thay đổi giao diện. Các mục 1–5 giữ nguyên như lúc đăng ký.
+
+- **Theo lời tác giả:** tác giả tự viết test; AI chỉ giúp sửa lỗi code, không viết test. Đây là lời khai của tác giả, không có bản trước khi sửa để đối chiếu.
+- **Tên gọi mới trong báo cáo:** "Bộ test do tác giả viết", thay cho tên ở mục 1.
+- **Phần phương pháp phải ghi một lần:** "Tác giả biết trước danh sách lỗi và có dùng AI để sửa lỗi code", vì v1.4 quy định không dùng LLM.
+- Quy trình, cách báo cáo và giới hạn kết luận ở mục 3–5 không đổi.

@@ -17,7 +17,7 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 ## A. Chốt phạm vi và nền tảng
 
 - [ ] **A3** (Bạn) Chốt giải thưởng hoặc hội thảo, điền hạn nộp ở đầu file này; xem thể lệ có bắt buộc giảng viên ký xác nhận không
-- [x] **A4** (Bạn) Người viết bộ test đối chứng: không tìm được người ngoài nhóm, dùng bộ do tác giả viết, AI sửa (chốt 23/12/2026, phụ lục v1.9)
+- [x] **A4** (Bạn) Người viết bộ test đối chứng: không tìm được người ngoài nhóm, dùng bộ do tác giả viết (chốt 23/12/2026, phụ lục v1.9)
 - [~] **A5** (Bạn + Claude) Tổng quan tài liệu: đã có bảng so sánh 17 bài và điểm mới (`web-test-agent/docs/related-work.md`); còn lại: bạn tự đọc 4 bài chính [1], [7], [11], [12]
 - [ ] **A6** (Bạn) Sao lưu toàn bộ thư mục dự án ra ổ khác hoặc đám mây (repo chưa push)
 
@@ -41,9 +41,9 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 - [x] **D2** (Claude; sau: D1; kiểm: rq3-secondary) Phân tích phụ: chạy lại có tự phục hồi heuristic để xem lỗi có bị che không
 - [x] **D3** (Bạn + Claude; sau: D1) Tính tỉ lệ phát hiện lỗi, phân loại lỗi bỏ sót; bạn quyết định các nhãn cần xem bằng tay
 
-## E. Bộ test để đối chiếu (tác giả viết, AI sửa) và RQ4
+## E. Bộ test để đối chiếu (tác giả viết) và RQ4
 
-- [x] **E1** (Bạn; sau: A4; kiểm: baseline-modules) Viết 10 file test từ yêu cầu (tác giả viết, AI sửa; không ghi giờ)
+- [x] **E1** (Bạn; sau: A4; kiểm: baseline-modules) Viết 10 file test từ yêu cầu (tác giả viết, có dùng AI để sửa lỗi code; không ghi giờ)
 - [x] **E2** (Claude; kiểm: addendum-v1.6) Đăng ký thay đổi RQ4: chỉ đếm số lần cần người can thiệp, không bấm giờ
 - [x] **E3** (Claude; sau: E1; kiểm: baseline-freeze) Kiểm tra trên trang sạch rồi đóng băng bộ này
 - [ ] **E4** (Claude; sau: E2, E3) Chạy bộ này một lần duy nhất (lặp 3) trên 25 lỗi và 25 thay đổi giao diện
