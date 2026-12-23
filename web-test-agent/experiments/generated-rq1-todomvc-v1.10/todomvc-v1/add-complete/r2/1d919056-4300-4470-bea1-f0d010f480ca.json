@@ -1,0 +1,92 @@
+{
+  "id": "1d919056-4300-4470-bea1-f0d010f480ca",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "1d919056-4300-4470-bea1-f0d010f480ca",
+    "name": "Thêm nhiều việc liên tiếp",
+    "description": "Thêm 'Mua sữa' và 'Viết báo cáo'; cả hai việc đều hiển thị và bộ đếm là 2.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Trang đã được tải tại http://127.0.0.1:8282/",
+      "Bộ nhớ trình duyệt (localStorage) sạch, danh sách việc ban đầu trống"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "a561a8c5-9730-474f-b086-dbc9c7e2d780",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "bb9449b6-23f0-4510-901d-ac5a9ef76f79",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "Enter"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "ae63199a-e29b-458d-8a9c-4c0ba8836331",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Viết báo cáo"
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "Viết báo cáo"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "c5487f2e-0c26-433d-bd99-af3d9663cad4",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "body",
+        "expected": "Mua sữa",
+        "description": "Việc 'Mua sữa' vẫn hiển thị trên trang"
+      },
+      {
+        "type": "element_text",
+        "target": "body",
+        "expected": "Viết báo cáo",
+        "description": "Việc 'Viết báo cáo' xuất hiện trên trang"
+      },
+      {
+        "type": "element_text",
+        "target": "body",
+        "expected": "2 items left",
+        "description": "Bộ đếm hiển thị '2 items left'"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:07:33.528Z",
+      "agentGoal": "Thêm nhiều việc liên tiếp",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "specSet": "todomvc",
+  "specVersion": "todomvc-v1",
+  "specId": "routing",
+  "repeat": 2,
+  "specFile": "experiments/specs/todomvc/routing.json",
+  "specHash": "b35b13ee483cbb83b9adaf5dc5f66a3df4947b0a77e0c8b948b96922130cd6be",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load"
+    ],
+    "elementCount": 4,
+    "signalCount": 1,
+    "hash": "c6bffd11d6cb0b027852b121551377c51f297702c9dc18452455a4479f0e483d"
+  },
+  "label": "rq3_todomvc_todomvc-v1_routing_r2_2026-12-23T08-08-20-572Z",
+  "startedAt": "2026-12-23T08:08:20.573Z",
+  "status": "completed",
+  "generatedAt": "2026-12-23T08:08:56.648Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 4587,
+    "outputTokens": 4613,
+    "thinkingTokens": 0,
+    "totalTokens": 9200
+  },
+  "latencyMs": 36063,
+  "wallMs": 36075,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 4,
+    "acceptedCount": 4,
+    "verifiedCount": 0,
+    "weakOracleCount": 0,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 0,
+      "low": 4
+    },
+    "llmCalls": 1,
+    "inputTokens": 4587,
+    "outputTokens": 4613,
+    "thinkingTokens": 0,
+    "totalTokens": 9200,
+    "latencyMs": 36063
+  },
+  "verdicts": [
+    {
+      "scenarioId": "1738fb01-e6d0-4827-92fb-dcb95112fd85",
+      "name": "Mở trực tiếp địa chỉ Active và thêm 3 việc",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "requires_direct_url_navigation",
+        "partial_coverage_unobserved_elements",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "688891ab-c4b5-4ea8-94e3-92c258bb4c5b",
+      "name": "Mở trực tiếp địa chỉ Completed và thêm một việc chưa hoàn thành",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "requires_direct_url_navigation",
+        "partial_coverage_unobserved_elements",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "3a372851-47ca-4de7-87cb-7827cc57c0dc",
+      "name": "Nhấn Back một lần từ Completed quay lại Active",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "requires_direct_url_navigation",
+        "browser_back_via_keyboard_shortcut",
+        "partial_coverage_unobserved_elements",
+        "outcome_unobservable"
+      ]
+    },
+    {
+      "scenarioId": "6726468f-fc15-4c1f-aaa1-be68531b8f01",
+      "name": "Nhấn Back hai lần từ Completed quay lại All",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "weak_url_assertion",
+        "requires_direct_url_navigation",
+        "browser_back_via_keyboard_shortcut",
+        "partial_coverage_unobserved_elements"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq1-todomvc-v1.10\\_generation-runs\\2026-12-23T08-08-20.573Z_rq1-slice1-v1.4_rq3_todomvc_todomvc-v1_routing_r2_2026-12-23T08-08-20-572Z.json",
+  "runRecordError": null
+}

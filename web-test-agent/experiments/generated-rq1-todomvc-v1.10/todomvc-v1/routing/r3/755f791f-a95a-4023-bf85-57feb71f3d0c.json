@@ -1,0 +1,57 @@
+{
+  "id": "755f791f-a95a-4023-bf85-57feb71f3d0c",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "755f791f-a95a-4023-bf85-57feb71f3d0c",
+    "name": "Open directly at the Completed address and add an active todo",
+    "description": "Opening the page directly at #/completed keeps the Completed filter address after 'Mua sữa' is added. The hidden todo and the '1 item left' counter are not asserted, because their containers were not observed.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Todo list is empty (clean browser storage)",
+      "Page is opened directly at http://127.0.0.1:8282/#/completed, not at the base URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "816d1222-ef61-49df-8620-2b2459e9fd09",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "What needs to be done? textbox",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "deb123d8-b723-4b23-998c-ad13c04e8ac3",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done? textbox",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#/completed",
+        "description": "The address still points to the Completed filter"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:10:58.204Z",
+      "agentGoal": "Open directly at the Completed address and add an active todo",
+      "stepCount": 2,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

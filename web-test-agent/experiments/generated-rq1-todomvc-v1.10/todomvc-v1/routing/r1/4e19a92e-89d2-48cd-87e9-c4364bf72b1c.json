@@ -1,0 +1,48 @@
+{
+  "id": "4e19a92e-89d2-48cd-87e9-c4364bf72b1c",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "4e19a92e-89d2-48cd-87e9-c4364bf72b1c",
+    "name": "Nhấn Back một lần từ Completed quay lại Active",
+    "description": "Kiểm tra nút Back của trình duyệt đưa từ bộ lọc Completed về bộ lọc Active đã mở ngay trước đó.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Danh sách việc trống (đã xóa dữ liệu lưu của trang)",
+      "Trong cùng một tab, đã lần lượt mở http://127.0.0.1:8282/#/, http://127.0.0.1:8282/#/active rồi http://127.0.0.1:8282/#/completed",
+      "Trang đang ở địa chỉ Completed",
+      "Trình duyệt hỗ trợ phím tắt Alt+ArrowLeft cho nút Back; nếu không, trình chạy phải thay bằng lệnh Back tương đương"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "106e475a-848e-4182-8855-0a24b600b0a7",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Alt+ArrowLeft"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Alt+ArrowLeft"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#/active",
+        "description": "Địa chỉ quay lại bộ lọc Active sau một lần Back"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:06:44.097Z",
+      "agentGoal": "Nhấn Back một lần từ Completed quay lại Active",
+      "stepCount": 1,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

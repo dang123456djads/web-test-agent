@@ -1,0 +1,80 @@
+{
+  "id": "1ef7dcf4-fca8-472e-8253-a7b33d7bc3c9",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "1ef7dcf4-fca8-472e-8253-a7b33d7bc3c9",
+    "name": "Chỉ nhập khoảng trắng thì không thêm việc",
+    "description": "Thêm trước 'Mua sữa' để bộ đếm hiển thị, sau đó nhập toàn khoảng trắng và nhấn Enter; bộ đếm phải giữ nguyên 1.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Trang đã được tải tại http://127.0.0.1:8282/",
+      "Bộ nhớ trình duyệt (localStorage) sạch, danh sách việc ban đầu trống"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "a52bdd11-a3a5-42a1-8a8c-d7fb4a4b98bc",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "667dd3f5-a6fd-465b-865d-178b4837d42c",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "Enter"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "d993dafc-2694-442a-8a85-e97bb8781693",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "   "
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "   "
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "bbeea80a-da3e-4acf-9189-045bd9241d3e",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "body",
+        "expected": "1 item left",
+        "description": "Bộ đếm vẫn là '1 item left', chứng tỏ khoảng trắng không tạo việc mới"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:07:33.528Z",
+      "agentGoal": "Chỉ nhập khoảng trắng thì không thêm việc",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

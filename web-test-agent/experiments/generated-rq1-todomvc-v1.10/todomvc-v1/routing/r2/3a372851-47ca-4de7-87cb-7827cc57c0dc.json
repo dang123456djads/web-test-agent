@@ -1,0 +1,52 @@
+{
+  "id": "3a372851-47ca-4de7-87cb-7827cc57c0dc",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "3a372851-47ca-4de7-87cb-7827cc57c0dc",
+    "name": "Nhấn Back một lần từ Completed quay lại Active",
+    "description": "Kiểm tra nút Back của trình duyệt đưa từ bộ lọc Completed về bộ lọc Active trước đó. Lịch sử bộ lọc được tạo bằng địa chỉ vì các liên kết bộ lọc không có trong danh sách phần tử quan sát được.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Danh sách việc trống (localStorage đã được xóa)",
+      "Trong cùng một tab, lần lượt mở http://127.0.0.1:8282/#/, http://127.0.0.1:8282/#/active, rồi http://127.0.0.1:8282/#/completed",
+      "Trình duyệt hỗ trợ phím tắt Alt+ArrowLeft cho lệnh Back"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "85b90234-043b-44da-8d82-1c10858490de",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Alt+ArrowLeft"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Alt+ArrowLeft"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#/active",
+        "description": "Sau một lần Back, địa chỉ quay lại bộ lọc Active"
+      },
+      {
+        "type": "element_visible",
+        "target": "h1",
+        "description": "Trang ứng dụng vẫn hiển thị (tiêu đề todos)"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:08:56.639Z",
+      "agentGoal": "Nhấn Back một lần từ Completed quay lại Active",
+      "stepCount": 1,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

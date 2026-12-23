@@ -1,0 +1,61 @@
+{
+  "id": "85f88ccc-ffce-40d7-80d8-7a287be6d48c",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "85f88ccc-ffce-40d7-80d8-7a287be6d48c",
+    "name": "Thêm một việc mới bằng phím Enter",
+    "description": "Nhập 'Mua sữa' rồi nhấn Enter. Kết quả mong đợi: danh sách có 1 việc 'Mua sữa', ô nhập trống và hiển thị '1 item left'. Các assertion hiện tại chỉ là kiểm tra yếu, chưa xác minh được kết quả này.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Trang đã được tải tại http://127.0.0.1:8282/",
+      "Danh sách việc ban đầu trống (local storage đã được xóa)"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "bbfb017e-0357-49a9-be65-d0e864e45dfe",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "afdd7790-9016-46e3-809b-573df5e668d6",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không có lỗi sau khi thêm việc (kiểm tra yếu, không chứng minh việc đã được thêm)"
+      },
+      {
+        "type": "element_visible",
+        "target": "input[placeholder=\"What needs to be done?\"]",
+        "description": "Ô nhập việc mới vẫn hiển thị sau khi nhấn Enter"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:05:29.041Z",
+      "agentGoal": "Thêm một việc mới bằng phím Enter",
+      "stepCount": 2,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

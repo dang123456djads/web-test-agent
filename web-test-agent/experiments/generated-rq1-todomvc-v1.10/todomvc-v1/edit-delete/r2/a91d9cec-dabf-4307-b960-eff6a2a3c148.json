@@ -1,0 +1,61 @@
+{
+  "id": "a91d9cec-dabf-4307-b960-eff6a2a3c148",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "a91d9cec-dabf-4307-b960-eff6a2a3c148",
+    "name": "Setup only: add 'Mua sữa' for the double-click edit tests (edit NOT executed)",
+    "description": "Creates the task needed for the edit-with-Enter and cancel-with-Escape tests. It does not verify either one: 'double-click' is not an allowed action type, and the task label and edit field were not in the observed elements. A pass must not be counted as coverage of editing. Still to test: change to 'Mua sữa tươi' + Enter -> shows 'Mua sữa tươi'; change to 'Mua sữa tươi' + Escape -> still shows 'Mua sữa'.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Todo list is empty (local storage cleared)"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "75b25054-ee00-4fc7-af4a-e0830f2a6105",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "New todo textbox 'What needs to be done?'",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "b343f941-d9e4-4f61-b084-2c388beb4f13",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "New todo textbox 'What needs to be done?'",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "h1",
+        "description": "Sanity check: the page heading is still visible after adding the task"
+      },
+      {
+        "type": "no_error",
+        "description": "Weak check: no error occurs while adding the task"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:08:05.301Z",
+      "agentGoal": "Setup only: add 'Mua sữa' for the double-click edit tests (edit NOT executed)",
+      "stepCount": 2,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

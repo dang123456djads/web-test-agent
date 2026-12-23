@@ -1,0 +1,125 @@
+{
+  "id": "7203c6ee-1af2-4827-b2cf-872cbc51640a",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "7203c6ee-1af2-4827-b2cf-872cbc51640a",
+    "name": "Nhấn Back hai lần từ Completed quay lại All",
+    "description": "Kiểm tra nhấn Back hai lần đi ngược qua Active rồi về All khi đã có 3 việc trong danh sách. Bước hoàn thành Viết báo cáo không được đưa vào vì ô đánh dấu hoàn thành chưa được quan sát.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Danh sách việc trống (đã xóa dữ liệu lưu của trang)",
+      "Trong cùng một tab, đã lần lượt mở http://127.0.0.1:8282/#/, http://127.0.0.1:8282/#/active rồi http://127.0.0.1:8282/#/completed",
+      "Trang đang ở địa chỉ Completed",
+      "Trình duyệt hỗ trợ phím tắt Alt+ArrowLeft cho nút Back; nếu không, trình chạy phải thay bằng lệnh Back tương đương"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "e03c092f-021f-47cf-b990-729791d06bd3",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "5e0abce7-6acb-4880-a7ee-0a0ae95db54a",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Enter"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "4b9eda01-6a38-495e-864f-b96efd1f7ae6",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Viết báo cáo"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Viết báo cáo"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "2108a810-4230-4e53-a072-1f46dc387d97",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Enter"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "0cf8e369-f414-43c4-a230-c3205336f67d",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Học bài"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Học bài"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "d277c202-5663-4416-bfd4-53f57d524bd2",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Enter"
+      },
+      {
+        "order": 7,
+        "action": {
+          "id": "8ba2c301-fd25-4567-893c-a0c667372dd1",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Alt+ArrowLeft"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Alt+ArrowLeft"
+      },
+      {
+        "order": 8,
+        "action": {
+          "id": "98a400ee-2df9-4540-9178-0bfb6a01c760",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Alt+ArrowLeft"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Alt+ArrowLeft"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "http://127.0.0.1:8282/#/",
+        "description": "Địa chỉ thuộc trang All sau hai lần Back; cần đối chiếu thêm rằng địa chỉ kết thúc đúng tại #/"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:06:44.100Z",
+      "agentGoal": "Nhấn Back hai lần từ Completed quay lại All",
+      "stepCount": 8,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

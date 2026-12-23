@@ -1,0 +1,81 @@
+{
+  "specSet": "todomvc",
+  "specVersion": "todomvc-v1",
+  "specId": "filter",
+  "repeat": 1,
+  "specFile": "experiments/specs/todomvc/filter.json",
+  "specHash": "01227d2e73ec45d4c84d09e4ec63e202aedec5f4996f74c2aa4eaafd3f5dd0b7",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load"
+    ],
+    "elementCount": 4,
+    "signalCount": 1,
+    "hash": "c6bffd11d6cb0b027852b121551377c51f297702c9dc18452455a4479f0e483d"
+  },
+  "label": "rq3_todomvc_todomvc-v1_filter_r1_2026-12-23T08-05-55-348Z",
+  "startedAt": "2026-12-23T08:05:55.348Z",
+  "status": "completed",
+  "generatedAt": "2026-12-23T08:06:11.487Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 4168,
+    "outputTokens": 1811,
+    "thinkingTokens": 0,
+    "totalTokens": 5979
+  },
+  "latencyMs": 16132,
+  "wallMs": 16139,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 1,
+    "acceptedCount": 1,
+    "verifiedCount": 0,
+    "weakOracleCount": 1,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 0,
+      "low": 1
+    },
+    "llmCalls": 1,
+    "inputTokens": 4168,
+    "outputTokens": 1811,
+    "thinkingTokens": 0,
+    "totalTokens": 5979,
+    "latencyMs": 16132
+  },
+  "verdicts": [
+    {
+      "scenarioId": "82220038-bc2a-4b64-a9a6-206394af1b55",
+      "name": "Thiết lập dữ liệu cho kiểm thử bộ lọc: thêm ba việc (CHƯA kiểm thử bộ lọc)",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "setup_only",
+        "requirement_not_covered",
+        "filter_controls_not_observed",
+        "completion_checkbox_not_observed",
+        "needs_dom_reobservation_after_setup",
+        "weak_oracle"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq1-todomvc-v1.10\\_generation-runs\\2026-12-23T08-05-55.349Z_rq1-slice1-v1.4_rq3_todomvc_todomvc-v1_filter_r1_2026-12-23T08-05-55-348Z.json",
+  "runRecordError": null
+}

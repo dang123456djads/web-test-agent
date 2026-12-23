@@ -1,0 +1,106 @@
+{
+  "id": "37e7b9b8-f839-4296-b168-be6ed7ef2ccb",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "37e7b9b8-f839-4296-b168-be6ed7ef2ccb",
+    "name": "[CHỈ THIẾT LẬP] Thêm 3 việc để chuẩn bị kiểm thử xoá và Clear completed",
+    "description": "Chỉ tạo Mua sữa, Viết báo cáo, Học bài làm dữ liệu ban đầu cho 3 ca: xoá Viết báo cáo (còn 2 items left), hoàn thành Học bài rồi bấm Clear completed, và không thấy nút Clear completed khi chưa có việc hoàn thành. CHƯA thực hiện các thao tác này vì nút xoá, checkbox hoàn thành, bộ đếm và nút Clear completed chưa được quan sát trên trang. Kết quả pass KHÔNG chứng minh các yêu cầu đó.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Trang đã được tải tại http://127.0.0.1:8282/",
+      "Danh sách việc đang trống (local storage đã được xóa)"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "87618ac2-3e7c-4052-a323-44716a68c07b",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "Ô nhập việc mới (What needs to be done?)",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "fbc418d0-c576-45d3-8776-c4f45bd1ee71",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "Ô nhập việc mới (What needs to be done?)",
+        "value": "Enter"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "97a82405-071b-47bd-8244-252f8b3127ce",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Viết báo cáo"
+        },
+        "targetDescription": "Ô nhập việc mới (What needs to be done?)",
+        "value": "Viết báo cáo"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "58e6c9b1-6301-4aa9-ae4f-d576d95a740a",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "Ô nhập việc mới (What needs to be done?)",
+        "value": "Enter"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "df372c2b-4136-4145-a6ab-6b28cbb36de9",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Học bài"
+        },
+        "targetDescription": "Ô nhập việc mới (What needs to be done?)",
+        "value": "Học bài"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "9b7d4d8d-656a-4814-bf24-fe6a4674e32f",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "Ô nhập việc mới (What needs to be done?)",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "h1",
+        "expected": "todos",
+        "description": "Trang vẫn hiển thị tiêu đề todos (chỉ kiểm tra trang còn hoạt động, không kiểm tra xoá hay Clear completed)"
+      },
+      {
+        "type": "no_error",
+        "description": "Không có lỗi khi thêm 3 việc (kiểm tra yếu)"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:10:15.034Z",
+      "agentGoal": "[CHỈ THIẾT LẬP] Thêm 3 việc để chuẩn bị kiểm thử xoá và Clear completed",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "invalid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "565d7d17-d3a1-4cee-998f-054a27d955b5",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "565d7d17-d3a1-4cee-998f-054a27d955b5",
+    "name": "Chỉ nhập khoảng trắng thì không thêm việc",
+    "description": "Nhập chỉ khoảng trắng rồi nhấn Enter khi danh sách đang trống. Kết quả mong đợi: không có việc mới nào được thêm. Assertion hiện tại chưa xác minh được điều này.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Trang đã được tải tại http://127.0.0.1:8282/",
+      "Danh sách việc ban đầu trống (local storage đã được xóa)"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "6db9b83f-1608-44d5-a4b1-4e3e8eba7e0b",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "   "
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "   "
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "7ec8202b-ad70-4e2c-92b4-35ff537c0b52",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "h1",
+        "description": "Tiêu đề 'todos' vẫn hiển thị sau khi nhấn Enter (kiểm tra yếu, không chứng minh danh sách vẫn trống)"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:05:29.045Z",
+      "agentGoal": "Chỉ nhập khoảng trắng thì không thêm việc",
+      "stepCount": 2,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_empty",
+        "invalid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "6726468f-fc15-4c1f-aaa1-be68531b8f01",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "6726468f-fc15-4c1f-aaa1-be68531b8f01",
+    "name": "Nhấn Back hai lần từ Completed quay lại All",
+    "description": "Kiểm tra nhấn Back hai lần đi ngược lịch sử Completed, Active, All khi đã có 3 việc mẫu.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Danh sách việc trống (localStorage đã được xóa)",
+      "Trong cùng một tab, lần lượt mở http://127.0.0.1:8282/#/, http://127.0.0.1:8282/#/active, rồi http://127.0.0.1:8282/#/completed",
+      "Trình duyệt hỗ trợ phím tắt Alt+ArrowLeft cho lệnh Back"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "5cb5bca7-9a0b-41c1-a4dc-a7750ed91bee",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "6f5399e6-82d8-460b-9179-b78f14c7a568",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Enter"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "313219e6-d20b-4f67-8840-2cefd76354c3",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Viết báo cáo"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Viết báo cáo"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "72f04681-bfdc-49e7-bea2-58ac52d2909d",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Enter"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "cd654aa9-9758-43b9-bc4b-97b4be3ff966",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Học bài"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Học bài"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "e55537f9-f802-467b-9957-413439451326",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Enter"
+      },
+      {
+        "order": 7,
+        "action": {
+          "id": "0271c225-88fc-4478-9756-10a9697c9166",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Alt+ArrowLeft"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Alt+ArrowLeft"
+      },
+      {
+        "order": 8,
+        "action": {
+          "id": "a57bd7f4-737c-4af8-9610-e3ca6221cc6b",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Alt+ArrowLeft"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Alt+ArrowLeft"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#/",
+        "description": "Địa chỉ chứa #/ của bộ lọc All (cần kiểm tra thêm rằng địa chỉ kết thúc đúng tại #/)"
+      },
+      {
+        "type": "element_visible",
+        "target": "h1",
+        "description": "Trang ứng dụng vẫn hiển thị (tiêu đề todos)"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:08:56.639Z",
+      "agentGoal": "Nhấn Back hai lần từ Completed quay lại All",
+      "stepCount": 8,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

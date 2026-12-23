@@ -1,0 +1,106 @@
+{
+  "id": "1738fb01-e6d0-4827-92fb-dcb95112fd85",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "1738fb01-e6d0-4827-92fb-dcb95112fd85",
+    "name": "Mở trực tiếp địa chỉ Active và thêm 3 việc",
+    "description": "Kiểm tra khi mở trang trực tiếp tại #/active rồi thêm việc, địa chỉ vẫn giữ bộ lọc Active. Chưa bao gồm bước hoàn thành 'Viết báo cáo' vì checkbox của việc không có trong danh sách phần tử quan sát được.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Danh sách việc trống (localStorage đã được xóa)",
+      "Trang được mở trực tiếp tại http://127.0.0.1:8282/#/active"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "ddca2f46-10ee-4912-99aa-2d89ab6a6497",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "c2ad228c-9303-4479-894c-0e97912cc3ce",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Enter"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "d6f6322f-392a-434a-9954-8eee71501718",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Viết báo cáo"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Viết báo cáo"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "27bb23bc-bfca-4572-90f0-d7d6db714096",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Enter"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "7564a04b-0045-4689-b336-5f8aedf08d34",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Học bài"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Học bài"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "44ef4373-d1de-4681-914f-308746c9f117",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#/active",
+        "description": "Địa chỉ trên thanh địa chỉ vẫn là bộ lọc Active"
+      },
+      {
+        "type": "element_visible",
+        "target": "h1",
+        "description": "Trang ứng dụng vẫn hiển thị (tiêu đề todos)"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:08:56.638Z",
+      "agentGoal": "Mở trực tiếp địa chỉ Active và thêm 3 việc",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

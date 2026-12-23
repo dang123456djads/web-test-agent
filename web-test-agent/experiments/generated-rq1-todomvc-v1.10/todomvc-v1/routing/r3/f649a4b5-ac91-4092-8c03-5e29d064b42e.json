@@ -1,0 +1,101 @@
+{
+  "id": "f649a4b5-ac91-4092-8c03-5e29d064b42e",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "f649a4b5-ac91-4092-8c03-5e29d064b42e",
+    "name": "Open directly at the Active address and add todos",
+    "description": "Opening the page directly at #/active keeps the Active filter address after todos are added. Completing 'Viết báo cáo' and checking the list are not covered, because the todo checkbox and list were not observed.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Todo list is empty (clean browser storage)",
+      "Page is opened directly at http://127.0.0.1:8282/#/active, not at the base URL"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "42e684a8-e3ca-49f4-9204-db95d3b8b7dc",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "What needs to be done? textbox",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "898a0b37-6b3f-4457-a37a-6bd53af2655c",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done? textbox",
+        "value": "Enter"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "430097f0-4993-4b4d-a622-352b52ed29ff",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Viết báo cáo"
+        },
+        "targetDescription": "What needs to be done? textbox",
+        "value": "Viết báo cáo"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "61e5f231-03ea-4216-8f02-25d199ae977f",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done? textbox",
+        "value": "Enter"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "14e535a7-b031-4f93-a93a-9e447820c95b",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Học bài"
+        },
+        "targetDescription": "What needs to be done? textbox",
+        "value": "Học bài"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "27baf8fa-377b-460f-8db9-f5c380f524ee",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done? textbox",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#/active",
+        "description": "The address still points to the Active filter"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:10:58.203Z",
+      "agentGoal": "Open directly at the Active address and add todos",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

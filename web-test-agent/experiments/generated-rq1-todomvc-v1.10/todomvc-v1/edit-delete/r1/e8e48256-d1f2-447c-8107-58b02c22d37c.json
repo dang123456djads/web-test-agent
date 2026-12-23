@@ -1,0 +1,83 @@
+{
+  "id": "e8e48256-d1f2-447c-8107-58b02c22d37c",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "e8e48256-d1f2-447c-8107-58b02c22d37c",
+    "name": "No completed todos: reach the state where Clear completed should be hidden",
+    "description": "Adds two todos and completes neither, which is the state where the Clear completed button should not be shown. The steps are complete, but the button's absence is NOT verified because no allowed assertion type checks that an element is hidden or absent.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Todo list is empty (storage cleared)"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "4ed92912-85ac-4a75-b39d-65530966e74f",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Viết báo cáo"
+        },
+        "targetDescription": "New todo textbox (accessible name 'What needs to be done?')",
+        "value": "Viết báo cáo"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "6c86ace6-7788-4fad-a1ec-cae32579a6bd",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "New todo textbox (accessible name 'What needs to be done?')",
+        "value": "Enter"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "f466ccf6-dc28-4f59-a168-e10a0bdfa0fb",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Học bài"
+        },
+        "targetDescription": "New todo textbox (accessible name 'What needs to be done?')",
+        "value": "Học bài"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "68096be6-2bb2-493d-9f4d-33de2c5b1922",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "New todo textbox (accessible name 'What needs to be done?')",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "h1",
+        "description": "Weak check: the page heading is still visible with only active todos in the list"
+      },
+      {
+        "type": "no_error",
+        "description": "Weak check: no error occurs with only active todos in the list"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:05:55.332Z",
+      "agentGoal": "No completed todos: reach the state where Clear completed should be hidden",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "boundary",
+        "valid"
+      ]
+    }
+  }
+}

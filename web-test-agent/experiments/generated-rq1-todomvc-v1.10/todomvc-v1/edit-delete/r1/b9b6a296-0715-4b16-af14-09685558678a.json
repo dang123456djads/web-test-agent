@@ -1,0 +1,61 @@
+{
+  "id": "b9b6a296-0715-4b16-af14-09685558678a",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "b9b6a296-0715-4b16-af14-09685558678a",
+    "name": "Setup only: add 'Mua sữa' for the edit and Escape-cancel tests",
+    "description": "Creates the todo needed by the double-click edit (Enter) and cancel (Escape) cases. It does NOT verify editing or cancelling: double-click is not an allowed action type, and the todo label and edit field are not in the observed elements.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Todo list is empty (storage cleared)"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "3d0767c0-278b-42f8-8862-212afeb0d184",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "New todo textbox (accessible name 'What needs to be done?')",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "2c65e83d-abbe-4ccd-8444-d12531e5435a",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "New todo textbox (accessible name 'What needs to be done?')",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "h1",
+        "description": "Weak check: the page heading is still visible after adding the todo"
+      },
+      {
+        "type": "no_error",
+        "description": "Weak check: no error occurs while adding the todo"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:05:55.329Z",
+      "agentGoal": "Setup only: add 'Mua sữa' for the edit and Escape-cancel tests",
+      "stepCount": 2,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

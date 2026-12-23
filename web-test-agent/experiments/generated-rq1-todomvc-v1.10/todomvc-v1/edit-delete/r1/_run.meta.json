@@ -1,0 +1,108 @@
+{
+  "specSet": "todomvc",
+  "specVersion": "todomvc-v1",
+  "specId": "edit-delete",
+  "repeat": 1,
+  "specFile": "experiments/specs/todomvc/edit-delete.json",
+  "specHash": "db37a04b1998c020bd64b0433c859799b890a42fc573ada9caa2246c6b72a31c",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load"
+    ],
+    "elementCount": 4,
+    "signalCount": 1,
+    "hash": "c6bffd11d6cb0b027852b121551377c51f297702c9dc18452455a4479f0e483d"
+  },
+  "label": "rq3_todomvc_todomvc-v1_edit-delete_r1_2026-12-23T08-05-29-063Z",
+  "startedAt": "2026-12-23T08:05:29.063Z",
+  "status": "completed",
+  "generatedAt": "2026-12-23T08:05:55.339Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 4326,
+    "outputTokens": 3245,
+    "thinkingTokens": 0,
+    "totalTokens": 7571
+  },
+  "latencyMs": 26263,
+  "wallMs": 26276,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 3,
+    "acceptedCount": 3,
+    "verifiedCount": 0,
+    "weakOracleCount": 0,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 0,
+      "low": 3
+    },
+    "llmCalls": 1,
+    "inputTokens": 4326,
+    "outputTokens": 3245,
+    "thinkingTokens": 0,
+    "totalTokens": 7571,
+    "latencyMs": 26263
+  },
+  "verdicts": [
+    {
+      "scenarioId": "b9b6a296-0715-4b16-af14-09685558678a",
+      "name": "Setup only: add 'Mua sữa' for the edit and Escape-cancel tests",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "setup_only",
+        "requirement_not_covered",
+        "unsupported_action_double_click",
+        "needs_post_add_dom_observation"
+      ]
+    },
+    {
+      "scenarioId": "30a88393-8454-44e1-a312-add175674d8d",
+      "name": "Setup only: add three todos for the delete and Clear completed tests",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "setup_only",
+        "requirement_not_covered",
+        "needs_post_add_dom_observation"
+      ]
+    },
+    {
+      "scenarioId": "e8e48256-d1f2-447c-8107-58b02c22d37c",
+      "name": "No completed todos: reach the state where Clear completed should be hidden",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "requirement_not_covered",
+        "unsupported_assertion_element_not_visible"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq1-todomvc-v1.10\\_generation-runs\\2026-12-23T08-05-29.064Z_rq1-slice1-v1.4_rq3_todomvc_todomvc-v1_edit-delete_r1_2026-12-23T08-05-29-063Z.json",
+  "runRecordError": null
+}

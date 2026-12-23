@@ -1,0 +1,101 @@
+{
+  "id": "bee6dfea-cf4d-412c-a585-0bd811b6226b",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "bee6dfea-cf4d-412c-a585-0bd811b6226b",
+    "name": "Thêm ba việc mẫu (bước chuẩn bị; CHƯA kiểm thử được bộ lọc All/Active/Completed)",
+    "description": "Tạo ba việc Mua sữa, Viết báo cáo, Học bài để chuẩn bị dữ liệu cho kiểm thử bộ lọc. Kịch bản này KHÔNG kiểm chứng bộ lọc: checkbox hoàn thành và các liên kết All, Active, Completed không có trong danh sách phần tử quan sát được. Cần quan sát lại trang sau khi thêm việc để sinh các kịch bản lọc.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Trang đã được tải tại http://127.0.0.1:8282/",
+      "Danh sách việc đang trống (local storage đã được xóa)",
+      "Không cần đăng nhập"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "bbcd46ec-61c2-4945-8e3e-86f0cf74d897",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "ed31568d-fb39-4645-a975-1ece7a985680",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Enter"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "e2cfbb77-ec95-4c25-823a-2cf25b8d1797",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Viết báo cáo"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Viết báo cáo"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "bf254229-942f-4deb-bcd8-16e77dc47e0c",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Enter"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "e6e8d6f3-940e-4331-bc46-3740307d9822",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Học bài"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Học bài"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "a15389ad-0a18-49ae-a2c3-847b957613ec",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không phát sinh lỗi khi thêm ba việc. Đây là kiểm tra yếu, không chứng minh danh sách có 3 việc hay bộ lọc hoạt động đúng."
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:10:30.765Z",
+      "agentGoal": "Thêm ba việc mẫu (bước chuẩn bị; CHƯA kiểm thử được bộ lọc All/Active/Completed)",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

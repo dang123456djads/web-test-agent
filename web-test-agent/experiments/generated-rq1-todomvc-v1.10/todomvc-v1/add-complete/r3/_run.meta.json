@@ -1,0 +1,104 @@
+{
+  "specSet": "todomvc",
+  "specVersion": "todomvc-v1",
+  "specId": "add-complete",
+  "repeat": 3,
+  "specFile": "experiments/specs/todomvc/add-complete.json",
+  "specHash": "f81d319d788e125da749e41c7f765b854549b91ff1dc84f702563ebd91b99990",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load"
+    ],
+    "elementCount": 4,
+    "signalCount": 1,
+    "hash": "c6bffd11d6cb0b027852b121551377c51f297702c9dc18452455a4479f0e483d"
+  },
+  "label": "rq3_todomvc_todomvc-v1_add-complete_r3_2026-12-23T08-09-19-986Z",
+  "startedAt": "2026-12-23T08:09:19.986Z",
+  "status": "completed",
+  "generatedAt": "2026-12-23T08:09:48.520Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 4330,
+    "outputTokens": 3597,
+    "thinkingTokens": 0,
+    "totalTokens": 7927
+  },
+  "latencyMs": 28469,
+  "wallMs": 28534,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 3,
+    "acceptedCount": 3,
+    "verifiedCount": 2,
+    "weakOracleCount": 0,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 2,
+      "low": 1
+    },
+    "llmCalls": 1,
+    "inputTokens": 4330,
+    "outputTokens": 3597,
+    "thinkingTokens": 0,
+    "totalTokens": 7927,
+    "latencyMs": 28469
+  },
+  "verdicts": [
+    {
+      "scenarioId": "df78f91e-64ca-4e96-afcc-c3e89dd06f74",
+      "name": "Thêm một việc mới bằng phím Enter",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "assertion_target_not_observed",
+        "input_cleared_not_asserted"
+      ]
+    },
+    {
+      "scenarioId": "7dd9b018-07e5-47fc-b851-9d4ac726589b",
+      "name": "Thêm nhiều việc liên tiếp",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "assertion_target_not_observed",
+        "toggle_complete_not_covered",
+        "needs_dom_reobservation_after_add"
+      ]
+    },
+    {
+      "scenarioId": "71e6db1f-e301-4cfe-b410-02d2da1ee3d6",
+      "name": "Chỉ nhập khoảng trắng thì không thêm việc",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "assertion_target_not_observed",
+        "outcome_unobservable",
+        "invented_oracle_selector"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq1-todomvc-v1.10\\_generation-runs\\2026-12-23T08-09-19.986Z_rq1-slice1-v1.4_rq3_todomvc_todomvc-v1_add-complete_r3_2026-12-23T08-09-19-986Z.json",
+  "runRecordError": null
+}

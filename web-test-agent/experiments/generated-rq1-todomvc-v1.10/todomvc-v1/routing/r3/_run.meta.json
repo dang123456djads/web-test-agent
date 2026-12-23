@@ -1,0 +1,121 @@
+{
+  "specSet": "todomvc",
+  "specVersion": "todomvc-v1",
+  "specId": "routing",
+  "repeat": 3,
+  "specFile": "experiments/specs/todomvc/routing.json",
+  "specHash": "b35b13ee483cbb83b9adaf5dc5f66a3df4947b0a77e0c8b948b96922130cd6be",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load"
+    ],
+    "elementCount": 4,
+    "signalCount": 1,
+    "hash": "c6bffd11d6cb0b027852b121551377c51f297702c9dc18452455a4479f0e483d"
+  },
+  "label": "rq3_todomvc_todomvc-v1_routing_r3_2026-12-23T08-10-30-770Z",
+  "startedAt": "2026-12-23T08:10:30.770Z",
+  "status": "completed",
+  "generatedAt": "2026-12-23T08:10:58.210Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 4586,
+    "outputTokens": 3413,
+    "thinkingTokens": 0,
+    "totalTokens": 7999
+  },
+  "latencyMs": 27430,
+  "wallMs": 27440,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 4,
+    "acceptedCount": 4,
+    "verifiedCount": 4,
+    "weakOracleCount": 0,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 3,
+      "low": 1
+    },
+    "llmCalls": 1,
+    "inputTokens": 4586,
+    "outputTokens": 3413,
+    "thinkingTokens": 0,
+    "totalTokens": 7999,
+    "latencyMs": 27430
+  },
+  "verdicts": [
+    {
+      "scenarioId": "f649a4b5-ac91-4092-8c03-5e29d064b42e",
+      "name": "Open directly at the Active address and add todos",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "requires_direct_navigation",
+        "requires_unobserved_elements",
+        "partial_outcome_coverage"
+      ]
+    },
+    {
+      "scenarioId": "755f791f-a95a-4023-bf85-57feb71f3d0c",
+      "name": "Open directly at the Completed address and add an active todo",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "requires_direct_navigation",
+        "partial_outcome_coverage"
+      ]
+    },
+    {
+      "scenarioId": "7aa70aea-c430-4093-a362-b6b2cd49dbf6",
+      "name": "Browser Back returns from Completed to Active",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "medium",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "requires_direct_navigation",
+        "requires_browser_history",
+        "requires_unobserved_elements",
+        "partial_outcome_coverage"
+      ]
+    },
+    {
+      "scenarioId": "4c5fceba-8bc8-4624-9143-afe846229e42",
+      "name": "Second browser Back returns from Active to All",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "weak_assertion",
+        "requires_direct_navigation",
+        "requires_browser_history",
+        "requires_unobserved_elements",
+        "partial_outcome_coverage"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq1-todomvc-v1.10\\_generation-runs\\2026-12-23T08-10-30.770Z_rq1-slice1-v1.4_rq3_todomvc_todomvc-v1_routing_r3_2026-12-23T08-10-30-770Z.json",
+  "runRecordError": null
+}

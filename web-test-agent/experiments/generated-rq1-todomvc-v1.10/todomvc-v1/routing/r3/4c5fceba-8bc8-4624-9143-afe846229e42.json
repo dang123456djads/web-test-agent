@@ -1,0 +1,58 @@
+{
+  "id": "4c5fceba-8bc8-4624-9143-afe846229e42",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "4c5fceba-8bc8-4624-9143-afe846229e42",
+    "name": "Second browser Back returns from Active to All",
+    "description": "With All, Active and Completed visited in that order, two browser Backs return to the All filter address. The three visible todos are not asserted, because the list was not observed.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Todo list is empty (clean browser storage)",
+      "In the same tab, these addresses are opened in order: http://127.0.0.1:8282/#/, http://127.0.0.1:8282/#/active, http://127.0.0.1:8282/#/completed",
+      "The browser runner supports the Alt+ArrowLeft history shortcut, or maps it to its native Back command"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "2e295be3-d994-488d-b3b5-5cdbbb4e99af",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Alt+ArrowLeft"
+        },
+        "targetDescription": "What needs to be done? textbox (browser Back shortcut)",
+        "value": "Alt+ArrowLeft"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "73dc1c9b-4954-4a6c-b365-64ed7324c302",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Alt+ArrowLeft"
+        },
+        "targetDescription": "What needs to be done? textbox (browser Back shortcut)",
+        "value": "Alt+ArrowLeft"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#/",
+        "description": "The address should end with #/ (All filter); a substring check alone cannot rule out #/active or #/completed"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:10:58.205Z",
+      "agentGoal": "Second browser Back returns from Active to All",
+      "stepCount": 2,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

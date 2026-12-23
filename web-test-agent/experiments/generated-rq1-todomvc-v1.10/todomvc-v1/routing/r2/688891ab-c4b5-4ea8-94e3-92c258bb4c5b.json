@@ -1,0 +1,62 @@
+{
+  "id": "688891ab-c4b5-4ea8-94e3-92c258bb4c5b",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "688891ab-c4b5-4ea8-94e3-92c258bb4c5b",
+    "name": "Mở trực tiếp địa chỉ Completed và thêm một việc chưa hoàn thành",
+    "description": "Kiểm tra khi mở trang trực tiếp tại #/completed rồi thêm 'Mua sữa', địa chỉ vẫn giữ bộ lọc Completed.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Danh sách việc trống (localStorage đã được xóa)",
+      "Trang được mở trực tiếp tại http://127.0.0.1:8282/#/completed"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "84ed99e4-67ef-41a3-959f-e84491c95832",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "596bc7e2-c82d-4d97-a0b7-97ab9413a25f",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "What needs to be done?",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#/completed",
+        "description": "Địa chỉ trên thanh địa chỉ vẫn là bộ lọc Completed"
+      },
+      {
+        "type": "element_visible",
+        "target": "h1",
+        "description": "Trang ứng dụng vẫn hiển thị (tiêu đề todos)"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:08:56.639Z",
+      "agentGoal": "Mở trực tiếp địa chỉ Completed và thêm một việc chưa hoàn thành",
+      "stepCount": 2,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

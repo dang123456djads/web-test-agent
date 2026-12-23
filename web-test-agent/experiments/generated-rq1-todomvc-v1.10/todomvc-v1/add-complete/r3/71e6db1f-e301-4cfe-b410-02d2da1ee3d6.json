@@ -1,0 +1,80 @@
+{
+  "id": "71e6db1f-e301-4cfe-b410-02d2da1ee3d6",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "71e6db1f-e301-4cfe-b410-02d2da1ee3d6",
+    "name": "Chỉ nhập khoảng trắng thì không thêm việc",
+    "description": "Khi đã có 1 việc, nhập chỉ khoảng trắng rồi nhấn Enter; bộ đếm phải giữ nguyên '1 item left'.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Danh sách việc ban đầu trống (local storage đã được xóa)"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "d2369ede-13c8-4b99-8016-8396c1c4733a",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "Ô nhập 'What needs to be done?'",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "1e801a7d-8d82-4848-9288-b12c19a7180a",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "Ô nhập 'What needs to be done?'",
+        "value": "Enter"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "53fe77ff-57ad-4e37-8a27-0104c4950388",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "   "
+        },
+        "targetDescription": "Ô nhập 'What needs to be done?'",
+        "value": "   "
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "fb77c34a-ca95-4c11-bc80-c4e5c00d6a37",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "Ô nhập 'What needs to be done?'",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "body",
+        "expected": "1 item left",
+        "description": "Bộ đếm vẫn là '1 item left', chứng tỏ không có việc mới được thêm"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:09:48.459Z",
+      "agentGoal": "Chỉ nhập khoảng trắng thì không thêm việc",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "negative_invalid_input",
+        "invalid"
+      ]
+    }
+  }
+}

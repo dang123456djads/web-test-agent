@@ -1,0 +1,47 @@
+{
+  "id": "7aa70aea-c430-4093-a362-b6b2cd49dbf6",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "7aa70aea-c430-4093-a362-b6b2cd49dbf6",
+    "name": "Browser Back returns from Completed to Active",
+    "description": "With All, Active and Completed visited in that order, one browser Back returns to the Active filter address. The filters are visited by address, because the filter links were not observed.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Todo list is empty (clean browser storage)",
+      "In the same tab, these addresses are opened in order: http://127.0.0.1:8282/#/, http://127.0.0.1:8282/#/active, http://127.0.0.1:8282/#/completed",
+      "The browser runner supports the Alt+ArrowLeft history shortcut, or maps it to its native Back command"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "2907d39c-97ac-4070-8dca-f1318392c392",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Alt+ArrowLeft"
+        },
+        "targetDescription": "What needs to be done? textbox (browser Back shortcut)",
+        "value": "Alt+ArrowLeft"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "url_contains",
+        "expected": "#/active",
+        "description": "The address returns to the Active filter after one Back"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:10:58.204Z",
+      "agentGoal": "Browser Back returns from Completed to Active",
+      "stepCount": 1,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

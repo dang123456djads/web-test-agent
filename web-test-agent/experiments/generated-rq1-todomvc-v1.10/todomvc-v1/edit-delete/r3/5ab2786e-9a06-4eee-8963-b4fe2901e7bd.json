@@ -1,0 +1,62 @@
+{
+  "id": "5ab2786e-9a06-4eee-8963-b4fe2901e7bd",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "5ab2786e-9a06-4eee-8963-b4fe2901e7bd",
+    "name": "[CHỈ THIẾT LẬP] Thêm việc Mua sữa để chuẩn bị kiểm thử sửa (Enter / Escape)",
+    "description": "Chỉ tạo dữ liệu ban đầu cho 2 ca: sửa Mua sữa thành Mua sữa tươi rồi nhấn Enter, và hủy sửa bằng Escape. CHƯA kiểm thử sửa/hủy sửa: không có hành động nhấp đúp trong các loại action được phép, và nhãn việc cùng ô sửa chưa được quan sát trên trang. Kết quả pass KHÔNG chứng minh yêu cầu sửa việc.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Trang đã được tải tại http://127.0.0.1:8282/",
+      "Danh sách việc đang trống (local storage đã được xóa)"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "5c898725-18b9-4b83-b13e-69dec90032c1",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "Ô nhập việc mới (What needs to be done?)",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "dc7b59a6-a33a-4284-a81e-287fdecc7183",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "Ô nhập việc mới (What needs to be done?)",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "h1",
+        "expected": "todos",
+        "description": "Trang vẫn hiển thị tiêu đề todos (chỉ kiểm tra trang còn hoạt động, không kiểm tra việc đã sửa)"
+      },
+      {
+        "type": "no_error",
+        "description": "Không có lỗi khi thêm việc (kiểm tra yếu)"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:10:15.034Z",
+      "agentGoal": "[CHỈ THIẾT LẬP] Thêm việc Mua sữa để chuẩn bị kiểm thử sửa (Enter / Escape)",
+      "stepCount": 2,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "invalid"
+      ]
+    }
+  }
+}

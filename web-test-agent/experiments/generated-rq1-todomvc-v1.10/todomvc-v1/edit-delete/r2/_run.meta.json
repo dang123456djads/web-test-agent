@@ -1,0 +1,93 @@
+{
+  "specSet": "todomvc",
+  "specVersion": "todomvc-v1",
+  "specId": "edit-delete",
+  "repeat": 2,
+  "specFile": "experiments/specs/todomvc/edit-delete.json",
+  "specHash": "db37a04b1998c020bd64b0433c859799b890a42fc573ada9caa2246c6b72a31c",
+  "authorship": null,
+  "promptVersion": "rq1-slice1-v1.4",
+  "systemPromptHash": "a954e244c5054331c7eb92f0c67b6f9351407319dfed4a1ebd201101edc0b057",
+  "requestedModel": "claude-opus-5-6",
+  "generatorConfig": {
+    "version": "rq3-gen-v1.3",
+    "maxOutputTokens": 32768
+  },
+  "observation": {
+    "mode": "states",
+    "states": [
+      "load"
+    ],
+    "elementCount": 4,
+    "signalCount": 1,
+    "hash": "c6bffd11d6cb0b027852b121551377c51f297702c9dc18452455a4479f0e483d"
+  },
+  "label": "rq3_todomvc_todomvc-v1_edit-delete_r2_2026-12-23T08-07-33-546Z",
+  "startedAt": "2026-12-23T08:07:33.546Z",
+  "status": "completed",
+  "generatedAt": "2026-12-23T08:08:05.306Z",
+  "servedModelVersion": "claude-opus-5-6",
+  "responseModel": "claude-opus-5-6",
+  "tokenUsage": {
+    "inputTokens": 4326,
+    "outputTokens": 3555,
+    "thinkingTokens": 0,
+    "totalTokens": 7881
+  },
+  "latencyMs": 31752,
+  "wallMs": 31760,
+  "llmCalls": 1,
+  "metrics": {
+    "generatedCount": 2,
+    "acceptedCount": 2,
+    "verifiedCount": 0,
+    "weakOracleCount": 0,
+    "zodValidRate": 1,
+    "groundedStepRatio": 1,
+    "oracleConfidenceDist": {
+      "high": 0,
+      "medium": 0,
+      "low": 2
+    },
+    "llmCalls": 1,
+    "inputTokens": 4326,
+    "outputTokens": 3555,
+    "thinkingTokens": 0,
+    "totalTokens": 7881,
+    "latencyMs": 31752
+  },
+  "verdicts": [
+    {
+      "scenarioId": "a91d9cec-dabf-4307-b960-eff6a2a3c148",
+      "name": "Setup only: add 'Mua sữa' for the double-click edit tests (edit NOT executed)",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "requirement_not_covered",
+        "unsupported_action_double_click",
+        "needs_dom_reobservation_after_add"
+      ]
+    },
+    {
+      "scenarioId": "3da13d32-e466-46eb-9960-2c5e9676fd01",
+      "name": "Three active tasks, none completed (Clear completed absence, delete and clear NOT verified)",
+      "accepted": true,
+      "runnable": true,
+      "zodValid": true,
+      "oracleConfidence": "low",
+      "groundedStepRatio": 1,
+      "validationFlags": [
+        "outcome_unobservable",
+        "requirement_not_covered",
+        "unsupported_assertion_element_absent",
+        "needs_dom_reobservation_after_add"
+      ]
+    }
+  ],
+  "runRecordFile": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\generated-rq1-todomvc-v1.10\\_generation-runs\\2026-12-23T08-07-33.547Z_rq1-slice1-v1.4_rq3_todomvc_todomvc-v1_edit-delete_r2_2026-12-23T08-07-33-546Z.json",
+  "runRecordError": null
+}

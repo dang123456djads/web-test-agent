@@ -1,0 +1,64 @@
+{
+  "id": "fa70f34e-f962-489c-84f8-f01ae2e6a7ee",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "fa70f34e-f962-489c-84f8-f01ae2e6a7ee",
+    "name": "Thêm một việc mới bằng phím Enter",
+    "description": "Nhập 'Mua sữa' rồi nhấn Enter; danh sách có đúng 1 việc. Bộ đếm bằng 1 cũng gián tiếp xác nhận danh sách ban đầu trống.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Trang đã được tải tại http://127.0.0.1:8282/",
+      "Bộ nhớ trình duyệt (localStorage) sạch, danh sách việc ban đầu trống"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "94c7b76f-d9ee-48b2-b917-b91ecbc17f90",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "4234def8-faf0-4323-97bf-6fe8bbef6073",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_text",
+        "target": "body",
+        "expected": "Mua sữa",
+        "description": "Việc 'Mua sữa' xuất hiện trên trang"
+      },
+      {
+        "type": "element_text",
+        "target": "body",
+        "expected": "1 item left",
+        "description": "Bộ đếm hiển thị '1 item left'"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:07:33.527Z",
+      "agentGoal": "Thêm một việc mới bằng phím Enter",
+      "stepCount": 2,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

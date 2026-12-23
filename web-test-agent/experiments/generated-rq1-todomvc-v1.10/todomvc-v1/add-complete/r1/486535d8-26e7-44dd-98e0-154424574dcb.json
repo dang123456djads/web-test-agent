@@ -1,0 +1,83 @@
+{
+  "id": "486535d8-26e7-44dd-98e0-154424574dcb",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "486535d8-26e7-44dd-98e0-154424574dcb",
+    "name": "Thêm nhiều việc liên tiếp",
+    "description": "Thêm 'Mua sữa' rồi 'Viết báo cáo'. Kết quả mong đợi: danh sách có 2 việc và hiển thị '2 items left'. Phần đánh dấu và bỏ đánh dấu hoàn thành trong yêu cầu CHƯA được kiểm thử, vì checkbox của việc chỉ xuất hiện sau khi thêm và không có trong các phần tử quan sát được.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Trang đã được tải tại http://127.0.0.1:8282/",
+      "Danh sách việc ban đầu trống (local storage đã được xóa)"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "914e61e6-11f0-4e38-b86f-8f8b0169b75d",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "5533954c-68a0-4adb-be65-af055ec7d79c",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "Enter"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "3259e7ab-1e66-40b3-8f11-80c2448c0b48",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Viết báo cáo"
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "Viết báo cáo"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "7874d106-bb1c-4031-a3d0-4ee62f08d2d5",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "Ô nhập việc mới (textbox 'What needs to be done?')",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "no_error",
+        "description": "Không có lỗi sau khi thêm hai việc (kiểm tra yếu, không chứng minh có 2 việc)"
+      },
+      {
+        "type": "element_visible",
+        "target": "input[placeholder=\"What needs to be done?\"]",
+        "description": "Ô nhập việc mới vẫn hiển thị sau khi thêm hai việc"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:05:29.044Z",
+      "agentGoal": "Thêm nhiều việc liên tiếp",
+      "stepCount": 4,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "positive",
+        "valid"
+      ]
+    }
+  }
+}

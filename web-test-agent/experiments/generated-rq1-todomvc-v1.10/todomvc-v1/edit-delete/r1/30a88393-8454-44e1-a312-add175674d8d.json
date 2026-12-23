@@ -1,0 +1,105 @@
+{
+  "id": "30a88393-8454-44e1-a312-add175674d8d",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "30a88393-8454-44e1-a312-add175674d8d",
+    "name": "Setup only: add three todos for the delete and Clear completed tests",
+    "description": "Creates Mua sữa, Viết báo cáo and Học bài, the starting state for deleting 'Viết báo cáo' and for completing 'Học bài' then clicking Clear completed. It does NOT verify either action, because the delete button, completion checkbox and Clear completed button are not in the observed elements.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Todo list is empty (storage cleared)"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "f6504f81-92c7-4019-87f7-8ab7bf8ad40c",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "New todo textbox (accessible name 'What needs to be done?')",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "f52356b6-6509-4c9b-904e-f47cfba16c74",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "New todo textbox (accessible name 'What needs to be done?')",
+        "value": "Enter"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "9fcfe5b1-b470-4505-9574-4e3db63a0edd",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Viết báo cáo"
+        },
+        "targetDescription": "New todo textbox (accessible name 'What needs to be done?')",
+        "value": "Viết báo cáo"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "2f2d372f-c962-4e08-be0f-4495776a1e14",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "New todo textbox (accessible name 'What needs to be done?')",
+        "value": "Enter"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "cbf57a69-c44c-4737-83b6-622f83d1b3a2",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Học bài"
+        },
+        "targetDescription": "New todo textbox (accessible name 'What needs to be done?')",
+        "value": "Học bài"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "3f37ce60-b386-4dfe-aeeb-a773d42e7add",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "New todo textbox (accessible name 'What needs to be done?')",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "h1",
+        "description": "Weak check: the page heading is still visible after adding three todos"
+      },
+      {
+        "type": "no_error",
+        "description": "Weak check: no error occurs while adding three todos"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:05:55.331Z",
+      "agentGoal": "Setup only: add three todos for the delete and Clear completed tests",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "other",
+        "valid"
+      ]
+    }
+  }
+}

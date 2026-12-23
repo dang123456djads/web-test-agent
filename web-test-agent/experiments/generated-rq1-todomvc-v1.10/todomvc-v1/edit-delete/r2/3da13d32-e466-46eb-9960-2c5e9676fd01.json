@@ -1,0 +1,105 @@
+{
+  "id": "3da13d32-e466-46eb-9960-2c5e9676fd01",
+  "category": "generated",
+  "mutation": null,
+  "testCase": {
+    "id": "3da13d32-e466-46eb-9960-2c5e9676fd01",
+    "name": "Three active tasks, none completed (Clear completed absence, delete and clear NOT verified)",
+    "description": "Adds the three sample tasks and completes none, which is the state where 'Clear completed' should not be shown. The state is reached, but absence cannot be asserted with the allowed assertion types. It is also the starting state for two untested flows, because the delete button, task checkbox and 'Clear completed' button were not observed: deleting 'Viết báo cáo' -> 'Mua sữa' and 'Học bài' remain with '2 items left'; completing 'Học bài' then clicking 'Clear completed' -> 'Mua sữa' and 'Viết báo cáo' remain.",
+    "startUrl": "http://127.0.0.1:8282/",
+    "preconditions": [
+      "Page is loaded at target URL",
+      "Todo list is empty (local storage cleared)"
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "action": {
+          "id": "f09a3b3f-3135-492c-8182-be9a81d0991c",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Mua sữa"
+        },
+        "targetDescription": "New todo textbox 'What needs to be done?'",
+        "value": "Mua sữa"
+      },
+      {
+        "order": 2,
+        "action": {
+          "id": "1e16c393-7efd-432e-8fe9-b93fba36a8d6",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "New todo textbox 'What needs to be done?'",
+        "value": "Enter"
+      },
+      {
+        "order": 3,
+        "action": {
+          "id": "4095ec25-2d0a-4c63-85e6-797683224654",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Viết báo cáo"
+        },
+        "targetDescription": "New todo textbox 'What needs to be done?'",
+        "value": "Viết báo cáo"
+      },
+      {
+        "order": 4,
+        "action": {
+          "id": "e9842b72-b753-4963-81a3-cd2a28970f9e",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "New todo textbox 'What needs to be done?'",
+        "value": "Enter"
+      },
+      {
+        "order": 5,
+        "action": {
+          "id": "2bf9374b-0225-4bd9-a725-16965da422bd",
+          "type": "fill",
+          "target_description": "What needs to be done?",
+          "value": "Học bài"
+        },
+        "targetDescription": "New todo textbox 'What needs to be done?'",
+        "value": "Học bài"
+      },
+      {
+        "order": 6,
+        "action": {
+          "id": "8308b0e0-b58a-4c3a-bc69-b2abd8f9a801",
+          "type": "press",
+          "target_description": "What needs to be done?",
+          "value": "Enter"
+        },
+        "targetDescription": "New todo textbox 'What needs to be done?'",
+        "value": "Enter"
+      }
+    ],
+    "assertions": [
+      {
+        "type": "element_visible",
+        "target": "h1",
+        "description": "Sanity check: the page heading is still visible after adding three tasks"
+      },
+      {
+        "type": "no_error",
+        "description": "Weak check: no error occurs while adding three tasks"
+      }
+    ],
+    "metadata": {
+      "generatedAt": "2026-12-23T08:08:05.301Z",
+      "agentGoal": "Three active tasks, none completed (Clear completed absence, delete and clear NOT verified)",
+      "stepCount": 6,
+      "durationMs": 0,
+      "framework": "playwright",
+      "tags": [
+        "boundary",
+        "valid"
+      ]
+    }
+  }
+}
