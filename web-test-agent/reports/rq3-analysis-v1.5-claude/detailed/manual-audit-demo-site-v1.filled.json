@@ -1,0 +1,38 @@
+{
+  "set": "demo-site-v1",
+  "note": "Decided by the author in chat on 2026-12-23 after Claude Code listed the evidence and proposed the labels. The author had already seen the DDR and the missed defects of both sets, which departs from plan §4 (A9).",
+  "entries": [
+    {
+      "scope": "union",
+      "defectId": "password_prefix_match",
+      "decision": "M5b",
+      "rationale": "No surviving scenario enters a proper prefix of the correct password: the passwords used are only password123, wrongpassword and an empty value.",
+      "auditor": "haidang",
+      "date": "2026-12-23"
+    },
+    {
+      "scope": "generation 1",
+      "defectId": "password_prefix_match",
+      "decision": "M5b",
+      "rationale": "No surviving scenario enters a proper prefix of the correct password: the passwords used are only password123, wrongpassword and an empty value.",
+      "auditor": "haidang",
+      "date": "2026-12-23"
+    },
+    {
+      "scope": "generation 2",
+      "defectId": "password_prefix_match",
+      "decision": "M5b",
+      "rationale": "No surviving scenario enters a proper prefix of the correct password: the passwords used are only password123, wrongpassword and an empty value.",
+      "auditor": "haidang",
+      "date": "2026-12-23"
+    },
+    {
+      "scope": "generation 3",
+      "defectId": "password_prefix_match",
+      "decision": "M5b",
+      "rationale": "No surviving scenario enters a proper prefix of the correct password: the passwords used are only password123, wrongpassword and an empty value.",
+      "auditor": "haidang",
+      "date": "2026-12-23"
+    }
+  ]
+}

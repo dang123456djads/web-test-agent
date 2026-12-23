@@ -39,7 +39,7 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 
 - [x] **D1** (Claude; sau: B4; kiểm: rq3-matrix) Chạy kịch bản của RQ1 trên 25 lỗi, 3 lần, không tự phục hồi
 - [~] **D2** (Claude; sau: D1; kiểm: rq3-secondary) Phân tích phụ: chạy lại có tự phục hồi heuristic để xem lỗi có bị che không
-- [~] **D3** (Bạn + Claude; sau: D1) Tính tỉ lệ phát hiện lỗi, phân loại lỗi bỏ sót; bạn quyết định các nhãn cần xem bằng tay
+- [x] **D3** (Bạn + Claude; sau: D1) Tính tỉ lệ phát hiện lỗi, phân loại lỗi bỏ sót; bạn quyết định các nhãn cần xem bằng tay
 
 ## E. Đối chứng viết tay và RQ4
 

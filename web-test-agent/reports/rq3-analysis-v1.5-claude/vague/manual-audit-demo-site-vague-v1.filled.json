@@ -1,0 +1,70 @@
+{
+  "set": "demo-site-vague-v1",
+  "note": "Decided by the author in chat on 2026-12-23 after Claude Code listed the evidence and proposed the labels. The author had already seen the DDR and the missed defects of both sets, which departs from plan §4 (A9).",
+  "entries": [
+    {
+      "scope": "union",
+      "defectId": "wrong_error_text",
+      "decision": "M5a",
+      "rationale": "Surviving scenarios enter a wrong password and click login, which triggers the defect, but they assert only that #error-message is visible, not its text.",
+      "auditor": "haidang",
+      "date": "2026-12-23"
+    },
+    {
+      "scope": "union",
+      "defectId": "enter_key_ignored",
+      "decision": "M5a",
+      "rationale": "A surviving scenario fills valid credentials and presses Enter in #password, which triggers the defect, but it asserts only no_error.",
+      "auditor": "haidang",
+      "date": "2026-12-23"
+    },
+    {
+      "scope": "generation 1",
+      "defectId": "wrong_error_text",
+      "decision": "M5a",
+      "rationale": "Surviving scenarios enter a wrong password and click login, which triggers the defect, but they assert only that #error-message is visible, not its text.",
+      "auditor": "haidang",
+      "date": "2026-12-23"
+    },
+    {
+      "scope": "generation 1",
+      "defectId": "enter_key_ignored",
+      "decision": "M5a",
+      "rationale": "A surviving scenario fills valid credentials and presses Enter in #password, which triggers the defect, but it asserts only no_error.",
+      "auditor": "haidang",
+      "date": "2026-12-23"
+    },
+    {
+      "scope": "generation 2",
+      "defectId": "wrong_error_text",
+      "decision": "M5a",
+      "rationale": "Surviving scenarios enter a wrong password and click login, which triggers the defect, but they assert only that #error-message is visible, not its text.",
+      "auditor": "haidang",
+      "date": "2026-12-23"
+    },
+    {
+      "scope": "generation 2",
+      "defectId": "enter_key_ignored",
+      "decision": "M5a",
+      "rationale": "A surviving scenario fills valid credentials and presses Enter in #password, which triggers the defect, but it asserts only no_error.",
+      "auditor": "haidang",
+      "date": "2026-12-23"
+    },
+    {
+      "scope": "generation 3",
+      "defectId": "wrong_error_text",
+      "decision": "M5a",
+      "rationale": "Surviving scenarios enter a wrong password and click login, which triggers the defect, but they assert only that #error-message is visible, not its text.",
+      "auditor": "haidang",
+      "date": "2026-12-23"
+    },
+    {
+      "scope": "generation 3",
+      "defectId": "enter_key_ignored",
+      "decision": "M5a",
+      "rationale": "A surviving scenario fills valid credentials and presses Enter in #password, which triggers the defect, but it asserts only no_error.",
+      "auditor": "haidang",
+      "date": "2026-12-23"
+    }
+  ]
+}
