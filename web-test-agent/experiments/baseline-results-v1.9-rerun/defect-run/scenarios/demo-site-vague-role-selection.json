@@ -1,0 +1,15 @@
+{
+  "id": "demo-site-vague-role-selection",
+  "category": "demo-site-vague/role-selection",
+  "mutation": null,
+  "handWritten": {
+    "file": "demo-site-vague-role-selection.js",
+    "specId": "demo-site-vague/role-selection"
+  },
+  "testCase": {
+    "id": "demo-site-vague-role-selection",
+    "name": "Role selection (vague): initial state and switching roles",
+    "steps": [],
+    "assertions": []
+  }
+}

@@ -20,3 +20,5 @@ Lượt chạy 23/12/2026, 1530 lượt, chạy hết, không sửa file nào sa
 | Thay đổi giao diện làm hỏng test: 7/23 | Không, thấp hơn thực tế hoặc bằng |
 
 Kịch bản của agent chỉ có thao tác điền, bấm, chọn và nhấn phím, không mở lại trang, nên RQ3 và F6 không bị lỗi này.
+
+**Đã thay bằng** lượt chạy lại ngày 23/12/2026 với công cụ đã sửa: `experiments/baseline-results-v1.9-rerun/` (phụ lục v1.9, mục 7).

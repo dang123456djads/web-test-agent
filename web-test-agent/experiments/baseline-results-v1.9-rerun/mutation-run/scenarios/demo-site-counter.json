@@ -1,0 +1,15 @@
+{
+  "id": "demo-site-counter",
+  "category": "demo-site/counter",
+  "mutation": null,
+  "handWritten": {
+    "file": "demo-site-counter.js",
+    "specId": "demo-site/counter"
+  },
+  "testCase": {
+    "id": "demo-site-counter",
+    "name": "Counter: initial 0, increment, decrement, negative, persists across navigation",
+    "steps": [],
+    "assertions": []
+  }
+}

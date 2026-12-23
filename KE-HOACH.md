@@ -46,8 +46,8 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 - [x] **E1** (Bạn; sau: A4; kiểm: baseline-modules) Viết 10 file test từ yêu cầu (tác giả viết, có dùng AI để sửa lỗi code; không ghi giờ)
 - [x] **E2** (Claude; kiểm: addendum-v1.6) Đăng ký thay đổi RQ4: chỉ đếm số lần cần người can thiệp, không bấm giờ
 - [x] **E3** (Claude; sau: E1; kiểm: baseline-freeze) Kiểm tra trên trang sạch rồi đóng băng bộ này
-- [~] **E4** (Claude; sau: E2, E3) Chạy bộ này một lần duy nhất (lặp 3) trên 25 lỗi và 25 thay đổi giao diện. Đã chạy 23/12/2026 nhưng công cụ có lỗi đo (`web-test-agent/experiments/baseline-results-v1.9/LUU-Y.md`); còn lại: đăng ký bổ sung, sửa công cụ, chạy lại một lần
-- [ ] **E5** (Claude; sau: E4, D3, C4) Đặt kết quả agent cạnh bộ này cho RQ3 và RQ4; chỉ mô tả, không kết luận hơn kém (phụ lục v1.9)
+- [x] **E4** (Claude; sau: E2, E3) Chạy bộ này một lần duy nhất (lặp 3) trên 25 lỗi và 25 thay đổi giao diện. Đã chạy 23/12/2026 nhưng công cụ có lỗi đo (`web-test-agent/experiments/baseline-results-v1.9/LUU-Y.md`); đã đăng ký bổ sung, sửa công cụ và chạy lại một lần (`web-test-agent/experiments/baseline-results-v1.9-rerun/`)
+- [x] **E5** (Claude; sau: E4, D3, C4) Đặt kết quả agent cạnh bộ này cho RQ3 và RQ4 (`web-test-agent/docs/results/RQ3-RQ4-AUTHOR-SUITE.md`); chỉ mô tả, không kết luận hơn kém (phụ lục v1.9)
 
 ## F. Phần mở rộng
 

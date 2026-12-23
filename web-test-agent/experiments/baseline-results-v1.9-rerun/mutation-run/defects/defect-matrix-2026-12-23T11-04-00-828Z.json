@@ -1,0 +1,532 @@
+{
+  "generatedAt": "2026-12-23T11:04:00.828Z",
+  "scenariosPath": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\baseline-independent",
+  "repeat": 3,
+  "llmModel": null,
+  "catalog": [],
+  "scenarioIds": [
+    "demo-site-counter",
+    "demo-site-login",
+    "demo-site-logout",
+    "demo-site-navigation",
+    "demo-site-role-selection",
+    "demo-site-vague-counter",
+    "demo-site-vague-login",
+    "demo-site-vague-logout",
+    "demo-site-vague-navigation",
+    "demo-site-vague-role-selection"
+  ],
+  "records": [
+    {
+      "scenarioId": "demo-site-counter",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1787,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-login",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 744,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-logout",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 524,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-navigation",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 723,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-role-selection",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 499,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-vague-counter",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 581,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-vague-login",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 498,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-vague-logout",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 588,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-vague-navigation",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 638,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-vague-role-selection",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 1,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 441,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-counter",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1511,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-login",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 764,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-logout",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 736,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-navigation",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 682,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-role-selection",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 574,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-vague-counter",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 615,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-vague-login",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 554,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-vague-logout",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 570,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-vague-navigation",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 630,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-vague-role-selection",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 2,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 424,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-counter",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 1215,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-login",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 857,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-logout",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 657,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-navigation",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 695,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-role-selection",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 596,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-vague-counter",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 598,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-vague-login",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 681,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-vague-logout",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 766,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-vague-navigation",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 774,
+      "llmCalls": 0,
+      "llmErrors": 0
+    },
+    {
+      "scenarioId": "demo-site-vague-role-selection",
+      "defectId": null,
+      "configuration": "baseline",
+      "repeat": 3,
+      "verdict": "PASS",
+      "failureKind": null,
+      "healingAttempted": false,
+      "durationMs": 519,
+      "llmCalls": 0,
+      "llmErrors": 0
+    }
+  ],
+  "metrics": [
+    {
+      "configuration": "baseline",
+      "totalDefects": 0,
+      "detectedDefects": 0,
+      "detectionRate": 0,
+      "byCategory": {
+        "validation": {
+          "total": 0,
+          "detected": 0,
+          "rate": 0
+        },
+        "feedback": {
+          "total": 0,
+          "detected": 0,
+          "rate": 0
+        },
+        "action": {
+          "total": 0,
+          "detected": 0,
+          "rate": 0
+        },
+        "state": {
+          "total": 0,
+          "detected": 0,
+          "rate": 0
+        },
+        "navigation": {
+          "total": 0,
+          "detected": 0,
+          "rate": 0
+        }
+      },
+      "byTrigger": {
+        "happy_path": {
+          "total": 0,
+          "detected": 0,
+          "rate": 0
+        },
+        "negative_input": {
+          "total": 0,
+          "detected": 0,
+          "rate": 0
+        },
+        "specific_data": {
+          "total": 0,
+          "detected": 0,
+          "rate": 0
+        },
+        "alternate_path": {
+          "total": 0,
+          "detected": 0,
+          "rate": 0
+        },
+        "multi_step": {
+          "total": 0,
+          "detected": 0,
+          "rate": 0
+        }
+      },
+      "totalScenarios": 10,
+      "validScenarios": 10,
+      "falseAlarmRate": 0,
+      "flakyCells": 0,
+      "llmErrorCells": 0,
+      "scenarios": [
+        {
+          "scenarioId": "demo-site-counter",
+          "cleanRuns": 3,
+          "cleanPasses": 3,
+          "valid": true,
+          "flaky": false,
+          "kills": 0
+        },
+        {
+          "scenarioId": "demo-site-login",
+          "cleanRuns": 3,
+          "cleanPasses": 3,
+          "valid": true,
+          "flaky": false,
+          "kills": 0
+        },
+        {
+          "scenarioId": "demo-site-logout",
+          "cleanRuns": 3,
+          "cleanPasses": 3,
+          "valid": true,
+          "flaky": false,
+          "kills": 0
+        },
+        {
+          "scenarioId": "demo-site-navigation",
+          "cleanRuns": 3,
+          "cleanPasses": 3,
+          "valid": true,
+          "flaky": false,
+          "kills": 0
+        },
+        {
+          "scenarioId": "demo-site-role-selection",
+          "cleanRuns": 3,
+          "cleanPasses": 3,
+          "valid": true,
+          "flaky": false,
+          "kills": 0
+        },
+        {
+          "scenarioId": "demo-site-vague-counter",
+          "cleanRuns": 3,
+          "cleanPasses": 3,
+          "valid": true,
+          "flaky": false,
+          "kills": 0
+        },
+        {
+          "scenarioId": "demo-site-vague-login",
+          "cleanRuns": 3,
+          "cleanPasses": 3,
+          "valid": true,
+          "flaky": false,
+          "kills": 0
+        },
+        {
+          "scenarioId": "demo-site-vague-logout",
+          "cleanRuns": 3,
+          "cleanPasses": 3,
+          "valid": true,
+          "flaky": false,
+          "kills": 0
+        },
+        {
+          "scenarioId": "demo-site-vague-navigation",
+          "cleanRuns": 3,
+          "cleanPasses": 3,
+          "valid": true,
+          "flaky": false,
+          "kills": 0
+        },
+        {
+          "scenarioId": "demo-site-vague-role-selection",
+          "cleanRuns": 3,
+          "cleanPasses": 3,
+          "valid": true,
+          "flaky": false,
+          "kills": 0
+        }
+      ],
+      "defects": [],
+      "matrix": {}
+    }
+  ]
+}

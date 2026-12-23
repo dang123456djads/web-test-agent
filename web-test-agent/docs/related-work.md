@@ -64,7 +64,7 @@ MAEWU [17] đặt 300 đột biến DOM lên 6 ứng dụng. Các bộ test Sele
 **Trong phạm vi các bài đã đọc, đề tài khác ở ba điểm:**
 
 1. **Truy nguyên từng lỗi bị bỏ sót trong kiểm thử web.** Mỗi lỗi bị bỏ sót được gán đúng một nguyên nhân bằng quy tắc đăng ký trước, cho hai mức chi tiết của cùng yêu cầu trên cùng ứng dụng và cùng bộ lỗi. Kết quả: 16/18 do kiểm tra kết quả, 0/18 do quên chức năng. Req2Test-Bench có kết luận gần giống nhưng loại các kịch bản cần trình duyệt, nên đề tài bổ sung bằng chứng ở phần còn thiếu này.
-2. **Chỉ ra khâu quan sát trang là nguyên nhân khả dĩ.** Kịch bản về bộ đếm ghi cờ thiếu selector dù có giá trị mong đợi. Đây mới là **giả thuyết**, chưa có thử nghiệm can thiệp.
+2. **Chỉ ra khâu quan sát trang là nguyên nhân khả dĩ.** Kịch bản về bộ đếm ghi cờ thiếu selector dù có giá trị mong đợi. Thử nghiệm can thiệp (phụ lục v1.8) **ủng hộ** điều này trên một ứng dụng nhỏ: thêm 3 phần tử hiển thị thì bộ chi tiết từ 17 lên 23/25, bộ mơ hồ từ 15 lên 17/25. Thử nghiệm được thiết kế sau khi biết kết quả RQ3.
 3. **Đo trực tiếp việc tự phục hồi che lỗi chức năng**, bằng cách chạy cùng kịch bản và cùng lỗi khi tắt và bật tự phục hồi: 0/717 cặp bị che. Các bài đã đọc đo việc sửa nhầm phần tử, không đo việc che lỗi. Giới hạn: heuristic, 25 lỗi, và bộ lỗi không được thiết kế để thử điều này.
 
 **Câu nên dùng trong báo cáo:** "Trong phạm vi các công trình chúng tôi khảo sát, chưa thấy nghiên cứu nào vừa đo khả năng phát hiện lỗi của kịch bản web do LLM sinh ở hai mức chi tiết của yêu cầu, vừa truy nguyên từng lỗi bị bỏ sót bằng quy tắc đăng ký trước." Không viết "đầu tiên" hay "chưa ai làm".

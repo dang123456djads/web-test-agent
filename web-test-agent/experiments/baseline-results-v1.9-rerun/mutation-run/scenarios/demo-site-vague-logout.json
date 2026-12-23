@@ -1,0 +1,15 @@
+{
+  "id": "demo-site-vague-logout",
+  "category": "demo-site-vague/logout",
+  "mutation": null,
+  "handWritten": {
+    "file": "demo-site-vague-logout.js",
+    "specId": "demo-site-vague/logout"
+  },
+  "testCase": {
+    "id": "demo-site-vague-logout",
+    "name": "Logout (vague): returns to login, clears inputs, resets counter on re-login",
+    "steps": [],
+    "assertions": []
+  }
+}

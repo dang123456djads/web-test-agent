@@ -1,0 +1,15 @@
+{
+  "id": "demo-site-logout",
+  "category": "demo-site/logout",
+  "mutation": null,
+  "handWritten": {
+    "file": "demo-site-logout.js",
+    "specId": "demo-site/logout"
+  },
+  "testCase": {
+    "id": "demo-site-logout",
+    "name": "Logout: returns to login, clears inputs, allows re-login, resets counter",
+    "steps": [],
+    "assertions": []
+  }
+}

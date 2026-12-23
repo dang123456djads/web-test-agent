@@ -1,0 +1,15 @@
+{
+  "id": "demo-site-role-selection",
+  "category": "demo-site/role-selection",
+  "mutation": null,
+  "handWritten": {
+    "file": "demo-site-role-selection.js",
+    "specId": "demo-site/role-selection"
+  },
+  "testCase": {
+    "id": "demo-site-role-selection",
+    "name": "Role selection: initial empty, Admin/Tester/Viewer, switch role, persists across navigation",
+    "steps": [],
+    "assertions": []
+  }
+}

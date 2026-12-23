@@ -1,0 +1,15 @@
+{
+  "id": "demo-site-navigation",
+  "category": "demo-site/navigation",
+  "mutation": null,
+  "handWritten": {
+    "file": "demo-site-navigation.js",
+    "specId": "demo-site/navigation"
+  },
+  "testCase": {
+    "id": "demo-site-navigation",
+    "name": "Navigation: About, Settings, Profile and back buttons",
+    "steps": [],
+    "assertions": []
+  }
+}
