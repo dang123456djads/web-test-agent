@@ -59,6 +59,15 @@ function matrixRuns(prefix) {
   return parts.join('; ') || undefined;
 }
 
+/** Live counter of the resumable full-agent matrices: saved (repeat, scenario) units */
+function savedUnits() {
+  return [['detailed', 'chi tiết', 186], ['vague', 'mơ hồ', 170]].map(([set, name, total]) => {
+    const dir = path.join(APP, 'reports', 'defects-v1.5-claude', `${set}-full-agent`, '_parts');
+    const n = ls(dir).reduce((sum, file) => sum + fs.readFileSync(path.join(dir, file), 'utf-8').split('\n').length - 1, 0);
+    return `${name} ${n}/${total} nhóm lượt đã lưu`;
+  }).join('; ');
+}
+
 const CHECKS = {
   'addendum-v1.5': () => ({ done: tracked('web-test-agent/docs/rq3-analysis-plan-v1.5-addendum.md') }),
   'addendum-v1.6': () => ({ done: tracked('web-test-agent/docs/rq4-addendum-v1.6.md') }),
@@ -79,7 +88,7 @@ const CHECKS = {
   'rq1-clean': () => ({ done: ls(RQ1).some((f) => /^_clean-run-.*\.json$/.test(f)) }),
   'rq1-report': () => ({ done: tracked('web-test-agent/docs/results/RQ1-CLAUDE.md') }),
   'rq3-matrix': () => outOf(matrices(''), 2, matrixRuns('rq3')),
-  'rq3-secondary': () => outOf(matrices('-full-agent'), 2, matrixRuns('rq3fa')),
+  'rq3-secondary': () => outOf(matrices('-full-agent'), 2, savedUnits()),
   'baseline-modules': () => outOf(ls(path.join(ROOT, 'baseline-kit', 'specs')).filter((f) => f.endsWith('.js') && f !== 'example.js').length, 10),
   'baseline-freeze': () => ({ done: tracked('web-test-agent/docs/rq3-baseline-freeze-v1.md') }),
   'todomvc-freeze': () => ({ done: tracked('web-test-agent/docs/rq1-todomvc-freeze-v1.md') }),
