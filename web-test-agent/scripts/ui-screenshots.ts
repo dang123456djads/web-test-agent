@@ -71,7 +71,7 @@ async function reportShots(ctx: Ctx): Promise<void> {
 
   // Dashboard: failed run details with evidence
   p = await ctx.page(1280, 'light');
-  await p.goto(ctx.base + '/');
+  await p.goto(ctx.base + '/#history');
   await p.locator('tr', { hasText: 'Counter tăng' }).nth(0).getByRole('button', { name: 'Xem chi tiết' }).click();
   await p.locator('.run-details .rd-test--FAIL').first().waitFor();
   await p.locator('.run-details .rd-test--FAIL img').first().waitFor();
@@ -80,7 +80,7 @@ async function reportShots(ctx: Ctx): Promise<void> {
 
   // Dashboard: healed run
   p = await ctx.page(1280, 'dark');
-  await p.goto(ctx.base + '/');
+  await p.goto(ctx.base + '/#history');
   await p.locator('tr', { hasText: 'Kiểm thử trang Login' }).getByRole('button', { name: 'Xem chi tiết' }).click();
   await p.locator('.run-details .rd-test--PASS').first().waitFor();
   await p.locator('.run-details .rd-test--PASS > summary').first().click();
@@ -91,7 +91,7 @@ async function reportShots(ctx: Ctx): Promise<void> {
   // 390 px, both themes
   for (const theme of ['light', 'dark'] as const) {
     p = await ctx.page(390, theme);
-    await p.goto(ctx.base + '/');
+    await p.goto(ctx.base + '/#history');
     await p.locator('tr', { hasText: 'Counter tăng' }).nth(0).getByRole('button', { name: 'Xem chi tiết' }).click();
     await p.locator('.run-details .rd-test--FAIL').first().waitFor();
     await ctx.widthCheck(p, `report-390-${theme}`);
@@ -120,11 +120,11 @@ async function exploreShots(ctx: Ctx): Promise<void> {
   const fixtureUrl = `http://127.0.0.1:${srv.address().port}/index.html`;
   try {
     const startExplore = async (page: Page, url: string, budgets: Record<string, number>) => {
-      await page.goto(ctx.base + '/');
+      await page.goto(ctx.base + '/#history');
       await page.getByRole('tab', { name: 'Khám phá' }).click();
       await page.locator('#ex-url').fill(url);
       for (const [k, v] of Object.entries(budgets)) await page.locator(`#ex-${k}`).fill(String(v));
-      await page.getByRole('button', { name: 'BẮT ĐẦU KHÁM PHÁ' }).click();
+      await page.getByRole('button', { name: 'Bắt đầu khám phá' }).click();
       await page.locator('.explore-result').waitFor({ timeout: 120_000 });
     };
     let p = await ctx.page(1280, 'light');
@@ -139,9 +139,9 @@ async function exploreShots(ctx: Ctx): Promise<void> {
     await p.getByRole('button', { name: /Sinh và chạy test cho mục đã chọn/ }).click();
     await p.locator('.ex-started').waitFor();
     await ctx.shot(p, 'explore-run-started', { element: '.explore-result' });
-    // the runs it started, on the Kiểm thử tab
+    // the runs it started, on the Lịch sử tab
     await p.waitForTimeout(500);
-    await p.getByRole('tab', { name: 'Kiểm thử' }).click();
+    await p.getByRole('tab', { name: 'Lịch sử' }).click();
     for (let i = 0; i < 120; i++) {
       const running = await p.evaluate(() => fetch('/api/runs').then((r) => r.json()).then((d) => d.runs.filter((x: any) => x.status === 'running').length));
       if (!running) break;
@@ -182,10 +182,10 @@ async function generateShots(ctx: Ctx): Promise<void> {
   await new Promise((r) => srv.once('listening', r));
   const booking = `http://127.0.0.1:${srv.address().port}/booking.html`;
   const generate = async (page: Page, url: string) => {
-    await page.goto(ctx.base + '/');
+    await page.goto(ctx.base + '/#run');
     await page.locator('#url-input').fill(url);
-    await page.getByRole('button', { name: 'Tự sinh (heuristic, không cần AI)' }).click();
-    await page.getByRole('button', { name: 'SINH TEST', exact: true }).click();
+    await page.getByRole('button', { name: 'Sinh bằng luật' }).click();
+    await page.getByRole('button', { name: 'Sinh test', exact: true }).click();
     await page.locator('.gen-case').first().waitFor({ timeout: 120_000 });
   };
   try {
@@ -197,7 +197,7 @@ async function generateShots(ctx: Ctx): Promise<void> {
 
     // AI option selected (not started: that would call the real LLM)
     p = await ctx.page(1280, 'dark');
-    await p.goto(ctx.base + '/');
+    await p.goto(ctx.base + '/#run');
     await p.getByRole('button', { name: 'AI sinh nâng cao' }).click();
     await ctx.shot(p, 'generate-ai-option', { element: '.new-run-panel' });
     await p.close();
@@ -209,7 +209,7 @@ async function generateShots(ctx: Ctx): Promise<void> {
     await p.locator('.gen-ok').waitFor();
     await p.getByRole('button', { name: /Lưu & chạy/ }).click();
     await p.locator('.run-details').waitFor({ timeout: 180_000 });
-    await ctx.shot(p, 'generate-save-and-run', { element: '.main-layout' });
+    await ctx.shot(p, 'generate-save-and-run', { element: '.run-page' });
     await p.close();
 
     for (const theme of ['light', 'dark'] as const) {

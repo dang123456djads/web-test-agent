@@ -80,20 +80,20 @@ describe('dashboard testData completion UI (GeneratePanel)', () => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     try {
-      await page.goto(`${base}/dist/index.html`);
+      await page.goto(`${base}/dist/index.html#run`);
       await page.locator('.signal--online').waitFor({ timeout: 30_000 });
       await page.waitForFunction(() => {
         const input = document.querySelector('#url-input') as HTMLInputElement | null;
         return Boolean(input && input.value.length > 0);
       });
 
-      await page.getByRole('button', { name: 'Tự sinh (heuristic, không cần AI)' }).click();
+      await page.getByRole('button', { name: 'Sinh bằng luật' }).click();
       await page.locator('#url-input').fill(`${site.base}/booking-app/index.html`);
 
       const genResPromise = page.waitForResponse(
         (res) => res.url().endsWith('/api/product-gen') && res.request().method() === 'POST'
       );
-      await page.getByRole('button', { name: 'SINH TEST', exact: true }).click();
+      await page.getByRole('button', { name: 'Sinh test', exact: true }).click();
       const genRes = await genResPromise;
       expect(genRes.status()).toBe(202);
       const { jobId } = (await genRes.json()) as { jobId: string };
@@ -174,20 +174,20 @@ describe('dashboard testData completion UI (GeneratePanel)', () => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     try {
-      await page.goto(`${base}/dist/index.html`);
+      await page.goto(`${base}/dist/index.html#run`);
       await page.locator('.signal--online').waitFor({ timeout: 30_000 });
       await page.waitForFunction(() => {
         const input = document.querySelector('#url-input') as HTMLInputElement | null;
         return Boolean(input && input.value.length > 0);
       });
 
-      await page.getByRole('button', { name: 'Tự sinh (heuristic, không cần AI)' }).click();
+      await page.getByRole('button', { name: 'Sinh bằng luật' }).click();
       await page.locator('#url-input').fill(`${site.base}/booking-app/index.html`);
 
       const genResPromise = page.waitForResponse(
         (res) => res.url().endsWith('/api/product-gen') && res.request().method() === 'POST'
       );
-      await page.getByRole('button', { name: 'SINH TEST', exact: true }).click();
+      await page.getByRole('button', { name: 'Sinh test', exact: true }).click();
       const genRes = await genResPromise;
       expect(genRes.status()).toBe(202);
       const { jobId } = (await genRes.json()) as { jobId: string };

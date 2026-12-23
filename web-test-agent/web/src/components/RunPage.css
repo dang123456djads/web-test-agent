@@ -1,0 +1,107 @@
+.run-page {
+  display: grid;
+  grid-template-columns: minmax(20rem, 25rem) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.run-page[hidden] {
+  display: none;
+}
+
+.run-main {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.run-head {
+  margin-bottom: 1.75rem;
+}
+
+.run-head:last-child {
+  margin-bottom: 0;
+}
+
+.run-head__title {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.3;
+}
+
+.run-head__meta,
+.run-head__hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin: 0.6rem 0 0;
+  color: var(--stage-muted);
+}
+
+/* chips on the navy surface keep the light chip colours */
+.run-head__meta .status-chip,
+.run-head__meta .source-badge {
+  margin: 0;
+  color: var(--stage-bg);
+  background: var(--stage-text);
+  border-color: transparent;
+}
+
+.run-head__meta .status-chip--pass {
+  background: var(--stage-ok);
+}
+
+.run-head__meta .status-chip--fail {
+  background: var(--stage-bad);
+}
+
+.run-head__meta .status-chip--running {
+  background: var(--stage-mark);
+}
+
+.live-tests {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--stage-line);
+}
+
+.live-test {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--stage-line);
+}
+
+.live-test:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.live-test__mark {
+  font-weight: 700;
+  text-align: center;
+  color: var(--stage-mark);
+}
+
+.live-test--passed .live-test__mark {
+  color: var(--stage-ok);
+}
+
+.live-test--failed .live-test__mark {
+  color: var(--stage-bad);
+}
+
+.live-test__info {
+  font-variant-numeric: tabular-nums;
+  color: var(--stage-muted);
+}
+
+@media (max-width: 1080px) {
+  .run-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

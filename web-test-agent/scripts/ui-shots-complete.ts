@@ -17,12 +17,12 @@ registerPhase('complete', async (ctx: Ctx) => {
   const site = await serveFolder(path.join(ROOT, 'tests', 'fixtures'));
   try {
     const p = await ctx.page(1280, 'light');
-    await p.goto(ctx.base + '/');
+    await p.goto(ctx.base + '/#run');
     await p.locator('#url-input').fill(`${site.base}/booking-app/index.html`);
-    await p.getByRole('button', { name: 'Tự sinh (heuristic, không cần AI)' }).click();
+    await p.getByRole('button', { name: 'Sinh bằng luật' }).click();
     console.log(`command field visible in heuristic mode: ${await p.locator('#command-input').count()}`);
     console.log(`note: ${await p.locator('#command-hidden-note').innerText()}`);
-    await p.getByRole('button', { name: 'SINH TEST', exact: true }).click();
+    await p.getByRole('button', { name: 'Sinh test', exact: true }).click();
     await p.locator('.gen-case, .gen-case--off').first().waitFor({ timeout: 120_000 });
     const item = p.locator('li', { has: p.getByText('Điền dữ liệu hợp lệ rồi gửi') }).first();
     console.log(`before: checkbox disabled = ${await item.locator('input[type=checkbox]').isDisabled()}`);
@@ -51,8 +51,8 @@ registerPhase('complete', async (ctx: Ctx) => {
     await done.locator('input[type=checkbox]').check();
     await p.getByRole('button', { name: /Lưu & chạy \(1\)/ }).click();
     await p.locator('.run-details').waitFor({ timeout: 180_000 });
-    await p.getByText(/^(ĐẠT|PASS)$/).first().waitFor({ timeout: 180_000 }).catch(() => {});
-    await ctx.shot(p, 'generate-complete-run', { element: '.main-layout' });
+    await p.getByText(/^(Đạt|PASS)$/).first().waitFor({ timeout: 180_000 }).catch(() => {});
+    await ctx.shot(p, 'generate-complete-run', { element: '.run-page' });
     console.log(`run details: ${(await p.locator('.run-details').innerText()).split('\n').slice(0, 12).join(' | ')}`);
     await p.close();
   } finally {

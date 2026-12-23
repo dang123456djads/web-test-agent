@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import StageFlow, { type Stage } from './StageFlow'
 import './ExploreTab.css'
 
 // "Khám phá" tab: start a site-map crawl with budgets (POST /api/explore),
@@ -50,6 +51,15 @@ const REASON_VI: Record<string, string> = {
 }
 const STOP_VI: Record<string, string> = { frontier_exhausted: 'đã khám phá hết', max_pages: 'đủ số trang', max_actions: 'hết số thao tác', max_seconds: 'hết thời gian', guard_halted: 'lớp an toàn dừng' }
 
+const EXPLORE_STAGES: Stage[] = [
+  { key: 'open', name: 'Mở trang', text: 'Chỉ những trang trong danh sách cho phép' },
+  { key: 'walk', name: 'Đi theo liên kết', text: 'Trong giới hạn số trang, độ sâu, thời gian' },
+  { key: 'forms', name: 'Tìm form', text: 'Ghi các ô nhập và ràng buộc của chúng' },
+  { key: 'suggest', name: 'Gợi ý kiểm thử', text: 'Bạn chọn mục nào sẽ được sinh test' },
+]
+
+const VIA_VI: Record<string, string> = { start: 'bắt đầu', link: 'liên kết', click: 'bấm' }
+
 const BUDGET_FIELDS: { key: keyof Budgets; label: string; min: number; max: number }[] = [
   { key: 'maxPages', label: 'Số trang tối đa', min: 1, max: 50 },
   { key: 'maxDepth', label: 'Độ sâu', min: 0, max: 5 },
@@ -87,7 +97,7 @@ function StateTree({ states, parent, depth }: { states: State[]; parent: string 
     <ul className="ex-tree">
       {kids.map(s => (
         <li key={s.stateId}>
-          <span className={`ex-via ex-via--${s.via.kind}`}>{s.via.kind === 'start' ? 'bắt đầu' : s.via.kind === 'link' ? 'liên kết' : 'bấm'}</span>{' '}
+          <span className={`ex-via ex-via--${s.via.kind}`}>{VIA_VI[s.via.kind] ?? s.via.kind}</span>{' '}
           <strong>{s.headings[0]?.text || s.title || s.url}</strong>
           {s.via.label && <span className="ex-muted"> ← "{s.via.label}"</span>}
           <div className="ex-muted mono ex-url">{s.url}</div>
@@ -184,7 +194,7 @@ export default function ExploreTab({ defaultUrl, onRunsStarted }: { defaultUrl: 
   return (
     <div className="main-layout explore-layout">
       <section className="panel" aria-labelledby="ex-start-title">
-        <h2 id="ex-start-title" className="panel__label"><span className="panel__index">01</span>Khám phá trang</h2>
+        <h2 id="ex-start-title" className="panel__label">Khám phá trang</h2>
         <form className="new-run-form" onSubmit={start}>
           <div className="form-group">
             <label htmlFor="ex-url">URL bắt đầu</label>
@@ -199,15 +209,22 @@ export default function ExploreTab({ defaultUrl, onRunsStarted }: { defaultUrl: 
               </div>
             ))}
           </div>
-          <p className="ex-muted">Chỉ khám phá origin trong danh sách cho phép, chỉ cùng origin; bỏ qua nút nguy hiểm; không gửi form trên site không phải của dự án; không gọi AI.</p>
-          <button type="submit" className="btn btn--primary btn--block" disabled={running || !url.trim()}>{running ? 'ĐANG KHÁM PHÁ…' : 'BẮT ĐẦU KHÁM PHÁ'}</button>
+          <p className="ex-muted">Agent bỏ qua nút nguy hiểm, không gửi form trên trang không thuộc dự án và không gọi AI.</p>
+          <button type="submit" className="btn btn--primary btn--block" disabled={running || !url.trim()}>{running ? 'Đang khám phá…' : 'Bắt đầu khám phá'}</button>
           {error && <div className="error-message" role="alert"><strong>Lỗi:</strong> {error}</div>}
         </form>
       </section>
 
+      {!exploreId && (
+        <section className="stage stage--card" aria-labelledby="ex-intro-title">
+          <h2 id="ex-intro-title" className="ex-intro__title">Agent tự đi qua trang web và lập bản đồ</h2>
+          <StageFlow stages={EXPLORE_STAGES} label="Các bước khám phá" />
+        </section>
+      )}
+
       {exploreId && (
         <section className="panel" aria-labelledby="ex-progress-title">
-          <h2 id="ex-progress-title" className="panel__label"><span className="panel__index">02</span>Tiến trình</h2>
+          <h2 id="ex-progress-title" className="panel__label">Tiến trình</h2>
           <div className="ex-meters">
             <Meter label="Trang" used={map?.used.pages ?? lastUsed?.pages ?? 0} max={budgets.maxPages} />
             <Meter label="Thao tác" used={map?.used.actions ?? lastUsed?.actions ?? 0} max={budgets.maxActions} />
@@ -217,7 +234,7 @@ export default function ExploreTab({ defaultUrl, onRunsStarted }: { defaultUrl: 
             {progress.length === 0 && <div className="log-empty">Đang chờ…</div>}
             {progress.map((p, i) => (
               <div key={i} className="log-line">
-                <span className="log-time">[{p.time ? new Date(p.time).toLocaleTimeString() : '?'}]</span>
+                <span className="log-time">[{p.time ? new Date(p.time).toLocaleTimeString('vi-VN') : '?'}]</span>
                 <span className={`log-msg level-${p.level || 'info'}`}>{p.msg}</span>
               </div>
             ))}
@@ -228,7 +245,7 @@ export default function ExploreTab({ defaultUrl, onRunsStarted }: { defaultUrl: 
 
       {map && ex && (
         <section className="panel explore-result" aria-labelledby="ex-result-title">
-          <h2 id="ex-result-title" className="panel__label"><span className="panel__index">03</span>Kết quả khám phá</h2>
+          <h2 id="ex-result-title" className="panel__label">Kết quả khám phá</h2>
           <div className="rd-cards">
             <div className="rd-card"><b>{map.used.pages}</b><span>Trang</span></div>
             <div className="rd-card"><b>{map.used.states}</b><span>Trạng thái ({map.duplicateStates} trùng)</span></div>
@@ -260,7 +277,7 @@ export default function ExploreTab({ defaultUrl, onRunsStarted }: { defaultUrl: 
                     <tr key={s.stateId}>
                       <td className="mono">{s.depth}</td>
                       <td><strong>{s.headings[0]?.text || s.title}</strong><div className="ex-muted mono ex-url">{s.url}</div></td>
-                      <td>{s.via.kind}{s.via.label ? ` "${s.via.label}"` : ''}</td>
+                      <td>{VIA_VI[s.via.kind] ?? s.via.kind}{s.via.label ? ` "${s.via.label}"` : ''}</td>
                       <td className="mono">{s.formIds.length}</td>
                     </tr>
                   ))}
@@ -329,7 +346,7 @@ export default function ExploreTab({ defaultUrl, onRunsStarted }: { defaultUrl: 
           </div>
           {started && (
             <div className="ex-started" role="status">
-              <p><strong>Đã bắt đầu {started.runs.length} lượt chạy</strong> (chế độ {started.mode === 'library' ? 'chỉ thư viện' : 'thư viện trước, AI khi cần'}). Xem kết quả ở tab "Kiểm thử".</p>
+              <p><strong>Đã bắt đầu {started.runs.length} lượt chạy</strong> (chế độ {started.mode === 'library' ? 'chỉ thư viện' : 'thư viện trước, AI khi cần'}). Xem kết quả ở trang “Lịch sử”.</p>
               <ul>{started.runs.map(r => <li key={r.runId}>{r.objective} <span className="ex-muted mono">{r.runId.slice(0, 8)}</span></li>)}</ul>
               {started.refused.length > 0 && <ul>{started.refused.map(r => <li key={r.targetId} className="error-text">Không chạy: {r.reason}</li>)}</ul>}
             </div>

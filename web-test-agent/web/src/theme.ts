@@ -1,95 +1,53 @@
-import { useCallback, useState } from 'react'
-import { flushSync } from 'react-dom'
+import { useCallback, useEffect, useState } from 'react'
 
-// Theme state lives on <html data-theme>. index.html sets it before first
-// paint (saved choice, else prefers-color-scheme); this hook reads it back.
+// Theme lives on <html data-theme> (set before first paint by index.html);
+// presentation mode on <html data-present>: larger type and full screen.
 
 export type Theme = 'light' | 'dark'
 
-export interface Point {
-  x: number
-  y: number
-}
-
-const STORAGE_KEY = 'wta-theme'
-const REVEAL_MS = 650
-
-type ViewTransitionDocument = Document & {
-  startViewTransition?: (update: () => void) => { ready: Promise<void>; finished: Promise<void> }
-}
-
-function readTheme(): Theme {
-  return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
-}
-
-function applyTheme(theme: Theme) {
-  document.documentElement.setAttribute('data-theme', theme)
-  try {
-    localStorage.setItem(STORAGE_KEY, theme)
-  } catch {
-    // storage unavailable (private mode, blocked site data): keep in-memory only
-  }
-}
-
-function prefersReducedMotion(): boolean {
-  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
-}
+const STORAGE_KEY = 'wta-theme-2'
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(readTheme)
-
-  /**
-   * Switch theme. With an origin (the lamp bulb) and View Transitions
-   * support, light spreads from that point as a growing circle (or
-   * retreats into it when switching off); otherwise the CSS colour
-   * transitions do a plain cross-fade.
-   */
-  const toggle = useCallback(
-    (origin?: Point) => {
-      const next: Theme = theme === 'dark' ? 'light' : 'dark'
-      const doc = document as ViewTransitionDocument
-      const commit = () => {
-        applyTheme(next)
-        flushSync(() => setTheme(next))
-      }
-
-      if (!origin || !doc.startViewTransition || prefersReducedMotion()) {
-        commit()
-        return
-      }
-
-      const root = document.documentElement
-      const turningOn = next === 'light'
-      root.classList.add('theme-switching', turningOn ? 'theme-switching--on' : 'theme-switching--off')
-      const transition = doc.startViewTransition(commit)
-
-      transition.ready
-        .then(() => {
-          const radius = Math.hypot(
-            Math.max(origin.x, window.innerWidth - origin.x),
-            Math.max(origin.y, window.innerHeight - origin.y)
-          )
-          const small = `circle(0px at ${origin.x}px ${origin.y}px)`
-          const full = `circle(${radius}px at ${origin.x}px ${origin.y}px)`
-          root.animate(
-            { clipPath: turningOn ? [small, full] : [full, small] },
-            {
-              duration: REVEAL_MS,
-              easing: turningOn ? 'cubic-bezier(0.2, 0.7, 0.2, 1)' : 'cubic-bezier(0.5, 0, 0.75, 0)',
-              pseudoElement: turningOn ? '::view-transition-new(root)' : '::view-transition-old(root)',
-            }
-          )
-        })
-        .catch(() => {
-          /* transition skipped: theme is already committed */
-        })
-
-      transition.finished.finally(() => {
-        root.classList.remove('theme-switching', 'theme-switching--on', 'theme-switching--off')
-      })
-    },
-    [theme]
-  )
-
+  const [theme, setTheme] = useState<Theme>(() => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'))
+  const toggle = useCallback(() => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.setAttribute('data-theme', next)
+    try {
+      localStorage.setItem(STORAGE_KEY, next)
+    } catch {
+      /* storage unavailable: the choice lasts for this page only */
+    }
+    setTheme(next)
+  }, [theme])
   return { theme, toggle }
+}
+
+export function usePresentation() {
+  const [presenting, setPresenting] = useState(false)
+
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-present', presenting)
+  }, [presenting])
+
+  // Esc leaves full screen without telling the page: follow it
+  useEffect(() => {
+    const onChange = () => {
+      if (!document.fullscreenElement) setPresenting(false)
+    }
+    document.addEventListener('fullscreenchange', onChange)
+    return () => document.removeEventListener('fullscreenchange', onChange)
+  }, [])
+
+  const toggle = useCallback(() => {
+    if (presenting) {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
+      setPresenting(false)
+    } else {
+      setPresenting(true)
+      // Refused full screen still leaves the larger type on
+      document.documentElement.requestFullscreen?.().catch(() => {})
+    }
+  }, [presenting])
+
+  return { presenting, toggle }
 }

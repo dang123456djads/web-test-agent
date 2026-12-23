@@ -1,0 +1,141 @@
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 1rem 2rem;
+  margin: 0;
+}
+
+.figures > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.figures dt {
+  color: var(--text-muted);
+}
+
+.figures dd {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.basis {
+  margin: 0.6rem 0 1.5rem;
+  color: var(--text-muted);
+}
+
+.cell-action {
+  text-align: right !important;
+}
+
+.history__more {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 2rem 3rem;
+  margin-top: 2.5rem;
+}
+
+.section-title {
+  margin: 0 0 0.8rem;
+  font-size: 1.2rem;
+}
+
+.section-title + .basis {
+  margin: -0.4rem 0 1rem;
+}
+
+.pass-chart {
+  margin: 0;
+}
+
+.pass-chart__plot {
+  display: flex;
+  gap: 0.75rem;
+  height: 13rem;
+  padding-bottom: 0.2rem;
+}
+
+.pass-chart__col {
+  position: relative;
+  display: flex;
+  flex: 0 1 3.2rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.pass-chart__track {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  width: min(1.5rem, 100%);
+  background: var(--accent-soft);
+  border-radius: 4px 4px 0 0;
+}
+
+.pass-chart__fill {
+  width: 100%;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+}
+
+.pass-chart__value {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pass-chart__tip {
+  position: absolute;
+  bottom: calc(100% - 3rem);
+  left: 0;
+  z-index: 2;
+  display: none;
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.875rem;
+  color: var(--bg);
+  background: var(--text);
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+
+.pass-chart__col:hover .pass-chart__tip,
+.pass-chart__col:focus-visible .pass-chart__tip {
+  display: block;
+}
+
+.pass-chart figcaption {
+  margin-top: 0.7rem;
+  color: var(--text-muted);
+}
+
+.heal-log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heal-log li {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.heal-log p {
+  margin: 0;
+}
+
+.heal-log__change {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.heal-log__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  color: var(--text-muted);
+}

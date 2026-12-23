@@ -1,0 +1,802 @@
+{
+ "rq1": {
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "generations": 3,
+  "sets": [
+   {
+    "key": "detailed",
+    "total": 93,
+    "valid": 65,
+    "observable": 36,
+    "features": [
+     {
+      "feature": "counter",
+      "observable": 0,
+      "weak": 18,
+      "invalid": 0,
+      "total": 18
+     },
+     {
+      "feature": "login",
+      "observable": 15,
+      "weak": 0,
+      "invalid": 6,
+      "total": 21
+     },
+     {
+      "feature": "logout",
+      "observable": 9,
+      "weak": 5,
+      "invalid": 4,
+      "total": 18
+     },
+     {
+      "feature": "navigation",
+      "observable": 0,
+      "weak": 0,
+      "invalid": 18,
+      "total": 18
+     },
+     {
+      "feature": "role-selection",
+      "observable": 12,
+      "weak": 6,
+      "invalid": 0,
+      "total": 18
+     }
+    ]
+   },
+   {
+    "key": "vague",
+    "total": 85,
+    "valid": 82,
+    "observable": 33,
+    "features": [
+     {
+      "feature": "counter",
+      "observable": 0,
+      "weak": 11,
+      "invalid": 0,
+      "total": 11
+     },
+     {
+      "feature": "login",
+      "observable": 21,
+      "weak": 6,
+      "invalid": 0,
+      "total": 27
+     },
+     {
+      "feature": "logout",
+      "observable": 6,
+      "weak": 9,
+      "invalid": 0,
+      "total": 15
+     },
+     {
+      "feature": "navigation",
+      "observable": 6,
+      "weak": 15,
+      "invalid": 0,
+      "total": 21
+     },
+     {
+      "feature": "role-selection",
+      "observable": 0,
+      "weak": 8,
+      "invalid": 3,
+      "total": 11
+     }
+    ]
+   }
+  ]
+ },
+ "rq2": {
+  "model": "claude-opus-5-6",
+  "repeats": 3,
+  "threshold": 0.75,
+  "totals": {
+   "none": 0,
+   "heuristic": 14,
+   "llm": 20
+  },
+  "controls": 2,
+  "cases": [
+   {
+    "id": "btn_id_renamed",
+    "title": "Đổi id nút Đăng nhập",
+    "change": "#login-btn → #submit-login",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": true,
+    "llm": true,
+    "llmCalled": false
+   },
+   {
+    "id": "email_id_renamed",
+    "title": "Đổi id ô Email",
+    "change": "#email → #user-email (label[for] cập nhật theo)",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": true,
+    "llm": true,
+    "llmCalled": false
+   },
+   {
+    "id": "password_name_changed",
+    "title": "Đổi name ô Password",
+    "change": "name=\"password\" → name=\"pwd\"",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": true,
+    "llm": true,
+    "llmCalled": false
+   },
+   {
+    "id": "btn_class_renamed",
+    "title": "Đổi class nút Đăng nhập",
+    "change": ".btn-primary → .btn-auth",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": true,
+    "llm": true,
+    "llmCalled": false
+   },
+   {
+    "id": "logout_testid_removed",
+    "title": "Xoá data-testid nút Đăng xuất",
+    "change": "bỏ data-testid=\"logout\"",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": true,
+    "llm": true,
+    "llmCalled": false
+   },
+   {
+    "id": "increment_id_renamed",
+    "title": "Đổi id nút tăng counter",
+    "change": "#increment-btn → #counter-plus",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": true,
+    "llm": true,
+    "llmCalled": false
+   },
+   {
+    "id": "email_type_changed",
+    "title": "Đổi type ô Email",
+    "change": "type=\"email\" → type=\"text\"",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": true,
+    "llm": true,
+    "llmCalled": false
+   },
+   {
+    "id": "btn_text_changed",
+    "title": "Đổi chữ trên nút Đăng nhập",
+    "change": "text \"Đăng nhập\" → \"Sign in\"",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": true,
+    "llm": true,
+    "llmCalled": false
+   },
+   {
+    "id": "about_link_text_changed",
+    "title": "Việt hoá link About",
+    "change": "text \"About\" → \"Giới thiệu\"",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": true,
+    "llm": true,
+    "llmCalled": false
+   },
+   {
+    "id": "email_placeholder_changed",
+    "title": "Đổi placeholder ô Email",
+    "change": "placeholder \"admin@example.com\" → \"you@company.com\"",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": true,
+    "llm": true,
+    "llmCalled": false
+   },
+   {
+    "id": "aria_label_changed",
+    "title": "Đổi aria-label nút Đăng nhập",
+    "change": "aria-label \"Đăng nhập\" → \"Submit credentials\"",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": true,
+    "llm": true,
+    "llmCalled": false
+   },
+   {
+    "id": "btn_wrapped",
+    "title": "Bọc nút Đăng nhập trong container",
+    "change": "button được đặt vào <div class=\"form-actions\">",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": true,
+    "llm": true,
+    "llmCalled": false
+   },
+   {
+    "id": "btn_tag_changed",
+    "title": "Đổi thẻ nút Đăng nhập",
+    "change": "<button> → <div role=\"button\">",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": true,
+    "llm": true,
+    "llmCalled": false
+   },
+   {
+    "id": "hidden_duplicate_email",
+    "title": "Thêm input ẩn trùng name email",
+    "change": "chèn <input type=\"hidden\" name=\"email\">",
+    "breakage": "multiple_match",
+    "none": false,
+    "heuristic": true,
+    "llm": true,
+    "llmCalled": false
+   },
+   {
+    "id": "select_id_renamed",
+    "title": "Đổi id dropdown vai trò",
+    "change": "#role-select → #user-role (label[for] cập nhật theo)",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": false,
+    "llm": true,
+    "llmCalled": true
+   },
+   {
+    "id": "btn_text_and_aria_changed",
+    "title": "Đổi cả text và aria-label nút Đăng nhập",
+    "change": "text + aria-label → \"Sign in\"",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": false,
+    "llm": true,
+    "llmCalled": true
+   },
+   {
+    "id": "logout_text_changed",
+    "title": "Đổi chữ nút Đăng xuất",
+    "change": "text \"Đăng xuất\" → \"Thoát\"",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": false,
+    "llm": true,
+    "llmCalled": true
+   },
+   {
+    "id": "decoy_duplicate_login_btn",
+    "title": "Thêm nút \"Đăng nhập\" SSO giống hệt",
+    "change": "#login-btn → #login-submit; chèn nút SSO cùng text \"Đăng nhập\" phía trước (bấm vào báo lỗi)",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": false,
+    "llm": true,
+    "llmCalled": true
+   },
+   {
+    "id": "login_btn_rewritten",
+    "title": "Viết lại toàn bộ nút Đăng nhập",
+    "change": "id → btn-x9, class → c-1, text → \"Tiếp tục\", bỏ aria-label",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": false,
+    "llm": true,
+    "llmCalled": true
+   },
+   {
+    "id": "email_rewritten",
+    "title": "Viết lại toàn bộ ô Email",
+    "change": "id → f-1, name → f1, type → text, bỏ placeholder, label → \"Tài khoản\"",
+    "breakage": "missing",
+    "none": false,
+    "heuristic": false,
+    "llm": true,
+    "llmCalled": true
+   },
+   {
+    "id": "inputs_reordered",
+    "title": "Đảo thứ tự ô Email và Password",
+    "change": "label + input Password chuyển lên trước Email",
+    "breakage": "wrong_element",
+    "none": false,
+    "heuristic": false,
+    "llm": false,
+    "llmCalled": false
+   },
+   {
+    "id": "nav_links_reordered",
+    "title": "Đảo thứ tự link About / Settings",
+    "change": "link Settings chuyển lên trước About",
+    "breakage": "wrong_element",
+    "none": false,
+    "heuristic": false,
+    "llm": false,
+    "llmCalled": false
+   },
+   {
+    "id": "decoy_takes_old_id",
+    "title": "Nút khác chiếm id cũ",
+    "change": "#login-btn → #login-submit; nút \"Quên mật khẩu?\" mới nhận id login-btn",
+    "breakage": "wrong_element",
+    "none": false,
+    "heuristic": false,
+    "llm": false,
+    "llmCalled": false
+   }
+  ]
+ },
+ "rq3": {
+  "runs": 13884,
+  "sets": {
+   "detailed": {
+    "detected": 17,
+    "total": 25,
+    "scenarios": 93,
+    "valid": 65,
+    "falseAlarms": 28
+   },
+   "vague": {
+    "detected": 15,
+    "total": 25,
+    "scenarios": 85,
+    "valid": 82,
+    "falseAlarms": 3
+   }
+  },
+  "masking": {
+   "pairs": 717,
+   "masked": 0
+  },
+  "defects": [
+   {
+    "id": "empty_accepted",
+    "title": "Chấp nhận đăng nhập khi bỏ trống cả hai ô",
+    "expected": "Bỏ trống email và mật khẩu thì hiện lỗi \"Vui lòng nhập đầy đủ email và mật khẩu.\"",
+    "actual": "Vào thẳng Dashboard",
+    "category": "validation",
+    "feature": "login",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": true,
+     "miss": null
+    }
+   },
+   {
+    "id": "empty_password_accepted",
+    "title": "Chấp nhận email đúng với mật khẩu trống",
+    "expected": "Mật khẩu trống thì hiện lỗi yêu cầu nhập đầy đủ",
+    "actual": "Email đúng + mật khẩu trống vẫn vào Dashboard",
+    "category": "validation",
+    "feature": "login",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": true,
+     "miss": null
+    }
+   },
+   {
+    "id": "email_not_checked",
+    "title": "Không kiểm tra email",
+    "expected": "Email sai thì hiện \"Email hoặc mật khẩu không đúng.\"",
+    "actual": "Email bất kỳ (khác rỗng) + mật khẩu đúng vẫn đăng nhập được",
+    "category": "validation",
+    "feature": "login",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": true,
+     "miss": null
+    }
+   },
+   {
+    "id": "password_not_checked",
+    "title": "Không kiểm tra mật khẩu",
+    "expected": "Mật khẩu sai thì hiện \"Email hoặc mật khẩu không đúng.\"",
+    "actual": "Email đúng + mật khẩu bất kỳ (khác rỗng) vẫn đăng nhập được",
+    "category": "validation",
+    "feature": "login",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": true,
+     "miss": null
+    }
+   },
+   {
+    "id": "password_prefix_match",
+    "title": "So khớp mật khẩu theo tiền tố",
+    "expected": "Chỉ đúng mật khẩu \"password123\" mới đăng nhập được",
+    "actual": "Mật khẩu là tiền tố của mật khẩu đúng (vd. \"password\") cũng được chấp nhận",
+    "category": "validation",
+    "feature": "login",
+    "detailed": {
+     "detected": false,
+     "miss": "M5b"
+    },
+    "vague": {
+     "detected": true,
+     "miss": null
+    }
+   },
+   {
+    "id": "valid_shows_error",
+    "title": "Tài khoản đúng nhưng báo lỗi",
+    "expected": "Tài khoản đúng thì vào Dashboard, không có thông báo lỗi",
+    "actual": "Hiện \"Đăng nhập thất bại.\" và ở lại trang Login",
+    "category": "feedback",
+    "feature": "login",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": true,
+     "miss": null
+    }
+   },
+   {
+    "id": "invalid_silent",
+    "title": "Sai tài khoản nhưng không báo lỗi",
+    "expected": "Sai email/mật khẩu thì hiện thông báo lỗi",
+    "actual": "Không hiện gì, người dùng không biết đã thất bại",
+    "category": "feedback",
+    "feature": "login",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": true,
+     "miss": null
+    }
+   },
+   {
+    "id": "wrong_error_text",
+    "title": "Sai nội dung thông báo lỗi",
+    "expected": "Sai mật khẩu thì hiện \"Email hoặc mật khẩu không đúng.\"",
+    "actual": "Hiện nhầm \"Vui lòng nhập đầy đủ email và mật khẩu.\"",
+    "category": "feedback",
+    "feature": "login",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": false,
+     "miss": "M5a"
+    }
+   },
+   {
+    "id": "empty_error_missing",
+    "title": "Bỏ trống ô nhưng không báo lỗi",
+    "expected": "Bỏ trống thì hiện lỗi yêu cầu nhập đầy đủ",
+    "actual": "Không hiện gì, vẫn ở trang Login",
+    "category": "feedback",
+    "feature": "login",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": true,
+     "miss": null
+    }
+   },
+   {
+    "id": "success_with_error_toast",
+    "title": "Đăng nhập thành công kèm thông báo lỗi giả",
+    "expected": "Vào Dashboard không có thông báo lỗi nào",
+    "actual": "Vào Dashboard nhưng có thêm toast lỗi role=\"alert\"",
+    "category": "feedback",
+    "feature": "login",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": true,
+     "miss": null
+    }
+   },
+   {
+    "id": "role_message_hidden",
+    "title": "Chọn vai trò không có xác nhận",
+    "expected": "Chọn vai trò thì hiện \"Đã chọn vai trò: <vai trò>\"",
+    "actual": "Không hiện thông báo xác nhận",
+    "category": "feedback",
+    "feature": "role",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": false,
+     "miss": "M2"
+    }
+   },
+   {
+    "id": "valid_does_nothing",
+    "title": "Nút Đăng nhập không phản hồi với tài khoản đúng",
+    "expected": "Bấm Đăng nhập với tài khoản đúng thì vào Dashboard",
+    "actual": "Không có gì xảy ra",
+    "category": "action",
+    "feature": "login",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": true,
+     "miss": null
+    }
+   },
+   {
+    "id": "double_submit_required",
+    "title": "Phải bấm Đăng nhập hai lần",
+    "expected": "Một lần bấm là đủ để xử lý đăng nhập",
+    "actual": "Lần bấm đầu tiên bị bỏ qua",
+    "category": "action",
+    "feature": "login",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": true,
+     "miss": null
+    }
+   },
+   {
+    "id": "login_btn_disabled",
+    "title": "Nút Đăng nhập bị vô hiệu hoá",
+    "expected": "Nút Đăng nhập luôn bấm được",
+    "actual": "Nút có thuộc tính disabled, không bấm được",
+    "category": "action",
+    "feature": "login",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": true,
+     "miss": null
+    }
+   },
+   {
+    "id": "enter_key_ignored",
+    "title": "Phím Enter không gửi form",
+    "expected": "Nhấn Enter ở form đăng nhập tương đương bấm nút Đăng nhập",
+    "actual": "Nhấn Enter không có tác dụng",
+    "category": "action",
+    "feature": "login",
+    "detailed": {
+     "detected": false,
+     "miss": "M5b"
+    },
+    "vague": {
+     "detected": false,
+     "miss": "M5a"
+    }
+   },
+   {
+    "id": "counter_decrement_noop",
+    "title": "Nút giảm counter không hoạt động",
+    "expected": "Bấm \"−\" thì counter giảm 1",
+    "actual": "Counter giữ nguyên",
+    "category": "action",
+    "feature": "counter",
+    "detailed": {
+     "detected": false,
+     "miss": "M2"
+    },
+    "vague": {
+     "detected": false,
+     "miss": "M2"
+    }
+   },
+   {
+    "id": "logout_noop",
+    "title": "Nút Đăng xuất không hoạt động",
+    "expected": "Bấm Đăng xuất thì quay về trang Login",
+    "actual": "Vẫn ở Dashboard",
+    "category": "action",
+    "feature": "logout",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": true,
+     "miss": null
+    }
+   },
+   {
+    "id": "counter_increment_by_two",
+    "title": "Counter tăng sai bước",
+    "expected": "Bấm \"+\" thì counter tăng 1",
+    "actual": "Counter tăng 2",
+    "category": "state",
+    "feature": "counter",
+    "detailed": {
+     "detected": false,
+     "miss": "M2"
+    },
+    "vague": {
+     "detected": false,
+     "miss": "M2"
+    }
+   },
+   {
+    "id": "counter_not_reset_on_logout",
+    "title": "Counter không reset khi đăng xuất",
+    "expected": "Đăng xuất rồi đăng nhập lại thì counter về 0",
+    "actual": "Counter giữ giá trị của phiên trước",
+    "category": "state",
+    "feature": "counter",
+    "detailed": {
+     "detected": false,
+     "miss": "M2"
+    },
+    "vague": {
+     "detected": false,
+     "miss": "M2"
+    }
+   },
+   {
+    "id": "role_message_wrong_value",
+    "title": "Hiển thị sai vai trò đã chọn",
+    "expected": "Thông báo hiện đúng vai trò vừa chọn",
+    "actual": "Luôn hiện \"admin\" bất kể chọn gì",
+    "category": "state",
+    "feature": "role",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": false,
+     "miss": "M2"
+    }
+   },
+   {
+    "id": "page_indicator_stale",
+    "title": "Chỉ báo trang hiện tại không cập nhật",
+    "expected": "\"Trang hiện tại\" phản ánh đúng trang/section đang mở",
+    "actual": "Luôn hiển thị \"login\"",
+    "category": "state",
+    "feature": "navigation",
+    "detailed": {
+     "detected": false,
+     "miss": "M2"
+    },
+    "vague": {
+     "detected": false,
+     "miss": "M2"
+    }
+   },
+   {
+    "id": "no_hash_after_login",
+    "title": "URL không chuyển sang #dashboard sau đăng nhập",
+    "expected": "Đăng nhập thành công thì URL chứa #dashboard",
+    "actual": "Dashboard hiện ra nhưng URL không đổi",
+    "category": "navigation",
+    "feature": "login",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": false,
+     "miss": "M2"
+    }
+   },
+   {
+    "id": "about_link_opens_settings",
+    "title": "Link About mở nhầm Settings",
+    "expected": "Bấm About thì hiện section \"Về chúng tôi\"",
+    "actual": "Hiện section Settings",
+    "category": "navigation",
+    "feature": "navigation",
+    "detailed": {
+     "detected": true,
+     "miss": null
+    },
+    "vague": {
+     "detected": true,
+     "miss": null
+    }
+   },
+   {
+    "id": "settings_back_noop",
+    "title": "Nút \"Quay lại Dashboard\" trong Settings không hoạt động",
+    "expected": "Bấm quay lại thì về Dashboard (URL #dashboard)",
+    "actual": "Vẫn ở Settings",
+    "category": "navigation",
+    "feature": "navigation",
+    "detailed": {
+     "detected": false,
+     "miss": "M2"
+    },
+    "vague": {
+     "detected": false,
+     "miss": "M2"
+    }
+   },
+   {
+    "id": "profile_link_dead",
+    "title": "Link Profile không mở được",
+    "expected": "Bấm \"Xem thông tin Profile\" thì hiện section Profile",
+    "actual": "Section Profile không hiện",
+    "category": "navigation",
+    "feature": "navigation",
+    "detailed": {
+     "detected": false,
+     "miss": "M2"
+    },
+    "vague": {
+     "detected": true,
+     "miss": null
+    }
+   }
+  ]
+ },
+ "sources": [
+  {
+   "path": "experiments/generated-rq3-v1.5-claude/_clean-run-2026-12-22T09-31-59-282Z.json",
+   "sha256": "ba2f006a5571"
+  },
+  {
+   "path": "reports/mutations/mutation-matrix-2026-11-08T02-09-24-352Z.json",
+   "sha256": "2285c56f6671"
+  },
+  {
+   "path": "reports/mutations-v1.7-claude/mutation-matrix-2026-12-22T15-56-53-541Z.json",
+   "sha256": "4cd1c0c110ec"
+  },
+  {
+   "path": "reports/rq3-analysis-v1.5-claude/detailed-audited/rq3-analysis-demo-site-v1.json",
+   "sha256": "d13062ee9960"
+  },
+  {
+   "path": "reports/defects-v1.5-claude/detailed/defect-matrix-2026-12-22T15-29-51-089Z.json",
+   "sha256": "2918297621b0"
+  },
+  {
+   "path": "reports/rq3-secondary-v1.5-claude/detailed/masking.json",
+   "sha256": "e96f52a9ce08"
+  },
+  {
+   "path": "reports/rq3-analysis-v1.5-claude/vague-audited/rq3-analysis-demo-site-vague-v1.json",
+   "sha256": "9beea15013ea"
+  },
+  {
+   "path": "reports/defects-v1.5-claude/vague/defect-matrix-2026-12-22T14-29-07-370Z.json",
+   "sha256": "3693e474bdc7"
+  },
+  {
+   "path": "reports/rq3-secondary-v1.5-claude/vague/masking.json",
+   "sha256": "2d4e41375173"
+  }
+ ]
+}

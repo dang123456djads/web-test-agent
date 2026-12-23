@@ -187,7 +187,7 @@ export default function GeneratePanel({ url, mode, onRunStarted }: { url: string
           : 'AI đề xuất thêm ca kiểm thử dựa trên các ca tự sinh; mọi ca đều qua validator, ca bị từ chối được sửa lại một lần.'}
       </p>
       <button type="button" className="btn btn--primary btn--block" onClick={generate} disabled={running || !url.trim()}>
-        {running ? 'ĐANG SINH TEST…' : 'SINH TEST'}
+        {running ? 'Đang sinh test…' : 'Sinh test'}
       </button>
       {error && <div className="error-message" role="alert"><strong>Lỗi:</strong> {error}</div>}
       {job?.status === 'failed' && <div className="error-message" role="alert">{job.error}</div>}

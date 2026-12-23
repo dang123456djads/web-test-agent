@@ -1,0 +1,133 @@
+/* Pipeline row: sits on the navy stage surface (.stage) */
+.flow {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.flow__stage {
+  position: relative;
+  min-width: 0;
+  padding-right: 1rem;
+}
+
+/* connector to the next stage */
+.flow__stage:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: calc(1rem - 1px);
+  left: 2.5rem;
+  right: 0.5rem;
+  height: 2px;
+  background: var(--stage-line);
+}
+
+.flow__node {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--stage-text);
+  border: 2px solid var(--stage-line);
+  border-radius: 50%;
+}
+
+.flow__name {
+  margin: 0.7rem 0 0;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--stage-text);
+}
+
+.flow__rq {
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--stage-bg);
+  background: var(--stage-mark);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.flow__text {
+  margin: 0.3rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--stage-muted);
+}
+
+.flow__stage--done .flow__node {
+  color: var(--stage-bg);
+  background: var(--stage-ok);
+  border-color: var(--stage-ok);
+}
+
+.flow__stage--done:not(:last-child)::before {
+  background: var(--stage-ok);
+}
+
+.flow__stage--active .flow__node {
+  color: var(--stage-bg);
+  background: var(--stage-mark);
+  border-color: var(--stage-mark);
+  animation: stage-pulse 1.4s ease-in-out infinite;
+}
+
+.flow__stage--failed .flow__node {
+  color: var(--stage-bg);
+  background: var(--stage-bad);
+  border-color: var(--stage-bad);
+}
+
+.flow__stage--skipped .flow__node {
+  border-style: dashed;
+}
+
+.flow__stage--skipped .flow__name {
+  color: var(--stage-muted);
+}
+
+@keyframes stage-pulse {
+  50% {
+    box-shadow: 0 0 0 0.45rem color-mix(in srgb, var(--stage-mark) 28%, transparent);
+  }
+}
+
+/* narrow surface: the row becomes a vertical list */
+@container stage (max-width: 42rem) {
+  .flow {
+    grid-auto-flow: row;
+    gap: 0.9rem;
+  }
+
+  .flow__stage {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    column-gap: 0.9rem;
+    padding-right: 0;
+  }
+
+  .flow__node {
+    grid-row: 1 / 3;
+  }
+
+  .flow__name {
+    margin-top: 0.2rem;
+  }
+
+  .flow__stage:not(:last-child)::before {
+    top: 2.3rem;
+    bottom: -0.6rem;
+    left: calc(1rem - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+}

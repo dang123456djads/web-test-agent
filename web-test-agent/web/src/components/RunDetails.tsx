@@ -86,7 +86,7 @@ interface Comparison {
   summary: string
 }
 
-const VERDICT_VI: Record<Verdict, string> = { PASS: 'ĐẠT', FAIL: 'LỖI', UNKNOWN: 'KHÔNG RÕ' }
+const VERDICT_VI: Record<Verdict, string> = { PASS: 'Đạt', FAIL: 'Lỗi', UNKNOWN: 'Không rõ' }
 const OUTCOME_VI: Record<Step['outcome'], string> = { passed: 'đạt', failed: 'lỗi', blocked: 'bị chặn', not_run: 'không chạy' }
 const RANK: Record<Verdict, number> = { FAIL: 0, UNKNOWN: 1, PASS: 2 }
 const ms = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)} s` : `${Math.round(n)} ms`)
@@ -124,7 +124,7 @@ function TestItem({ t, base, open }: { t: TestV2; base: string; open: boolean })
                   <td>{s.action}</td>
                   <td>
                     <code>{s.target}</code>
-                    {s.healed && <span className="rd-heal-tag">đã tự sửa → <code>{s.locator}</code></span>}
+                    {s.healed && <span className="rd-heal-tag">đã tìm lại → <code>{s.locator}</code></span>}
                     {s.value && <div className="rd-muted">giá trị: <code>{s.value}</code></div>}
                     {s.error && <div className="rd-error">{s.error}</div>}
                     {s.evidence && s.outcome !== 'passed' && (
@@ -154,9 +154,9 @@ function TestItem({ t, base, open }: { t: TestV2; base: string; open: boolean })
           </table>
         </div>
 
-        <h4>Assertion</h4>
+        <h4>Kiểm tra kết quả</h4>
         {t.assertions.length === 0 ? (
-          <p className="rd-muted">Test không có assertion.</p>
+          <p className="rd-muted">Kịch bản không có bước kiểm tra kết quả.</p>
         ) : (
           <div className="table-responsive">
             <table className="data-table rd-table">
@@ -180,11 +180,11 @@ function TestItem({ t, base, open }: { t: TestV2; base: string; open: boolean })
 
         {t.healing.length > 0 && (
           <>
-            <h4>Tự sửa locator (healing)</h4>
+            <h4>Tự phục hồi</h4>
             <div className="table-responsive">
               <table className="data-table rd-table">
                 <thead>
-                  <tr><th>Bước</th><th>Locator cũ → mới</th><th>Chiến lược</th><th>Ứng viên (mỗi dòng 1 phần tử)</th><th>Kết quả</th></tr>
+                  <tr><th>Bước</th><th>Vị trí cũ → mới</th><th>Chiến lược</th><th>Ứng viên (mỗi dòng 1 phần tử)</th><th>Kết quả</th></tr>
                 </thead>
                 <tbody>
                   {t.healing.map((h, i) => (
@@ -237,7 +237,7 @@ function TestItem({ t, base, open }: { t: TestV2; base: string; open: boolean })
   )
 }
 
-export default function RunDetails({ runId, finished }: { runId: string; finished: boolean }) {
+export default function RunDetails({ runId, finished, legacyHref }: { runId: string; finished: boolean; legacyHref?: string | null }) {
   const [report, setReport] = useState<ReportV2 | null>(null)
   const [files, setFiles] = useState<Files | null>(null)
   const [missing, setMissing] = useState(false)
@@ -281,7 +281,7 @@ export default function RunDetails({ runId, finished }: { runId: string; finishe
   if (missing)
     return (
       <p className="rd-missing" role="status">
-        <strong>Run này chưa có report v2.</strong> Lượt chạy này được tạo trước khi có báo cáo v2, hoặc đã dừng trước khi chạy test; xem báo cáo HTML cũ ở dòng Report phía trên nếu có.
+        <strong>Lượt chạy này không có báo cáo chi tiết.</strong> Nó được tạo từ trước khi có báo cáo chi tiết, hoặc đã dừng trước khi chạy kịch bản.{legacyHref && <> <a href={legacyHref} target="_blank" rel="noreferrer" className="report-link">Mở báo cáo HTML cũ</a></>}
       </p>
     )
   if (!report || !files) return <p className="rd-muted">Đang tải báo cáo chi tiết…</p>
@@ -295,7 +295,7 @@ export default function RunDetails({ runId, finished }: { runId: string; finishe
   return (
     <section className="run-details" aria-labelledby="run-details-title">
       <div className="rd-head">
-        <h3 id="run-details-title" className="panel__sublabel">Báo cáo chi tiết</h3>
+        <h3 id="run-details-title" className="rd-title">Báo cáo chi tiết</h3>
         <div className="rd-downloads" role="group" aria-label="Tải báo cáo">
           <a className="btn btn--secondary btn--sm" href={files.html} target="_blank" rel="noreferrer">Mở HTML</a>
           <a className="btn btn--secondary btn--sm" href={files.json} download={`report-${runId}.json`}>Tải JSON</a>
@@ -305,26 +305,26 @@ export default function RunDetails({ runId, finished }: { runId: string; finishe
       </div>
 
       <div className="rd-cards" aria-label="Tổng quan">
-        <div className="rd-card"><b>{s.total}</b><span>Tổng số test</span></div>
+        <div className="rd-card"><b>{s.total}</b><span>Kịch bản</span></div>
         <div className="rd-card rd-card--pass"><b>{s.passed}</b><span>Đạt</span></div>
         <div className="rd-card rd-card--fail"><b>{s.failed}</b><span>Lỗi</span></div>
         <div className="rd-card rd-card--unknown"><b>{s.unknown}</b><span>Không rõ</span></div>
         <div className="rd-card"><b>{s.passRate}%</b><span>Tỉ lệ đạt</span></div>
         <div className="rd-card"><b>{ms(s.durationMs)}</b><span>Thời gian</span></div>
-        <div className="rd-card rd-card--warn"><b>{s.healingCount}</b><span>Tự sửa locator ({s.healedAccepted} nhận)</span></div>
+        <div className="rd-card rd-card--warn"><b>{s.healingCount}</b><span>Lần tìm lại phần tử ({s.healedAccepted} thành công)</span></div>
         <div className="rd-card rd-card--warn"><b>{s.blockedActions}</b><span>Thao tác bị chặn</span></div>
       </div>
 
       <div className="command-examples rd-filter" role="group" aria-label="Lọc theo kết quả">
         {(['ALL', 'FAIL', 'UNKNOWN', 'PASS'] as const).map(f => (
           <button key={f} type="button" className="chip-btn" aria-pressed={filter === f} onClick={() => setFilter(f)}>
-            {f === 'ALL' ? `Tất cả (${s.total})` : `${VERDICT_VI[f].charAt(0)}${VERDICT_VI[f].slice(1).toLowerCase()} (${f === 'FAIL' ? s.failed : f === 'PASS' ? s.passed : s.unknown})`}
+            {f === 'ALL' ? `Tất cả (${s.total})` : `${VERDICT_VI[f]} (${f === 'FAIL' ? s.failed : f === 'PASS' ? s.passed : s.unknown})`}
           </button>
         ))}
       </div>
 
       <div className="rd-tests">
-        {tests.length === 0 && <p className="rd-muted">Không có test nào ở bộ lọc này.</p>}
+        {tests.length === 0 && <p className="rd-muted">Không có kịch bản nào ở bộ lọc này.</p>}
         {tests.map(t => <TestItem key={t.testCaseId + t.name} t={t} base={files.base} open={t.verdict !== 'PASS'} />)}
       </div>
 
@@ -335,7 +335,7 @@ export default function RunDetails({ runId, finished }: { runId: string; finishe
         <div className="table-responsive">
           <table className="data-table rd-table">
             <thead>
-              <tr><th>Test</th><th>Trước</th><th>Nay</th><th>Thời gian</th><th>Healing</th></tr>
+              <tr><th>Kịch bản</th><th>Trước</th><th>Nay</th><th>Thời gian</th><th>Tự phục hồi</th></tr>
             </thead>
             <tbody>
               {compare.map(c => (

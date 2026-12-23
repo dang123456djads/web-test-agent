@@ -22,12 +22,12 @@ registerPhase('badges', async (ctx: Ctx) => {
     updateRun(id, { status: 'completed', finishedAt: Date.now(), reportPath: null });
   }
   const p = await ctx.page(1280, 'light');
-  await p.goto(ctx.base + '/');
+  await p.goto(ctx.base + '/#history');
   for (const [, objective] of runs) {
     const row = p.locator('li, tr', { hasText: objective }).first();
     await row.waitFor();
     console.log(`${objective} -> badge "${await row.locator('.source-badge').first().innerText()}"`);
   }
-  await ctx.shot(p, 'run-source-badges', { element: '.main-layout' });
+  await ctx.shot(p, 'run-source-badges', { element: '.past-runs-panel' });
   await p.close();
 });

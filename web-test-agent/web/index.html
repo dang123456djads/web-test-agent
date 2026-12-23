@@ -1,32 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Patrick+Hand&family=Space+Grotesk:wght@500;600;700&display=swap"
-    />
-    <title>Web Test Agent – Research Lab</title>
+    <title>Web Test Agent – AI Agent hỗ trợ kiểm thử ứng dụng Web</title>
     <script>
-      // Set the theme before first paint to avoid a flash of the wrong theme.
-      // Saved choice wins; otherwise follow the system setting.
+      // Set the theme before first paint. Light is the default whatever the system setting is:
+      // it stays readable on a projector. No web font is loaded, so the page also works offline.
       (function () {
         var theme = null;
         try {
-          theme = localStorage.getItem('wta-theme');
+          theme = localStorage.getItem('wta-theme-2');
         } catch (e) {
           /* storage unavailable */
         }
-        if (theme !== 'light' && theme !== 'dark') {
-          theme =
-            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
       })();
     </script>
   </head>

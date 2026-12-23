@@ -167,21 +167,20 @@ Paths in this section are relative to the repository root.
 - **Mutation checks of this e2e** pass `--jest-config jest.ui-e2e.config.ts` to `tools/orchestrator/smoke/check-mutant.js`, through the same runner. Two server-side mutants in the complete endpoint of `src/server/product-gen-api.ts` were each detected (1 of 2 tests fails). UI-side regressions are not covered by them.
 - **Guard tests:** `tools/orchestrator/test/ui-e2e-config.test.js` (`jest --listTests`) checks that the default config does not list the file and the e2e config lists only it.
 
-## Dashboard UI: "Research Lab" redesign (frontend only, 2026-11-18)
+## Dashboard UI for the defense (frontend only, 2026-12-23)
 
-- **Tokens:**
-  - dark and light themes in `web/src/index.css`;
-  - fonts: Inter, Space Grotesk, JetBrains Mono and Patrick Hand, with system fallbacks.
-- **Shell:** header with the hanging-lamp theme button, greeting and sidebar.
-- **Tabs:** Tổng quan, Kiểm thử, Khám phá. The default tab stays Kiểm thử because `scripts/ui-*.ts` use it directly; `#overview` opens Tổng quan.
-- **Overview** (`web/src/components/Overview.tsx`): data from `GET /api/runs` and, for the 12 most recent finished runs, `GET /api/runs/:id/report` (report v2).
-  - KPIs, a pass-rate / failed-tests chart, recent runs, a healing log (confidence bar, 0.75 mark), the pipeline whiteboard (Planner "sắp có") and a cat whose state follows the failure rate.
-  - Each report-based figure states its basis: "trong N run gần nhất có report v2".
-  - Missing data shows "Chưa có dữ liệu".
-  - No endpoint was added. Runs created before report v2 have no report, so client calls to `/report` return 404.
-- **Run details:** a run without report v2 shows "Run này chưa có report v2".
-- **Contrast:** `node tools/check-contrast.js` checks 72 token pairs (both themes) against WCAG 4.5:1 for text and 3:1 for large text and UI elements. All pass after darkening `--border-strong`.
-- **Screenshots:** `docs/ui/*.png` were regenerated with `scripts/ui-screenshots.ts`, which uses its own temp DB.
+Replaces the "Research Lab" design (neon sign, lamp, cat, whiteboard, web fonts).
+
+- **Look:** light theme by default, dark optional; system fonts only, so it works offline; all UI text in Vietnamese.
+- **Pages:** Giới thiệu (no hash, the default), Kết quả (`#results/1..3`), Kiểm thử (`#run`), Khám phá (`#explore`), Lịch sử (`#history`).
+- **Kết quả** (`web/src/components/Results.tsx`): one square = one real scenario, UI change or seeded defect.
+  - The figures come from `web/src/data/research.json`, built from the raw result files by `node scripts/build-research-summary.js`. The file records each source with its SHA-256; `--check` fails when a source changed.
+  - The page states the limits: one app, one model, three generations, no human baseline.
+- **Kiểm thử** (`RunPage.tsx`, `run-progress.ts`): the stage row and the test list are derived from the run's own log events. A stage that was not used is shown as not used. The run goes on when another page is open.
+- **Lịch sử** (`History.tsx`): figures from the detailed reports of the 12 most recent finished runs; the basis is stated on the page.
+- **Trình chiếu:** larger type and full screen; keys 1 to 5 switch pages.
+- **Contrast:** `node tools/check-contrast.js` checks the token pairs of both themes (4.5:1 text, 3:1 large text and UI elements).
+- **Screenshots:** `docs/ui/*.png` still show the previous design until `scripts/ui-screenshots.ts` is run again.
 
 ## Phase-1 wrapper: quiet-machine guard ("máy đang rảnh")
 
