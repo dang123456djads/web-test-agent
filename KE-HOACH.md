@@ -19,7 +19,7 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 - [~] **A3** (Bạn) Đã chốt: bảo vệ tại trường, đầu năm 2027. Còn lại: ngày bảo vệ, hạn nộp báo cáo, mẫu báo cáo của trường, và có cần giảng viên ký không
 - [x] **A4** (Bạn) Người viết bộ test đối chứng: không tìm được người ngoài nhóm, dùng bộ do tác giả viết (chốt 23/12/2026, phụ lục v1.9)
 - [~] **A5** (Bạn + Claude) Tổng quan tài liệu: đã có bảng so sánh 17 bài và điểm mới (`web-test-agent/docs/related-work.md`); còn lại: bạn tự đọc 4 bài chính [1], [7], [11], [12]
-- [ ] **A6** (Bạn) Sao lưu toàn bộ thư mục dự án ra ổ khác hoặc đám mây (repo chưa push)
+- [x] **A6** (Bạn) Quyết định 23/12/2026: bỏ sao lưu riêng, chỉ push lên GitHub (đã push nhánh `tool/exploratory-sites` tới commit `0d7e187`; dữ liệu chưa commit không nằm trên đó)
 
 ## B. RQ1 – Sinh kịch bản
 
@@ -46,7 +46,7 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 - [x] **E1** (Bạn; sau: A4; kiểm: baseline-modules) Viết 10 file test từ yêu cầu (tác giả viết, có dùng AI để sửa lỗi code; không ghi giờ)
 - [x] **E2** (Claude; kiểm: addendum-v1.6) Đăng ký thay đổi RQ4: chỉ đếm số lần cần người can thiệp, không bấm giờ
 - [x] **E3** (Claude; sau: E1; kiểm: baseline-freeze) Kiểm tra trên trang sạch rồi đóng băng bộ này
-- [ ] **E4** (Claude; sau: E2, E3) Chạy bộ này một lần duy nhất (lặp 3) trên 25 lỗi và 25 thay đổi giao diện
+- [~] **E4** (Claude; sau: E2, E3) Chạy bộ này một lần duy nhất (lặp 3) trên 25 lỗi và 25 thay đổi giao diện. Đã chạy 23/12/2026 nhưng công cụ có lỗi đo (`web-test-agent/experiments/baseline-results-v1.9/LUU-Y.md`); còn lại: đăng ký bổ sung, sửa công cụ, chạy lại một lần
 - [ ] **E5** (Claude; sau: E4, D3, C4) Đặt kết quả agent cạnh bộ này cho RQ3 và RQ4; chỉ mô tả, không kết luận hơn kém (phụ lục v1.9)
 
 ## F. Phần mở rộng
@@ -54,9 +54,9 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 - [ ] **F1** (Claude; sau: D2; tuỳ chọn) Thiết kế và đăng ký thử nghiệm "tự phục hồi có che lỗi không", thêm lỗi mất hoặc thay nhầm phần tử
 - [ ] **F2** (Claude; sau: F1; tuỳ chọn) Chạy F1. Điểm quyết định: không thấy lỗi bị che thì chỉ báo cáo ngắn, không làm thêm
 - [x] **F3** (Bạn; kiểm: todomvc-freeze; tuỳ chọn) Duyệt và đóng băng 5 yêu cầu của TodoMVC
-- [~] **F4** (Claude; sau: F3, B4; tuỳ chọn) Đã thiết kế và đăng ký (`web-test-agent/docs/rq1-addendum-v1.10-todomvc.md`); còn lại: 15 lượt gọi Claude trên TodoMVC (cần bạn đồng ý), chạy trên bản sạch, báo kết quả
+- [~] **F4** (Claude; sau: F3, B4; tuỳ chọn) Đã thiết kế và đăng ký (`web-test-agent/docs/rq1-addendum-v1.10-todomvc.md`); đã gọi đủ 15 lượt Claude (34 kịch bản); còn lại: chạy trên bản sạch, báo kết quả
 - [x] **F5** (Claude; sau: D3; tuỳ chọn) Thiết kế và đăng ký thử nghiệm "cho AI thấy phần tử hiển thị giá trị" (`web-test-agent/docs/rq3-addendum-v1.8-observation.md`)
-- [~] **F6** (Claude; sau: F5; tuỳ chọn) Chạy F5: 42 lượt gọi Claude, rồi ma trận lỗi và so sánh theo quy tắc đã đăng ký
+- [~] **F6** (Claude; sau: F5; tuỳ chọn) Chạy F5: đã có kết quả (`web-test-agent/docs/results/RQ3-OBSERVATION.md`); còn lại: 3 nhãn bỏ sót cần bạn duyệt
 
 ## G. Viết và nộp
 
