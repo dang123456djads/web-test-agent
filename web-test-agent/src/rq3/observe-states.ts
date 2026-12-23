@@ -60,10 +60,10 @@ async function hashLinks(page: Page): Promise<string[]> {
 export async function observeStates(
   url: string,
   credentials: { email: string; password: string } | null,
-  mode: ObserveMode = 'states'
+  mode: ObserveMode = 'states',
+  observer: DomObserver = new DomObserver()
 ): Promise<ObservedPage> {
   const pageManager = new PageManager({ headless: true });
-  const observer = new DomObserver();
   const elements = new Map<string, CompactElement>();
   const signals = new Map<string, PageSignal>();
   const states: string[] = [];

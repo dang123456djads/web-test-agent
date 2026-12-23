@@ -13,6 +13,9 @@
 // worker has its own temp database. A unit during which the computer slept is thrown
 // away and run again, whatever its verdicts were.
 //
+// Other matrices (defaults are the secondary matrix above): --scenarios-root <dir>
+// --config <baseline|full-agent> --repeat <k>; --scenarios-root needs --out.
+//
 // Test only: --out <dir> --first-defects <k> --first-scenarios <k>
 // ============================================================
 
@@ -28,8 +31,6 @@ import { computeDefectMetrics, DefectRunRecord } from '../src/defects/defect-met
 import { writeDefectReport } from '../src/defects/defect-report';
 import { runDefectMatrix } from '../src/defects/defect-runner';
 
-const REPEAT = 2;
-const CONFIG = 'full-agent' as const;
 const SETS: Record<string, string> = { detailed: 'demo-site-v1', vague: 'demo-site-vague-v1' };
 const SLEEP_GAP_MS = 60_000;
 
@@ -43,12 +44,17 @@ const opt = (name: string): string | undefined => {
 const out = opt('--out');
 const firstDefects = opt('--first-defects');
 const firstScenarios = opt('--first-scenarios');
+const scenariosRoot = opt('--scenarios-root');
+const REPEAT = Number(opt('--repeat') ?? 2);
+const CONFIG = (opt('--config') ?? 'full-agent') as 'baseline' | 'full-agent';
+if (!(Number.isInteger(REPEAT) && REPEAT >= 1) || !['baseline', 'full-agent'].includes(CONFIG)) throw new Error('bad --repeat or --config');
+if (scenariosRoot && !out) throw new Error('--scenarios-root needs --out');
 const [mode, set, shard] = argv;
 if (!['run', 'merge'].includes(mode) || !SETS[set]) throw new Error('usage: run <detailed|vague> <i>/<n> | merge <detailed|vague>');
 if ((firstDefects || firstScenarios) && !out) throw new Error('--first-* is for tests and needs --out');
 
-const scenariosPath = `experiments/generated-rq3-v1.5-claude/${SETS[set]}`;
-const outputDir = path.join(out ?? 'reports/defects-v1.5-claude', `${set}-full-agent`);
+const scenariosPath = `${scenariosRoot ?? 'experiments/generated-rq3-v1.5-claude'}/${SETS[set]}`;
+const outputDir = path.join(out ?? 'reports/defects-v1.5-claude', `${set}-${CONFIG}`);
 const partsDir = path.join(outputDir, '_parts');
 const defects = selectDefects().slice(0, firstDefects ? Number(firstDefects) : undefined);
 const scenarios = loadDefectScenarios(scenariosPath).slice(0, firstScenarios ? Number(firstScenarios) : undefined);
@@ -74,7 +80,7 @@ async function run(): Promise<void> {
   const [i, n] = (shard ?? '0/1').split('/').map(Number);
   if (!(i >= 0 && i < n)) throw new Error(`bad worker number ${shard}`);
   fs.mkdirSync(partsDir, { recursive: true });
-  const all = [1, 2].flatMap((repeat) => scenarios.map((scenario) => ({ repeat, scenario })));
+  const all = Array.from({ length: REPEAT }, (_, k) => k + 1).flatMap((repeat) => scenarios.map((scenario) => ({ repeat, scenario })));
   const mine = all.filter((_, index) => index % n === i);
   const saved = savedUnits();
   const todo = mine.filter((u) => !saved.has(key({ repeat: u.repeat, scenarioId: u.scenario.id })));

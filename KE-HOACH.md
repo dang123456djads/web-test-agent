@@ -55,6 +55,8 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 - [ ] **F2** (Claude; sau: F1; tuỳ chọn) Chạy F1. Điểm quyết định: không thấy lỗi bị che thì chỉ báo cáo ngắn, không làm thêm
 - [ ] **F3** (Bạn; kiểm: todomvc-freeze; tuỳ chọn) Duyệt và đóng băng 5 yêu cầu của TodoMVC
 - [ ] **F4** (Claude; sau: F3, B4; tuỳ chọn) Đăng ký rồi sinh 15 lượt RQ1 trên TodoMVC, chạy trên bản sạch
+- [x] **F5** (Claude; sau: D3; tuỳ chọn) Thiết kế và đăng ký thử nghiệm "cho AI thấy phần tử hiển thị giá trị" (`web-test-agent/docs/rq3-addendum-v1.8-observation.md`)
+- [ ] **F6** (Claude; sau: F5; tuỳ chọn) Chạy F5: 42 lượt gọi Claude, rồi ma trận lỗi và so sánh theo quy tắc đã đăng ký
 
 ## G. Viết và nộp
 
