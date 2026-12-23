@@ -17,7 +17,7 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 ## A. Chốt phạm vi và nền tảng
 
 - [ ] **A3** (Bạn) Chốt giải thưởng hoặc hội thảo, điền hạn nộp ở đầu file này; xem thể lệ có bắt buộc giảng viên ký xác nhận không
-- [ ] **A4** (Bạn) Tìm người viết bộ test đối chứng: biết Playwright, chưa biết danh sách lỗi
+- [ ] **A4** (Bạn) Tìm người viết bộ test đối chứng: biết Playwright, chưa biết danh sách lỗi (tin nhắn mẫu và cách làm: `tools/baseline-runner/TIM-NGUOI-VIET.md`; chỉ gửi `baseline-kit/goi-nguoi-viet.zip`)
 - [~] **A5** (Bạn + Claude) Tổng quan tài liệu: đã có bảng so sánh 17 bài và điểm mới (`web-test-agent/docs/related-work.md`); còn lại: bạn tự đọc 4 bài chính [1], [7], [11], [12]
 - [ ] **A6** (Bạn) Sao lưu toàn bộ thư mục dự án ra ổ khác hoặc đám mây (repo chưa push)
 
@@ -56,7 +56,7 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 - [ ] **F3** (Bạn; kiểm: todomvc-freeze; tuỳ chọn) Duyệt và đóng băng 5 yêu cầu của TodoMVC
 - [ ] **F4** (Claude; sau: F3, B4; tuỳ chọn) Đăng ký rồi sinh 15 lượt RQ1 trên TodoMVC, chạy trên bản sạch
 - [x] **F5** (Claude; sau: D3; tuỳ chọn) Thiết kế và đăng ký thử nghiệm "cho AI thấy phần tử hiển thị giá trị" (`web-test-agent/docs/rq3-addendum-v1.8-observation.md`)
-- [ ] **F6** (Claude; sau: F5; tuỳ chọn) Chạy F5: 42 lượt gọi Claude, rồi ma trận lỗi và so sánh theo quy tắc đã đăng ký
+- [~] **F6** (Claude; sau: F5; tuỳ chọn) Chạy F5: 42 lượt gọi Claude, rồi ma trận lỗi và so sánh theo quy tắc đã đăng ký
 
 ## G. Viết và nộp
 
