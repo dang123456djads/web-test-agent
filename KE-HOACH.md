@@ -18,7 +18,7 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 
 - [ ] **A3** (Bạn) Chốt giải thưởng hoặc hội thảo, điền hạn nộp ở đầu file này; xem thể lệ có bắt buộc giảng viên ký xác nhận không
 - [ ] **A4** (Bạn) Tìm người viết bộ test đối chứng: biết Playwright, chưa biết danh sách lỗi
-- [ ] **A5** (Bạn + Claude) Tổng quan tài liệu: đọc toàn văn Malhotra 2026 và các bài liên quan, lập bảng so sánh, chốt điểm mới
+- [~] **A5** (Bạn + Claude) Tổng quan tài liệu: đã có bảng so sánh 17 bài và điểm mới (`web-test-agent/docs/related-work.md`); còn lại: bạn tự đọc 4 bài chính [1], [7], [11], [12]
 - [ ] **A6** (Bạn) Sao lưu toàn bộ thư mục dự án ra ổ khác hoặc đám mây (repo chưa push)
 
 ## B. RQ1 – Sinh kịch bản
