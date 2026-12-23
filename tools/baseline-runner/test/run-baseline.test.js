@@ -128,6 +128,49 @@ test('a defect or mutation the page rejects is an error, never "not detected"', 
   }
 });
 
+/** One spec per way of opening the page again; each then checks that the injected defect / mutation is still there */
+function reopenSpecs(dir) {
+  const login = `await page.fill('#email', 'admin@example.com'); await page.fill('#password', 'password123'); await page.press('#password', 'Enter'); await h.expectUrlContains(page, '#dashboard');`;
+  const ways = {
+    'no-reopen': '',
+    'goto-blank': `await page.goto('about:blank'); await page.goto(h.startUrl);`,
+    'goto-twice': `for (let i = 0; i < 3; i++) { await page.goto('about:blank'); await page.goto(h.startUrl); }`,
+    reload: 'await page.reload();',
+    'hash-only': `await page.goto(h.startUrl + '#login');`,
+  };
+  fs.mkdirSync(dir, { recursive: true });
+  for (const [id, open] of Object.entries(ways)) {
+    fs.writeFileSync(path.join(dir, `${id}.js`), `module.exports = { id: '${id}', specId: 'login', title: '${id}', async run(page, h) { ${open} ${login} } };\n`);
+  }
+}
+
+test('a spec that opens the page again still meets the defect / mutation; the clean app stays clean', { timeout: 300_000 }, async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bl-reopen-'));
+  reopenSpecs(path.join(root, 'specs'));
+  try {
+    const r = await main(['--specs', path.join(root, 'specs'), '--defects', 'enter_key_ignored', '--mutations', 'email_id_renamed', '--repeat', '1', '--timeout', '800', '--out', path.join(root, 'out')], { log: () => {}, harness: h });
+    assert.equal(r.defectRecords.length, 10);
+    assert.ok(r.defectRecords.filter((x) => x.defectId === null).every((x) => x.verdict === 'PASS'), 'clean runs pass');
+    assert.deepEqual(r.defectRecords.filter((x) => x.defectId && x.verdict !== 'FAIL'), [], 'every way of reopening keeps the defect');
+    assert.deepEqual(r.mutationRecords.filter((x) => x.verdict !== 'FAIL'), [], 'every way of reopening keeps the mutation');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('a page load that missed the injection is an error, never "not detected"', { timeout: 120_000 }, async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bl-miss-'));
+  const specs = path.join(root, 'specs');
+  fs.mkdirSync(specs);
+  fs.writeFileSync(path.join(specs, 'x.js'), `module.exports = { id: 'self-reload', specId: 'login', title: 'reload from inside the page',
+  async run(page) { await Promise.all([page.waitForEvent('load'), page.evaluate(() => { setTimeout(() => location.reload(), 0); })]); } };\n`);
+  try {
+    await assert.rejects(main(['--specs', specs, '--defects', 'enter_key_ignored', '--repeat', '1', '--out', path.join(root, 'out')], { log: () => {}, harness: h }), /did not get it/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('source scan: the runner imports the harness injection code instead of copying it', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'run-baseline.js'), 'utf-8');
   assert.match(src, /runner\.applyMutation\(page, 'reset'/);

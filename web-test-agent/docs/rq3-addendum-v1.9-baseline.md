@@ -53,3 +53,22 @@ Ghi trước khi bộ test được chạy trên lỗi hay thay đổi giao di�
 - **Tên gọi mới trong báo cáo:** "Bộ test do tác giả viết", thay cho tên ở mục 1.
 - **Phần phương pháp phải ghi một lần:** "Tác giả biết trước danh sách lỗi và có dùng AI để sửa lỗi code", vì v1.4 quy định không dùng LLM.
 - Quy trình, cách báo cáo và giới hạn kết luận ở mục 3–5 không đổi.
+
+## 7. Bổ sung 23/12/2026: lỗi đo ở lượt chạy đầu và lượt chạy lại
+
+Ghi **sau khi đã thấy kết quả** lượt chạy đầu và **trước** lượt chạy lại. Các mục 1–6 giữ nguyên.
+
+**Lỗi đo.** Công cụ `run-baseline.js` chỉ cài lỗi hoặc thay đổi giao diện một lần, sau lần mở trang đầu tiên. `demo-site-counter` và `demo-site-login` mở lại trang giữa chừng, nên phần sau của chúng chạy trên trang sạch. Bằng chứng và phạm vi: `experiments/baseline-results-v1.9/LUU-Y.md`. Cách mở lại trang này do file mẫu của bộ hướng dẫn viết test chỉ dẫn, không phải lỗi của người viết.
+
+**Kết quả đã thấy ở lượt đầu:** 18/25 (5 file mơ hồ, không bị ảnh hưởng), 14/25 (5 file chi tiết), 19/25 (cả 10 file), 7/23 thay đổi giao diện làm hỏng test.
+
+**Thay đổi duy nhất:** công cụ cài lại lỗi hoặc thay đổi giao diện sau mỗi lần test tải lại trang. Nếu có lần tải trang nào không được cài, lượt chạy dừng và báo lỗi, không ghi là "không phát hiện". 10 file test, danh sách lỗi, thời gian chờ và cách tính không đổi.
+
+**Lượt chạy lại:**
+
+- Đúng một lần, cả 10 file, 25 lỗi và 25 thay đổi giao diện, lặp 3. Phần lỗi và phần giao diện chạy thành hai tiến trình song song. Kết quả ở `experiments/baseline-results-v1.9-rerun/`.
+- Lượt hoàn chỉnh đầu tiên sau khi sửa là kết quả chính thức cho mục 4. Bị ngắt vì máy thì chạy lại và ghi lý do.
+- Kết quả lượt đầu được giữ và báo cáo kèm, ghi rõ là có lỗi đo.
+- 8 file không mở lại trang phải cho kết quả giống hệt lượt đầu. Nếu khác thì báo cáo và tìm nguyên nhân trước khi dùng số liệu.
+
+**Hướng thay đổi đã biết trước:** kết quả mới chỉ có thể bằng hoặc cao hơn về số lỗi phát hiện và số thay đổi giao diện làm hỏng test. Đọc code thì `demo-site-login` có kiểm tra phím Enter, sai email, sai mật khẩu và để trống từng ô, nên số lỗi phát hiện nhiều khả năng tăng. Đây là thay đổi có lợi cho bộ của tác giả về RQ3. Kịch bản của agent không mở lại trang, nên RQ3 và phụ lục v1.8 không bị lỗi này.

@@ -120,6 +120,32 @@ function loadSpecs(dir) {
 // ─── one run ─────────────────────────────────────────────────
 
 /**
+ * The defect / mutation lives in the loaded document, so a spec that opens the page again would go on
+ * against the clean app. Repeat the injection after every navigation call of the spec that loaded a new
+ * document (not after a same-document #hash change, which keeps it). Returns a function that gives the
+ * number of documents loaded without an injection, e.g. through a navigation that is not wrapped here.
+ */
+function keepInjected(page, inject) {
+  let loaded = 0;
+  let injected = 0;
+  page.on('domcontentloaded', () => {
+    if (page.url() !== 'about:blank') loaded++;
+  });
+  for (const name of ['goto', 'reload', 'goBack', 'goForward']) {
+    const original = page[name].bind(page);
+    page[name] = async (...args) => {
+      const response = await original(...args);
+      if (loaded > injected) {
+        injected = loaded;
+        await inject();
+      }
+      return response;
+    };
+  }
+  return () => loaded - injected;
+}
+
+/**
  * Fresh browser, start page, harness reset, optional mutation and defect, then the spec.
  * Returns { verdict, failureKind, durationMs, error }. A thrown AssertionFailure is an assertion
  * failure; anything else (timeout, missing element, page error) is a step failure.
@@ -133,16 +159,25 @@ async function runOne(h, spec, { startUrl, timeoutMs, runTimeoutMs, headless, sc
   try {
     const page = await pm.launch();
     await page.goto(startUrl, { waitUntil: 'domcontentloaded' });
-    await runner.applyMutation(page, 'reset', undefined);
-    if (mutation) await runner.applyMutation(page, mutation, undefined, true);
-    if (defect) await runner.applyDefect(page, defect);
+    const inject = async () => {
+      await runner.applyMutation(page, 'reset', undefined);
+      if (mutation) await runner.applyMutation(page, mutation, undefined, true);
+      if (defect) await runner.applyDefect(page, defect);
+    };
+    await inject();
+    const uninjected = keepInjected(page, inject);
     page.setDefaultTimeout(timeoutMs);
     page.setDefaultNavigationTimeout(timeoutMs);
     const helpers = makeHelpers({ timeoutMs, startUrl });
     const guard = new Promise((_, reject) => {
       timer = setTimeout(() => reject(new Error(`run timeout: the spec did not finish within ${runTimeoutMs} ms`)), runTimeoutMs);
     });
-    await Promise.race([Promise.resolve().then(() => spec.run(page, helpers)), guard]);
+    let specError = null;
+    await Promise.race([Promise.resolve().then(() => spec.run(page, helpers)), guard]).catch((err) => {
+      specError = err;
+    });
+    if ((defect || mutation) && uninjected() > 0) throw new Error(`rejected ${defect ? 'seeded defect' : 'UI mutation'} "${defect ?? mutation}": spec ${spec.id} loaded a page that did not get it`);
+    if (specError) throw specError;
     return { verdict: 'PASS', failureKind: null, durationMs: Date.now() - t0, error: null };
   } catch (err) {
     const injection = /rejected (seeded defect|UI mutation)/.test(String(err.message));
