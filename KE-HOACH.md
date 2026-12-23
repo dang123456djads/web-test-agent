@@ -17,7 +17,7 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 ## A. Chốt phạm vi và nền tảng
 
 - [ ] **A3** (Bạn) Chốt giải thưởng hoặc hội thảo, điền hạn nộp ở đầu file này; xem thể lệ có bắt buộc giảng viên ký xác nhận không
-- [ ] **A4** (Bạn) Tìm người viết bộ test đối chứng: biết Playwright, chưa biết danh sách lỗi (tin nhắn mẫu và cách làm: `tools/baseline-runner/TIM-NGUOI-VIET.md`; chỉ gửi `baseline-kit/goi-nguoi-viet.zip`)
+- [x] **A4** (Bạn) Người viết bộ test đối chứng: không tìm được người ngoài nhóm, dùng bộ do tác giả viết, AI sửa (chốt 23/12/2026, phụ lục v1.9)
 - [~] **A5** (Bạn + Claude) Tổng quan tài liệu: đã có bảng so sánh 17 bài và điểm mới (`web-test-agent/docs/related-work.md`); còn lại: bạn tự đọc 4 bài chính [1], [7], [11], [12]
 - [ ] **A6** (Bạn) Sao lưu toàn bộ thư mục dự án ra ổ khác hoặc đám mây (repo chưa push)
 
@@ -41,13 +41,13 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 - [x] **D2** (Claude; sau: D1; kiểm: rq3-secondary) Phân tích phụ: chạy lại có tự phục hồi heuristic để xem lỗi có bị che không
 - [x] **D3** (Bạn + Claude; sau: D1) Tính tỉ lệ phát hiện lỗi, phân loại lỗi bỏ sót; bạn quyết định các nhãn cần xem bằng tay
 
-## E. Đối chứng viết tay và RQ4
+## E. Bộ test để đối chiếu (tác giả viết, AI sửa) và RQ4
 
-- [ ] **E1** (Người viết đối chứng; sau: A4; kiểm: baseline-modules) Viết 10 file test từ yêu cầu, ghi giờ và ký xác nhận
+- [x] **E1** (Bạn; sau: A4; kiểm: baseline-modules) Viết 10 file test từ yêu cầu (tác giả viết, AI sửa; không ghi giờ)
 - [x] **E2** (Claude; kiểm: addendum-v1.6) Đăng ký thay đổi RQ4: chỉ đếm số lần cần người can thiệp, không bấm giờ
-- [ ] **E3** (Claude; sau: E1; kiểm: baseline-freeze) Kiểm tra trên trang sạch rồi đóng băng bộ đối chứng
-- [ ] **E4** (Claude; sau: E2, E3) Chạy bộ đối chứng một lần duy nhất (lặp 3) trên 25 lỗi và 25 thay đổi giao diện
-- [ ] **E5** (Claude; sau: E4, D3, C4) So sánh agent với đối chứng cho RQ3 và RQ4
+- [x] **E3** (Claude; sau: E1; kiểm: baseline-freeze) Kiểm tra trên trang sạch rồi đóng băng bộ này
+- [ ] **E4** (Claude; sau: E2, E3) Chạy bộ này một lần duy nhất (lặp 3) trên 25 lỗi và 25 thay đổi giao diện
+- [ ] **E5** (Claude; sau: E4, D3, C4) Đặt kết quả agent cạnh bộ này cho RQ3 và RQ4; chỉ mô tả, không kết luận hơn kém (phụ lục v1.9)
 
 ## F. Phần mở rộng
 
@@ -73,5 +73,5 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 
 1. Đăng ký (commit) thay đổi kế hoạch **trước** khi chạy. Không chạy lại một lượt chỉ vì kết quả xấu.
 2. Không sửa 22 file đóng băng. Không gộp số liệu Gemini với Claude.
-3. Không cho người viết đối chứng xem lỗi, mã nguồn hay kết quả.
+3. Không gọi bộ test đối chiếu là "độc lập" hay "của con người"; không sửa nó sau khi đóng băng.
 4. Khi gần hạn nộp, cắt theo thứ tự: G6, F3–F4, F1–F2. Không cắt B, D, E.
