@@ -224,7 +224,7 @@ describe('heuristic mode uses the existing validator, records in its own folder'
       expect(r.prompt).toBeNull();
       expect(r.cases.filter((c) => c.verdict.accepted).length).toBeGreaterThan(5);
       const meta = JSON.parse(fs.readFileSync(path.join(r.outDir!, '_run.meta.json'), 'utf-8'));
-      expect(meta).toMatchObject({ generatorVersion: 'product-v2.0.1', mode: 'heuristic', siteMap: { version: SITE_MAP_VERSION, hash: r.siteMapHash }, llmCalls: 0 });
+      expect(meta).toMatchObject({ generatorVersion: 'product-v2.0.2', mode: 'heuristic', siteMap: { version: SITE_MAP_VERSION, hash: r.siteMapHash }, llmCalls: 0 });
       // traceability: every record carries the commit that produced it (and whether src/ or prompts were modified)
       expect(meta.commit).toMatch(/^[0-9a-f]{40}$/);
       expect(typeof meta.codeDirty).toBe('boolean');
@@ -233,7 +233,7 @@ describe('heuristic mode uses the existing validator, records in its own folder'
       const files = fs.readdirSync(path.join(r.outDir!, 'scenarios'));
       expect(files.length).toBe(r.cases.filter((c) => c.verdict.runnable).length);
       const sc = JSON.parse(fs.readFileSync(path.join(r.outDir!, 'scenarios', files[0]), 'utf-8'));
-      expect(sc).toMatchObject({ category: 'generated', mutation: null, testCase: { startUrl: URL0 }, generator: { version: 'product-v2.0.1', commit: meta.commit } });
+      expect(sc).toMatchObject({ category: 'generated', mutation: null, testCase: { startUrl: URL0 }, generator: { version: 'product-v2.0.2', commit: meta.commit } });
       // a fixed folder name for local fixtures on random ports
       const named = await generateProductTests(siteMap([bookingForm], true), { mode: 'heuristic', outRoot: out, siteKey: 'fixture_booking', now: () => new Date('2026-11-05T10:00:00Z') });
       expect(path.relative(out, named.outDir!).replace(/\\/g, '/')).toBe('fixture_booking/2026-11-05T10-00-00-000Z_heuristic');
@@ -282,6 +282,30 @@ const fixedLlmScenario = { ...goodLlmScenario, name: 'Kiểm tra số người �
 
 describe('AI-assisted mode (stubbed LLM)', () => {
   const map = siteMap([bookingForm]);
+
+  it('gives the LLM the displayed values and accepts an assertion on their observed text only', async () => {
+    const withTotal: SiteMap = { ...map, states: [{ ...map.states[0], displayed: [{ selector: '#total', tag: 'span', text: 'Tổng: 0 đồng' }] }] };
+    const check = (name: string, value: string, expected: string) => ({
+      ...goodLlmScenario,
+      name,
+      steps: [{ ...goodLlmScenario.steps[0], action: { type: 'fill', target_description: '#people', value } }, goodLlmScenario.steps[1]],
+      assertions: [{ type: 'element_text', target: '#total', expected, description: 'Tổng tiền' }],
+    });
+    const answer = JSON.stringify({ scenarios: [check('Số người âm giữ tổng tiền', '-4', 'Tổng: 0 đồng'), check('Tổng tiền tự đoán', '-5', 'Tổng: 99 đồng')] });
+    const run = async (m: SiteMap) => {
+      const llm = new StubLlm([answer]);
+      const r = await generateProductTests(m, { mode: 'ai', llm, record: false });
+      return { form: JSON.parse(llm.requests[0].userPrompt).siteMap.forms[0], accepted: r.cases.filter((c) => c.origin === 'llm' && c.verdict.accepted).map((c) => c.name) };
+    };
+    const seen = await run(withTotal);
+    expect(seen.form.displayed).toEqual([{ selector: '#total', text: 'Tổng: 0 đồng' }]);
+    expect(seen.form.observedTexts).toContain('Tổng: 0 đồng');
+    expect(seen.accepted).toEqual(['Số người âm giữ tổng tiền']);
+    // Older maps have no displayed values: same answer, nothing to check against
+    const blind = await run(map);
+    expect(blind.form.displayed).toEqual([]);
+    expect(blind.accepted).toEqual([]);
+  });
 
   it('validates every LLM scenario, repairs rejected ones ONCE with the reasons, merges near-duplicates, applies renames, records model and tokens', async () => {
     const out = uniqueTempDir('product-gen-ai');

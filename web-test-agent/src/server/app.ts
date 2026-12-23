@@ -6,9 +6,10 @@ import { randomUUID } from 'crypto';
 import { getLogger } from '../logger';
 import { createRun, getRun, listRuns } from './runs-store';
 import { executeRun } from './runner';
+import type { TestLogin } from './page-observation';
 import { logStreamManager } from './log-stream';
 import { loadLibrary, PLAN_MODES, PlanMode, planFromLibrary } from './command-planner';
-import { createDashboardLlmClient, dashboardLlmName } from './demo-llm';
+import { createDashboardLlmClient, dashboardLlmName, dashboardLlmOptions, LLM_CHOICES, parseLlmChoice } from './dashboard-llm';
 import { checkTargetUrl, loadOriginPolicy } from '../safety/origin-policy';
 import { DEMO_SITE_URL } from '../experiment/project-paths';
 import { loadReportV2 } from '../report-v2/writer';
@@ -31,6 +32,15 @@ function parseMode(value: unknown): PlanMode | null {
   return typeof value === 'string' && (PLAN_MODES as readonly string[]).includes(value) ? (value as PlanMode) : null;
 }
 
+/** Optional test account of a run: undefined = none given, null = malformed */
+function parseLogin(value: unknown): TestLogin | undefined | null {
+  if (value === undefined || value === null) return undefined;
+  const { username, password } = value as Partial<TestLogin>;
+  const ok = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '' && v.length <= 200;
+  return ok(username) && ok(password) ? { username: username.trim(), password } : null;
+}
+
+const LLM_ERROR = `llm must be one of: ${LLM_CHOICES.join(', ')}`;
 const MODE_ERROR = `mode must be one of: ${PLAN_MODES.join(', ')}`;
 
 // Restrict CORS to localhost origins only (Vite dev: 5173, same-origin: 3001)
@@ -52,7 +62,7 @@ app.use('/reports', express.static(reportsDir));
 
 // ------------------------------------------------------------
 // 1. POST /api/runs
-// Trigger a test run with { url, objective, mode?, allowExternal? }, return
+// Trigger a test run with { url, objective, mode?, llm?, login?, allowExternal? }, return
 // runId immediately. URLs outside the origin allowlist get 403.
 // ------------------------------------------------------------
 app.post('/api/runs', (req: Request, res: Response) => {
@@ -66,6 +76,14 @@ app.post('/api/runs', (req: Request, res: Response) => {
   }
   if (typeof url !== 'string' || typeof objective !== 'string') {
     return res.status(400).json({ error: 'url and objective must be strings' });
+  }
+  const llm = parseLlmChoice(req.body.llm);
+  if (llm === null) {
+    return res.status(400).json({ error: LLM_ERROR });
+  }
+  const login = parseLogin(req.body.login);
+  if (login === null) {
+    return res.status(400).json({ error: 'login must have a non-empty username and password' });
   }
 
   // Policy file is read per request so edits apply without a restart
@@ -90,7 +108,7 @@ app.post('/api/runs', (req: Request, res: Response) => {
   });
 
   // Kick off asynchronous run (fire-and-forget from HTTP response perspective)
-  executeRun(runId, target.url, objective, mode).catch((err) => {
+  executeRun(runId, target.url, objective, mode, ...(login || llm ? [{ ...(login ? { login } : {}), ...(llm ? { llm } : {}) }] : [])).catch((err) => {
     log.error({ event: 'async_run_error', runId, error: String(err) }, 'Background run failed');
   });
 
@@ -198,6 +216,11 @@ app.get('/api/scenarios', (_req: Request, res: Response) => {
 });
 
 // ------------------------------------------------------------
+// 3b2. GET /api/llm – which AIs can answer on this machine (no AI is called)
+// ------------------------------------------------------------
+app.get('/api/llm', (_req: Request, res: Response) => res.json(dashboardLlmOptions()));
+
+// ------------------------------------------------------------
 // 3c. POST /api/plan
 // Preview which tests a command would run on a URL. No browser, no LLM call.
 // ------------------------------------------------------------
@@ -209,6 +232,10 @@ app.post('/api/plan', (req: Request, res: Response) => {
   const mode = parseMode(req.body.mode);
   if (!mode) {
     return res.status(400).json({ error: MODE_ERROR });
+  }
+  const llm = parseLlmChoice(req.body.llm);
+  if (llm === null) {
+    return res.status(400).json({ error: LLM_ERROR });
   }
   const plan = planFromLibrary(command, url, loadLibrary(), { mode });
   const target = checkTargetUrl(url, loadOriginPolicy());
@@ -222,8 +249,8 @@ app.post('/api/plan', (req: Request, res: Response) => {
     uncoveredTerms: plan.uncoveredTerms,
     topics: plan.command.topics,
     variants: plan.command.variants,
-    llmAvailable: createDashboardLlmClient() !== null,
-    llmName: dashboardLlmName(),
+    llmAvailable: createDashboardLlmClient(llm) !== null,
+    llmName: dashboardLlmName(llm),
     tests: plan.scenarios.map((s) => ({ id: s.id, name: s.testCase.name })),
   });
 });

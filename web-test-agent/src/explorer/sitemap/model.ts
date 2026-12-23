@@ -98,6 +98,13 @@ export interface FeedbackInfo {
   visible: boolean;
 }
 
+/** An element that only displays a value (a counter, a total), by the rule of src/rq3/content-observer.ts */
+export interface DisplayedValue {
+  selector: string;
+  tag: string;
+  text: string;
+}
+
 export interface PageState {
   stateId: string;
   url: string;
@@ -110,6 +117,8 @@ export interface PageState {
   buttons: ControlInfo[];
   formIds: string[];
   feedback: FeedbackInfo[];
+  /** Displayed values visible in this state. Absent in older maps */
+  displayed?: DisplayedValue[];
   /** Interactive elements visible in this state (for coverage) */
   elementCount: number;
 }

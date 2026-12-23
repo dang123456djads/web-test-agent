@@ -11,6 +11,7 @@ import * as http from 'http';
 import * as path from 'path';
 import type { AddressInfo } from 'net';
 import { crawlSiteMap, OriginNotAllowedError } from '../../src/explorer/sitemap/crawler';
+import { DEMO_SITE_URL } from '../../src/experiment/project-paths';
 import { planTargets } from '../../src/explorer/sitemap/planner';
 import { loadOriginPolicy } from '../../src/safety/origin-policy';
 
@@ -99,6 +100,14 @@ describe('site-map crawl on the fixture site', () => {
     expect(targets.some((t) => t.kind === 'dangerous-control' && t.refersTo.label === 'Xoá tài khoản')).toBe(true);
     expect(map.coverage.elementsDiscovered).toBeGreaterThan(10);
   });
+
+  it('records the elements that only display a value, state by state', async () => {
+    const map = await crawlSiteMap(DEMO_SITE_URL, { budgets: { maxPages: 1, maxDepth: 1, maxActions: 5, maxSeconds: 60, delayMs: 0 } });
+    expect(map.states[0].displayed).toEqual([
+      { selector: '#page-indicator', tag: 'p', text: 'Trang hiện tại: login' },
+      { selector: '#current-page', tag: 'span', text: 'login' },
+    ]);
+  }, 60_000);
 
   it('stops at the page budget and says so', async () => {
     const map = await crawlSiteMap(`${base}/index.html`, { policy, budgets: { maxPages: 2, maxDepth: 2, maxActions: 30, maxSeconds: 60, delayMs: 0 } });

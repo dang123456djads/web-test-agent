@@ -4,6 +4,7 @@ import * as path from 'path';
 import type { CompactElement, PageSignal } from '../observer/types';
 import type { FieldInfo, FormInfo, SiteMap } from '../explorer/sitemap/model';
 import { userFields } from '../explorer/sitemap/classify';
+import { CONTENT_SIGNAL_TYPE } from '../rq3/content-observer';
 
 // ============================================================
 // Product generator context – web-test-agent / src/product-gen/context.ts
@@ -19,9 +20,11 @@ import { userFields } from '../explorer/sitemap/classify';
  *  product-v2.0.1  captcha / honeypot / invisible fields are never designed or filled;
  *                  positive cases can be completed with the user's data and expected
  *                  outcome on the review screen; records carry the commit (provenance.ts)
+ *  product-v2.0.2  elements that only display a value are observed: given to the LLM as
+ *                  "displayed" and accepted by the validator as assertion targets
  */
-export const PRODUCT_GEN_VERSION = 'product-v2.0.1';
-/** The LLM prompt did not change in v2.0.1: its version and hash stay those of docs/prompts/product-index.json */
+export const PRODUCT_GEN_VERSION = 'product-v2.0.2';
+/** The LLM prompt did not change since v2.0: its version and hash stay those of docs/prompts/product-index.json */
 export const PRODUCT_PROMPT_VERSION = 'product-v2.0';
 export const PRODUCT_PROMPT_FILE = path.resolve(__dirname, '..', '..', 'docs', 'prompts', 'product-v2.0.txt');
 
@@ -79,6 +82,11 @@ export function validationInputs(map: SiteMap, form: FormInfo): { elements: Comp
         signals.push({ selector: fb.selector, tag: 'div', type: 'feedback', text: fb.text || undefined, visible: fb.visible });
       }
       if (fb.visible && fb.text) texts.add(fb.text);
+    }
+    for (const d of s.displayed ?? []) {
+      if (signals.some((x) => x.selector === d.selector && x.text === d.text)) continue;
+      signals.push({ selector: d.selector, tag: d.tag, type: CONTENT_SIGNAL_TYPE as PageSignal['type'], text: d.text, visible: true });
+      texts.add(d.text);
     }
   }
   return { elements, signals, observedTexts: [...texts] };

@@ -3,7 +3,8 @@ import * as os from 'os';
 import * as path from 'path';
 import { PROJECT_ROOT } from '../../src/experiment/project-paths';
 import { LLMTimeoutError } from '../../src/llm/types';
-import { createDashboardLlmClient, dashboardLlmName, DEMO_MODEL_ID, demoBridgeDir, DemoBridgeClient, demoGenerationRunsDir } from '../../src/server/demo-llm';
+import { createDashboardLlmClient, dashboardLlmName } from '../../src/server/dashboard-llm';
+import { DEMO_MODEL_ID, demoBridgeDir, DemoBridgeClient, demoGenerationRunsDir } from '../../src/server/demo-llm';
 
 const KEYS = ['DEMO_LLM_BRIDGE_DIR', 'DB_PATH', 'PRODUCT_GEN_OUT_ROOT', 'GEMINI_API_KEY'] as const;
 

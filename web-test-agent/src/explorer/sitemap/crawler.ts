@@ -313,6 +313,7 @@ export async function crawlSiteMap(startUrl: string, options: CrawlOptions = {})
         buttons: raw.controls.map(({ facts: _f, visible: _v, ...c }) => c),
         formIds,
         feedback: raw.feedback,
+        displayed: raw.displayed,
         elementCount: raw.elementCount,
       };
       states.push(st);

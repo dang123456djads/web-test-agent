@@ -1,7 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { randomUUID } from 'crypto';
-import { createDefaultLlmClient } from '../llm/default-client';
 import { LLMClient, LLMError, LLMRequest, LLMResponse, LLMTimeoutError } from '../llm/types';
 import { getLogger } from '../logger';
 import { PROJECT_ROOT } from '../experiment/project-paths';
@@ -117,18 +116,7 @@ export function demoBridgeDir(env: Env = process.env): string | null {
   return path.resolve(dir);
 }
 
-/** LLM client of the dashboard: the demo bridge when demo mode is on, else the default (Gemini or null) */
-export function createDashboardLlmClient(): LLMClient | null {
-  const dir = demoBridgeDir();
-  return dir ? new DemoBridgeClient(dir) : createDefaultLlmClient();
-}
-
-/** Name of the answering model for UI texts, so a demo never claims to be Gemini */
-export function dashboardLlmName(): string {
-  return demoBridgeDir() ? 'Claude, chế độ demo' : 'Gemini';
-}
-
-/** Where demo mode puts the requirement generator's run records; undefined = default data/generation-runs */
+/** Where demo mode puts the requirement generator's run records; undefined = demo mode is off */
 export function demoGenerationRunsDir(): string | undefined {
   const dir = demoBridgeDir();
   return dir ? path.join(dir, 'generation-runs') : undefined;

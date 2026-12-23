@@ -18,10 +18,22 @@ const isGenMode = (m: SourceMode): m is GenMode => m === 'heuristic' || m === 'a
 const MODE_OPTIONS: { value: SourceMode; label: string; hint: string }[] = [
   { value: 'auto', label: 'Tự động', hint: 'Dùng kịch bản có sẵn nếu khớp lệnh, không có thì nhờ AI viết.' },
   { value: 'library', label: 'Chỉ thư viện', hint: 'Chỉ chạy kịch bản có sẵn, không gọi AI.' },
-  { value: 'generate', label: 'AI sinh test', hint: 'AI viết kịch bản mới từ lệnh của bạn.' },
+  { value: 'generate', label: 'AI sinh test', hint: 'AI viết kịch bản mới từ lệnh của bạn. Nên ghi cả kết quả mong đợi, ví dụ: bấm + một lần thì bộ đếm hiện 1. Kịch bản dùng kết quả do AI tự đoán sẽ bị loại.' },
   { value: 'heuristic', label: 'Sinh bằng luật', hint: 'Sinh kịch bản từ các form trên trang bằng luật, không cần AI. Bạn duyệt trước khi chạy.' },
   { value: 'ai-advanced', label: 'AI sinh nâng cao', hint: 'AI bổ sung ca kiểm thử cho phần tự sinh. Bạn duyệt trước khi chạy.' },
 ]
+
+/** AIs that can answer (GET /api/llm); in demo mode one Claude session answers for both */
+type LlmId = 'gemini' | 'claude'
+interface LlmInfo {
+  demo: boolean
+  options: { id: LlmId; name: string; model: string | null; available: boolean }[]
+}
+const LLM_KEY = 'llm-choice'
+const LLM_NOTE: Record<LlmId, { ready: string; missing: string }> = {
+  gemini: { ready: 'Dùng khoá GEMINI_API_KEY trên máy chủ.', missing: 'Gemini: chưa có khoá GEMINI_API_KEY.' },
+  claude: { ready: 'Dùng tài khoản Claude Code đã đăng nhập trên máy này. Mỗi lần gọi mất khoảng nửa phút và trừ vào hạn mức gói của bạn.', missing: 'Claude: máy này chưa cài Claude Code.' },
+}
 
 /** One-click example commands (VI); the server also understands English */
 const COMMAND_EXAMPLES = ['Kiểm thử trang Login', 'Đăng nhập sai', 'Đăng xuất', 'Counter', 'Vai trò', 'Điều hướng', 'Toàn bộ']
@@ -32,7 +44,7 @@ interface TestPlanPreview {
   partial: boolean
   uncoveredTerms: string[]
   llmAvailable: boolean
-  /** Who answers LLM calls: Gemini, or a Claude session in demo mode */
+  /** Who answers LLM calls: the chosen AI, or a Claude session in demo mode */
   llmName?: string
   originAllowed: boolean
   originMessage: string | null
@@ -59,7 +71,7 @@ function PlanPreview({ plan }: { plan: TestPlanPreview | null }) {
     <p className={`plan-preview__title${plan.llmAvailable ? '' : ' plan-preview__title--warn'}`}>
       {!plan.llmAvailable
         ? 'Lệnh này cần AI nhưng chưa cấu hình AI. Thử: đăng nhập, đăng xuất, counter, vai trò, điều hướng, toàn bộ.'
-        : `${plan.mode === 'generate' ? 'AI' : 'Không có kịch bản sẵn khớp lệnh: AI'} (${plan.llmName ?? 'Gemini'}) sẽ viết kịch bản cho trang này.`}
+        : `${plan.mode === 'generate' ? 'AI' : 'Không có kịch bản sẵn khớp lệnh: AI'} (${plan.llmName ?? 'chưa rõ'}) sẽ viết kịch bản cho trang này.`}
     </p>
   )
 }
@@ -86,6 +98,10 @@ export default function RunPage({ hidden, demoSiteUrl, opened, onRunsChanged }: 
   const [url, setUrl] = useState('')
   const [command, setCommand] = useState('Kiểm thử trang Login')
   const [mode, setMode] = useState<SourceMode>('auto')
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [llmInfo, setLlmInfo] = useState<LlmInfo | null>(null)
+  const [llmChoice, setLlmChoice] = useState<LlmId | null>(() => localStorage.getItem(LLM_KEY) as LlmId | null)
   const [plan, setPlan] = useState<TestPlanPreview | null>(null)
   const [status, setStatus] = useState<'idle' | 'running' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState('')
@@ -94,6 +110,17 @@ export default function RunPage({ hidden, demoSiteUrl, opened, onRunsChanged }: 
   const logRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => setUrl((prev) => prev || demoSiteUrl), [demoSiteUrl])
+
+  useEffect(() => {
+    if (hidden) return
+    fetch('/api/llm')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((info: LlmInfo | null) => info && setLlmInfo(info))
+      .catch(() => {})
+  }, [hidden, demoSiteUrl]) // demoSiteUrl arrives when the API first answers
+  // The last choice when it still works, else the first AI that is set up
+  const ready = llmInfo?.options.filter((o) => o.available).map((o) => o.id) ?? []
+  const llm = (llmChoice && ready.includes(llmChoice) ? llmChoice : ready[0]) as LlmId | undefined
 
   useEffect(() => {
     if (!opened) return
@@ -112,7 +139,7 @@ export default function RunPage({ hidden, demoSiteUrl, opened, onRunsChanged }: 
       fetch('/api/plan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: url.trim(), command, mode }),
+        body: JSON.stringify({ url: url.trim(), command, mode, llm }),
         signal: controller.signal,
       })
         .then((res) => (res.ok ? res.json() : null))
@@ -123,7 +150,7 @@ export default function RunPage({ hidden, demoSiteUrl, opened, onRunsChanged }: 
       clearTimeout(timer)
       controller.abort()
     }
-  }, [command, url, mode])
+  }, [command, url, mode, llm])
 
   // Follow the log inside its own box, without moving the page
   useEffect(() => {
@@ -189,6 +216,12 @@ export default function RunPage({ hidden, demoSiteUrl, opened, onRunsChanged }: 
     e.preventDefault()
     const objective = command.trim()
     if (!url.trim() || !objective || isGenMode(mode)) return
+    const login = usesAi && (username.trim() || password) ? { username: username.trim(), password } : undefined
+    if (login && !(login.username && login.password)) {
+      setStatus('error')
+      setErrorMsg('Nhập đủ tên đăng nhập và mật khẩu thử, hoặc để trống cả hai.')
+      return
+    }
     let target = url.trim()
     if (!/^(https?|file):\/\//.test(target)) {
       target = `https://${target}`
@@ -200,7 +233,7 @@ export default function RunPage({ hidden, demoSiteUrl, opened, onRunsChanged }: 
       const res = await fetch('/api/runs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: target, objective, mode }),
+        body: JSON.stringify({ url: target, objective, mode, login, llm: mode === 'library' ? undefined : llm }),
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || `Máy chủ trả lời ${res.status}`)
@@ -212,6 +245,8 @@ export default function RunPage({ hidden, demoSiteUrl, opened, onRunsChanged }: 
   }
 
   const running = status === 'running'
+  /** The account is only used when AI writes the tests */
+  const usesAi = mode === 'generate' || (mode === 'auto' && plan?.source === 'generate')
   const finished = !!currentRun && currentRun.status !== 'running'
   const progress = useMemo(() => readProgress(logs, finished), [logs, finished])
   const idleStages = useMemo(() => readProgress([], false).stages.map((s) => ({ ...s, state: undefined })), [])
@@ -268,8 +303,35 @@ export default function RunPage({ hidden, demoSiteUrl, opened, onRunsChanged }: 
             <p className="form-note">{MODE_OPTIONS.find((o) => o.value === mode)?.hint}</p>
           </div>
 
+          {llmInfo && !llmInfo.demo && mode !== 'library' && mode !== 'heuristic' && (
+            <div className="form-group">
+              <span className="form-label" id="llm-label">AI sử dụng</span>
+              <div className="command-examples" role="group" aria-labelledby="llm-label">
+                {llmInfo.options.map((o) => (
+                  <button
+                    key={o.id}
+                    type="button"
+                    className="chip-btn"
+                    aria-pressed={llm === o.id}
+                    onClick={() => {
+                      setLlmChoice(o.id)
+                      localStorage.setItem(LLM_KEY, o.id)
+                    }}
+                    disabled={running || !o.available}
+                  >
+                    {o.name}
+                  </button>
+                ))}
+              </div>
+              <p className="form-note">
+                {[...(llm ? [LLM_NOTE[llm].ready, `Mô hình: ${llmInfo.options.find((o) => o.id === llm)?.model ?? 'chưa rõ'}.`] : []), ...llmInfo.options.filter((o) => !o.available).map((o) => LLM_NOTE[o.id].missing)].join(' ')}
+              </p>
+            </div>
+          )}
+
           {isGenMode(mode) ? (
               <GeneratePanel
+                llm={mode === 'ai-advanced' ? llm : undefined}
                 url={url}
                 mode={mode === 'heuristic' ? 'heuristic' : 'ai'}
                 onRunStarted={(id, objective) =>
@@ -278,6 +340,22 @@ export default function RunPage({ hidden, demoSiteUrl, opened, onRunsChanged }: 
               />
           ) : (
             <>
+              {usesAi && (
+                <details className="fold">
+                  <summary>Tài khoản thử (không bắt buộc)</summary>
+                  <div className="login-fields">
+                    <div className="form-group">
+                      <label htmlFor="login-username">Tên đăng nhập hoặc email</label>
+                      <input id="login-username" type="text" autoComplete="off" maxLength={200} value={username} onChange={(e) => setUsername(e.target.value)} disabled={running} aria-describedby="login-note" />
+                    </div>
+                    <div className="form-group">
+                      <label htmlFor="login-password">Mật khẩu</label>
+                      <input id="login-password" type="password" autoComplete="new-password" maxLength={200} value={password} onChange={(e) => setPassword(e.target.value)} disabled={running} aria-describedby="login-note" />
+                    </div>
+                    <p className="form-note" id="login-note">Có tài khoản thì AI xem được cả trang sau đăng nhập. Chỉ dùng tài khoản thử: thông tin này được gửi cho AI và lưu trong kết quả chạy.</p>
+                  </div>
+                </details>
+              )}
               <button type="submit" className="btn btn--primary btn--block" disabled={running || !command.trim()}>{running ? 'Đang chạy…' : 'Chạy kiểm thử'}</button>
               <div id="command-plan" className="plan-preview" aria-live="polite">
                 <PlanPreview plan={plan} />

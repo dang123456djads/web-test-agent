@@ -182,6 +182,39 @@ Replaces the "Research Lab" design (neon sign, lamp, cat, whiteboard, web fonts)
 - **Contrast:** `node tools/check-contrast.js` checks the token pairs of both themes (4.5:1 text, 3:1 large text and UI elements).
 - **Screenshots:** `docs/ui/*.png` still show the previous design until `scripts/ui-screenshots.ts` is run again.
 
+## Displayed values in the dashboard's AI modes (2026-12-24)
+
+Product use of the plan addendum v1.8 finding (`docs/results/RQ3-OBSERVATION.md`). The rule for "an element that only displays a value" is the one of `src/rq3/content-observer.ts`, imported and unchanged.
+
+- **"AI sinh test"** (`src/server/page-observation.ts`): the generator now sees several page states instead of the first one: at load, after login (only with a test account typed by the user), and after in-page `#` links (at most 8, depth 2).
+  - Every action goes through the run's SafetyGuard (network guard, action classifier, action budget).
+  - With the demo account, the elements and signals equal those of the v1.8 experiment (checked by a test).
+  - `POST /api/runs` takes an optional `login: { username, password }`. It is not stored in the runs table. It is sent to the LLM as test data and appears in the generation record and in the report's steps; the form says so.
+- **Expected results must be stated in the command** ("bấm + một lần thì bộ đếm hiện 1"). The frozen validator rejects a text the page never showed and the user never stated. The run log and the error message now give the reason for every dropped test.
+- **"AI sinh nâng cao"** (`product-v2.0.2`): site-map states carry `displayed`; the LLM gets them per form, and the validator accepts their observed text. The prompt file and its hash did not change. The crawler still never logs in, so values behind a login are not in its map.
+- **Tests:** `tests/unit/page-observation.test.ts`, plus cases in `dashboard-runner`, `dashboard-api`, `product-gen` and `explore-sitemap-e2e`.
+- **Not measured:** one real call was made (see the next section). The gain of the v1.8 experiment (17 to 23 of 25 with detailed specs) was not measured again in the dashboard, where a short command carries less information than a specification.
+
+## Choice of AI in the dashboard: Gemini or Claude (2026-12-24)
+
+`src/server/dashboard-llm.ts`. The user picks the AI per run ("AI sử dụng"); the server never switches from one to the other by itself.
+
+- **Claude** is called through the Claude Code CLI with the user's own login, no API key: the client of the research runs (`src/llm/claude-cli-client.ts`, unchanged), limited to 3 minutes per call. It is offered when `claude` is on PATH; a missing login shows at the first call, with the command that fixes it.
+- **Gemini** needs `GEMINI_API_KEY`, as before. An API request without `llm` still means Gemini.
+- **Where the choice applies:** writing tests, "AI sinh nâng cao" (its cases keep the same AI when they run), and the AI fallback that looks for a moved element. Demo mode replaces both AIs.
+- **API / CLI:** `GET /api/llm`; optional `llm: "gemini" | "claude"` in `POST /api/runs`, `/api/plan`, `/api/product-gen`; `npm run run:command -- … --llm claude`. The report's reproduce command names the AI. It does not contain the test account.
+- **Raw answers of dashboard generations** now go to `tmp/dashboard/generation-runs/` (git-ignored) instead of `data/generation-runs/`: they are not research records and may hold the test account.
+- **Tests:** `tests/unit/dashboard-llm.test.ts`, plus cases in `dashboard-api`, `dashboard-runner`, `product-gen-ai-path`, `report-v2`.
+- **Real call:** one, approved by the author, on 2026-12-24 from the UI ("AI sinh test", demo site, counter command with the expected values, demo account).
+  - `claude-opus-5-6` answered in 14 s (7,047 tokens). It wrote 4 tests; all were accepted and passed on the clean demo site. All four check `#counter-value`.
+  - Report `reports/ab3596b6-847a-4144-a450-547266e8eea8` (git-ignored). This is one product check, not research data.
+  - Test names came back in English for a Vietnamese command; the RQ1 prompt is frozen and does not set the language.
+- **Real call, "AI sinh nâng cao":** one (two were approved), 2026-12-24, from the UI on the demo site without an account.
+  - `claude-opus-5-6` answered in 32 s and proposed 8 cases, named in Vietnamese; the validator accepted all 8, so no repair call was made. With the 4 rule-based cases, 12 of 12 passed on the clean demo site (no AI call while running). Report `reports/9bbec5e7-9ccc-4e80-8e8e-53b88518493b` (git-ignored). A product check, not research data.
+  - All 8 are failing-login cases checked on `#error-message`; none uses a displayed value, because this mode does not log in.
+  - The model noted that the site map lists the observed error text but not the container that showed it; it chose `#error-message` by its name.
+- **Not verified:** a real call to find a moved element from the dashboard.
+
 ## Phase-1 wrapper: quiet-machine guard ("máy đang rảnh")
 
 `tools/research/run-phase1.js` refuses the `generate`, `defects-baseline` and `defects-full-agent` stages (exit 6, no override flag) when other node, jest, vite or Playwright-browser processes are running, and prints them.

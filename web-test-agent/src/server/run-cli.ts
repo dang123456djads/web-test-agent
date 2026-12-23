@@ -6,11 +6,12 @@ import { checkTargetUrl, loadOriginPolicy } from '../safety/origin-policy';
 import { PLAN_MODES, PlanMode } from './command-planner';
 import { createRun, getRun } from './runs-store';
 import { executeRun } from './runner';
+import { LLM_CHOICES, LlmChoice, parseLlmChoice } from './dashboard-llm';
 import { loadReportV2, reportDirOf } from '../report-v2/writer';
 
 // ============================================================
 // Run a dashboard test command from the terminal – src/server/run-cli.ts
-//   npm run run:command -- --url <url> --command "<lệnh>" [--mode auto|library|generate] [--keep-site-state]
+//   npm run run:command -- --url <url> --command "<lệnh>" [--mode auto|library|generate] [--llm gemini|claude] [--keep-site-state]
 // --keep-site-state skips the demo-site reset after load, so ?defect=<id> /
 // ?mutation=<id> in the URL stay active (the dashboard API always resets).
 //   npm run run:command -- --url <url> --scenarios <folder> [--mode library|generate]
@@ -29,6 +30,8 @@ export interface RunArgs {
   url: string;
   command: string;
   mode: PlanMode;
+  /** AI for this run; omitted = Gemini */
+  llm?: LlmChoice;
   keepSiteState: boolean;
   scenarios: string | null;
   /** SQLite file for this run (sets DB_PATH before the DB is opened); null = default */
@@ -45,6 +48,7 @@ export function parseRunArgs(argv: string[]): RunArgs {
   let scenarios: string | null = null;
   let command = '';
   let mode: PlanMode = 'auto';
+  let llm: LlmChoice | null = null;
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const next = () => {
@@ -57,7 +61,10 @@ export function parseRunArgs(argv: string[]): RunArgs {
     else if (k === '--db') db = next();
     else if (k === '--reports') reportsRoot = next();
     else if (k === '--command') command = next();
-    else if (k === '--mode') {
+    else if (k === '--llm') {
+      llm = parseLlmChoice(next()) ?? null;
+      if (!llm) throw new Error(`--llm must be one of: ${LLM_CHOICES.join(', ')}`);
+    } else if (k === '--mode') {
       const m = next();
       if (!(PLAN_MODES as readonly string[]).includes(m)) throw new Error(`--mode must be one of: ${PLAN_MODES.join(', ')}`);
       mode = m as PlanMode;
@@ -65,8 +72,8 @@ export function parseRunArgs(argv: string[]): RunArgs {
   }
   if (scenarios && !command.trim()) command = `Phát lại các ca đã lưu (${path.basename(path.dirname(path.resolve(scenarios)))})`;
   if (scenarios && mode === 'auto') mode = 'library';
-  if (!url || !command.trim()) throw new Error('Usage: --url <url> (--command "<lệnh>" | --scenarios <folder>) [--mode auto|library|generate] [--keep-site-state] [--db <file>] [--reports <dir>]');
-  return { url, command, mode, keepSiteState, scenarios, db, reportsRoot };
+  if (!url || !command.trim()) throw new Error('Usage: --url <url> (--command "<lệnh>" | --scenarios <folder>) [--mode auto|library|generate] [--llm gemini|claude] [--keep-site-state] [--db <file>] [--reports <dir>]');
+  return { url, command, mode, ...(llm ? { llm } : {}), keepSiteState, scenarios, db, reportsRoot };
 }
 
 /** Saved ExperimentScenario files of a folder, as test cases on `url` */
@@ -102,6 +109,7 @@ async function main(): Promise<void> {
     const saved = args.scenarios ? loadSavedScenarios(args.scenarios, target.url) : null;
     await executeRun(runId, target.url, args.command, args.mode, {
       resetSite: !args.keepSiteState,
+      ...(args.llm ? { llm: args.llm } : {}),
       ...(reportsRoot ? { reportsRoot } : {}),
       ...(saved
         ? {

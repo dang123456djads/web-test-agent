@@ -201,7 +201,7 @@ describe('product-gen-api AI vs heuristic path (stub-only)', () => {
 
   const crawl = jest.fn(async (url: string) => mapFor(url));
   const generate = jest.fn(async (_map: SiteMap, opts: ProductGenOptions) => makeStubResult(opts, outRoot));
-  const createLlm = jest.fn(() => currentLlm);
+  const createLlm = jest.fn((_choice?: string) => currentLlm);
   const startRun = jest.fn(
     async (_runId: string, _url: string, _objective: string, _mode: PlanMode, _options: ExecuteRunOptions) => 'report.html'
   );
@@ -252,12 +252,12 @@ describe('product-gen-api AI vs heuristic path (stub-only)', () => {
     for (const s of ['', '-wal', '-shm']) fs.rmSync(DB_FILE + s, { force: true });
   });
 
-  it("POST /api/product-gen with mode 'ai' and createLlm returning null responds 400 with Chưa cấu hình LLM and never calls startRun", async () => {
+  it("POST /api/product-gen with mode 'ai' and createLlm returning null responds 400 with Chưa cấu hình Gemini and never calls startRun", async () => {
     currentLlm = null;
     const res = await post('/api/product-gen', { url: DEMO_SITE_URL, mode: 'ai' });
     expect(res.status).toBe(400);
     const body = await res.json();
-    expect(body.error).toMatch(/Chưa cấu hình LLM/);
+    expect(body.error).toMatch(/Chưa cấu hình Gemini/);
     expect(createLlm).toHaveBeenCalledTimes(1);
     expect(crawl).not.toHaveBeenCalled();
     expect(generate).not.toHaveBeenCalled();
@@ -305,6 +305,18 @@ describe('product-gen-api AI vs heuristic path (stub-only)', () => {
     expect(objective.startsWith('AI sinh nâng cao')).toBe(true);
     expect(objective).toBe('AI sinh nâng cao: 1 ca kiểm thử');
     expect(options.preplanned?.scenarioIds).toEqual([acceptedCase.caseId]);
+  });
+
+  it('the chosen AI writes the cases and stays with them when they run; an unknown one is refused', async () => {
+    currentLlm = { complete: jest.fn(), getEffectiveModel: () => 'stub-model' };
+    expect((await post('/api/product-gen', { url: DEMO_SITE_URL, mode: 'ai', llm: 'gpt' })).status).toBe(400);
+    expect(createLlm).not.toHaveBeenCalled();
+
+    const { jobId } = await (await post('/api/product-gen', { url: DEMO_SITE_URL, mode: 'ai', llm: 'claude' })).json();
+    expect(createLlm).toHaveBeenCalledWith('claude');
+    await waitForJob(jobId);
+    await post(`/api/product-gen/${jobId}/run`, { caseIds: [acceptedCase.caseId] });
+    expect(startRun.mock.calls[0][4]).toMatchObject({ llm: 'claude' });
   });
 
   it("mode 'heuristic' passes null llm to generate and starts a run with plan mode 'library', source 'heuristic', and objective starting with 'Tự sinh (heuristic)'", async () => {

@@ -1,7 +1,6 @@
 import { Page } from 'playwright';
 import { PageManager } from '../executor/page-manager';
 import { Observer } from '../observer/observer';
-import { DomObserver } from '../observer/dom-observer';
 import { GroundingEngine } from '../grounding/grounding-engine';
 import { TestEvaluator } from '../evaluator/evaluator';
 import type { EvaluationResult } from '../evaluator/types';
@@ -13,9 +12,9 @@ import { TestCase, TestReplayResult, ReplayStepResult, AssertionResult } from '.
 import { evaluateTestAssertion } from '../generator/replay';
 import { RequirementTestGenerator } from '../generator/requirement-generator';
 import { withStepLocators } from '../experiment/experiment-runner';
-import { createDashboardLlmClient, demoGenerationRunsDir } from './demo-llm';
+import { createDashboardLlmClient, dashboardGenerationRunsDir, LlmChoice, missingLlmMessage } from './dashboard-llm';
 import { LLMClient } from '../llm/types';
-import { CompactElement, PageSignal } from '../observer/types';
+import { countDisplayedValues, loginAsTestData, observeForGeneration, PageSnapshot, TestLogin } from './page-observation';
 import { SafetyGuard } from '../safety/safety-guard';
 import { GuardedExecutor } from '../safety/guarded-executor';
 import { BudgetedLlmClient } from '../safety/budgeted-llm-client';
@@ -26,7 +25,7 @@ import { execSync } from 'child_process';
 import * as path from 'path';
 import { PROJECT_ROOT } from '../experiment/project-paths';
 import { GroundingResult } from '../models/schemas';
-import { buildReportV2, CollectedTest, shortError } from '../report-v2/builder';
+import { buildReportV2, CollectedTest, reproduceCommand, shortError } from '../report-v2/builder';
 import { distinctCandidates } from '../report-v2/healing';
 import type { HealingCandidate } from '../report-v2/model';
 import { EvidenceBudget, EvidenceOptions, EvidenceRecorder } from '../report-v2/evidence';
@@ -70,35 +69,17 @@ export interface PlannedTests {
   uncoveredTerms: string[];
 }
 
-interface PageSnapshot {
-  title: string;
-  elements: CompactElement[];
-  pageSignals: PageSignal[];
-}
-
 /** What planning needs from the outside world; tests replace these with stubs */
 export interface PlanDeps {
   library: () => LibraryEntry[];
-  createLlmClient: () => LLMClient | null;
-  observePage: (url: string, guard?: SafetyGuard) => Promise<PageSnapshot>;
-}
-
-async function observePage(url: string, guard?: SafetyGuard): Promise<PageSnapshot> {
-  const pageManager = new PageManager({ headless: true });
-  try {
-    const page = await pageManager.launch();
-    if (guard) await guard.attach(page);
-    await page.goto(url, { waitUntil: 'domcontentloaded' });
-    return await new DomObserver().observeCompact(page);
-  } finally {
-    await pageManager.close().catch(() => {});
-  }
+  createLlmClient: (choice?: LlmChoice) => LLMClient | null;
+  observePage: (url: string, guard?: SafetyGuard, login?: TestLogin) => Promise<PageSnapshot>;
 }
 
 const DEFAULT_PLAN_DEPS: PlanDeps = {
   library: () => loadLibrary(),
   createLlmClient: createDashboardLlmClient,
-  observePage,
+  observePage: (url, guard, login) => observeForGeneration(url, guard ?? createRunGuard(url), login),
 };
 
 function addLog(runId: string, level: string, module: string, event: string, msg: string, extra: object = {}): void {
@@ -124,7 +105,9 @@ export async function planTestCases(
   command: string,
   mode: PlanMode = 'auto',
   deps: PlanDeps = DEFAULT_PLAN_DEPS,
-  guard?: SafetyGuard
+  guard?: SafetyGuard,
+  login?: TestLogin,
+  llm?: LlmChoice
 ): Promise<PlannedTests> {
   const plan = planFromLibrary(command, url, deps.library(), { mode });
   addLog(
@@ -151,10 +134,10 @@ export async function planTestCases(
     };
   }
 
-  const rawLlm = deps.createLlmClient();
+  const rawLlm = deps.createLlmClient(llm);
   if (!rawLlm) {
     throw new Error(
-      `${plan.reason}, and no LLM is configured to generate tests (GEMINI_API_KEY). ` +
+      `${plan.reason}, and no LLM is configured to generate tests. ${missingLlmMessage(llm)}. ` +
         'Try a command such as "kiểm thử đăng nhập", "đăng nhập sai", "đăng xuất", "counter", "vai trò", "điều hướng" or "toàn bộ".'
     );
   }
@@ -162,17 +145,29 @@ export async function planTestCases(
   // Generation calls count against the run's LLM budget
   const llmClient = guard ? new BudgetedLlmClient(rawLlm, guard) : rawLlm;
   addLog(runId, 'info', 'requirement-generator', 'generation_start', `Generating test cases with ${llmClient.getEffectiveModel?.() ?? 'LLM'}`);
-  const observation = await deps.observePage(url, guard);
+  const observation = await deps.observePage(url, guard, login);
+  if (observation.states) {
+    addLog(
+      runId,
+      'info',
+      'page-observer',
+      'observation_done',
+      `Observed ${observation.states.length} page state(s): ${observation.states.join(', ')}; ${observation.elements.length} control(s), ${countDisplayedValues(observation)} displayed value(s)`
+    );
+  }
+  if (login && observation.login !== 'ok') {
+    const why = observation.login === 'no_form' ? 'no login form was found on the page' : 'the login form did not go away';
+    addLog(runId, 'warn', 'page-observer', 'login_not_used', `The test account was not used while observing: ${why}. Tests are written from what is visible without logging in.`);
+  }
 
-  // Labelled so these runs stay apart from the RQ1 records in data/generation-runs
-  const generatorOptions = { saveScenarios: false, label: 'dashboard', runsDir: demoGenerationRunsDir() };
+  const generatorOptions = { saveScenarios: false, label: 'dashboard', runsDir: dashboardGenerationRunsDir() };
   const generation = await new RequirementTestGenerator(llmClient).generateFromRequirement(
     url,
     observation.title,
     command,
     observation.elements,
     observation.pageSignals,
-    undefined,
+    loginAsTestData(login),
     undefined,
     generatorOptions
   );
@@ -184,8 +179,14 @@ export async function planTestCases(
     'generation_done',
     `LLM generated ${generation.scenarios.length} test case(s), ${accepted.length} passed validation`
   );
+  // Say why a test was dropped: a missing account or an expected value nobody stated is for the user to fix
+  const dropped = generation.scenarios
+    .filter((s) => !accepted.includes(s))
+    .map((s) => ({ name: s.verdict.name, reason: s.verdict.rejectionReason ?? 'it needs test data (a test account) that was not given' }));
+  for (const d of dropped) addLog(runId, 'warn', 'requirement-generator', 'case_rejected', `Not run: "${d.name}": ${d.reason}`);
   if (accepted.length === 0) {
-    throw new Error(`The LLM generated ${generation.scenarios.length} test case(s) but none passed validation`);
+    const reasons = [...new Set(dropped.map((d) => d.reason))].join('; ');
+    throw new Error(`The LLM generated ${generation.scenarios.length} test case(s) but none passed validation${reasons ? ` (${reasons})` : ''}`);
   }
   return {
     source: 'generate',
@@ -216,6 +217,8 @@ export interface RunTestCaseOptions {
   report?: RunReportCollector;
   /** Reset the demo site after load (window.applyMutation('reset')). Default true; false keeps ?defect= / ?mutation= */
   resetSite?: boolean;
+  /** AI that helps find a moved element. Default gemini */
+  llm?: LlmChoice;
 }
 
 export function createRunCollector(evidence: EvidenceOptions | null): RunReportCollector {
@@ -285,7 +288,7 @@ export async function runTestCase(
     const executor = new GuardedExecutor(guard, EXECUTOR_OPTIONS);
     const observer = new Observer();
     // Library-only mode never calls an LLM, grounding fallback included
-    const rawGroundingLlm = mode === 'library' ? null : createDashboardLlmClient();
+    const rawGroundingLlm = mode === 'library' ? null : createDashboardLlmClient(options.llm);
     const usageGroundingLlm = rawGroundingLlm && collector ? collector.llmUsage.wrap(rawGroundingLlm) : rawGroundingLlm;
     const groundingLlm = usageGroundingLlm ? new BudgetedLlmClient(usageGroundingLlm, guard) : null;
     const groundingEngine = new GroundingEngine({ enableLlmFallback: groundingLlm !== null }, groundingLlm ?? undefined);
@@ -540,6 +543,10 @@ export interface ExecuteRunOptions {
   planDeps?: PlanDeps;
   /** Test cases already chosen (reviewed generated tests): planning is skipped */
   preplanned?: PlannedTests;
+  /** Test account for the AI mode: used to observe the page after login and given to the generator as test data */
+  login?: TestLogin;
+  /** AI that writes the tests and helps find moved elements. Default gemini */
+  llm?: LlmChoice;
   /** How to replay this run, when the default (run:command with the objective) does not apply */
   reproduce?: { command: string; note: string };
 }
@@ -567,7 +574,7 @@ export async function executeRun(runId: string, url: string, objective: string, 
   const planDeps: PlanDeps = {
     ...baseDeps,
     createLlmClient: () => {
-      const llm = baseDeps.createLlmClient();
+      const llm = baseDeps.createLlmClient(runOptions.llm);
       return llm ? collector.llmUsage.wrap(llm) : null;
     },
   };
@@ -581,7 +588,7 @@ export async function executeRun(runId: string, url: string, objective: string, 
     addLog(runId, 'info', 'safety-guard', 'safety_config', describeGuard(guard, normalizedUrl));
 
     const { source, testCases, scenarioIds, partial, uncoveredTerms } =
-      runOptions.preplanned ?? (await planTestCases(runId, normalizedUrl, objective, mode, planDeps, guard));
+      runOptions.preplanned ?? (await planTestCases(runId, normalizedUrl, objective, mode, planDeps, guard, runOptions.login, runOptions.llm));
     if (runOptions.preplanned) {
       addLog(runId, 'info', 'command-planner', 'command_parsed', `${testCases.length} reviewed test case(s) given; planning skipped`);
     }
@@ -600,7 +607,7 @@ export async function executeRun(runId: string, url: string, objective: string, 
     for (let i = 0; i < testCases.length; i++) {
       try {
         evaluationResults.push(
-          await runTestCase(runId, testCases[i], i + 1, testCases.length, mode, guard, { report: collector, resetSite: runOptions.resetSite })
+          await runTestCase(runId, testCases[i], i + 1, testCases.length, mode, guard, { report: collector, resetSite: runOptions.resetSite, llm: runOptions.llm })
         );
       } catch (err) {
         // One test that cannot start no longer aborts the run: it is reported as UNKNOWN with its error
@@ -665,7 +672,7 @@ export async function executeRun(runId: string, url: string, objective: string, 
         readOnlyNetwork: guard.readOnlyNetwork,
         llm: collector.llmUsage.snapshot(),
         legacyHtml: path.basename(exportResult.htmlPath),
-        reproduce: runOptions.reproduce,
+        reproduce: runOptions.reproduce ?? reproduceCommand(normalizedUrl, objective, mode, runOptions.llm),
       });
       const written = writeReportV2(v2, reportsRoot);
       addLog(runId, 'info', 'test-reporter', 'report_v2_ready', `Detailed report: ${written.html} (JSON, JUnit XML in the same folder)`);

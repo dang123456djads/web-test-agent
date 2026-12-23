@@ -82,9 +82,43 @@ describe('planTestCases modes', () => {
     expect(planned).toMatchObject({ source: 'generate', scenarioIds: ['generated-login-1'], partial: false, uncoveredTerms: [] });
     expect(generateSpy).toHaveBeenCalledTimes(1);
     expect(generateSpy.mock.calls[0][2]).toBe('Kiểm thử trang Login');
-    expect(deps.observePage).toHaveBeenCalledWith(DEMO_URL, guard);
+    expect(deps.observePage).toHaveBeenCalledWith(DEMO_URL, guard, undefined);
+    expect(generateSpy.mock.calls[0][5]).toBeUndefined();
     // The generator gets the run's budgeted client, not the raw one
     expect((generateSpy.mock.instances[0] as any).llmClient).toBeInstanceOf(BudgetedLlmClient);
+  });
+
+  it('a test account reaches the page observer and the generator', async () => {
+    const { deps } = stubDeps();
+    const guard = new SafetyGuard({ startUrl: DEMO_URL, maxLlmCalls: 5 });
+    const login = { username: 'admin@example.com', password: 'password123' };
+    await planTestCases('run-login', DEMO_URL, 'Counter', 'generate', deps, guard, login);
+    expect(deps.observePage).toHaveBeenCalledWith(DEMO_URL, guard, login);
+    expect(generateSpy.mock.calls[0][5]).toBe('username: admin@example.com\npassword: password123');
+  });
+
+  it('the chosen AI reaches the client factory, raw answers stay out of the research records', async () => {
+    const { deps } = stubDeps();
+    await planTestCases('run-claude', DEMO_URL, 'Counter', 'generate', deps, undefined, undefined, 'claude');
+    expect(deps.createLlmClient).toHaveBeenCalledWith('claude');
+    const { runsDir } = generateSpy.mock.calls[0][7];
+    expect(path.relative(ROOT, runsDir).split(path.sep)[0]).toBe('tmp');
+
+    deps.createLlmClient = jest.fn(() => null);
+    await expect(planTestCases('run-no-claude', DEMO_URL, 'Counter', 'generate', deps, undefined, undefined, 'claude')).rejects.toThrow(/Claude Code/);
+  });
+
+  it('says why generated tests were dropped', async () => {
+    const { deps } = stubDeps();
+    generateSpy.mockResolvedValue({
+      scenarios: [
+        { scenario: {}, verdict: { name: 'A', accepted: false, runnable: false, rejectionReason: 'Invented exact oracle text wording: "1"' } },
+        { scenario: {}, verdict: { name: 'B', accepted: true, runnable: false } },
+      ],
+    } as any);
+    await expect(planTestCases('run-dropped', DEMO_URL, 'Counter', 'generate', deps)).rejects.toThrow(
+      /none passed validation \(Invented exact oracle text wording: "1"; it needs test data \(a test account\)/
+    );
   });
 
   it("mode 'auto' uses the library when it matches and reports partial coverage", async () => {

@@ -78,6 +78,37 @@ describe('dashboard run API', () => {
     expect(executeRun).toHaveBeenCalledWith(body.runId, DEMO_URL, 'login', 'auto');
   });
 
+  it('passes a test account to the runner, never stores it in the run, and rejects half of one', async () => {
+    const login = { username: 'admin@example.com', password: 'password123' };
+    const res = await post('/api/runs', { url: DEMO_URL, objective: 'Counter', mode: 'generate', login });
+    expect(res.status).toBe(202);
+    const { runId } = await res.json();
+    expect(executeRun).toHaveBeenCalledWith(runId, DEMO_URL, 'Counter', 'generate', { login });
+    expect(await (await fetch(`${base}/api/runs/${runId}`)).text()).not.toContain('password123');
+
+    executeRun.mockClear();
+    for (const bad of [{ username: 'a' }, { username: ' ', password: 'x' }, 'admin', { username: 1, password: 2 }]) {
+      expect((await post('/api/runs', { url: DEMO_URL, objective: 'Counter', mode: 'generate', login: bad })).status).toBe(400);
+    }
+    expect(executeRun).not.toHaveBeenCalled();
+  });
+
+  it('passes the chosen AI to the runner, refuses an unknown one, and lists the AIs without calling any', async () => {
+    const res = await post('/api/runs', { url: DEMO_URL, objective: 'Counter', mode: 'generate', llm: 'claude' });
+    expect(res.status).toBe(202);
+    expect(executeRun).toHaveBeenCalledWith((await res.json()).runId, DEMO_URL, 'Counter', 'generate', { llm: 'claude' });
+    executeRun.mockClear();
+    expect((await post('/api/runs', { url: DEMO_URL, objective: 'Counter', llm: 'gpt' })).status).toBe(400);
+    expect((await post('/api/plan', { url: DEMO_URL, command: 'Counter', llm: 'gpt' })).status).toBe(400);
+    expect(executeRun).not.toHaveBeenCalled();
+
+    const plan = await (await post('/api/plan', { url: DEMO_URL, command: 'giỏ hàng', mode: 'generate', llm: 'claude' })).json();
+    expect(plan.llmName).toBe('Claude');
+    const info = await (await fetch(`${base}/api/llm`)).json();
+    expect(info.demo).toBe(false);
+    expect(info.options.map((o: any) => [o.id, o.name, typeof o.available])).toEqual([['gemini', 'Gemini', 'boolean'], ['claude', 'Claude', 'boolean']]);
+  });
+
   it('rejects an unknown mode', async () => {
     const res = await post('/api/runs', { url: DEMO_URL, objective: 'login', mode: 'llm-only' });
     expect(res.status).toBe(400);

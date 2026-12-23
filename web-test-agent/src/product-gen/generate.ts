@@ -9,6 +9,7 @@ import { SafetyGuard } from '../safety/safety-guard';
 import { LlmUsageRecorder } from '../report-v2/llm-usage';
 import type { FormInfo, SiteMap } from '../explorer/sitemap/model';
 import { userFields } from '../explorer/sitemap/classify';
+import { isContentSignal } from '../rq3/content-observer';
 import { loadProductPrompt, PRODUCT_GEN_VERSION, PRODUCT_PROMPT_VERSION, siteMapHash, validationInputs } from './context';
 import { provenance, Provenance } from './provenance';
 import { DesignedCase, designForSiteMap, DesignOptions, SkippedDesign } from './design';
@@ -160,6 +161,7 @@ function siteMapForPrompt(map: SiteMap, opts: ProductGenOptions) {
       submit: f.submit ? { selector: f.submit.selector, label: f.submit.label } : null,
       fields: userFields(f).map((x) => ({ selector: x.selector, type: x.type, label: x.label, required: x.required, pattern: x.pattern, minLength: x.minLength, maxLength: x.maxLength, min: x.min, max: x.max, options: x.options.map((o) => o.value) })),
       feedback: validationInputs(map, f).signals.filter((s) => s.type === 'feedback').map((s) => s.selector),
+      displayed: validationInputs(map, f).signals.filter(isContentSignal).map((s) => ({ selector: s.selector, text: s.text })),
       observedTexts: validationInputs(map, f).observedTexts,
     })),
     testData: opts.testData ?? null,

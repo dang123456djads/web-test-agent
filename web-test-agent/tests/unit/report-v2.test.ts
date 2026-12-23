@@ -269,6 +269,8 @@ describe('small helpers', () => {
     expect(parseRunArgs(['--url', 'u', '--command', 'c', '--keep-site-state'])).toMatchObject({ keepSiteState: true });
     expect(parseRunArgs(['--url', 'http://x/', '--command', 'a'])).toMatchObject({ mode: 'auto' });
     expect(() => parseRunArgs(['--url', 'http://x/'])).toThrow(/Usage/);
+    expect(parseRunArgs(['--url', 'u', '--command', 'c', '--llm', 'claude'])).toMatchObject({ llm: 'claude' });
+    expect(() => parseRunArgs(['--url', 'u', '--command', 'c', '--llm', 'gpt'])).toThrow(/--llm must be one of/);
     expect(() => parseRunArgs(['--url', 'u', '--command', 'c', '--mode', 'x'])).toThrow(/--mode must be one of/);
   });
 });

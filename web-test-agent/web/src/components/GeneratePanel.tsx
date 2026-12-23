@@ -113,7 +113,7 @@ function CompleteCaseForm({ jobId, c, onDone }: { jobId: string; c: Case; onDone
 }
 const ACTION_VI: Record<string, string> = { fill: 'nhập', click: 'bấm', select: 'chọn', press: 'nhấn' }
 
-export default function GeneratePanel({ url, mode, onRunStarted }: { url: string; mode: 'heuristic' | 'ai'; onRunStarted: (runId: string, objective: string) => void }) {
+export default function GeneratePanel({ url, mode, llm, onRunStarted }: { url: string; mode: 'heuristic' | 'ai'; llm?: 'gemini' | 'claude'; onRunStarted: (runId: string, objective: string) => void }) {
   const [jobId, setJobId] = useState<string | null>(null)
   const [job, setJob] = useState<Job | null>(null)
   const [error, setError] = useState('')
@@ -125,7 +125,7 @@ export default function GeneratePanel({ url, mode, onRunStarted }: { url: string
     setJob(null)
     setMessage('')
     setError('')
-  }, [mode, url])
+  }, [mode, url, llm])
 
   useEffect(() => {
     if (!jobId) return
@@ -150,7 +150,7 @@ export default function GeneratePanel({ url, mode, onRunStarted }: { url: string
     setError('')
     setMessage('')
     setJob(null)
-    const res = await fetch('/api/product-gen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: url.trim(), mode }) })
+    const res = await fetch('/api/product-gen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: url.trim(), mode, llm }) })
     const data = await res.json().catch(() => ({}))
     if (!res.ok) {
       setError(data.error || `HTTP ${res.status}`)

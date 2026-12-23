@@ -1,13 +1,14 @@
 import type { Page } from 'playwright';
 import type { ElementFacts } from '../../safety/action-classifier';
-import type { ControlInfo, ExcludedField, FeedbackInfo, FieldInfo, LinkInfo } from './model';
+import { ContentDomObserver, isContentSignal } from '../../rq3/content-observer';
+import type { ControlInfo, DisplayedValue, ExcludedField, FeedbackInfo, FieldInfo, LinkInfo } from './model';
 
 // ============================================================
 // Page extraction – web-test-agent / src/explorer/sitemap/extract.ts
 // One page.evaluate that reads what the site map needs from the visible
 // DOM: headings, links, buttons (with the facts the action classifier
 // uses), forms and their fields with HTML constraints, feedback
-// containers. Read-only: it never clicks, types or submits.
+// containers; a second one reads the displayed values. Read-only: it never clicks, types or submits.
 // ============================================================
 
 export interface RawForm {
@@ -36,13 +37,14 @@ export interface RawPage {
   controls: RawControl[];
   forms: RawForm[];
   feedback: FeedbackInfo[];
+  displayed: DisplayedValue[];
   /** Signature of the visible state, for duplicate-state detection */
   signature: string[];
   elementCount: number;
 }
 
 /** Runs in the browser; keep it free of imports and closures */
-function extractInPage(): RawPage {
+function extractInPage(): Omit<RawPage, 'displayed'> {
   const clean = (s: string | null | undefined, max = 120) => (s ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
   const visible = (el: Element): boolean => {
     const h = el as HTMLElement;
@@ -291,6 +293,9 @@ function extractInPage(): RawPage {
   };
 }
 
+/** Not part of the state signature: a changed value alone is not a new page state */
 export async function extractPage(page: Page): Promise<RawPage> {
-  return page.evaluate(extractInPage);
+  const raw = await page.evaluate(extractInPage);
+  const signals = await new ContentDomObserver().observePageSignals(page);
+  return { ...raw, displayed: signals.filter(isContentSignal).map((s) => ({ selector: s.selector, tag: s.tag, text: s.text ?? '' })) };
 }

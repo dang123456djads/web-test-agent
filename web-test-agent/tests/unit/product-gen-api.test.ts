@@ -95,7 +95,7 @@ describe('generated-tests API', () => {
     expect((await post('/api/product-gen', { url: DEMO_SITE_URL, mode: 'magic' })).status).toBe(400);
     const ai = await post('/api/product-gen', { url: DEMO_SITE_URL, mode: 'ai' });
     expect(ai.status).toBe(400);
-    expect((await ai.json()).error).toMatch(/Chưa cấu hình LLM/);
+    expect((await ai.json()).error).toMatch(/Chưa cấu hình Gemini/);
     expect(crawl).not.toHaveBeenCalled();
   });
 
@@ -103,7 +103,7 @@ describe('generated-tests API', () => {
     const { jobId } = await (await post('/api/product-gen', { url: DEMO_SITE_URL, mode: 'heuristic' })).json();
     const job = await done(jobId);
     expect(job.status).toBe('completed');
-    expect(job.result.generatorVersion).toBe('product-v2.0.1');
+    expect(job.result.generatorVersion).toBe('product-v2.0.2');
     expect(job.result.provenance.commit).toMatch(/^[0-9a-f]{40}$/);
     const ok = job.result.cases.filter((c: any) => c.verdict.accepted && c.verdict.runnable);
     expect(ok.length).toBeGreaterThan(0);

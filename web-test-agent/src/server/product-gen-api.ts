@@ -6,7 +6,7 @@ import { getLogger } from '../logger';
 import { crawlSiteMap, clampBudgets } from '../explorer/sitemap/crawler';
 import type { SiteMap } from '../explorer/sitemap/model';
 import { CaseCompletion, completeCase, CompletionError, generateProductTests, ProductCase, ProductGenOptions, ProductGenResult, ProductMode } from '../product-gen/generate';
-import { createDashboardLlmClient } from './demo-llm';
+import { createDashboardLlmClient, LLM_CHOICES, LlmChoice, missingLlmMessage, parseLlmChoice } from './dashboard-llm';
 import { PRODUCT_GEN_VERSION } from '../product-gen/context';
 import { provenance } from '../product-gen/provenance';
 import type { LLMClient } from '../llm/types';
@@ -19,8 +19,8 @@ import type { PlanMode } from './command-planner';
 // Generated-tests API – web-test-agent / src/server/product-gen-api.ts
 // The two new "Test source" options of the dashboard:
 //   "Tự sinh (heuristic, không cần AI)"  -> mode heuristic (no LLM at all)
-//   "AI sinh nâng cao"                    -> mode ai (needs GEMINI_API_KEY)
-//   POST /api/product-gen           { url, mode, budgets?, testData?, expected? } -> 202 { jobId }
+//   "AI sinh nâng cao"                    -> mode ai (Gemini or Claude, see dashboard-llm.ts)
+//   POST /api/product-gen           { url, mode, llm?, budgets?, testData?, expected? } -> 202 { jobId }
 //   GET  /api/product-gen/:id       status, cases (steps, oracle confidence, validator verdict)
 //   POST /api/product-gen/:id/save  { caseIds } -> selection file next to the run record
 //   POST /api/product-gen/:id/run   { caseIds } -> save, then one dashboard run of
@@ -40,6 +40,8 @@ export interface GenJob {
   id: string;
   url: string;
   mode: ProductMode;
+  /** AI chosen for this job (mode ai); also used when its cases run */
+  llm?: LlmChoice;
   status: 'running' | 'completed' | 'failed';
   error: string | null;
   startedAt: number;
@@ -52,7 +54,7 @@ export interface GenJob {
 export interface ProductGenDeps {
   crawl: typeof crawlSiteMap;
   generate: typeof generateProductTests;
-  createLlm: () => LLMClient | null;
+  createLlm: (choice?: LlmChoice) => LLMClient | null;
   startRun: (runId: string, url: string, objective: string, mode: PlanMode, options: ExecuteRunOptions) => Promise<unknown>;
   outRoot?: string;
 }
@@ -136,13 +138,15 @@ export function registerProductGenRoutes(app: Express, deps: ProductGenDeps = DE
     if (mode !== 'heuristic' && mode !== 'ai') return res.status(400).json({ error: 'mode must be heuristic or ai' });
     const target = checkTargetUrl(url, loadOriginPolicy());
     if (!target.allowed) return res.status(403).json({ error: target.message, origin: target.origin });
+    const choice = parseLlmChoice(req.body.llm);
+    if (choice === null) return res.status(400).json({ error: `llm must be one of: ${LLM_CHOICES.join(', ')}` });
     let llm: LLMClient | null = null;
     if (mode === 'ai') {
-      llm = deps.createLlm();
-      if (!llm) return res.status(400).json({ error: 'Chưa cấu hình LLM (GEMINI_API_KEY): dùng "Tự sinh (heuristic, không cần AI)".' });
+      llm = deps.createLlm(choice);
+      if (!llm) return res.status(400).json({ error: `${missingLlmMessage(choice)}: đổi AI khác, hoặc dùng "Sinh bằng luật".` });
     }
     const id = randomUUID();
-    const job: GenJob = { id, url: target.url, mode, status: 'running', error: null, startedAt: Date.now(), finishedAt: null, siteMap: null, result: null, saved: [] };
+    const job: GenJob = { id, url: target.url, mode, ...(mode === 'ai' && choice ? { llm: choice } : {}), status: 'running', error: null, startedAt: Date.now(), finishedAt: null, siteMap: null, result: null, saved: [] };
     jobs.set(id, job);
     const budgets = clampBudgets({ maxPages: 5, maxDepth: 2, maxActions: 20, maxSeconds: 60, delayMs: 300, ...(req.body.budgets ?? {}) });
     const options: ProductGenOptions = {
@@ -228,9 +232,10 @@ export function registerProductGenRoutes(app: Express, deps: ProductGenDeps = DE
           partial: false,
           uncoveredTerms: [],
         },
+        ...(job.llm ? { llm: job.llm } : {}),
         reproduce: job.result?.outDir
           ? {
-              command: `npm run run:command -- --url "${target.url}" --scenarios "${path.relative(process.cwd(), path.join(job.result.outDir, 'scenarios')).replace(/\\/g, '/')}" --mode ${mode}`,
+              command: `npm run run:command -- --url "${target.url}" --scenarios "${path.relative(process.cwd(), path.join(job.result.outDir, 'scenarios')).replace(/\\/g, '/')}" --mode ${mode}${job.llm ? ` --llm ${job.llm}` : ''}`,
               note: 'Phát lại đúng các ca đã sinh và đã lưu (không sinh lại). Thư mục chứa mọi ca chạy được của lần sinh này.',
             }
           : undefined,
