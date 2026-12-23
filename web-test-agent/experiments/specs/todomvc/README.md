@@ -1,4 +1,6 @@
-# TodoMVC spec set (todomvc-v1) — DRAFT, NOT FROZEN
+# TodoMVC spec set (todomvc-v1) — FROZEN on 2026-12-23
+
+> Approved by the author; hash table in `docs/rq1-todomvc-freeze-v1.md`, tag `rq1-todomvc-freeze-v1`. The notes below were written before the freeze and are kept as history.
 
 - Version: `todomvc-v1` · drafted 2026-12-03, revised 2026-12-04 and 2026-12-08 · five files: add-complete, filter, edit-delete, toggle-all-counter, routing.
 - Target: the vendored TodoMVC (vanilla JS, ES5) served locally by `apps/serve-todomvc.js` on http://127.0.0.1:8282/ (see `apps/README.md`). No login.
