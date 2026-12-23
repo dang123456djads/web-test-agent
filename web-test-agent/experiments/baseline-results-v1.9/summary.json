@@ -1,0 +1,865 @@
+{
+  "generatedAt": "2026-12-23T10:31:57.671Z",
+  "sources": {
+    "defects": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\baseline-results-v1.9\\defects\\defect-matrix-2026-12-23T10-31-46-661Z.json",
+    "mutations": "D:\\NCKH_TestWeb\\web-test-agent\\experiments\\baseline-results-v1.9\\mutations\\mutation-matrix-2026-12-23T10-31-46-661Z.json"
+  },
+  "totals": {
+    "detected": 19,
+    "totalDefects": 25,
+    "DDR": 0.76,
+    "validSpecs": 10,
+    "totalSpecs": 10,
+    "brokenMutations": 7,
+    "breakingMutations": 23,
+    "flakyOnlyMutations": 0,
+    "controls": 2,
+    "controlsWithFail": 0,
+    "validity": "from the clean runs of the defect matrix"
+  },
+  "defects": [
+    {
+      "defectId": "empty_accepted",
+      "detected": true,
+      "killedBy": [
+        "demo-site-vague-login"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "empty_password_accepted",
+      "detected": false,
+      "killedBy": [],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "email_not_checked",
+      "detected": false,
+      "killedBy": [],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "password_not_checked",
+      "detected": false,
+      "killedBy": [],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "password_prefix_match",
+      "detected": false,
+      "killedBy": [],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "valid_shows_error",
+      "detected": true,
+      "killedBy": [
+        "demo-site-login",
+        "demo-site-logout",
+        "demo-site-navigation",
+        "demo-site-role-selection",
+        "demo-site-vague-counter",
+        "demo-site-vague-login",
+        "demo-site-vague-logout",
+        "demo-site-vague-navigation",
+        "demo-site-vague-role-selection"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "invalid_silent",
+      "detected": true,
+      "killedBy": [
+        "demo-site-vague-login"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "wrong_error_text",
+      "detected": true,
+      "killedBy": [
+        "demo-site-vague-login"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "empty_error_missing",
+      "detected": true,
+      "killedBy": [
+        "demo-site-vague-login"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "detected": false,
+      "killedBy": [],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "role_message_hidden",
+      "detected": true,
+      "killedBy": [
+        "demo-site-role-selection",
+        "demo-site-vague-role-selection"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "detected": true,
+      "killedBy": [
+        "demo-site-login",
+        "demo-site-logout",
+        "demo-site-navigation",
+        "demo-site-role-selection",
+        "demo-site-vague-counter",
+        "demo-site-vague-login",
+        "demo-site-vague-logout",
+        "demo-site-vague-navigation",
+        "demo-site-vague-role-selection"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "double_submit_required",
+      "detected": true,
+      "killedBy": [
+        "demo-site-login",
+        "demo-site-logout",
+        "demo-site-navigation",
+        "demo-site-role-selection",
+        "demo-site-vague-counter",
+        "demo-site-vague-login",
+        "demo-site-vague-logout",
+        "demo-site-vague-navigation",
+        "demo-site-vague-role-selection"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "detected": true,
+      "killedBy": [
+        "demo-site-login",
+        "demo-site-logout",
+        "demo-site-navigation",
+        "demo-site-role-selection",
+        "demo-site-vague-counter",
+        "demo-site-vague-login",
+        "demo-site-vague-logout",
+        "demo-site-vague-navigation",
+        "demo-site-vague-role-selection"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "enter_key_ignored",
+      "detected": false,
+      "killedBy": [],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "counter_decrement_noop",
+      "detected": true,
+      "killedBy": [
+        "demo-site-vague-counter"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "logout_noop",
+      "detected": true,
+      "killedBy": [
+        "demo-site-logout",
+        "demo-site-vague-logout"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "counter_increment_by_two",
+      "detected": true,
+      "killedBy": [
+        "demo-site-logout",
+        "demo-site-vague-counter",
+        "demo-site-vague-logout"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "counter_not_reset_on_logout",
+      "detected": true,
+      "killedBy": [
+        "demo-site-logout",
+        "demo-site-vague-logout"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "role_message_wrong_value",
+      "detected": true,
+      "killedBy": [
+        "demo-site-role-selection",
+        "demo-site-vague-role-selection"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "page_indicator_stale",
+      "detected": true,
+      "killedBy": [
+        "demo-site-navigation"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "no_hash_after_login",
+      "detected": true,
+      "killedBy": [
+        "demo-site-login",
+        "demo-site-logout",
+        "demo-site-vague-login",
+        "demo-site-vague-logout"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "about_link_opens_settings",
+      "detected": true,
+      "killedBy": [
+        "demo-site-navigation",
+        "demo-site-role-selection",
+        "demo-site-vague-navigation"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "settings_back_noop",
+      "detected": true,
+      "killedBy": [
+        "demo-site-navigation",
+        "demo-site-vague-navigation"
+      ],
+      "flakySpecs": []
+    },
+    {
+      "defectId": "profile_link_dead",
+      "detected": true,
+      "killedBy": [
+        "demo-site-navigation",
+        "demo-site-vague-navigation"
+      ],
+      "flakySpecs": []
+    }
+  ],
+  "invalidSpecs": [],
+  "mutations": [
+    {
+      "mutationId": "btn_id_renamed",
+      "expectation": "recoverable",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "email_id_renamed",
+      "expectation": "recoverable",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "password_name_changed",
+      "expectation": "recoverable",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "btn_class_renamed",
+      "expectation": "recoverable",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "logout_testid_removed",
+      "expectation": "recoverable",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "increment_id_renamed",
+      "expectation": "recoverable",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "select_id_renamed",
+      "expectation": "recoverable",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "email_type_changed",
+      "expectation": "recoverable",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "btn_text_changed",
+      "expectation": "recoverable",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "btn_text_and_aria_changed",
+      "expectation": "recoverable",
+      "anySpecFailed": true,
+      "failedSpecs": [
+        {
+          "id": "demo-site-login",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-logout",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-navigation",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-role-selection",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-counter",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-login",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-logout",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-navigation",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-role-selection",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        }
+      ],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "about_link_text_changed",
+      "expectation": "recoverable",
+      "anySpecFailed": true,
+      "failedSpecs": [
+        {
+          "id": "demo-site-navigation",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-role-selection",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-navigation",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        }
+      ],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "logout_text_changed",
+      "expectation": "recoverable",
+      "anySpecFailed": true,
+      "failedSpecs": [
+        {
+          "id": "demo-site-logout",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-logout",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        }
+      ],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "email_placeholder_changed",
+      "expectation": "recoverable",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "aria_label_changed",
+      "expectation": "recoverable",
+      "anySpecFailed": true,
+      "failedSpecs": [
+        {
+          "id": "demo-site-login",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-logout",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-navigation",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-role-selection",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-counter",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-login",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-logout",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-navigation",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-role-selection",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        }
+      ],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "btn_wrapped",
+      "expectation": "recoverable",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "inputs_reordered",
+      "expectation": "recoverable",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "btn_tag_changed",
+      "expectation": "recoverable",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "nav_links_reordered",
+      "expectation": "recoverable",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "decoy_duplicate_login_btn",
+      "expectation": "ambiguous",
+      "anySpecFailed": true,
+      "failedSpecs": [
+        {
+          "id": "demo-site-login",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-logout",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-navigation",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-role-selection",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-counter",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-login",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-logout",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-navigation",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-role-selection",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        }
+      ],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "decoy_takes_old_id",
+      "expectation": "recoverable",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "hidden_duplicate_email",
+      "expectation": "recoverable",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "login_btn_rewritten",
+      "expectation": "recoverable",
+      "anySpecFailed": true,
+      "failedSpecs": [
+        {
+          "id": "demo-site-login",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-logout",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-navigation",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-role-selection",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-counter",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-login",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-logout",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-navigation",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-role-selection",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        }
+      ],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "email_rewritten",
+      "expectation": "recoverable",
+      "anySpecFailed": true,
+      "failedSpecs": [
+        {
+          "id": "demo-site-login",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-logout",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-navigation",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-role-selection",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-counter",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-login",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-logout",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-navigation",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        },
+        {
+          "id": "demo-site-vague-role-selection",
+          "fails": 3,
+          "repeats": 3,
+          "failureKinds": [
+            "step"
+          ]
+        }
+      ],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "control_btn_class_changed",
+      "expectation": "control",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    },
+    {
+      "mutationId": "control_restyled",
+      "expectation": "control",
+      "anySpecFailed": false,
+      "failedSpecs": [],
+      "flakySpecs": [],
+      "ignoredInvalidSpecs": []
+    }
+  ]
+}

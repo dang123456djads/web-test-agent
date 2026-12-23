@@ -1,0 +1,15 @@
+{
+  "id": "demo-site-login",
+  "category": "demo-site/login",
+  "mutation": null,
+  "handWritten": {
+    "file": "demo-site-login.js",
+    "specId": "demo-site/login"
+  },
+  "testCase": {
+    "id": "demo-site-login",
+    "name": "Login: valid click/Enter, wrong email/password, empty fields",
+    "steps": [],
+    "assertions": []
+  }
+}

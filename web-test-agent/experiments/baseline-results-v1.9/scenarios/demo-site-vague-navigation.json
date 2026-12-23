@@ -1,0 +1,15 @@
+{
+  "id": "demo-site-vague-navigation",
+  "category": "demo-site-vague/navigation",
+  "mutation": null,
+  "handWritten": {
+    "file": "demo-site-vague-navigation.js",
+    "specId": "demo-site-vague/navigation"
+  },
+  "testCase": {
+    "id": "demo-site-vague-navigation",
+    "name": "Navigation (vague): About, Settings, Profile and back",
+    "steps": [],
+    "assertions": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "demo-site-vague-counter",
+  "category": "demo-site-vague/counter",
+  "mutation": null,
+  "handWritten": {
+    "file": "demo-site-vague-counter.js",
+    "specId": "demo-site-vague/counter"
+  },
+  "testCase": {
+    "id": "demo-site-vague-counter",
+    "name": "Counter (vague): initial value, increment, decrement, negative value",
+    "steps": [],
+    "assertions": []
+  }
+}

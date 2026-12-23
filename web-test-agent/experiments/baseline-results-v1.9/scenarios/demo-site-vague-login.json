@@ -1,0 +1,15 @@
+{
+  "id": "demo-site-vague-login",
+  "category": "demo-site-vague/login",
+  "mutation": null,
+  "handWritten": {
+    "file": "demo-site-vague-login.js",
+    "specId": "demo-site-vague/login"
+  },
+  "testCase": {
+    "id": "demo-site-vague-login",
+    "name": "Login (vague): empty submit, invalid credentials, valid login",
+    "steps": [],
+    "assertions": []
+  }
+}
