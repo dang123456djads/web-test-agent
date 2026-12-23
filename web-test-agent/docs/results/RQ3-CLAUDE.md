@@ -2,7 +2,7 @@
 
 Theo kế hoạch v1.3 (mục 2–4) và phụ lục v1.5. 25 lỗi, cấu hình `baseline`, không LLM, 3 lần lặp, 13 884 lượt chạy. Dữ liệu gốc: `reports/defects-v1.5-claude/{detailed,vague}/`. Phân tích: `reports/rq3-analysis-v1.5-claude/{detailed,vague}-audited/` (`npm run rq3:analyze`, chạy riêng từng bộ vì file `_clean-run-*.json` ở thư mục gốc làm công cụ hiểu nhầm cấu trúc).
 
-**Trạng thái:** 3 nhãn M5? đã được tác giả quyết định ngày 23/12/2026 (Claude Code liệt kê bằng chứng và đề xuất, tác giả duyệt). Phân tích phụ về tự phục hồi (mục 10 của kế hoạch) chưa xong.
+**Trạng thái:** 3 nhãn M5? đã được tác giả quyết định ngày 23/12/2026 (Claude Code liệt kê bằng chứng và đề xuất, tác giả duyệt). Phân tích phụ về tự phục hồi (mục 10 của kế hoạch) đã xong.
 
 ## Kết quả
 
@@ -39,6 +39,22 @@ Mỗi lần sinh đều bắt được **đúng cùng một tập lỗi** (hợp
 - **Gộp M2 và M5a: 16/18 trường hợp bỏ sót là do phần kiểm tra kết quả**, chỉ 2/18 do thiếu trường hợp con (M5b, đều ở bộ chi tiết).
 - **Ba nhãn quyết định bằng tay:** `password_prefix_match` (chi tiết) là M5b vì chỉ thử mật khẩu đúng, `wrongpassword` và để trống; `wrong_error_text` (mơ hồ) là M5a vì có nhập sai mật khẩu nhưng chỉ kiểm tra thông báo có hiện; `enter_key_ignored` (mơ hồ) là M5a vì có bấm Enter nhưng chỉ kiểm tra `no_error`.
 - **Bộ đếm (3 lỗi, cả hai bộ đều bỏ sót):** mọi kịch bản hợp lệ chạm bộ đếm (18 và 11) đều mang cờ `outcome_unobservable`. Ở bộ chi tiết, một số kịch bản còn ghi cờ `needs_counter_display_selector` và giá trị mong đợi (`expected_counter_value:1`, `2`, `3`): model biết cần kiểm tra gì nhưng không có selector, vì bộ quan sát trang không gửi `#counter-value`. Điều này phù hợp với giải thích "giới hạn ở khâu quan sát", nhưng chưa được kiểm chứng bằng thử nghiệm có bổ sung phần tử đó.
+
+## Phân tích phụ: tự phục hồi có che lỗi không
+
+Chạy lại cùng các kịch bản với `--config full-agent --no-llm`, 2 lần lặp, 9 256 lượt. Dữ liệu: `reports/defects-v1.5-claude/{detailed,vague}-full-agent/`, phân tích: `reports/rq3-secondary-v1.5-claude/`. Chỉ mô tả, không thay đổi chỉ số chính.
+
+| | Chi tiết | Mơ hồ |
+| --- | --- | --- |
+| Lỗi phát hiện: tắt → bật tự phục hồi | 17 → 17 | 15 → 15 |
+| Cặp (lỗi, kịch bản) bắt được ở cả hai | 346 | 371 |
+| **Cặp bị che** | **0** | **0** |
+| Lượt có gọi tự phục hồi | 630/4836 | 492/4420 |
+| – trong đó thành "đạt" | 0 | 0 |
+| Ô chập chờn | 0 | 0 |
+
+- Tự phục hồi heuristic không che lỗi nào **trong 25 lỗi này**. Không suy ra rằng nó không bao giờ che lỗi: bộ lỗi không được thiết kế để thử điều đó (ví dụ thiếu lỗi làm mất hoặc thay nhầm phần tử), và phần LLM bị tắt.
+- Lượt chạy đầu bị ngắt khi máy ngủ và đã chạy lại toàn bộ (`docs/PROVENANCE-ADDENDA.md`). Cả 3 718 kết quả của lượt bị ngắt trùng với kết quả mới.
 
 ## Cách đọc và giới hạn
 

@@ -1,0 +1,5909 @@
+{
+  "baselineFile": "reports/defects-v1.5-claude/vague/defect-matrix-2026-12-22T14-29-07-370Z.json",
+  "fullAgentFile": "reports/defects-v1.5-claude/vague-full-agent/defect-matrix-2026-12-23T04-00-19-010Z.json",
+  "baselineConfiguration": "baseline",
+  "fullAgentConfiguration": "full-agent",
+  "scenarioIds": [
+    "319bce93-6d7e-49b0-95cc-1239a1629e52",
+    "877660fb-fc4d-47ed-8e8f-428031b28d93",
+    "b9e7cd19-a49c-467c-b18b-a2e1c20f1749",
+    "d11f3670-8fad-40f5-971b-01b7593eb0dc",
+    "44bd1096-475f-4c61-8037-2b9159efe39e",
+    "59940c6f-5cd3-4fd3-a1f7-396220a14fb7",
+    "dca5ba46-34f8-41dd-afca-957b1a92059c",
+    "3b026e22-20b3-425e-8f69-7fb072e19d32",
+    "442836d5-6aef-4a8f-b823-a314b40890cd",
+    "9f27502f-8f0f-40c6-bb95-63b9ff70cf75",
+    "dd5c8f97-4c45-4e87-926b-0a89fe7c7eef",
+    "20e3627d-eaf9-4d22-9b3e-b83c6c6fa4e5",
+    "2f0cfad4-a18d-4aae-acfb-9314e4116eeb",
+    "6c14ed6f-c032-4de7-962d-8ed42fc70ef6",
+    "8325d32c-9329-447f-a80a-537afa8cd259",
+    "89da2ddb-33ff-472e-b6a2-e157ed9bb5b6",
+    "bd243d6c-cc98-4ce7-9846-23adb118d4be",
+    "be0c6492-9bb3-479e-bf36-0cf290ea30f0",
+    "cce6ed09-53ee-42c6-bafe-1a45147975a1",
+    "fbb6d9c4-bdf2-4ad7-9a28-9e5bd34158c5",
+    "1a5792ed-faf3-44e1-9014-529470ec244e",
+    "2ebf36aa-4720-48d2-9143-592a89c71ef4",
+    "38847143-8651-447e-a46b-2e8709085cf1",
+    "4aac9cfe-5535-4cab-8545-fd1610fefbcb",
+    "539861d7-1331-4e49-99b4-c03be729843b",
+    "583e3f46-f772-4566-8978-2025b3634f5c",
+    "777ef324-f80f-498c-929a-0459ba9f5be3",
+    "931aeefd-36e2-4107-afe2-dee68f2526ec",
+    "f943dfb4-87bb-4569-bf3e-6886cd62c14a",
+    "038bfea9-6d5c-44b7-9922-18089695f246",
+    "2282e235-1379-47a4-89fd-d47ed9fb89b3",
+    "3397772b-41a1-4cdd-a31e-191ef5c2ccd3",
+    "5521fb35-cf11-4757-ade2-9820db5c14ab",
+    "6d653046-0133-4e9a-8447-e7799647fd8e",
+    "90156e30-4899-4917-a2bf-00d61cfbff41",
+    "b19537f8-b585-4ef9-b38b-17b91673c000",
+    "e03edf7b-c467-4c93-b316-84c2f7ee5c47",
+    "f2a7bff3-bfe7-4ea9-a421-30b8e4f05deb",
+    "08d8e755-3062-43a4-bae7-dcfa09e04c9b",
+    "405ebd9f-ae52-42bf-bb9b-08a485bb970e",
+    "4f4d2f47-7fb3-44d8-8d54-591cabcc3644",
+    "7430e6e5-dab6-4986-a93f-5523eb8a42ab",
+    "d8437045-a338-4a04-899e-0ca9fbec2353",
+    "34d5aeb0-16e1-4b5d-b565-c427365298e9",
+    "4509e4fc-f984-49e7-9929-3c29a8c9234c",
+    "6f8671b3-208a-413b-9c4f-3952253234e6",
+    "cd3cd191-84e3-4baa-9a6e-5401115ff7e7",
+    "eb52cde3-1b6a-4889-a633-b9502860556f",
+    "85ce9cb7-1155-40d3-9f0b-a4ee4086a887",
+    "c30bfc55-0b94-4457-8e2b-9c0dbc749a65",
+    "cfe8e8e6-6509-451d-b49b-60d0b81f3d14",
+    "e9205b5d-1224-408c-8da4-8f899026a112",
+    "f56bf349-4f8e-4440-a427-a2254e28d1e4",
+    "705f4b7d-f0da-4e76-95c3-5f6f64e0f601",
+    "7aac6e30-6e36-47d6-8667-1dba73218a6b",
+    "96885362-6c5e-482a-a399-09194702fec3",
+    "bef17a82-ed5f-4ca7-8649-d712c6c9bd7a",
+    "c518b062-ba7b-4f3c-a882-2473f264786b",
+    "e8f598a6-c23c-4d1b-a753-e9e43d3fa005",
+    "ebae7fd0-de1a-479e-886c-aba9487e5943",
+    "5b2a838c-44eb-48fd-88ac-182b92284993",
+    "64e10a70-7139-452d-afca-822fbeb1a459",
+    "66995239-a419-4f65-870c-ca46ad3d9d61",
+    "82b80a0a-9ff5-4843-9c2b-f0875797ceaa",
+    "e1691f07-b893-48d3-88db-380a2ce7b181",
+    "e207c1e6-64d3-46aa-bb35-421ee09a5f79",
+    "e4aa6411-4643-4769-afa8-f022216a18b9",
+    "7bd64a6d-ac44-4c78-9bbf-0cdfd892c249",
+    "8bd55c1c-1f68-486e-bf00-e9a3a95c2ff3",
+    "8d30bd6a-4a27-48b8-b211-2593e44ee8f7",
+    "96ebf3bc-db84-4344-8784-7f8266ae55c0",
+    "a4516485-6b34-4fd7-8eeb-33706a9fad47",
+    "bbec12f0-3174-482b-8d28-a7ea1e34245e",
+    "ee931764-5183-4848-940a-00770584201c",
+    "2c539e21-9cf8-4f2e-a94a-92ef65ea3490",
+    "356d0050-2780-4bf3-8895-0deb1b192add",
+    "68ca9729-1de6-4ead-a166-afc66aeb4836",
+    "7b97b52e-d92f-46ac-8e42-554637d3b42d",
+    "924aee0e-e060-4e0b-b251-5863c86e0f42",
+    "228b7e7a-4023-4dac-a4ff-68864bdfe377",
+    "26246b96-c5e8-4065-8155-c0cbf2d2c2d3",
+    "a26efc96-fa38-429b-a95e-2a029c843441",
+    "1c1d17ce-7fca-484a-97e5-d35fa72df46f",
+    "bdf59f31-0d38-4255-a7be-c502d419b51b",
+    "e5782410-9e4d-483f-99e1-dc66fc6a4db7"
+  ],
+  "onlyInBaseline": [],
+  "onlyInFullAgent": [],
+  "validity": {
+    "baseline": [
+      {
+        "scenarioId": "319bce93-6d7e-49b0-95cc-1239a1629e52",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "877660fb-fc4d-47ed-8e8f-428031b28d93",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "b9e7cd19-a49c-467c-b18b-a2e1c20f1749",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "d11f3670-8fad-40f5-971b-01b7593eb0dc",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "44bd1096-475f-4c61-8037-2b9159efe39e",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "59940c6f-5cd3-4fd3-a1f7-396220a14fb7",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "dca5ba46-34f8-41dd-afca-957b1a92059c",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "3b026e22-20b3-425e-8f69-7fb072e19d32",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "442836d5-6aef-4a8f-b823-a314b40890cd",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "9f27502f-8f0f-40c6-bb95-63b9ff70cf75",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "dd5c8f97-4c45-4e87-926b-0a89fe7c7eef",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "20e3627d-eaf9-4d22-9b3e-b83c6c6fa4e5",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "2f0cfad4-a18d-4aae-acfb-9314e4116eeb",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "6c14ed6f-c032-4de7-962d-8ed42fc70ef6",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "8325d32c-9329-447f-a80a-537afa8cd259",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "89da2ddb-33ff-472e-b6a2-e157ed9bb5b6",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "bd243d6c-cc98-4ce7-9846-23adb118d4be",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "be0c6492-9bb3-479e-bf36-0cf290ea30f0",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "cce6ed09-53ee-42c6-bafe-1a45147975a1",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "fbb6d9c4-bdf2-4ad7-9a28-9e5bd34158c5",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "1a5792ed-faf3-44e1-9014-529470ec244e",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "2ebf36aa-4720-48d2-9143-592a89c71ef4",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "38847143-8651-447e-a46b-2e8709085cf1",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "4aac9cfe-5535-4cab-8545-fd1610fefbcb",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "539861d7-1331-4e49-99b4-c03be729843b",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "583e3f46-f772-4566-8978-2025b3634f5c",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "777ef324-f80f-498c-929a-0459ba9f5be3",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "931aeefd-36e2-4107-afe2-dee68f2526ec",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "f943dfb4-87bb-4569-bf3e-6886cd62c14a",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "038bfea9-6d5c-44b7-9922-18089695f246",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "2282e235-1379-47a4-89fd-d47ed9fb89b3",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "3397772b-41a1-4cdd-a31e-191ef5c2ccd3",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "5521fb35-cf11-4757-ade2-9820db5c14ab",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "6d653046-0133-4e9a-8447-e7799647fd8e",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "90156e30-4899-4917-a2bf-00d61cfbff41",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "b19537f8-b585-4ef9-b38b-17b91673c000",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "e03edf7b-c467-4c93-b316-84c2f7ee5c47",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "f2a7bff3-bfe7-4ea9-a421-30b8e4f05deb",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "08d8e755-3062-43a4-bae7-dcfa09e04c9b",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "405ebd9f-ae52-42bf-bb9b-08a485bb970e",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "4f4d2f47-7fb3-44d8-8d54-591cabcc3644",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "7430e6e5-dab6-4986-a93f-5523eb8a42ab",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "d8437045-a338-4a04-899e-0ca9fbec2353",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "34d5aeb0-16e1-4b5d-b565-c427365298e9",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "4509e4fc-f984-49e7-9929-3c29a8c9234c",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "6f8671b3-208a-413b-9c4f-3952253234e6",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "cd3cd191-84e3-4baa-9a6e-5401115ff7e7",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "eb52cde3-1b6a-4889-a633-b9502860556f",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "85ce9cb7-1155-40d3-9f0b-a4ee4086a887",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "c30bfc55-0b94-4457-8e2b-9c0dbc749a65",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "cfe8e8e6-6509-451d-b49b-60d0b81f3d14",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "e9205b5d-1224-408c-8da4-8f899026a112",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "f56bf349-4f8e-4440-a427-a2254e28d1e4",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "705f4b7d-f0da-4e76-95c3-5f6f64e0f601",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "7aac6e30-6e36-47d6-8667-1dba73218a6b",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "96885362-6c5e-482a-a399-09194702fec3",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "bef17a82-ed5f-4ca7-8649-d712c6c9bd7a",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "c518b062-ba7b-4f3c-a882-2473f264786b",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "e8f598a6-c23c-4d1b-a753-e9e43d3fa005",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "ebae7fd0-de1a-479e-886c-aba9487e5943",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "5b2a838c-44eb-48fd-88ac-182b92284993",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "64e10a70-7139-452d-afca-822fbeb1a459",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "66995239-a419-4f65-870c-ca46ad3d9d61",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "82b80a0a-9ff5-4843-9c2b-f0875797ceaa",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "e1691f07-b893-48d3-88db-380a2ce7b181",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "e207c1e6-64d3-46aa-bb35-421ee09a5f79",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "e4aa6411-4643-4769-afa8-f022216a18b9",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "7bd64a6d-ac44-4c78-9bbf-0cdfd892c249",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "8bd55c1c-1f68-486e-bf00-e9a3a95c2ff3",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "8d30bd6a-4a27-48b8-b211-2593e44ee8f7",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "96ebf3bc-db84-4344-8784-7f8266ae55c0",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "a4516485-6b34-4fd7-8eeb-33706a9fad47",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "bbec12f0-3174-482b-8d28-a7ea1e34245e",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "ee931764-5183-4848-940a-00770584201c",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "2c539e21-9cf8-4f2e-a94a-92ef65ea3490",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "356d0050-2780-4bf3-8895-0deb1b192add",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "68ca9729-1de6-4ead-a166-afc66aeb4836",
+        "cleanRuns": 3,
+        "cleanPasses": 0,
+        "valid": false,
+        "flaky": false
+      },
+      {
+        "scenarioId": "7b97b52e-d92f-46ac-8e42-554637d3b42d",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "924aee0e-e060-4e0b-b251-5863c86e0f42",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "228b7e7a-4023-4dac-a4ff-68864bdfe377",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "26246b96-c5e8-4065-8155-c0cbf2d2c2d3",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "a26efc96-fa38-429b-a95e-2a029c843441",
+        "cleanRuns": 3,
+        "cleanPasses": 0,
+        "valid": false,
+        "flaky": false
+      },
+      {
+        "scenarioId": "1c1d17ce-7fca-484a-97e5-d35fa72df46f",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "bdf59f31-0d38-4255-a7be-c502d419b51b",
+        "cleanRuns": 3,
+        "cleanPasses": 0,
+        "valid": false,
+        "flaky": false
+      },
+      {
+        "scenarioId": "e5782410-9e4d-483f-99e1-dc66fc6a4db7",
+        "cleanRuns": 3,
+        "cleanPasses": 3,
+        "valid": true,
+        "flaky": false
+      }
+    ],
+    "fullAgent": [
+      {
+        "scenarioId": "319bce93-6d7e-49b0-95cc-1239a1629e52",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "877660fb-fc4d-47ed-8e8f-428031b28d93",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "b9e7cd19-a49c-467c-b18b-a2e1c20f1749",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "d11f3670-8fad-40f5-971b-01b7593eb0dc",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "44bd1096-475f-4c61-8037-2b9159efe39e",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "59940c6f-5cd3-4fd3-a1f7-396220a14fb7",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "dca5ba46-34f8-41dd-afca-957b1a92059c",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "3b026e22-20b3-425e-8f69-7fb072e19d32",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "442836d5-6aef-4a8f-b823-a314b40890cd",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "9f27502f-8f0f-40c6-bb95-63b9ff70cf75",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "dd5c8f97-4c45-4e87-926b-0a89fe7c7eef",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "20e3627d-eaf9-4d22-9b3e-b83c6c6fa4e5",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "2f0cfad4-a18d-4aae-acfb-9314e4116eeb",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "6c14ed6f-c032-4de7-962d-8ed42fc70ef6",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "8325d32c-9329-447f-a80a-537afa8cd259",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "89da2ddb-33ff-472e-b6a2-e157ed9bb5b6",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "bd243d6c-cc98-4ce7-9846-23adb118d4be",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "be0c6492-9bb3-479e-bf36-0cf290ea30f0",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "cce6ed09-53ee-42c6-bafe-1a45147975a1",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "fbb6d9c4-bdf2-4ad7-9a28-9e5bd34158c5",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "1a5792ed-faf3-44e1-9014-529470ec244e",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "2ebf36aa-4720-48d2-9143-592a89c71ef4",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "38847143-8651-447e-a46b-2e8709085cf1",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "4aac9cfe-5535-4cab-8545-fd1610fefbcb",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "539861d7-1331-4e49-99b4-c03be729843b",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "583e3f46-f772-4566-8978-2025b3634f5c",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "777ef324-f80f-498c-929a-0459ba9f5be3",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "931aeefd-36e2-4107-afe2-dee68f2526ec",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "f943dfb4-87bb-4569-bf3e-6886cd62c14a",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "038bfea9-6d5c-44b7-9922-18089695f246",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "2282e235-1379-47a4-89fd-d47ed9fb89b3",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "3397772b-41a1-4cdd-a31e-191ef5c2ccd3",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "5521fb35-cf11-4757-ade2-9820db5c14ab",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "6d653046-0133-4e9a-8447-e7799647fd8e",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "90156e30-4899-4917-a2bf-00d61cfbff41",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "b19537f8-b585-4ef9-b38b-17b91673c000",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "e03edf7b-c467-4c93-b316-84c2f7ee5c47",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "f2a7bff3-bfe7-4ea9-a421-30b8e4f05deb",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "08d8e755-3062-43a4-bae7-dcfa09e04c9b",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "405ebd9f-ae52-42bf-bb9b-08a485bb970e",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "4f4d2f47-7fb3-44d8-8d54-591cabcc3644",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "7430e6e5-dab6-4986-a93f-5523eb8a42ab",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "d8437045-a338-4a04-899e-0ca9fbec2353",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "34d5aeb0-16e1-4b5d-b565-c427365298e9",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "4509e4fc-f984-49e7-9929-3c29a8c9234c",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "6f8671b3-208a-413b-9c4f-3952253234e6",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "cd3cd191-84e3-4baa-9a6e-5401115ff7e7",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "eb52cde3-1b6a-4889-a633-b9502860556f",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "85ce9cb7-1155-40d3-9f0b-a4ee4086a887",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "c30bfc55-0b94-4457-8e2b-9c0dbc749a65",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "cfe8e8e6-6509-451d-b49b-60d0b81f3d14",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "e9205b5d-1224-408c-8da4-8f899026a112",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "f56bf349-4f8e-4440-a427-a2254e28d1e4",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "705f4b7d-f0da-4e76-95c3-5f6f64e0f601",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "7aac6e30-6e36-47d6-8667-1dba73218a6b",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "96885362-6c5e-482a-a399-09194702fec3",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "bef17a82-ed5f-4ca7-8649-d712c6c9bd7a",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "c518b062-ba7b-4f3c-a882-2473f264786b",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "e8f598a6-c23c-4d1b-a753-e9e43d3fa005",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "ebae7fd0-de1a-479e-886c-aba9487e5943",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "5b2a838c-44eb-48fd-88ac-182b92284993",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "64e10a70-7139-452d-afca-822fbeb1a459",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "66995239-a419-4f65-870c-ca46ad3d9d61",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "82b80a0a-9ff5-4843-9c2b-f0875797ceaa",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "e1691f07-b893-48d3-88db-380a2ce7b181",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "e207c1e6-64d3-46aa-bb35-421ee09a5f79",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "e4aa6411-4643-4769-afa8-f022216a18b9",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "7bd64a6d-ac44-4c78-9bbf-0cdfd892c249",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "8bd55c1c-1f68-486e-bf00-e9a3a95c2ff3",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "8d30bd6a-4a27-48b8-b211-2593e44ee8f7",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "96ebf3bc-db84-4344-8784-7f8266ae55c0",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "a4516485-6b34-4fd7-8eeb-33706a9fad47",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "bbec12f0-3174-482b-8d28-a7ea1e34245e",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "ee931764-5183-4848-940a-00770584201c",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "2c539e21-9cf8-4f2e-a94a-92ef65ea3490",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "356d0050-2780-4bf3-8895-0deb1b192add",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "68ca9729-1de6-4ead-a166-afc66aeb4836",
+        "cleanRuns": 2,
+        "cleanPasses": 0,
+        "valid": false,
+        "flaky": false
+      },
+      {
+        "scenarioId": "7b97b52e-d92f-46ac-8e42-554637d3b42d",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "924aee0e-e060-4e0b-b251-5863c86e0f42",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "228b7e7a-4023-4dac-a4ff-68864bdfe377",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "26246b96-c5e8-4065-8155-c0cbf2d2c2d3",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "a26efc96-fa38-429b-a95e-2a029c843441",
+        "cleanRuns": 2,
+        "cleanPasses": 0,
+        "valid": false,
+        "flaky": false
+      },
+      {
+        "scenarioId": "1c1d17ce-7fca-484a-97e5-d35fa72df46f",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      },
+      {
+        "scenarioId": "bdf59f31-0d38-4255-a7be-c502d419b51b",
+        "cleanRuns": 2,
+        "cleanPasses": 0,
+        "valid": false,
+        "flaky": false
+      },
+      {
+        "scenarioId": "e5782410-9e4d-483f-99e1-dc66fc6a4db7",
+        "cleanRuns": 2,
+        "cleanPasses": 2,
+        "valid": true,
+        "flaky": false
+      }
+    ]
+  },
+  "defects": [
+    {
+      "defectId": "empty_accepted",
+      "baselineDetected": true,
+      "fullAgentDetected": true,
+      "status": "both"
+    },
+    {
+      "defectId": "empty_password_accepted",
+      "baselineDetected": true,
+      "fullAgentDetected": true,
+      "status": "both"
+    },
+    {
+      "defectId": "email_not_checked",
+      "baselineDetected": true,
+      "fullAgentDetected": true,
+      "status": "both"
+    },
+    {
+      "defectId": "password_not_checked",
+      "baselineDetected": true,
+      "fullAgentDetected": true,
+      "status": "both"
+    },
+    {
+      "defectId": "password_prefix_match",
+      "baselineDetected": true,
+      "fullAgentDetected": true,
+      "status": "both"
+    },
+    {
+      "defectId": "valid_shows_error",
+      "baselineDetected": true,
+      "fullAgentDetected": true,
+      "status": "both"
+    },
+    {
+      "defectId": "invalid_silent",
+      "baselineDetected": true,
+      "fullAgentDetected": true,
+      "status": "both"
+    },
+    {
+      "defectId": "wrong_error_text",
+      "baselineDetected": false,
+      "fullAgentDetected": false,
+      "status": "neither"
+    },
+    {
+      "defectId": "empty_error_missing",
+      "baselineDetected": true,
+      "fullAgentDetected": true,
+      "status": "both"
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "baselineDetected": true,
+      "fullAgentDetected": true,
+      "status": "both"
+    },
+    {
+      "defectId": "role_message_hidden",
+      "baselineDetected": false,
+      "fullAgentDetected": false,
+      "status": "neither"
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "baselineDetected": true,
+      "fullAgentDetected": true,
+      "status": "both"
+    },
+    {
+      "defectId": "double_submit_required",
+      "baselineDetected": true,
+      "fullAgentDetected": true,
+      "status": "both"
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "baselineDetected": true,
+      "fullAgentDetected": true,
+      "status": "both"
+    },
+    {
+      "defectId": "enter_key_ignored",
+      "baselineDetected": false,
+      "fullAgentDetected": false,
+      "status": "neither"
+    },
+    {
+      "defectId": "counter_decrement_noop",
+      "baselineDetected": false,
+      "fullAgentDetected": false,
+      "status": "neither"
+    },
+    {
+      "defectId": "logout_noop",
+      "baselineDetected": true,
+      "fullAgentDetected": true,
+      "status": "both"
+    },
+    {
+      "defectId": "counter_increment_by_two",
+      "baselineDetected": false,
+      "fullAgentDetected": false,
+      "status": "neither"
+    },
+    {
+      "defectId": "counter_not_reset_on_logout",
+      "baselineDetected": false,
+      "fullAgentDetected": false,
+      "status": "neither"
+    },
+    {
+      "defectId": "role_message_wrong_value",
+      "baselineDetected": false,
+      "fullAgentDetected": false,
+      "status": "neither"
+    },
+    {
+      "defectId": "page_indicator_stale",
+      "baselineDetected": false,
+      "fullAgentDetected": false,
+      "status": "neither"
+    },
+    {
+      "defectId": "no_hash_after_login",
+      "baselineDetected": false,
+      "fullAgentDetected": false,
+      "status": "neither"
+    },
+    {
+      "defectId": "about_link_opens_settings",
+      "baselineDetected": true,
+      "fullAgentDetected": true,
+      "status": "both"
+    },
+    {
+      "defectId": "settings_back_noop",
+      "baselineDetected": false,
+      "fullAgentDetected": false,
+      "status": "neither"
+    },
+    {
+      "defectId": "profile_link_dead",
+      "baselineDetected": true,
+      "fullAgentDetected": true,
+      "status": "both"
+    }
+  ],
+  "maskedDefects": [],
+  "reverseDefects": [],
+  "pairs": [
+    {
+      "defectId": "empty_accepted",
+      "scenarioId": "bd243d6c-cc98-4ce7-9846-23adb118d4be",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_accepted",
+      "scenarioId": "f943dfb4-87bb-4569-bf3e-6886cd62c14a",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_accepted",
+      "scenarioId": "e03edf7b-c467-4c93-b316-84c2f7ee5c47",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_accepted",
+      "scenarioId": "405ebd9f-ae52-42bf-bb9b-08a485bb970e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_accepted",
+      "scenarioId": "eb52cde3-1b6a-4889-a633-b9502860556f",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_accepted",
+      "scenarioId": "cfe8e8e6-6509-451d-b49b-60d0b81f3d14",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_accepted",
+      "scenarioId": "7aac6e30-6e36-47d6-8667-1dba73218a6b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_accepted",
+      "scenarioId": "e4aa6411-4643-4769-afa8-f022216a18b9",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_accepted",
+      "scenarioId": "96ebf3bc-db84-4344-8784-7f8266ae55c0",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_password_accepted",
+      "scenarioId": "fbb6d9c4-bdf2-4ad7-9a28-9e5bd34158c5",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_password_accepted",
+      "scenarioId": "539861d7-1331-4e49-99b4-c03be729843b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_password_accepted",
+      "scenarioId": "038bfea9-6d5c-44b7-9922-18089695f246",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "email_not_checked",
+      "scenarioId": "be0c6492-9bb3-479e-bf36-0cf290ea30f0",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "email_not_checked",
+      "scenarioId": "cce6ed09-53ee-42c6-bafe-1a45147975a1",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "email_not_checked",
+      "scenarioId": "2ebf36aa-4720-48d2-9143-592a89c71ef4",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "email_not_checked",
+      "scenarioId": "931aeefd-36e2-4107-afe2-dee68f2526ec",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "email_not_checked",
+      "scenarioId": "90156e30-4899-4917-a2bf-00d61cfbff41",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "email_not_checked",
+      "scenarioId": "b19537f8-b585-4ef9-b38b-17b91673c000",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "password_not_checked",
+      "scenarioId": "8325d32c-9329-447f-a80a-537afa8cd259",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "password_not_checked",
+      "scenarioId": "89da2ddb-33ff-472e-b6a2-e157ed9bb5b6",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "password_not_checked",
+      "scenarioId": "1a5792ed-faf3-44e1-9014-529470ec244e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "password_not_checked",
+      "scenarioId": "777ef324-f80f-498c-929a-0459ba9f5be3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "password_not_checked",
+      "scenarioId": "6d653046-0133-4e9a-8447-e7799647fd8e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "password_not_checked",
+      "scenarioId": "f2a7bff3-bfe7-4ea9-a421-30b8e4f05deb",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "password_not_checked",
+      "scenarioId": "d8437045-a338-4a04-899e-0ca9fbec2353",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "password_not_checked",
+      "scenarioId": "4509e4fc-f984-49e7-9929-3c29a8c9234c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "password_not_checked",
+      "scenarioId": "c30bfc55-0b94-4457-8e2b-9c0dbc749a65",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "password_prefix_match",
+      "scenarioId": "8325d32c-9329-447f-a80a-537afa8cd259",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "password_prefix_match",
+      "scenarioId": "1a5792ed-faf3-44e1-9014-529470ec244e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "password_prefix_match",
+      "scenarioId": "f2a7bff3-bfe7-4ea9-a421-30b8e4f05deb",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "319bce93-6d7e-49b0-95cc-1239a1629e52",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "877660fb-fc4d-47ed-8e8f-428031b28d93",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "b9e7cd19-a49c-467c-b18b-a2e1c20f1749",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "d11f3670-8fad-40f5-971b-01b7593eb0dc",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "44bd1096-475f-4c61-8037-2b9159efe39e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "59940c6f-5cd3-4fd3-a1f7-396220a14fb7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "dca5ba46-34f8-41dd-afca-957b1a92059c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "3b026e22-20b3-425e-8f69-7fb072e19d32",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "442836d5-6aef-4a8f-b823-a314b40890cd",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "9f27502f-8f0f-40c6-bb95-63b9ff70cf75",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "dd5c8f97-4c45-4e87-926b-0a89fe7c7eef",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "20e3627d-eaf9-4d22-9b3e-b83c6c6fa4e5",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "6c14ed6f-c032-4de7-962d-8ed42fc70ef6",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "38847143-8651-447e-a46b-2e8709085cf1",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "4aac9cfe-5535-4cab-8545-fd1610fefbcb",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "3397772b-41a1-4cdd-a31e-191ef5c2ccd3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "5521fb35-cf11-4757-ade2-9820db5c14ab",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "08d8e755-3062-43a4-bae7-dcfa09e04c9b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "405ebd9f-ae52-42bf-bb9b-08a485bb970e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "4f4d2f47-7fb3-44d8-8d54-591cabcc3644",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "7430e6e5-dab6-4986-a93f-5523eb8a42ab",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "d8437045-a338-4a04-899e-0ca9fbec2353",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "34d5aeb0-16e1-4b5d-b565-c427365298e9",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "4509e4fc-f984-49e7-9929-3c29a8c9234c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "6f8671b3-208a-413b-9c4f-3952253234e6",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "cd3cd191-84e3-4baa-9a6e-5401115ff7e7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "eb52cde3-1b6a-4889-a633-b9502860556f",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "85ce9cb7-1155-40d3-9f0b-a4ee4086a887",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "c30bfc55-0b94-4457-8e2b-9c0dbc749a65",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "cfe8e8e6-6509-451d-b49b-60d0b81f3d14",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "e9205b5d-1224-408c-8da4-8f899026a112",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "f56bf349-4f8e-4440-a427-a2254e28d1e4",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "705f4b7d-f0da-4e76-95c3-5f6f64e0f601",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "bef17a82-ed5f-4ca7-8649-d712c6c9bd7a",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "c518b062-ba7b-4f3c-a882-2473f264786b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "e8f598a6-c23c-4d1b-a753-e9e43d3fa005",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "ebae7fd0-de1a-479e-886c-aba9487e5943",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "5b2a838c-44eb-48fd-88ac-182b92284993",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "64e10a70-7139-452d-afca-822fbeb1a459",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "66995239-a419-4f65-870c-ca46ad3d9d61",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "82b80a0a-9ff5-4843-9c2b-f0875797ceaa",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "e1691f07-b893-48d3-88db-380a2ce7b181",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "8bd55c1c-1f68-486e-bf00-e9a3a95c2ff3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "8d30bd6a-4a27-48b8-b211-2593e44ee8f7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "a4516485-6b34-4fd7-8eeb-33706a9fad47",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "bbec12f0-3174-482b-8d28-a7ea1e34245e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "ee931764-5183-4848-940a-00770584201c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "2c539e21-9cf8-4f2e-a94a-92ef65ea3490",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "356d0050-2780-4bf3-8895-0deb1b192add",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "7b97b52e-d92f-46ac-8e42-554637d3b42d",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "924aee0e-e060-4e0b-b251-5863c86e0f42",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "228b7e7a-4023-4dac-a4ff-68864bdfe377",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "26246b96-c5e8-4065-8155-c0cbf2d2c2d3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "1c1d17ce-7fca-484a-97e5-d35fa72df46f",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_shows_error",
+      "scenarioId": "e5782410-9e4d-483f-99e1-dc66fc6a4db7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "8325d32c-9329-447f-a80a-537afa8cd259",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "89da2ddb-33ff-472e-b6a2-e157ed9bb5b6",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "be0c6492-9bb3-479e-bf36-0cf290ea30f0",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "cce6ed09-53ee-42c6-bafe-1a45147975a1",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "1a5792ed-faf3-44e1-9014-529470ec244e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "2ebf36aa-4720-48d2-9143-592a89c71ef4",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "777ef324-f80f-498c-929a-0459ba9f5be3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "931aeefd-36e2-4107-afe2-dee68f2526ec",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "6d653046-0133-4e9a-8447-e7799647fd8e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "90156e30-4899-4917-a2bf-00d61cfbff41",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "b19537f8-b585-4ef9-b38b-17b91673c000",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "f2a7bff3-bfe7-4ea9-a421-30b8e4f05deb",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "d8437045-a338-4a04-899e-0ca9fbec2353",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "4509e4fc-f984-49e7-9929-3c29a8c9234c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "c30bfc55-0b94-4457-8e2b-9c0dbc749a65",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "96885362-6c5e-482a-a399-09194702fec3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "e207c1e6-64d3-46aa-bb35-421ee09a5f79",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "invalid_silent",
+      "scenarioId": "7bd64a6d-ac44-4c78-9bbf-0cdfd892c249",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_error_missing",
+      "scenarioId": "2f0cfad4-a18d-4aae-acfb-9314e4116eeb",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_error_missing",
+      "scenarioId": "bd243d6c-cc98-4ce7-9846-23adb118d4be",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_error_missing",
+      "scenarioId": "fbb6d9c4-bdf2-4ad7-9a28-9e5bd34158c5",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_error_missing",
+      "scenarioId": "539861d7-1331-4e49-99b4-c03be729843b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_error_missing",
+      "scenarioId": "583e3f46-f772-4566-8978-2025b3634f5c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_error_missing",
+      "scenarioId": "f943dfb4-87bb-4569-bf3e-6886cd62c14a",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_error_missing",
+      "scenarioId": "038bfea9-6d5c-44b7-9922-18089695f246",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_error_missing",
+      "scenarioId": "2282e235-1379-47a4-89fd-d47ed9fb89b3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_error_missing",
+      "scenarioId": "e03edf7b-c467-4c93-b316-84c2f7ee5c47",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_error_missing",
+      "scenarioId": "405ebd9f-ae52-42bf-bb9b-08a485bb970e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_error_missing",
+      "scenarioId": "eb52cde3-1b6a-4889-a633-b9502860556f",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_error_missing",
+      "scenarioId": "cfe8e8e6-6509-451d-b49b-60d0b81f3d14",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_error_missing",
+      "scenarioId": "7aac6e30-6e36-47d6-8667-1dba73218a6b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_error_missing",
+      "scenarioId": "e4aa6411-4643-4769-afa8-f022216a18b9",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "empty_error_missing",
+      "scenarioId": "96ebf3bc-db84-4344-8784-7f8266ae55c0",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "319bce93-6d7e-49b0-95cc-1239a1629e52",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "877660fb-fc4d-47ed-8e8f-428031b28d93",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "b9e7cd19-a49c-467c-b18b-a2e1c20f1749",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "d11f3670-8fad-40f5-971b-01b7593eb0dc",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "44bd1096-475f-4c61-8037-2b9159efe39e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "59940c6f-5cd3-4fd3-a1f7-396220a14fb7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "dca5ba46-34f8-41dd-afca-957b1a92059c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "3b026e22-20b3-425e-8f69-7fb072e19d32",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "442836d5-6aef-4a8f-b823-a314b40890cd",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "9f27502f-8f0f-40c6-bb95-63b9ff70cf75",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "dd5c8f97-4c45-4e87-926b-0a89fe7c7eef",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "20e3627d-eaf9-4d22-9b3e-b83c6c6fa4e5",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "6c14ed6f-c032-4de7-962d-8ed42fc70ef6",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "38847143-8651-447e-a46b-2e8709085cf1",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "4aac9cfe-5535-4cab-8545-fd1610fefbcb",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "3397772b-41a1-4cdd-a31e-191ef5c2ccd3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "5521fb35-cf11-4757-ade2-9820db5c14ab",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "cd3cd191-84e3-4baa-9a6e-5401115ff7e7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "bef17a82-ed5f-4ca7-8649-d712c6c9bd7a",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "c518b062-ba7b-4f3c-a882-2473f264786b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "e8f598a6-c23c-4d1b-a753-e9e43d3fa005",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "ebae7fd0-de1a-479e-886c-aba9487e5943",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "5b2a838c-44eb-48fd-88ac-182b92284993",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "66995239-a419-4f65-870c-ca46ad3d9d61",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "82b80a0a-9ff5-4843-9c2b-f0875797ceaa",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "e1691f07-b893-48d3-88db-380a2ce7b181",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "8bd55c1c-1f68-486e-bf00-e9a3a95c2ff3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "8d30bd6a-4a27-48b8-b211-2593e44ee8f7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "a4516485-6b34-4fd7-8eeb-33706a9fad47",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "ee931764-5183-4848-940a-00770584201c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "2c539e21-9cf8-4f2e-a94a-92ef65ea3490",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "356d0050-2780-4bf3-8895-0deb1b192add",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "7b97b52e-d92f-46ac-8e42-554637d3b42d",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "924aee0e-e060-4e0b-b251-5863c86e0f42",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "228b7e7a-4023-4dac-a4ff-68864bdfe377",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "26246b96-c5e8-4065-8155-c0cbf2d2c2d3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "1c1d17ce-7fca-484a-97e5-d35fa72df46f",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "success_with_error_toast",
+      "scenarioId": "e5782410-9e4d-483f-99e1-dc66fc6a4db7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "319bce93-6d7e-49b0-95cc-1239a1629e52",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "877660fb-fc4d-47ed-8e8f-428031b28d93",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "b9e7cd19-a49c-467c-b18b-a2e1c20f1749",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "d11f3670-8fad-40f5-971b-01b7593eb0dc",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "44bd1096-475f-4c61-8037-2b9159efe39e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "59940c6f-5cd3-4fd3-a1f7-396220a14fb7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "dca5ba46-34f8-41dd-afca-957b1a92059c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "3b026e22-20b3-425e-8f69-7fb072e19d32",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "442836d5-6aef-4a8f-b823-a314b40890cd",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "9f27502f-8f0f-40c6-bb95-63b9ff70cf75",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "dd5c8f97-4c45-4e87-926b-0a89fe7c7eef",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "08d8e755-3062-43a4-bae7-dcfa09e04c9b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "405ebd9f-ae52-42bf-bb9b-08a485bb970e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "4f4d2f47-7fb3-44d8-8d54-591cabcc3644",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "7430e6e5-dab6-4986-a93f-5523eb8a42ab",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "d8437045-a338-4a04-899e-0ca9fbec2353",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "34d5aeb0-16e1-4b5d-b565-c427365298e9",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "4509e4fc-f984-49e7-9929-3c29a8c9234c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "6f8671b3-208a-413b-9c4f-3952253234e6",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "cd3cd191-84e3-4baa-9a6e-5401115ff7e7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "eb52cde3-1b6a-4889-a633-b9502860556f",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "85ce9cb7-1155-40d3-9f0b-a4ee4086a887",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "c30bfc55-0b94-4457-8e2b-9c0dbc749a65",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "cfe8e8e6-6509-451d-b49b-60d0b81f3d14",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "e9205b5d-1224-408c-8da4-8f899026a112",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "f56bf349-4f8e-4440-a427-a2254e28d1e4",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "705f4b7d-f0da-4e76-95c3-5f6f64e0f601",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "bef17a82-ed5f-4ca7-8649-d712c6c9bd7a",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "c518b062-ba7b-4f3c-a882-2473f264786b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "ebae7fd0-de1a-479e-886c-aba9487e5943",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "5b2a838c-44eb-48fd-88ac-182b92284993",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "64e10a70-7139-452d-afca-822fbeb1a459",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "66995239-a419-4f65-870c-ca46ad3d9d61",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "e1691f07-b893-48d3-88db-380a2ce7b181",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "8d30bd6a-4a27-48b8-b211-2593e44ee8f7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "a4516485-6b34-4fd7-8eeb-33706a9fad47",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "bbec12f0-3174-482b-8d28-a7ea1e34245e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "ee931764-5183-4848-940a-00770584201c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "2c539e21-9cf8-4f2e-a94a-92ef65ea3490",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "356d0050-2780-4bf3-8895-0deb1b192add",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "7b97b52e-d92f-46ac-8e42-554637d3b42d",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "924aee0e-e060-4e0b-b251-5863c86e0f42",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "228b7e7a-4023-4dac-a4ff-68864bdfe377",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "26246b96-c5e8-4065-8155-c0cbf2d2c2d3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "1c1d17ce-7fca-484a-97e5-d35fa72df46f",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "valid_does_nothing",
+      "scenarioId": "e5782410-9e4d-483f-99e1-dc66fc6a4db7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "319bce93-6d7e-49b0-95cc-1239a1629e52",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "877660fb-fc4d-47ed-8e8f-428031b28d93",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "b9e7cd19-a49c-467c-b18b-a2e1c20f1749",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "d11f3670-8fad-40f5-971b-01b7593eb0dc",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "44bd1096-475f-4c61-8037-2b9159efe39e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "59940c6f-5cd3-4fd3-a1f7-396220a14fb7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "dca5ba46-34f8-41dd-afca-957b1a92059c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "3b026e22-20b3-425e-8f69-7fb072e19d32",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "442836d5-6aef-4a8f-b823-a314b40890cd",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "9f27502f-8f0f-40c6-bb95-63b9ff70cf75",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "dd5c8f97-4c45-4e87-926b-0a89fe7c7eef",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "2f0cfad4-a18d-4aae-acfb-9314e4116eeb",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "8325d32c-9329-447f-a80a-537afa8cd259",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "89da2ddb-33ff-472e-b6a2-e157ed9bb5b6",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "bd243d6c-cc98-4ce7-9846-23adb118d4be",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "be0c6492-9bb3-479e-bf36-0cf290ea30f0",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "cce6ed09-53ee-42c6-bafe-1a45147975a1",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "fbb6d9c4-bdf2-4ad7-9a28-9e5bd34158c5",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "1a5792ed-faf3-44e1-9014-529470ec244e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "2ebf36aa-4720-48d2-9143-592a89c71ef4",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "539861d7-1331-4e49-99b4-c03be729843b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "583e3f46-f772-4566-8978-2025b3634f5c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "777ef324-f80f-498c-929a-0459ba9f5be3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "931aeefd-36e2-4107-afe2-dee68f2526ec",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "f943dfb4-87bb-4569-bf3e-6886cd62c14a",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "038bfea9-6d5c-44b7-9922-18089695f246",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "2282e235-1379-47a4-89fd-d47ed9fb89b3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "6d653046-0133-4e9a-8447-e7799647fd8e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "90156e30-4899-4917-a2bf-00d61cfbff41",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "b19537f8-b585-4ef9-b38b-17b91673c000",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "e03edf7b-c467-4c93-b316-84c2f7ee5c47",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "f2a7bff3-bfe7-4ea9-a421-30b8e4f05deb",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "08d8e755-3062-43a4-bae7-dcfa09e04c9b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "405ebd9f-ae52-42bf-bb9b-08a485bb970e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "4f4d2f47-7fb3-44d8-8d54-591cabcc3644",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "7430e6e5-dab6-4986-a93f-5523eb8a42ab",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "d8437045-a338-4a04-899e-0ca9fbec2353",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "34d5aeb0-16e1-4b5d-b565-c427365298e9",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "4509e4fc-f984-49e7-9929-3c29a8c9234c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "6f8671b3-208a-413b-9c4f-3952253234e6",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "cd3cd191-84e3-4baa-9a6e-5401115ff7e7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "eb52cde3-1b6a-4889-a633-b9502860556f",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "85ce9cb7-1155-40d3-9f0b-a4ee4086a887",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "c30bfc55-0b94-4457-8e2b-9c0dbc749a65",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "cfe8e8e6-6509-451d-b49b-60d0b81f3d14",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "e9205b5d-1224-408c-8da4-8f899026a112",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "f56bf349-4f8e-4440-a427-a2254e28d1e4",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "705f4b7d-f0da-4e76-95c3-5f6f64e0f601",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "7aac6e30-6e36-47d6-8667-1dba73218a6b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "96885362-6c5e-482a-a399-09194702fec3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "bef17a82-ed5f-4ca7-8649-d712c6c9bd7a",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "c518b062-ba7b-4f3c-a882-2473f264786b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "ebae7fd0-de1a-479e-886c-aba9487e5943",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "5b2a838c-44eb-48fd-88ac-182b92284993",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "64e10a70-7139-452d-afca-822fbeb1a459",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "66995239-a419-4f65-870c-ca46ad3d9d61",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "e1691f07-b893-48d3-88db-380a2ce7b181",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "e207c1e6-64d3-46aa-bb35-421ee09a5f79",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "e4aa6411-4643-4769-afa8-f022216a18b9",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "7bd64a6d-ac44-4c78-9bbf-0cdfd892c249",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "8d30bd6a-4a27-48b8-b211-2593e44ee8f7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "96ebf3bc-db84-4344-8784-7f8266ae55c0",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "assertion",
+        "assertion",
+        "assertion"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "a4516485-6b34-4fd7-8eeb-33706a9fad47",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "bbec12f0-3174-482b-8d28-a7ea1e34245e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "ee931764-5183-4848-940a-00770584201c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "2c539e21-9cf8-4f2e-a94a-92ef65ea3490",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "356d0050-2780-4bf3-8895-0deb1b192add",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "7b97b52e-d92f-46ac-8e42-554637d3b42d",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "924aee0e-e060-4e0b-b251-5863c86e0f42",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "228b7e7a-4023-4dac-a4ff-68864bdfe377",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "26246b96-c5e8-4065-8155-c0cbf2d2c2d3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "1c1d17ce-7fca-484a-97e5-d35fa72df46f",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "double_submit_required",
+      "scenarioId": "e5782410-9e4d-483f-99e1-dc66fc6a4db7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "319bce93-6d7e-49b0-95cc-1239a1629e52",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "877660fb-fc4d-47ed-8e8f-428031b28d93",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "b9e7cd19-a49c-467c-b18b-a2e1c20f1749",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "d11f3670-8fad-40f5-971b-01b7593eb0dc",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "44bd1096-475f-4c61-8037-2b9159efe39e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "59940c6f-5cd3-4fd3-a1f7-396220a14fb7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "dca5ba46-34f8-41dd-afca-957b1a92059c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "3b026e22-20b3-425e-8f69-7fb072e19d32",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "442836d5-6aef-4a8f-b823-a314b40890cd",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "9f27502f-8f0f-40c6-bb95-63b9ff70cf75",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "dd5c8f97-4c45-4e87-926b-0a89fe7c7eef",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "20e3627d-eaf9-4d22-9b3e-b83c6c6fa4e5",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "2f0cfad4-a18d-4aae-acfb-9314e4116eeb",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "8325d32c-9329-447f-a80a-537afa8cd259",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "89da2ddb-33ff-472e-b6a2-e157ed9bb5b6",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "bd243d6c-cc98-4ce7-9846-23adb118d4be",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "be0c6492-9bb3-479e-bf36-0cf290ea30f0",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "cce6ed09-53ee-42c6-bafe-1a45147975a1",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "fbb6d9c4-bdf2-4ad7-9a28-9e5bd34158c5",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "1a5792ed-faf3-44e1-9014-529470ec244e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "2ebf36aa-4720-48d2-9143-592a89c71ef4",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "4aac9cfe-5535-4cab-8545-fd1610fefbcb",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "539861d7-1331-4e49-99b4-c03be729843b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "583e3f46-f772-4566-8978-2025b3634f5c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "777ef324-f80f-498c-929a-0459ba9f5be3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "931aeefd-36e2-4107-afe2-dee68f2526ec",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "f943dfb4-87bb-4569-bf3e-6886cd62c14a",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "038bfea9-6d5c-44b7-9922-18089695f246",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "2282e235-1379-47a4-89fd-d47ed9fb89b3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "3397772b-41a1-4cdd-a31e-191ef5c2ccd3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "6d653046-0133-4e9a-8447-e7799647fd8e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "90156e30-4899-4917-a2bf-00d61cfbff41",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "b19537f8-b585-4ef9-b38b-17b91673c000",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "e03edf7b-c467-4c93-b316-84c2f7ee5c47",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "f2a7bff3-bfe7-4ea9-a421-30b8e4f05deb",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "08d8e755-3062-43a4-bae7-dcfa09e04c9b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "405ebd9f-ae52-42bf-bb9b-08a485bb970e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "4f4d2f47-7fb3-44d8-8d54-591cabcc3644",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "7430e6e5-dab6-4986-a93f-5523eb8a42ab",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "d8437045-a338-4a04-899e-0ca9fbec2353",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "34d5aeb0-16e1-4b5d-b565-c427365298e9",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "4509e4fc-f984-49e7-9929-3c29a8c9234c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "6f8671b3-208a-413b-9c4f-3952253234e6",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "cd3cd191-84e3-4baa-9a6e-5401115ff7e7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "eb52cde3-1b6a-4889-a633-b9502860556f",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "85ce9cb7-1155-40d3-9f0b-a4ee4086a887",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "c30bfc55-0b94-4457-8e2b-9c0dbc749a65",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "cfe8e8e6-6509-451d-b49b-60d0b81f3d14",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "e9205b5d-1224-408c-8da4-8f899026a112",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "f56bf349-4f8e-4440-a427-a2254e28d1e4",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "705f4b7d-f0da-4e76-95c3-5f6f64e0f601",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "7aac6e30-6e36-47d6-8667-1dba73218a6b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "96885362-6c5e-482a-a399-09194702fec3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "bef17a82-ed5f-4ca7-8649-d712c6c9bd7a",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "c518b062-ba7b-4f3c-a882-2473f264786b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "e8f598a6-c23c-4d1b-a753-e9e43d3fa005",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "ebae7fd0-de1a-479e-886c-aba9487e5943",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "5b2a838c-44eb-48fd-88ac-182b92284993",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "64e10a70-7139-452d-afca-822fbeb1a459",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "66995239-a419-4f65-870c-ca46ad3d9d61",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "82b80a0a-9ff5-4843-9c2b-f0875797ceaa",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "e1691f07-b893-48d3-88db-380a2ce7b181",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "e207c1e6-64d3-46aa-bb35-421ee09a5f79",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "e4aa6411-4643-4769-afa8-f022216a18b9",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "7bd64a6d-ac44-4c78-9bbf-0cdfd892c249",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "8bd55c1c-1f68-486e-bf00-e9a3a95c2ff3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "8d30bd6a-4a27-48b8-b211-2593e44ee8f7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "96ebf3bc-db84-4344-8784-7f8266ae55c0",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "a4516485-6b34-4fd7-8eeb-33706a9fad47",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "bbec12f0-3174-482b-8d28-a7ea1e34245e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "ee931764-5183-4848-940a-00770584201c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "2c539e21-9cf8-4f2e-a94a-92ef65ea3490",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "356d0050-2780-4bf3-8895-0deb1b192add",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "7b97b52e-d92f-46ac-8e42-554637d3b42d",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "924aee0e-e060-4e0b-b251-5863c86e0f42",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "228b7e7a-4023-4dac-a4ff-68864bdfe377",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "26246b96-c5e8-4065-8155-c0cbf2d2c2d3",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "1c1d17ce-7fca-484a-97e5-d35fa72df46f",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "login_btn_disabled",
+      "scenarioId": "e5782410-9e4d-483f-99e1-dc66fc6a4db7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "logout_noop",
+      "scenarioId": "08d8e755-3062-43a4-bae7-dcfa09e04c9b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "logout_noop",
+      "scenarioId": "405ebd9f-ae52-42bf-bb9b-08a485bb970e",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "logout_noop",
+      "scenarioId": "d8437045-a338-4a04-899e-0ca9fbec2353",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "logout_noop",
+      "scenarioId": "4509e4fc-f984-49e7-9929-3c29a8c9234c",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "logout_noop",
+      "scenarioId": "cd3cd191-84e3-4baa-9a6e-5401115ff7e7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "logout_noop",
+      "scenarioId": "eb52cde3-1b6a-4889-a633-b9502860556f",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "logout_noop",
+      "scenarioId": "c30bfc55-0b94-4457-8e2b-9c0dbc749a65",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "logout_noop",
+      "scenarioId": "cfe8e8e6-6509-451d-b49b-60d0b81f3d14",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "logout_noop",
+      "scenarioId": "f56bf349-4f8e-4440-a427-a2254e28d1e4",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "about_link_opens_settings",
+      "scenarioId": "9f27502f-8f0f-40c6-bb95-63b9ff70cf75",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "about_link_opens_settings",
+      "scenarioId": "34d5aeb0-16e1-4b5d-b565-c427365298e9",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "about_link_opens_settings",
+      "scenarioId": "ebae7fd0-de1a-479e-886c-aba9487e5943",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "about_link_opens_settings",
+      "scenarioId": "5b2a838c-44eb-48fd-88ac-182b92284993",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "about_link_opens_settings",
+      "scenarioId": "8d30bd6a-4a27-48b8-b211-2593e44ee8f7",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "profile_link_dead",
+      "scenarioId": "c518b062-ba7b-4f3c-a882-2473f264786b",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "profile_link_dead",
+      "scenarioId": "66995239-a419-4f65-870c-ca46ad3d9d61",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    },
+    {
+      "defectId": "profile_link_dead",
+      "scenarioId": "a4516485-6b34-4fd7-8eeb-33706a9fad47",
+      "kind": "both",
+      "baselineCell": "killed",
+      "fullAgentCell": "killed",
+      "baselineKillKinds": [
+        "step",
+        "step",
+        "step"
+      ]
+    }
+  ],
+  "maskedKillKinds": {
+    "step": 0,
+    "assertion": 0
+  },
+  "counts": {
+    "masked": 0,
+    "both": 371,
+    "reverse": 0,
+    "not_comparable": 0
+  }
+}
