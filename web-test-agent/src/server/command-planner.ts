@@ -76,8 +76,17 @@ export const LIBRARY_FILES = [
   'experiments/external-scenarios',
 ];
 
+/** Features named together in a command, with the case types written for them */
+export interface CommandPart {
+  topics: TestTopic[];
+  otherFeatures: string[];
+  variants: TestVariant[];
+}
+
 export interface ParsedCommand {
   normalized: string;
+  /** The command split at its features: "đăng nhập sai, đăng xuất" asks for failing cases of login only */
+  parts: CommandPart[];
   topics: TestTopic[];
   /** Named features outside TestTopic (cart, register, …) */
   otherFeatures: string[];
@@ -125,7 +134,34 @@ function withoutPhrases(text: string, phrases: string[]): string {
   return out.trim();
 }
 
+/** Punctuation and joining words between the parts of a command */
+const PART_SEPARATOR = /[,;:&\n]+|\.(?=\s|$)|(?<=\s)(?:và|va|and|rồi|roi|then|sau đó|sau do)(?=\s)/i;
+
+const union = <T>(a: T[], b: T[]): T[] => [...new Set([...a, ...b])];
+
+/**
+ * Case types belong to the features they are written with. A piece without a
+ * feature ("sai username") continues the feature before it; before any feature
+ * ("các ca sai: …") it applies to every feature that has no case type of its own.
+ */
+function splitParts(raw: string): CommandPart[] {
+  const parts: CommandPart[] = [];
+  let leading: TestVariant[] = [];
+  for (const piece of raw.normalize('NFC').split(PART_SEPARATOR)) {
+    const { topics, otherFeatures, variants } = readWords(piece);
+    const last = parts[parts.length - 1];
+    if (topics.length > 0 || otherFeatures.length > 0) parts.push({ topics, otherFeatures, variants });
+    else if (last) last.variants = union(last.variants, variants);
+    else leading = union(leading, variants);
+  }
+  return parts.map((p) => (p.variants.length > 0 ? p : { ...p, variants: leading }));
+}
+
 export function parseCommand(raw: string): ParsedCommand {
+  return { ...readWords(raw), parts: splitParts(raw) };
+}
+
+function readWords(raw: string): Omit<ParsedCommand, 'parts'> {
   // Punctuation separates words too: "login: tài khoản đúng, sai username"
   const normalized = normalizeLabel(raw).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const topics = (Object.keys(TOPIC_KEYWORDS) as TestTopic[]).filter((t) => matchAny(normalized, TOPIC_KEYWORDS[t]));
@@ -192,6 +228,19 @@ export function loadLibrary(rootDir: string = process.cwd()): LibraryEntry[] {
   return entries;
 }
 
+/** Case types asked for each named topic; empty = every test of the topic */
+function variantsByTopic(parts: CommandPart[]): Map<TestTopic, TestVariant[]> {
+  const asked = new Map<TestTopic, TestVariant[]>();
+  for (const part of parts) {
+    for (const topic of part.topics) {
+      const before = asked.get(topic);
+      const all = part.variants.length === 0 || before?.length === 0;
+      asked.set(topic, all ? [] : union(before ?? [], part.variants));
+    }
+  }
+  return asked;
+}
+
 /** Union of the requested case types; no case type = every test of the topic */
 function variantFilter(entry: LibraryEntry, variants: TestVariant[]): boolean {
   if (variants.length === 0) return true;
@@ -242,7 +291,13 @@ export function planFromLibrary(
   const key = pageKey(url);
   const onPage = library.filter((e) => pageKey(e.scenario.testCase.startUrl) === key);
   const coveredTopics = new Set(onPage.flatMap((e) => e.topics));
-  const uncoveredTerms = [...command.topics.filter((t) => !coveredTopics.has(t)), ...command.otherFeatures];
+  const asked = variantsByTopic(command.parts);
+  // Case types a covered topic has no test for, e.g. "logout (negative)"
+  const missingCases = [...asked].flatMap(([topic, variants]) => {
+    const tests = onPage.filter((e) => e.topics.includes(topic));
+    return tests.length === 0 ? [] : variants.filter((v) => !tests.some((e) => variantFilter(e, [v]))).map((v) => `${topic} (${v})`);
+  });
+  const uncoveredTerms = [...command.topics.filter((t) => !coveredTopics.has(t)), ...missingCases, ...command.otherFeatures];
 
   // Exact scenario id (older dashboard runs sent the id as the objective)
   const exact = onPage.find((e) => e.scenario.id.toLowerCase() === rawCommand.trim().toLowerCase());
@@ -264,18 +319,22 @@ export function planFromLibrary(
     );
   }
 
-  const inTopic = topics.length === 0 ? onPage : onPage.filter((e) => e.topics.some((t) => topics.includes(t)));
-  const selected = inTopic.filter((e) => variantFilter(e, command.variants));
+  const selected = onPage.filter((e) =>
+    topics.length === 0
+      ? variantFilter(e, command.variants)
+      : topics.some((t) => e.topics.includes(t) && variantFilter(e, asked.get(t) ?? []))
+  );
   if (selected.length === 0) {
     return fallback('No hand-written test matches this feature and case type', uncoveredTerms);
   }
 
-  const what = topics.length > 0 ? topics.join(', ') : 'all features';
-  const variant = command.variants.length > 0 ? ` (${command.variants.join(', ')})` : '';
+  const withCases = (name: string, variants: TestVariant[]): string => (variants.length > 0 ? `${name} (${variants.join(', ')})` : name);
+  const what =
+    topics.length > 0 ? topics.map((t) => withCases(t, asked.get(t) ?? [])).join(', ') : withCases('all features', command.variants);
   const missing = uncoveredTerms.length > 0 ? `; not covered: ${uncoveredTerms.join(', ')}` : '';
   return plan(
     'library',
-    `${selected.length} hand-written test(s) for ${what}${variant}${missing}`,
+    `${selected.length} hand-written test(s) for ${what}${missing}`,
     selected.map((e) => e.scenario),
     uncoveredTerms
   );

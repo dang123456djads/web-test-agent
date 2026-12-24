@@ -12,13 +12,13 @@ Statuses: **implemented** = working code exercised by tests; **partial** = works
 ## Components
 
 ### Planner
-- **Status:** **TODO** in `src/planner/planner.ts` (`// TODO M2: Implement LLM-based test planning`).
-- **Where planning really happens:**
+- **Status:** **implemented** in two places. The empty skeleton `src/planner/planner.ts` was removed on 2026-12-24.
+- **Where planning happens:**
   - `src/agent/planner.ts`, the LLM step planner of the autonomous agent;
   - `src/server/command-planner.ts`, the dashboard command planner (see below).
 - **Tests:** `tests/unit/planner.test.ts` (imports `src/agent/planner`), `tests/e2e/agent-e2e.test.ts`.
 - **RQ:** support for RQ1/RQ3 runs (only `Agent`, `src/agent/agent.ts`, imports `src/agent/planner.ts`; the RQ1 generator and the RQ3 generate / defects / experiment drivers do not — checked 2026-11-18).
-- **Limits:** `src/orchestrator/orchestrator.ts` is also a skeleton (`// TODO M1: Wire full pipeline`).
+- **Limits:** there is no single orchestrator for the whole pipeline (**not implemented**; the empty skeleton `src/orchestrator/orchestrator.ts` was removed on 2026-12-24). The dashboard and the experiment runners connect the stages themselves. Options: `docs/design/ORCHESTRATOR-DESIGN.md`.
 
 ### Explorer
 - **Status:** **implemented.**
@@ -72,9 +72,9 @@ Statuses: **implemented** = working code exercised by tests; **partial** = works
 - **Status:** **partial.**
 - **Rule-based part, implemented:**
   - `src/evaluator/evaluator.ts` (`TestEvaluator`);
-  - *(not `rule-evaluator.ts`: `RuleEvaluator` there is a skeleton, `// TODO M4` at line 7; the rule checks live in `TestEvaluator`, `src/evaluator/evaluator.ts`, and `evaluateTestAssertion`, `src/generator/replay.ts` line 213 — corrected 2026-11-18 from the G1 fact-check)*;
+  - `evaluateTestAssertion` (`src/generator/replay.ts`);
   - `src/evaluator/flakiness.ts`.
-- **Semantic part, TODO:** `src/evaluator/semantic-evaluator.ts` (`// TODO M5: Implement LLM-based semantic evaluation`).
+- **Semantic part: not implemented.** Test verdicts are rule-based. (The autonomous agent in `src/agent` is different: it stops when the LLM planner reports `goalAchieved`; that is not a test verdict.) The empty skeletons `semantic-evaluator.ts` and `rule-evaluator.ts` were removed on 2026-12-24.
 - **Tests:** `tests/unit/evaluator.test.ts`, `tests/e2e/evaluator-e2e.test.ts`.
 - **RQ:** **RQ3.**
 
@@ -101,7 +101,8 @@ Statuses: **implemented** = working code exercised by tests; **partial** = works
 - **Files:** `src/server/command-planner.ts` maps Vietnamese/English commands to the library (`experiments/defects/reference-suite.json`, `experiments/external-scenarios`), with optional generation.
 - **Tests:** `tests/unit/command-planner.test.ts`.
 - **RQ:** product.
-- **Limits:** keyword matching, not an LLM planner.
+- **Several features in one command (fixed 2026-12-24):** a case word applies to the feature it is written with, so "đăng nhập sai mật khẩu, đăng xuất" runs the failing logins and the logout tests. Before, it narrowed every feature and dropped logout without a warning. A case type without a test is reported, e.g. `logout (negative)`.
+- **Limits:** keyword matching, not an LLM planner. Parts are split at punctuation and joining words ("và", "rồi", "and", "then"); a piece that names no feature continues the one before it.
 
 ### Safety layer
 - **Status:** **implemented.**
@@ -180,7 +181,7 @@ Replaces the "Research Lab" design (neon sign, lamp, cat, whiteboard, web fonts)
 - **Lịch sử** (`History.tsx`): figures from the detailed reports of the 12 most recent finished runs; the basis is stated on the page.
 - **Trình chiếu:** larger type and full screen; keys 1 to 5 switch pages.
 - **Contrast:** `node tools/check-contrast.js` checks the token pairs of both themes (4.5:1 text, 3:1 large text and UI elements).
-- **Screenshots:** `docs/ui/*.png` still show the previous design until `scripts/ui-screenshots.ts` is run again.
+- **Screenshots:** `docs/ui/readme-*.png` show this design (2026-12-24); the other files in `docs/ui/` still show the previous one.
 
 ## Displayed values in the dashboard's AI modes (2026-12-24)
 
@@ -214,6 +215,14 @@ Product use of the plan addendum v1.8 finding (`docs/results/RQ3-OBSERVATION.md`
   - All 8 are failing-login cases checked on `#error-message`; none uses a displayed value, because this mode does not log in.
   - The model noted that the site map lists the observed error text but not the container that showed it; it chose `#error-message` by its name.
 - **Not verified:** a real call to find a moved element from the dashboard.
+
+## One-command start (2026-12-24)
+
+- **`npm start`** (`src/server/start.ts`, or `start.cmd` at the repo root): checks the installation, builds the UI, serves UI and API from one process on port 3001 (`PORT` changes it), opens the browser. It listens on 127.0.0.1 only.
+- Started twice, it opens the running one. A port used by another program stops it with a message.
+- `src/server/app.ts` serves `src/server/public/dist` at `/` when it exists, else a page that says how to build it. `npm run dashboard` does not rebuild the UI, so port 3001 may then show an older build.
+- `src/main.ts` and `npm run dev` were removed: they only opened the database and exited.
+- **Tests:** `tests/unit/dashboard-start.test.ts` (the checks before starting). The start itself was run by hand on Windows only.
 
 ## Phase-1 wrapper: quiet-machine guard ("máy đang rảnh")
 

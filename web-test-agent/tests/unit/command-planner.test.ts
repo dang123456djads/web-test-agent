@@ -185,3 +185,49 @@ describe('planFromLibrary partial coverage', () => {
     expect(ids('ref-logout')).toEqual(['ref-logout']);
   });
 });
+
+describe('planFromLibrary with several features in one command', () => {
+  const FAILING_LOGINS = [
+    'ref-login-empty-both',
+    'ref-login-empty-password',
+    'ref-login-password-prefix',
+    'ref-login-wrong-email',
+    'ref-login-wrong-password',
+  ];
+  const LOGOUT = ['ref-counter-reset-after-logout', 'ref-logout'];
+  const COUNTER = ['ref-counter-decrement', 'ref-counter-increment', 'ref-counter-reset-after-logout'];
+  const plan = (command: string) => planFromLibrary(command, DEMO_URL, library);
+
+  it('applies a case type only to the feature it is written with', () => {
+    // The example printed in the dashboard's command field
+    expect(ids('đăng nhập sai mật khẩu, đăng xuất')).toEqual([...FAILING_LOGINS, ...LOGOUT].sort());
+    expect(ids('Counter tăng, đăng nhập sai mật khẩu')).toEqual([...COUNTER, ...FAILING_LOGINS].sort());
+    expect(ids('đăng nhập sai và đăng xuất')).toEqual([...FAILING_LOGINS, ...LOGOUT].sort());
+    expect(ids('wrong password login then logout')).toEqual([...FAILING_LOGINS, ...LOGOUT].sort());
+    expect(plan('đăng nhập sai mật khẩu, đăng xuất')).toMatchObject({ partial: false, uncoveredTerms: [] });
+  });
+
+  it('a part without a feature belongs to the feature before it', () => {
+    expect(ids('đăng xuất, đăng nhập: tài khoản đúng, sai mật khẩu')).toEqual([...LOGIN_TESTS, ...LOGOUT].sort());
+    expect(ids('tên đăng nhập và mật khẩu sai')).toEqual(FAILING_LOGINS);
+  });
+
+  it('a case type written before the features applies to each of them', () => {
+    expect(plan('các ca sai: đăng nhập, đăng xuất')).toMatchObject({ partial: true, uncoveredTerms: ['logout (negative)'] });
+    expect(ids('các ca sai: đăng nhập, đăng xuất')).toEqual(FAILING_LOGINS);
+  });
+
+  it('never drops a named feature silently: a case type without a test is reported', () => {
+    const p = plan('đăng nhập, đăng xuất sai');
+    expect(p.scenarios.map((s) => s.id).sort()).toEqual(LOGIN_TESTS);
+    expect(p).toMatchObject({ source: 'library', partial: true, uncoveredTerms: ['logout (negative)'] });
+    expect(p.reason).toMatch(/not covered: logout \(negative\)/);
+    // Same without any separator
+    expect(plan('đăng nhập đăng xuất sai')).toMatchObject({ partial: true, uncoveredTerms: ['logout (negative)'] });
+  });
+
+  it('a case type of an unknown feature does not narrow the known one', () => {
+    expect(ids('giỏ hàng trống bỏ trống, đăng nhập')).toEqual(LOGIN_TESTS);
+    expect(plan('thanh toán sai, đăng nhập')).toMatchObject({ partial: true, uncoveredTerms: ['payment'] });
+  });
+});

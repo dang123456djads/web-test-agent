@@ -9,7 +9,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "dev": "ts-node --esm src/main.ts",
+    "start": "ts-node src/server/start.ts",
     "build": "tsc --project tsconfig.json",
     "typecheck": "tsc --noEmit",
     "test": "jest",

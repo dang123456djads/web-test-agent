@@ -3,9 +3,32 @@
 > **Nghiên cứu khoa học**: "Nghiên cứu và xây dựng AI Agent hỗ trợ kiểm thử ứng dụng Web"
 
 Hệ thống AI Agent khám phá, sinh kịch bản kiểm thử và thực thi kiểm thử ứng dụng Web.
-LLM: Gemini ([`src/llm/gemini-client.ts`](src/llm/gemini-client.ts), model mặc định `gemini-3.6-flash`, đổi bằng biến môi trường `GEMINI_MODEL`). Trình duyệt: Playwright.
+Nhập một yêu cầu bằng tiếng Việt: agent viết kịch bản, chạy trên trình duyệt thật, tìm lại phần tử khi giao diện thay đổi và báo kết quả từng bước.
 
-Status: see [docs/](docs/) (đặc biệt [`docs/IMPLEMENTATION-STATUS.md`](docs/IMPLEMENTATION-STATUS.md)) and [CLAUDE.md](../CLAUDE.md).
+![Trang giới thiệu của Web Test Agent](docs/ui/readme-home.png)
+
+Hiện trạng từng phần: [`docs/IMPLEMENTATION-STATUS.md`](docs/IMPLEMENTATION-STATUS.md).
+
+## ▶️ Chạy nhanh
+
+Cần Node.js ≥ 20. Cài một lần, trong thư mục `web-test-agent`:
+
+```bash
+npm ci
+npm ci --prefix web
+npx playwright install chromium
+```
+
+Mỗi lần dùng, chạy một lệnh:
+
+```bash
+npm start
+```
+
+Trên Windows có thể bấm đúp vào `start.cmd` ở thư mục gốc. Lệnh này build giao diện, mở máy chủ và mở trình duyệt tại http://localhost:3001. Chỉ máy đang chạy truy cập được. Nhấn Ctrl+C để dừng.
+
+- Không cần AI: chế độ "Chỉ thư viện" và "Sinh bằng luật".
+- Đổi cổng: đặt biến môi trường `PORT`. Không tự mở trình duyệt: `npm start -- --no-open`.
 
 ---
 
@@ -13,7 +36,7 @@ Status: see [docs/](docs/) (đặc biệt [`docs/IMPLEMENTATION-STATUS.md`](docs
 
 - **Ngôn ngữ & Runtime**: TypeScript 5.x, Node.js ≥ 20 (`engines` trong `package.json`)
 - **Browser Automation**: Playwright
-- **LLM**: Gemini qua package npm @google/generative-ai
+- **LLM**: Claude qua Claude Code CLI, hoặc Gemini qua package npm @google/generative-ai (xem [Chọn AI](#-chọn-ai))
 - **Thư viện**: Zod, better-sqlite3, pino; test bằng Jest + ts-jest
 - **Dashboard**: Express 5 ([`src/server/`](src/server/)) + React / Vite ([`web/`](web/))
 
@@ -23,39 +46,42 @@ Status: see [docs/](docs/) (đặc biệt [`docs/IMPLEMENTATION-STATUS.md`](docs
 
 `Planner` > `Explorer` > `Test Generator` > `Grounding` > `Executor` > `Observer` > `Evaluator` > `Self-Healing` > `Reporter`
 
-- **Planner**: [`src/planner/planner.ts`](src/planner/planner.ts) mới là khung (TODO). Lập kế hoạch thực tế nằm ở [`src/agent/planner.ts`](src/agent/planner.ts) (agent dùng LLM) và [`src/server/command-planner.ts`](src/server/command-planner.ts) (dashboard: ghép lệnh với thư viện kịch bản theo từ khoá, chỉ gọi LLM khi cần sinh test).
+- **Planner**: nằm ở [`src/agent/planner.ts`](src/agent/planner.ts) (agent dùng LLM) và [`src/server/command-planner.ts`](src/server/command-planner.ts) (dashboard: ghép lệnh với thư viện kịch bản theo từ khoá, chỉ gọi LLM khi cần sinh test).
 - **Explorer** ([`src/explorer/`](src/explorer/)): khám phá trạng thái bằng BFS và crawler site map ([`src/explorer/sitemap/`](src/explorer/sitemap/)) ghi lại trang, form, ô nhập và nút (`npm run explore -- --url <url>`).
 - **Test Generator** ([`src/generator/`](src/generator/)): sinh kịch bản từ đặc tả yêu cầu bằng LLM, có validator; chuyển kết quả chạy của agent thành test case; bộ sinh test từ site map nằm ở [`src/product-gen/`](src/product-gen/).
 - **Grounding** ([`src/grounding/`](src/grounding/)): ánh xạ mô tả tự nhiên thành Playwright locator, có LLM fallback.
 - **Executor** ([`src/executor/`](src/executor/)): thực thi hành động qua Playwright.
 - **Observer** ([`src/observer/`](src/observer/)): thu thập DOM, console và network (dựa trên DOM, không phân tích ảnh).
-- **Evaluator** ([`src/evaluator/`](src/evaluator/)): đánh giá theo luật (rule-based). Phần đánh giá ngữ nghĩa bằng LLM ([`src/evaluator/semantic-evaluator.ts`](src/evaluator/semantic-evaluator.ts)) còn là TODO.
+- **Evaluator** ([`src/evaluator/`](src/evaluator/)): đánh giá theo luật (rule-based). Chưa có phần đánh giá ngữ nghĩa bằng LLM: kết luận đạt hay lỗi của kịch bản kiểm thử do luật quyết định. Riêng agent tự hành ([`src/agent/`](src/agent/)) dừng khi AI cho rằng đã đạt mục tiêu.
 - **Self-Healing** ([`src/healing/`](src/healing/)): tự sửa locator khi giao diện thay đổi.
 - **Reporter** ([`src/report-v2/`](src/report-v2/), báo cáo cũ ở [`src/reporter/`](src/reporter/)): báo cáo HTML, JSON và JUnit.
 
+Chưa có một bộ điều phối chung cho cả chuỗi: dashboard ([`src/server/runner.ts`](src/server/runner.ts)) và các công cụ chạy thử nghiệm tự nối các bước trên.
+
 ---
 
-## 🚀 Cài đặt & Chạy
+## 🤖 Chọn AI
 
-### 1. Cài dependencies và trình duyệt
-```bash
-npm ci
-npx playwright install chromium
-```
+Các chế độ "AI sinh test" và "AI sinh nâng cao" cần một trong hai AI. Trên giao diện, chọn ở mục "AI sử dụng"; hệ thống không tự đổi từ AI này sang AI kia.
 
-### 2. Cấu hình môi trường
-Tạo file môi trường từ template [`.env.example`](.env.example) (chỉ cần cho các chế độ gọi LLM):
-```bash
-cp .env.example .env
-```
+| AI | Cần có | Mã nguồn |
+|---|---|---|
+| Claude (`claude-opus-5-6`) | [Claude Code](https://code.claude.com) đã cài và đã đăng nhập (`claude auth login`); không cần khoá API, tính vào hạn mức gói đang dùng | [`src/llm/claude-cli-client.ts`](src/llm/claude-cli-client.ts) |
+| Gemini (mặc định `gemini-3.6-flash`, đổi bằng `GEMINI_MODEL`) | `GEMINI_API_KEY` trong file `.env`, tạo từ [`.env.example`](.env.example) | [`src/llm/gemini-client.ts`](src/llm/gemini-client.ts) |
 
-### 3. Build & kiểm tra kiểu
+Với "AI sinh test", nên ghi kết quả mong đợi ngay trong lệnh, ví dụ "bấm + một lần thì bộ đếm hiện 1". Kịch bản có kết quả mong đợi mà trang không hiển thị và người dùng cũng không nêu sẽ bị loại.
+
+---
+
+## 🚀 Lệnh cho người phát triển
+
+### 1. Build & kiểm tra kiểu
 ```bash
 npm run build
 npm run typecheck
 ```
 
-### 4. Chạy kiểm thử
+### 2. Chạy kiểm thử
 ```bash
 npm test
 npm run test:unit
@@ -63,20 +89,24 @@ npm run test:e2e
 npm run test:safety
 ```
 
-### 5. Dòng lệnh (CLI)
+### 3. Dòng lệnh (CLI)
 ```bash
 npm run run:command -- --url <url> --command "Kiểm thử trang Login" --mode library
 npm run explore -- --url <url>
 ```
-`--mode library` không gọi LLM. Thêm `--db <file>` và `--reports <dir>` để không ghi vào `data/agent.db` và `reports/`.
+`--mode library` không gọi LLM; với chế độ có gọi, thêm `--llm claude` hoặc `--llm gemini` (mặc định Gemini). Thêm `--db <file>` và `--reports <dir>` để không ghi vào `data/agent.db` và `reports/`.
 
 ---
 
-## 🖥️ Web Dashboard
+## 🖥️ Giao diện web
 
-- **API** ([`src/server/`](src/server/), cổng 3001): `npm run dashboard`
-- **Giao diện** ([`web/`](web/), cổng 5173 mặc định của Vite): `npm run web`
-- **Build giao diện**: `npm run web:build`
+![Một lượt kiểm thử trên trang demo](docs/ui/readme-run.png)
+
+![Trang kết quả nghiên cứu](docs/ui/readme-results.png)
+
+- **Dùng bình thường**: `npm start` (một địa chỉ, cổng 3001).
+- **Khi sửa giao diện**: chạy `npm run dashboard` (API, cổng 3001) và `npm run web` (Vite tự nạp lại, cổng 5173) trong hai cửa sổ.
+- **Chụp lại ảnh trong README**: `npm run web:build`, rồi `npx ts-node scripts/ui-screenshots.ts readme` (chạy thư viện kịch bản, không gọi AI).
 
 ---
 

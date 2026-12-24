@@ -52,8 +52,9 @@ app.use(cors({
 
 app.use(express.json());
 
-// Serve static frontend assets from public directory
+// The built UI at "/" when there is one (npm start builds it), else a page that says how to get it
 const publicDir = path.resolve(__dirname, 'public');
+app.use(express.static(path.join(publicDir, 'dist')));
 app.use(express.static(publicDir));
 
 // Also serve generated reports statically so links work directly
