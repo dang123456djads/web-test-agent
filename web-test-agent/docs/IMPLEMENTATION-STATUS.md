@@ -84,6 +84,12 @@ Statuses: **implemented** = working code exercised by tests; **partial** = works
 - **Tests:** `tests/unit/healing.test.ts`, `healing-strategy.test.ts`, `tests/e2e/self-healing-e2e.test.ts`. (`healing-candidates.test.ts` imports only `src/report-v2/*`: it is a Reporter v2 test.)
 - **RQ:** **RQ2.**
 
+### Self-healing masking experiment (registered 2026-12-24, not run)
+- **Status:** design and programs ready; no run with a defect yet. Plan: `docs/rq3-addendum-v1.11-masking.md`.
+- **Files:** `src/masking/operators.ts` (removes, replaces or renames a control from outside the page), `src/masking/analyze.ts`, `scripts/masking-matrix.ts`. `ExperimentRunner` has two optional hooks for it (`RunContext.prepare` / `inspect`); without them it behaves as before.
+- **Tests:** `tests/unit/masking-analyze.test.ts`, `tests/e2e/masking-operators-e2e.test.ts` (self-healing is not run on a defect there).
+- **Limits:** 13 controls of one small site; rule-based healing only, no LLM.
+
 ### Locator Memory
 - **Status:** **implemented.** Successful locators are persisted in SQLite.
 - **Files:** `src/memory/locator-memory.ts`. It is imported by grounding (`src/grounding/grounding-engine.ts`) and healing (`src/healing/healing-memory.ts`). `src/experiment/experiment-runner.ts` does not import it: `clearLocatorMemory()` empties the `locator_memory` table directly (`DELETE FROM locator_memory`) *(corrected 2026-11-18, G1 fact-check)*.

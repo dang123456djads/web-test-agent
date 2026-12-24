@@ -75,6 +75,10 @@ export interface RunnerOptions {
 export interface RunContext {
   /** Seeded defect id injected via window.applyDefect after page load; null/undefined = clean build */
   defect?: string | null;
+  /** Changes the loaded page before the first step (self-healing masking experiment); an error stops the run */
+  prepare?: (page: Page) => Promise<void>;
+  /** Reads the page and the step results after the verdict, before the browser closes */
+  inspect?: (page: Page, replay: TestReplayResult) => Promise<void>;
 }
 
 const DEFAULT_OPTIONS: Required<Omit<RunnerOptions, 'llmClient' | 'groundingOverrides'>> = {
@@ -142,7 +146,7 @@ export class ExperimentRunner {
         { event: 'run_start', scenarioId: scenario.id, config },
         `Running "${scenario.id}" [${config}]`
       );
-      const result = await this.runOneConfig(scenario, config, context.defect ?? null);
+      const result = await this.runOneConfig(scenario, config, context);
       results.push(result);
       log.info(
         { event: 'run_done', scenarioId: scenario.id, config, verdict: result.evaluation.verdict },
@@ -159,8 +163,9 @@ export class ExperimentRunner {
   private async runOneConfig(
     scenario: ExperimentScenario,
     config: ExperimentConfiguration,
-    defect: string | null
+    context: RunContext
   ): Promise<ExperimentResult> {
+    const defect = context.defect ?? null;
     scenario = withStepLocators(scenario);
     const experimentId = randomUUID();
     const startedAt = Date.now();
@@ -184,6 +189,7 @@ export class ExperimentRunner {
       if (defect) {
         await this.applyDefect(page, defect);
       }
+      await context.prepare?.(page);
 
       // Clear locator_memory so each scenario execution starts with a clean memory state
       this.clearLocatorMemory();
@@ -206,6 +212,7 @@ export class ExperimentRunner {
       // 5. Evaluate
       const evalResult = await this.evaluator.evaluate(replayResult, scenario.testCase, page);
       const durationMs = Date.now() - startedAt;
+      await context.inspect?.(page, replayResult);
 
       return this.buildResult({
         experimentId,
