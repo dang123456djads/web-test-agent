@@ -86,7 +86,7 @@ export default function Home({ onRun, onResults }: { onRun: () => void; onResult
         <ul className="limits">
           <li><strong>Một ứng dụng thử nghiệm.</strong> Các lỗi và các thay đổi giao diện do tác giả thiết kế, nên chưa suy rộng cho mọi trang web.</li>
           <li><strong>Một mô hình AI, {rq1.generations} lần sinh.</strong> Kết quả mô tả dữ liệu đã đo, không phải kiểm định thống kê.</li>
-          <li><strong>Chưa có bộ kiểm thử do người viết để đối chứng.</strong> Vì vậy chưa kết luận agent tốt hơn hay kém hơn người.</li>
+          <li><strong>Bộ kiểm thử đối chiếu do chính tác giả viết.</strong> Chưa có bộ của người ngoài đề tài, nên chưa kết luận agent tốt hơn hay kém hơn người.</li>
         </ul>
       </section>
     </div>

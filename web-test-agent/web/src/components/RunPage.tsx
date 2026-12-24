@@ -38,6 +38,14 @@ const LLM_NOTE: Record<LlmId, { ready: string; missing: string }> = {
 /** One-click example commands (VI); the server also understands English */
 const COMMAND_EXAMPLES = ['Kiểm thử trang Login', 'Đăng nhập sai', 'Đăng xuất', 'Counter', 'Vai trò', 'Điều hướng', 'Toàn bộ']
 
+/** Versions of the project's demo site, chosen by its URL switches (demo-site/index.html) */
+const DEMO_VERSIONS = [
+  { query: '', label: 'Bản gốc', hint: 'Trang mẫu chạy đúng.' },
+  { query: '?defect=password_not_checked', label: 'Có lỗi: không kiểm tra mật khẩu', hint: 'Lỗi cài sẵn: sai mật khẩu vẫn đăng nhập được.' },
+  { query: '?defect=counter_increment_by_two', label: 'Có lỗi: bộ đếm cộng 2', hint: 'Lỗi cài sẵn: bấm + một lần thì bộ đếm tăng 2.' },
+  { query: '?mutation=btn_id_renamed', label: 'Giao diện đổi: nút Đăng nhập', hint: 'Trang vẫn đúng, nhưng mã (id) của nút Đăng nhập đã đổi. Agent chờ nút cũ khoảng 15 giây rồi tìm lại.' },
+]
+
 interface TestPlanPreview {
   source: RunSource
   mode: PlanMode
@@ -245,6 +253,7 @@ export default function RunPage({ hidden, demoSiteUrl, opened, onRunsChanged }: 
   }
 
   const running = status === 'running'
+  const demoQuery = demoSiteUrl && url.startsWith(demoSiteUrl) ? url.slice(demoSiteUrl.length) : null
   /** The account is only used when AI writes the tests */
   const usesAi = mode === 'generate' || (mode === 'auto' && plan?.source === 'generate')
   const finished = !!currentRun && currentRun.status !== 'running'
@@ -261,6 +270,18 @@ export default function RunPage({ hidden, demoSiteUrl, opened, onRunsChanged }: 
             <label htmlFor="url-input">Địa chỉ trang web</label>
             <input id="url-input" className="mono" type="text" value={url} onChange={(e) => setUrl(e.target.value)} disabled={running} required />
           </div>
+
+          {demoQuery !== null && !isGenMode(mode) && (
+            <div className="form-group">
+              <span className="form-label" id="demo-version-label">Bản của trang mẫu</span>
+              <div className="command-examples" role="group" aria-labelledby="demo-version-label">
+                {DEMO_VERSIONS.map((v) => (
+                  <button key={v.query} type="button" className="chip-btn" aria-pressed={demoQuery === v.query} onClick={() => setUrl(demoSiteUrl + v.query)} disabled={running}>{v.label}</button>
+                ))}
+              </div>
+              <p className="form-note">{DEMO_VERSIONS.find((v) => v.query === demoQuery)?.hint}</p>
+            </div>
+          )}
 
           {/* The generation modes explore the page and design cases from its forms: they never read the command */}
           {isGenMode(mode) ? (

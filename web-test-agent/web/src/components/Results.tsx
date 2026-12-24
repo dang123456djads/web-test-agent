@@ -268,7 +268,7 @@ function Rq3View() {
         items={[
           <>Số liệu từ {num(rq3.runs)} lượt chạy, mỗi kịch bản lặp 3 lần với từng lỗi.</>,
           <>Không kết luận yêu cầu chi tiết tốt hơn: kết quả mong đợi của hầu hết lỗi đã nằm sẵn trong yêu cầu chi tiết, và chênh lệch chỉ là {detailed.detected - vague.detected} lỗi.</>,
-          <>Chưa có bộ kiểm thử do người viết để so sánh.</>,
+          <>Bộ kiểm thử dùng để đối chiếu do chính tác giả viết, chưa có bộ của người ngoài đề tài.</>,
         ]}
       />
       <details className="fold">

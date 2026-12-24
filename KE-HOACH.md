@@ -63,7 +63,7 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 - [x] **G1** (Claude; sau: B4, C4, D3, E5) Cập nhật bảng, biểu đồ và truy vết số liệu từ dữ liệu gốc: 13 bảng, 5 hình (`web-test-agent/docs/results/report/`)
 - [ ] **G2** (Bạn + Claude; sau: A3, A5, G1) Viết báo cáo toàn văn theo mẫu của đơn vị tổ chức, nêu rõ hạn chế
 - [x] **G3** (Claude; sau: G1) Gói tái lập: hướng dẫn chạy lại (`web-test-agent/docs/TAI-LAP.md`), kiểm tra trên bản sao sạch: 2.298/2.298 lượt khớp
-- [ ] **G4** (Bạn + Claude; sau: G1) Bản demo và video dự phòng
+- [~] **G4** (Bạn + Claude; sau: G1) Bản demo và video dự phòng: đã có bản demo `npm run demo`, kịch bản (`web-test-agent/docs/DEMO.md`) và video; còn lại: bạn xem video, tập một lượt có bấm giờ, chép video ra USB
 - [ ] **G5** (Bạn; sau: G2) Tự rà soát hoặc nhờ một người ngoài đề tài đọc, sửa báo cáo
 - [ ] **G6** (Bạn + Claude; sau: G2; tuỳ chọn) Bài báo ngắn cho hội thảo
 - [ ] **G7** (Bạn + Claude; sau: G4, G5) Slide hoặc poster, tập trình bày và trả lời phản biện

@@ -223,10 +223,12 @@ export function safetyRule(v: SafetyViolation): { rule: string; reason: string }
   }
 }
 
+/** The URL asks the demo site for a seeded defect / UI mutation: it only survives when the reset after load is skipped */
+export const asksForSiteState = (url: string): boolean => /[?&](defect|mutation)=/.test(url);
+
 export function reproduceCommand(url: string, command: string, mode: string, llm?: string): { command: string; note: string } {
   const q = (s: string) => `"${s.replace(/"/g, '\\"')}"`;
-  // A seeded defect / UI mutation in the URL only survives when the demo-site reset is skipped
-  const keep = /[?&](defect|mutation)=/.test(url) ? ' --keep-site-state' : '';
+  const keep = asksForSiteState(url) ? ' --keep-site-state' : '';
   return {
     command: `npm run run:command -- --url ${q(url)} --command ${q(command)} --mode ${mode}${llm && mode !== 'library' ? ` --llm ${llm}` : ''}${keep}`,
     note:

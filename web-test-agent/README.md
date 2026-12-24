@@ -105,6 +105,7 @@ npm run explore -- --url <url>
 ![Trang kết quả nghiên cứu](docs/ui/readme-results.png)
 
 - **Dùng bình thường**: `npm start` (một địa chỉ, cổng 3001).
+- **Trình diễn khi bảo vệ**: `npm run demo` (cổng 3002, lịch sử riêng, không cần mạng hay AI). Kịch bản, cách kiểm tra trước và video dự phòng: [`docs/DEMO.md`](docs/DEMO.md).
 - **Khi sửa giao diện**: chạy `npm run dashboard` (API, cổng 3001) và `npm run web` (Vite tự nạp lại, cổng 5173) trong hai cửa sổ.
 - **Chụp lại ảnh trong README**: `npm run web:build`, rồi `npx ts-node scripts/ui-screenshots.ts readme` (chạy thư viện kịch bản, không gọi AI).
 

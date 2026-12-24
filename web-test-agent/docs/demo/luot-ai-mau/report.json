@@ -1,0 +1,554 @@
+{
+  "schemaVersion": "report-v2.0",
+  "header": {
+    "runId": "ab3596b6-847a-4144-a450-547266e8eea8",
+    "reportId": "b1555916-e3dc-45ae-9317-cf018d679908",
+    "command": "Counter: ngay sau khi đăng nhập bộ đếm hiện 0; bấm + một lần thì hiện 1; bấm + hai lần thì hiện 2; bấm + hai lần rồi bấm − một lần thì hiện 1",
+    "source": "ai-generated",
+    "mode": "generate",
+    "url": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+    "startedAt": "2026-12-23T17:22:55.005Z",
+    "finishedAt": "2026-12-23T17:23:17.332Z",
+    "durationMs": 22327,
+    "commitHash": "389188a4b6d3bdd931f90e8a26e780ec89aff567",
+    "browserVersion": "153.0.8010.12"
+  },
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "unknown": 0,
+    "passRate": 100,
+    "durationMs": 22327,
+    "healingCount": 0,
+    "healedAccepted": 0,
+    "blockedActions": 0
+  },
+  "tests": [
+    {
+      "testCaseId": "977887cb-00be-44d2-b1cf-80be6b8cc348",
+      "name": "Counter shows 0 immediately after login",
+      "verdict": "PASS",
+      "reason": "Tất cả 3 bước và 2 assertion đều đạt.",
+      "failureKind": null,
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "durationMs": 476,
+      "steps": [
+        {
+          "order": 1,
+          "action": "fill",
+          "target": "Email input",
+          "locator": "#email",
+          "value": "admin@example.com",
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:15.232Z",
+          "durationMs": 33,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        },
+        {
+          "order": 2,
+          "action": "fill",
+          "target": "Password input",
+          "locator": "#password",
+          "value": "password123",
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:15.265Z",
+          "durationMs": 10,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        },
+        {
+          "order": 3,
+          "action": "click",
+          "target": "Đăng nhập button",
+          "locator": "#login-btn",
+          "value": null,
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:15.275Z",
+          "durationMs": 79,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_visible",
+          "description": "Counter value is visible after login",
+          "target": "#counter-value",
+          "expected": null,
+          "actual": "visible",
+          "passed": true,
+          "error": null
+        },
+        {
+          "type": "element_text",
+          "description": "Counter shows 0 immediately after login",
+          "target": "#counter-value",
+          "expected": "0",
+          "actual": "0",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "healing": [],
+      "finalScreenshot": "screenshots/t1-final.jpg",
+      "nextSteps": []
+    },
+    {
+      "testCaseId": "7a4cdd11-9aea-496a-9eae-e445b56ca486",
+      "name": "Pressing + once shows 1",
+      "verdict": "PASS",
+      "reason": "Tất cả 4 bước và 1 assertion đều đạt.",
+      "failureKind": null,
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "durationMs": 425,
+      "steps": [
+        {
+          "order": 1,
+          "action": "fill",
+          "target": "Email input",
+          "locator": "#email",
+          "value": "admin@example.com",
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:15.736Z",
+          "durationMs": 26,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        },
+        {
+          "order": 2,
+          "action": "fill",
+          "target": "Password input",
+          "locator": "#password",
+          "value": "password123",
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:15.762Z",
+          "durationMs": 7,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        },
+        {
+          "order": 3,
+          "action": "click",
+          "target": "Đăng nhập button",
+          "locator": "#login-btn",
+          "value": null,
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:15.769Z",
+          "durationMs": 66,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        },
+        {
+          "order": 4,
+          "action": "click",
+          "target": "+ button",
+          "locator": "#increment-btn",
+          "value": null,
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:15.835Z",
+          "durationMs": 40,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_text",
+          "description": "Counter shows 1 after one + click",
+          "target": "#counter-value",
+          "expected": "1",
+          "actual": "1",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "healing": [],
+      "finalScreenshot": "screenshots/t2-final.jpg",
+      "nextSteps": []
+    },
+    {
+      "testCaseId": "3e08177e-5ac6-46a1-b992-ec6a15cbaac4",
+      "name": "Pressing + twice shows 2",
+      "verdict": "PASS",
+      "reason": "Tất cả 5 bước và 1 assertion đều đạt.",
+      "failureKind": null,
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "durationMs": 614,
+      "steps": [
+        {
+          "order": 1,
+          "action": "fill",
+          "target": "Email input",
+          "locator": "#email",
+          "value": "admin@example.com",
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:16.271Z",
+          "durationMs": 36,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        },
+        {
+          "order": 2,
+          "action": "fill",
+          "target": "Password input",
+          "locator": "#password",
+          "value": "password123",
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:16.307Z",
+          "durationMs": 9,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        },
+        {
+          "order": 3,
+          "action": "click",
+          "target": "Đăng nhập button",
+          "locator": "#login-btn",
+          "value": null,
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:16.316Z",
+          "durationMs": 92,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        },
+        {
+          "order": 4,
+          "action": "click",
+          "target": "+ button",
+          "locator": "#increment-btn",
+          "value": null,
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:16.408Z",
+          "durationMs": 50,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        },
+        {
+          "order": 5,
+          "action": "click",
+          "target": "+ button",
+          "locator": "#increment-btn",
+          "value": null,
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:16.458Z",
+          "durationMs": 66,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_text",
+          "description": "Counter shows 2 after two + clicks",
+          "target": "#counter-value",
+          "expected": "2",
+          "actual": "2",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "healing": [],
+      "finalScreenshot": "screenshots/t3-final.jpg",
+      "nextSteps": []
+    },
+    {
+      "testCaseId": "bb49f3b1-adf0-4ec9-9459-99a738ffc942",
+      "name": "Pressing + twice then − once shows 1",
+      "verdict": "PASS",
+      "reason": "Tất cả 6 bước và 1 assertion đều đạt.",
+      "failureKind": null,
+      "startUrl": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+      "durationMs": 604,
+      "steps": [
+        {
+          "order": 1,
+          "action": "fill",
+          "target": "Email input",
+          "locator": "#email",
+          "value": "admin@example.com",
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:16.966Z",
+          "durationMs": 29,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        },
+        {
+          "order": 2,
+          "action": "fill",
+          "target": "Password input",
+          "locator": "#password",
+          "value": "password123",
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:16.995Z",
+          "durationMs": 8,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        },
+        {
+          "order": 3,
+          "action": "click",
+          "target": "Đăng nhập button",
+          "locator": "#login-btn",
+          "value": null,
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:17.003Z",
+          "durationMs": 64,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        },
+        {
+          "order": 4,
+          "action": "click",
+          "target": "+ button",
+          "locator": "#increment-btn",
+          "value": null,
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:17.067Z",
+          "durationMs": 37,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        },
+        {
+          "order": 5,
+          "action": "click",
+          "target": "+ button",
+          "locator": "#increment-btn",
+          "value": null,
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:17.104Z",
+          "durationMs": 52,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        },
+        {
+          "order": 6,
+          "action": "click",
+          "target": "− button",
+          "locator": "#decrement-btn",
+          "value": null,
+          "outcome": "passed",
+          "startedAt": "2026-12-23T17:23:17.156Z",
+          "durationMs": 51,
+          "urlBefore": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard",
+          "urlAfter": "file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard",
+          "error": null,
+          "healed": false,
+          "evidence": {
+            "screenshot": null,
+            "screenshotSkipped": "tắt cho bước đạt",
+            "domSnippet": null,
+            "consoleErrors": [],
+            "failedRequests": []
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "type": "element_text",
+          "description": "Counter shows 1 after two + clicks and one − click",
+          "target": "#counter-value",
+          "expected": "1",
+          "actual": "1",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "healing": [],
+      "finalScreenshot": "screenshots/t4-final.jpg",
+      "nextSteps": []
+    }
+  ],
+  "safety": {
+    "events": [],
+    "halted": false,
+    "haltReason": null,
+    "usage": {
+      "actions": 34,
+      "llmCalls": 1,
+      "elapsedMs": 22324
+    },
+    "limits": {
+      "maxActions": 200,
+      "maxLlmCalls": 50,
+      "maxDurationMs": 600000
+    },
+    "readOnlyNetwork": false
+  },
+  "llm": {
+    "calls": 1,
+    "inputTokens": 5308,
+    "outputTokens": 1739,
+    "totalTokens": 7047,
+    "requestedModels": [
+      "claude-opus-5-6"
+    ],
+    "servedModels": [
+      "claude-opus-5-6"
+    ]
+  },
+  "reproduce": {
+    "command": "npm run run:command -- --url \"file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html\" --command \"Counter: ngay sau khi đăng nhập bộ đếm hiện 0; bấm + một lần thì hiện 1; bấm + hai lần thì hiện 2; bấm + hai lần rồi bấm − một lần thì hiện 1\" --mode generate --llm claude",
+    "note": "Chạy lại cùng lệnh, URL và chế độ. Test do AI sinh có thể khác lần trước vì LLM được gọi lại; dùng --mode library để chỉ chạy test có sẵn."
+  },
+  "files": {
+    "json": "report.json",
+    "html": "report.html",
+    "junit": "junit.xml",
+    "legacyHtml": "run-ab3596b6-847a-4144-a450-547266e8eea8.html"
+  }
+}

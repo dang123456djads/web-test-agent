@@ -10,6 +10,9 @@
   },
   "scripts": {
     "start": "ts-node src/server/start.ts",
+    "demo": "ts-node src/server/start.ts --demo",
+    "demo:video": "npm run web:build && ts-node scripts/demo-video.ts",
+    "demo:check": "npm run web:build && ts-node scripts/demo-video.ts --check",
     "build": "tsc --project tsconfig.json",
     "typecheck": "tsc --noEmit",
     "test": "jest",

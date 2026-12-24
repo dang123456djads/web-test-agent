@@ -13,7 +13,7 @@ import { loadReportV2, reportDirOf } from '../report-v2/writer';
 // Run a dashboard test command from the terminal – src/server/run-cli.ts
 //   npm run run:command -- --url <url> --command "<lệnh>" [--mode auto|library|generate] [--llm gemini|claude] [--keep-site-state]
 // --keep-site-state skips the demo-site reset after load, so ?defect=<id> /
-// ?mutation=<id> in the URL stay active (the dashboard API always resets).
+// ?mutation=<id> in the URL stay active (the dashboard API skips it by itself for such a URL).
 //   npm run run:command -- --url <url> --scenarios <folder> [--mode library|generate]
 // replays saved scenario files (e.g. experiments/generated-product/<…>/scenarios)
 // instead of planning from a command.

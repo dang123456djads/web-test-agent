@@ -6,6 +6,7 @@ import { randomUUID } from 'crypto';
 import { getLogger } from '../logger';
 import { createRun, getRun, listRuns } from './runs-store';
 import { executeRun } from './runner';
+import { asksForSiteState } from '../report-v2/builder';
 import type { TestLogin } from './page-observation';
 import { logStreamManager } from './log-stream';
 import { loadLibrary, PLAN_MODES, PlanMode, planFromLibrary } from './command-planner';
@@ -108,8 +109,14 @@ app.post('/api/runs', (req: Request, res: Response) => {
     mode,
   });
 
+  const options = {
+    ...(login ? { login } : {}),
+    ...(llm ? { llm } : {}),
+    // ?defect= / ?mutation= typed in the URL is what the user wants to test
+    ...(asksForSiteState(target.url) ? { resetSite: false } : {}),
+  };
   // Kick off asynchronous run (fire-and-forget from HTTP response perspective)
-  executeRun(runId, target.url, objective, mode, ...(login || llm ? [{ ...(login ? { login } : {}), ...(llm ? { llm } : {}) }] : [])).catch((err) => {
+  executeRun(runId, target.url, objective, mode, ...(Object.keys(options).length ? [options] : [])).catch((err) => {
     log.error({ event: 'async_run_error', runId, error: String(err) }, 'Background run failed');
   });
 

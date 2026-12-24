@@ -3,10 +3,12 @@ import { spawn, spawnSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import { PROJECT_ROOT } from '../experiment/project-paths';
+import { addRecordedAiRun, useDemoFolders } from './demo-show';
 
 // ============================================================
 // One-command start – web-test-agent / src/server/start.ts
 //   npm start [-- --no-open]      (or start.cmd at the repo root)
+//   npm run demo                  the same on port 3002 with the data of the live demo (demo-show.ts)
 // Builds the UI, then serves UI and API from one process on one port,
 // reachable from this computer only, and opens the browser.
 // Development with hot reload stays `npm run dashboard` + `npm run web`.
@@ -57,7 +59,8 @@ function openBrowser(url: string): void {
 async function main(): Promise<void> {
   // The database, reports and generated records are resolved from the working directory
   process.chdir(PROJECT_ROOT);
-  const port = process.env['PORT'] ? parseInt(process.env['PORT'], 10) : 3001;
+  const demo = process.argv.includes('--demo');
+  const port = process.env['PORT'] ? parseInt(process.env['PORT'], 10) : demo ? 3002 : 3001;
   const url = `http://localhost:${port}`;
   const open = !process.argv.includes('--no-open');
 
@@ -81,6 +84,10 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (demo) {
+    useDemoFolders();
+    await addRecordedAiRun();
+  }
   const { app } = await import('./app');
   const server = app.listen(port, HOST);
   await new Promise<void>((resolve, reject) => {

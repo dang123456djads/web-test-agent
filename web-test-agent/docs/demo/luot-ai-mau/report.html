@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Báo cáo kiểm thử – Counter: ngay sau khi đăng nhập bộ đếm hiện 0; bấm + một lần thì hiện 1; bấm + hai lần thì hiện 2; bấm + hai lần rồi bấm − một lần thì hiện 1</title><style>
+:root{color-scheme:light;--bg:#f3f5f6;--panel:#fff;--border:#d3dce2;--text:#13202a;--muted:#4b5c69;--accent:#0f766e;--pass:#157a3a;--pass-bg:#e5f4ea;--fail:#b42318;--fail-bg:#fdecea;--unk:#475467;--unk-bg:#edf0f3;--warn:#8f5400;--warn-bg:#fcf1db;--code:#f6f8f9;--mono:ui-monospace,'Cascadia Mono',Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#090e13;--panel:#111921;--border:#223140;--text:#e3eaf0;--muted:#97a7b6;--accent:#2dd4bf;--pass:#4ade80;--pass-bg:rgba(74,222,128,.12);--fail:#ff8a80;--fail-bg:rgba(255,138,128,.12);--unk:#a9b6c3;--unk-bg:rgba(169,182,195,.12);--warn:#f5c451;--warn-bg:rgba(245,196,81,.12);--code:#0c131b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#090e13;--panel:#111921;--border:#223140;--text:#e3eaf0;--muted:#97a7b6;--accent:#2dd4bf;--pass:#4ade80;--pass-bg:rgba(74,222,128,.12);--fail:#ff8a80;--fail-bg:rgba(255,138,128,.12);--unk:#a9b6c3;--unk-bg:rgba(169,182,195,.12);--warn:#f5c451;--warn-bg:rgba(245,196,81,.12);--code:#0c131b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+h1{font-size:20px;margin:0}h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:24px 0 8px}h4{margin:16px 0 6px}
+.mono,code,pre{font-family:var(--mono)}code{background:var(--code);padding:1px 4px;border-radius:3px;word-break:break-all}pre{background:var(--code);padding:8px;border-radius:4px;white-space:pre-wrap;word-break:break-all;max-height:220px;overflow:auto;font-size:12px}
+.muted{color:var(--muted);font-size:12px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 16px;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:10px 12px;font-size:13px}
+.meta div{min-width:0;overflow-wrap:anywhere}.meta span{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:10px 12px}.card b{display:block;font-size:22px;font-family:var(--mono)}.card span{color:var(--muted);font-size:12px}
+.card.fail b{color:var(--fail)}.card.pass b{color:var(--pass)}.card.unk b{color:var(--unk)}.card.warn b{color:var(--warn)}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+button{font:inherit;border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:999px;padding:4px 12px;cursor:pointer}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.test{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--unk);border-radius:6px;margin:8px 0}
+.test.v-FAIL{border-left-color:var(--fail)}.test.v-PASS{border-left-color:var(--pass)}
+.test>summary{cursor:pointer;padding:10px 12px;list-style:none}.test>summary::-webkit-details-marker{display:none}
+.reason{margin-top:4px}.body{padding:0 12px 12px}
+.pill{display:inline-block;border-radius:999px;padding:0 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.v-PASS.pill,.p-passed{background:var(--pass-bg);color:var(--pass)}.v-FAIL.pill,.p-failed{background:var(--fail-bg);color:var(--fail)}.v-UNKNOWN.pill,.p-not_run{background:var(--unk-bg);color:var(--unk)}.p-blocked{background:var(--warn-bg);color:var(--warn)}
+.tag.heal{background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:0 4px;font-size:12px}
+.scroll{overflow-x:auto}
+.tbl{border-collapse:collapse;width:100%;font-size:13px}.tbl th,.tbl td{border-bottom:1px solid var(--border);padding:6px;text-align:left;vertical-align:top}.tbl th{color:var(--muted);font-weight:600;font-size:12px}
+.tbl tr.bad td,.tbl tr.o-failed td,.tbl tr.o-blocked td{background:var(--fail-bg)}
+.url{max-width:380px;overflow-wrap:anywhere;font-size:12px}.err{color:var(--fail);font-family:var(--mono);font-size:12px}
+.ev details{margin-top:4px}.thumb{max-width:260px;width:100%;border:1px solid var(--border);border-radius:4px;margin-top:6px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.gallery img{width:100%;border:1px solid var(--border);border-radius:4px}figure{margin:0}figcaption{font-size:12px;color:var(--muted)}
+.hints li{margin:4px 0}ol{margin:0;padding-left:18px}
+.events li{margin:4px 0}
+@media (max-width:600px){main{padding:10px}.tbl{font-size:12px}.card b{font-size:18px}.url{max-width:200px}}
+@media print{body{background:#fff;color:#000}.toolbar,#theme{display:none}details.test{break-inside:avoid}details>*{display:block}.test{border-color:#999}a{color:#000}}
+</style></head>
+<body><main>
+<header><div><h1>Báo cáo kiểm thử</h1><div class="muted">Web Test Agent · Smart Lab · report-v2.0</div></div><button id="theme" type="button">Sáng / tối</button></header>
+<section class="meta" aria-label="Thông tin lượt chạy">
+<div><span>Lệnh:</span> Counter: ngay sau khi đăng nhập bộ đếm hiện 0; bấm + một lần thì hiện 1; bấm + hai lần thì hiện 2; bấm + hai lần rồi bấm − một lần thì hiện 1</div><div><span>Nguồn test:</span> AI sinh (chế độ generate)</div>
+<div><span>URL:</span> <code>file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html</code></div><div><span>Bắt đầu:</span> 2026-12-23T17:22:55.005Z</div><div><span>Kết thúc:</span> 2026-12-23T17:23:17.332Z</div>
+<div><span>Run ID:</span> <code>ab3596b6-847a-4144-a450-547266e8eea8</code></div><div><span>Commit:</span> <code>389188a4b6d3bdd931f90e8a26e780ec89aff567</code></div><div><span>Trình duyệt:</span> 153.0.8010.12</div>
+</section>
+<h2>Tổng quan</h2>
+<section class="cards" aria-label="Tổng quan">
+<div class="card"><b>4</b><span>Tổng số test</span></div><div class="card pass"><b>4</b><span>Đạt</span></div><div class="card fail"><b>0</b><span>Lỗi</span></div><div class="card unk"><b>0</b><span>Không rõ</span></div>
+<div class="card"><b>100%</b><span>Tỉ lệ đạt</span></div><div class="card"><b>22.3 s</b><span>Thời gian</span></div><div class="card warn"><b>0</b><span>Lần tự sửa locator (0 chấp nhận)</span></div><div class="card warn"><b>0</b><span>Thao tác bị chặn</span></div>
+</section>
+<h2>Các test (lỗi trước)</h2>
+<div class="toolbar" role="group" aria-label="Lọc theo kết quả"><button type="button" data-filter="ALL" aria-pressed="true">Tất cả (4)</button><button type="button" data-filter="FAIL" aria-pressed="false">Lỗi (0)</button><button type="button" data-filter="UNKNOWN" aria-pressed="false">Không rõ (0)</button><button type="button" data-filter="PASS" aria-pressed="false">Đạt (4)</button></div>
+<details class="test v-PASS" data-verdict="PASS">
+<summary><span class="pill v-PASS">ĐẠT</span> <strong>Counter shows 0 immediately after login</strong> <span class="mono muted">476 ms</span><div class="reason">Tất cả 3 bước và 2 assertion đều đạt.</div></summary>
+<div class="body">
+<p class="muted mono">977887cb-00be-44d2-b1cf-80be6b8cc348 · file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html</p>
+<h4>Các bước</h4>
+<div class="scroll"><table class="tbl steps"><thead><tr><th>#</th><th>Thao tác</th><th>Đích</th><th>Kết quả</th><th>Thời gian</th><th>URL / bằng chứng</th></tr></thead><tbody><tr class="o-passed">
+  <td class="mono">1</td><td>fill</td>
+  <td><code>Email input</code><div class="muted">giá trị: <code>admin@example.com</code></div></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">33 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html</td>
+</tr>
+<tr class="o-passed">
+  <td class="mono">2</td><td>fill</td>
+  <td><code>Password input</code><div class="muted">giá trị: <code>password123</code></div></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">10 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html</td>
+</tr>
+<tr class="o-passed">
+  <td class="mono">3</td><td>click</td>
+  <td><code>Đăng nhập button</code></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">79 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard</td>
+</tr></tbody></table></div>
+<h4>Assertion</h4><div class="scroll"><table class="tbl"><thead><tr><th>Loại</th><th>Đích</th><th>Mong đợi</th><th>Thực tế</th><th>Kết quả</th></tr></thead><tbody><tr class=""><td>element_visible<div class="muted">Counter value is visible after login</div></td><td><code>#counter-value</code></td><td></td><td>visible</td><td><span class="pill p-passed">đạt</span></td></tr><tr class=""><td>element_text<div class="muted">Counter shows 0 immediately after login</div></td><td><code>#counter-value</code></td><td>0</td><td>0</td><td><span class="pill p-passed">đạt</span></td></tr></tbody></table></div>
+<figure><a href="screenshots/t1-final.jpg" target="_blank" rel="noreferrer"><img class="thumb" src="screenshots/t1-final.jpg" alt="Ảnh sau bước cuối"></a><figcaption>Sau bước cuối</figcaption></figure>
+</div></details>
+<details class="test v-PASS" data-verdict="PASS">
+<summary><span class="pill v-PASS">ĐẠT</span> <strong>Pressing + once shows 1</strong> <span class="mono muted">425 ms</span><div class="reason">Tất cả 4 bước và 1 assertion đều đạt.</div></summary>
+<div class="body">
+<p class="muted mono">7a4cdd11-9aea-496a-9eae-e445b56ca486 · file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html</p>
+<h4>Các bước</h4>
+<div class="scroll"><table class="tbl steps"><thead><tr><th>#</th><th>Thao tác</th><th>Đích</th><th>Kết quả</th><th>Thời gian</th><th>URL / bằng chứng</th></tr></thead><tbody><tr class="o-passed">
+  <td class="mono">1</td><td>fill</td>
+  <td><code>Email input</code><div class="muted">giá trị: <code>admin@example.com</code></div></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">26 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html</td>
+</tr>
+<tr class="o-passed">
+  <td class="mono">2</td><td>fill</td>
+  <td><code>Password input</code><div class="muted">giá trị: <code>password123</code></div></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">7 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html</td>
+</tr>
+<tr class="o-passed">
+  <td class="mono">3</td><td>click</td>
+  <td><code>Đăng nhập button</code></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">66 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard</td>
+</tr>
+<tr class="o-passed">
+  <td class="mono">4</td><td>click</td>
+  <td><code>+ button</code></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">40 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard</td>
+</tr></tbody></table></div>
+<h4>Assertion</h4><div class="scroll"><table class="tbl"><thead><tr><th>Loại</th><th>Đích</th><th>Mong đợi</th><th>Thực tế</th><th>Kết quả</th></tr></thead><tbody><tr class=""><td>element_text<div class="muted">Counter shows 1 after one + click</div></td><td><code>#counter-value</code></td><td>1</td><td>1</td><td><span class="pill p-passed">đạt</span></td></tr></tbody></table></div>
+<figure><a href="screenshots/t2-final.jpg" target="_blank" rel="noreferrer"><img class="thumb" src="screenshots/t2-final.jpg" alt="Ảnh sau bước cuối"></a><figcaption>Sau bước cuối</figcaption></figure>
+</div></details>
+<details class="test v-PASS" data-verdict="PASS">
+<summary><span class="pill v-PASS">ĐẠT</span> <strong>Pressing + twice shows 2</strong> <span class="mono muted">614 ms</span><div class="reason">Tất cả 5 bước và 1 assertion đều đạt.</div></summary>
+<div class="body">
+<p class="muted mono">3e08177e-5ac6-46a1-b992-ec6a15cbaac4 · file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html</p>
+<h4>Các bước</h4>
+<div class="scroll"><table class="tbl steps"><thead><tr><th>#</th><th>Thao tác</th><th>Đích</th><th>Kết quả</th><th>Thời gian</th><th>URL / bằng chứng</th></tr></thead><tbody><tr class="o-passed">
+  <td class="mono">1</td><td>fill</td>
+  <td><code>Email input</code><div class="muted">giá trị: <code>admin@example.com</code></div></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">36 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html</td>
+</tr>
+<tr class="o-passed">
+  <td class="mono">2</td><td>fill</td>
+  <td><code>Password input</code><div class="muted">giá trị: <code>password123</code></div></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">9 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html</td>
+</tr>
+<tr class="o-passed">
+  <td class="mono">3</td><td>click</td>
+  <td><code>Đăng nhập button</code></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">92 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard</td>
+</tr>
+<tr class="o-passed">
+  <td class="mono">4</td><td>click</td>
+  <td><code>+ button</code></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">50 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard</td>
+</tr>
+<tr class="o-passed">
+  <td class="mono">5</td><td>click</td>
+  <td><code>+ button</code></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">66 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard</td>
+</tr></tbody></table></div>
+<h4>Assertion</h4><div class="scroll"><table class="tbl"><thead><tr><th>Loại</th><th>Đích</th><th>Mong đợi</th><th>Thực tế</th><th>Kết quả</th></tr></thead><tbody><tr class=""><td>element_text<div class="muted">Counter shows 2 after two + clicks</div></td><td><code>#counter-value</code></td><td>2</td><td>2</td><td><span class="pill p-passed">đạt</span></td></tr></tbody></table></div>
+<figure><a href="screenshots/t3-final.jpg" target="_blank" rel="noreferrer"><img class="thumb" src="screenshots/t3-final.jpg" alt="Ảnh sau bước cuối"></a><figcaption>Sau bước cuối</figcaption></figure>
+</div></details>
+<details class="test v-PASS" data-verdict="PASS">
+<summary><span class="pill v-PASS">ĐẠT</span> <strong>Pressing + twice then − once shows 1</strong> <span class="mono muted">604 ms</span><div class="reason">Tất cả 6 bước và 1 assertion đều đạt.</div></summary>
+<div class="body">
+<p class="muted mono">bb49f3b1-adf0-4ec9-9459-99a738ffc942 · file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html</p>
+<h4>Các bước</h4>
+<div class="scroll"><table class="tbl steps"><thead><tr><th>#</th><th>Thao tác</th><th>Đích</th><th>Kết quả</th><th>Thời gian</th><th>URL / bằng chứng</th></tr></thead><tbody><tr class="o-passed">
+  <td class="mono">1</td><td>fill</td>
+  <td><code>Email input</code><div class="muted">giá trị: <code>admin@example.com</code></div></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">29 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html</td>
+</tr>
+<tr class="o-passed">
+  <td class="mono">2</td><td>fill</td>
+  <td><code>Password input</code><div class="muted">giá trị: <code>password123</code></div></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">8 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html</td>
+</tr>
+<tr class="o-passed">
+  <td class="mono">3</td><td>click</td>
+  <td><code>Đăng nhập button</code></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">64 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard</td>
+</tr>
+<tr class="o-passed">
+  <td class="mono">4</td><td>click</td>
+  <td><code>+ button</code></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">37 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard</td>
+</tr>
+<tr class="o-passed">
+  <td class="mono">5</td><td>click</td>
+  <td><code>+ button</code></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">52 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard</td>
+</tr>
+<tr class="o-passed">
+  <td class="mono">6</td><td>click</td>
+  <td><code>− button</code></td>
+  <td><span class="pill p-passed">đạt</span></td>
+  <td class="mono">51 ms</td>
+  <td class="url">file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html#dashboard</td>
+</tr></tbody></table></div>
+<h4>Assertion</h4><div class="scroll"><table class="tbl"><thead><tr><th>Loại</th><th>Đích</th><th>Mong đợi</th><th>Thực tế</th><th>Kết quả</th></tr></thead><tbody><tr class=""><td>element_text<div class="muted">Counter shows 1 after two + clicks and one − click</div></td><td><code>#counter-value</code></td><td>1</td><td>1</td><td><span class="pill p-passed">đạt</span></td></tr></tbody></table></div>
+<figure><a href="screenshots/t4-final.jpg" target="_blank" rel="noreferrer"><img class="thumb" src="screenshots/t4-final.jpg" alt="Ảnh sau bước cuối"></a><figcaption>Sau bước cuối</figcaption></figure>
+</div></details>
+<h2>Ảnh chụp</h2>
+<div class="gallery"><figure><a href="screenshots/t1-final.jpg" target="_blank" rel="noreferrer"><img src="screenshots/t1-final.jpg" alt="Counter shows 0 immediately after login – sau bước cuối" loading="lazy"></a><figcaption>Counter shows 0 immediately after login – sau bước cuối</figcaption></figure><figure><a href="screenshots/t2-final.jpg" target="_blank" rel="noreferrer"><img src="screenshots/t2-final.jpg" alt="Pressing + once shows 1 – sau bước cuối" loading="lazy"></a><figcaption>Pressing + once shows 1 – sau bước cuối</figcaption></figure><figure><a href="screenshots/t3-final.jpg" target="_blank" rel="noreferrer"><img src="screenshots/t3-final.jpg" alt="Pressing + twice shows 2 – sau bước cuối" loading="lazy"></a><figcaption>Pressing + twice shows 2 – sau bước cuối</figcaption></figure><figure><a href="screenshots/t4-final.jpg" target="_blank" rel="noreferrer"><img src="screenshots/t4-final.jpg" alt="Pressing + twice then − once shows 1 – sau bước cuối" loading="lazy"></a><figcaption>Pressing + twice then − once shows 1 – sau bước cuối</figcaption></figure></div>
+<h2>Sự kiện an toàn</h2>
+<p class="muted">Mạng cho phép ghi cùng origin (site của dự án) · 34/200 thao tác · 1/50 lần gọi LLM</p>
+<p class="muted">Không có thao tác nào bị chặn.</p>
+<h2>LLM</h2><p>1 lần gọi · 7047 token (vào 5308, ra 1739) · yêu cầu claude-opus-5-6 · phục vụ claude-opus-5-6</p>
+<h2>Tái hiện</h2><pre>npm run run:command -- --url &quot;file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html&quot; --command &quot;Counter: ngay sau khi đăng nhập bộ đếm hiện 0; bấm + một lần thì hiện 1; bấm + hai lần thì hiện 2; bấm + hai lần rồi bấm − một lần thì hiện 1&quot; --mode generate --llm claude</pre><p class="muted">Chạy lại cùng lệnh, URL và chế độ. Test do AI sinh có thể khác lần trước vì LLM được gọi lại; dùng --mode library để chỉ chạy test có sẵn.</p>
+<p class="muted">Tệp: <a href="report.json">report.json</a> · <a href="junit.xml">junit.xml</a> · <a href="../run-ab3596b6-847a-4144-a450-547266e8eea8.html">báo cáo v1</a></p>
+</main><script>
+(function(){
+var btns=document.querySelectorAll('[data-filter]');
+btns.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-filter');btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});document.querySelectorAll('.test').forEach(function(t){t.hidden=!(f==='ALL'||t.getAttribute('data-verdict')===f)})})});
+var th=document.getElementById('theme');if(th){th.addEventListener('click',function(){var r=document.documentElement;var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);r.setAttribute('data-theme',dark?'light':'dark')})}
+window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.setAttribute('open','')})});
+})();</script></body></html>

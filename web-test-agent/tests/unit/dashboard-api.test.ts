@@ -70,6 +70,12 @@ describe('dashboard run API', () => {
     expect(run).toMatchObject({ runId: body.runId, mode: 'library', source: null, partial: false, uncoveredTerms: [] });
   });
 
+  it.each(['?defect=password_not_checked', '?mutation=btn_id_renamed'])('keeps the state of the demo site asked for in the URL: %s', async (query) => {
+    const res = await post('/api/runs', { url: DEMO_URL + query, objective: 'đăng nhập', mode: 'library' });
+    expect(res.status).toBe(202);
+    expect(executeRun).toHaveBeenCalledWith((await res.json()).runId, DEMO_URL + query, 'đăng nhập', 'library', { resetSite: false });
+  });
+
   it('stays backward compatible: no mode means auto', async () => {
     const res = await post('/api/runs', { url: DEMO_URL, objective: 'login' });
     expect(res.status).toBe(202);

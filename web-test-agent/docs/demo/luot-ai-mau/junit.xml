@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="web-test-agent: Counter: ngay sau khi đăng nhập bộ đếm hiện 0; bấm + một lần thì hiện 1; bấm + hai lần thì hiện 2; bấm + hai lần rồi bấm − một lần thì hiện 1" tests="4" failures="0" errors="0" time="22.327">
+  <testsuite name="web-test-agent: Counter: ngay sau khi đăng nhập bộ đếm hiện 0; bấm + một lần thì hiện 1; bấm + hai lần thì hiện 2; bấm + hai lần rồi bấm − một lần thì hiện 1" tests="4" failures="0" errors="0" skipped="0" time="22.327" timestamp="2026-12-23T17:22:55.005Z">
+    <properties>
+      <property name="runId" value="ab3596b6-847a-4144-a450-547266e8eea8"/>
+      <property name="reportId" value="b1555916-e3dc-45ae-9317-cf018d679908"/>
+      <property name="url" value="file:///D:/NCKH_TestWeb/web-test-agent/demo-site/index.html"/>
+      <property name="source" value="ai-generated"/>
+      <property name="mode" value="generate"/>
+      <property name="commit" value="389188a4b6d3bdd931f90e8a26e780ec89aff567"/>
+      <property name="browser" value="153.0.8010.12"/>
+      <property name="schemaVersion" value="report-v2.0"/>
+    </properties>
+    <testcase classname="ai-generated" name="Counter shows 0 immediately after login" time="0.476"/>
+    <testcase classname="ai-generated" name="Pressing + once shows 1" time="0.425"/>
+    <testcase classname="ai-generated" name="Pressing + twice shows 2" time="0.614"/>
+    <testcase classname="ai-generated" name="Pressing + twice then − once shows 1" time="0.604"/>
+  </testsuite>
+</testsuites>
