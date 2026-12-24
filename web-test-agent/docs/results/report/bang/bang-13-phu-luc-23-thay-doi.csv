@@ -1,0 +1,24 @@
+﻿Thay đổi,Mã,"Agent, luật","Agent, luật và Claude",Bộ tác giả
+Đổi id nút Đăng nhập,btn_id_renamed,x,x,x
+Đổi id ô Email,email_id_renamed,x,x,x
+Đổi name ô Password,password_name_changed,x,x,x
+Đổi class nút Đăng nhập,btn_class_renamed,x,x,x
+Xoá data-testid nút Đăng xuất,logout_testid_removed,x,x,x
+Đổi id nút tăng counter,increment_id_renamed,x,x,x
+Đổi id dropdown vai trò,select_id_renamed,,x,x
+Đổi type ô Email,email_type_changed,x,x,x
+Đổi chữ trên nút Đăng nhập,btn_text_changed,x,x,x
+Đổi cả text và aria-label nút Đăng nhập,btn_text_and_aria_changed,,x,
+Việt hoá link About,about_link_text_changed,x,x,
+Đổi chữ nút Đăng xuất,logout_text_changed,,x,
+Đổi placeholder ô Email,email_placeholder_changed,x,x,x
+Đổi aria-label nút Đăng nhập,aria_label_changed,x,x,
+Bọc nút Đăng nhập trong container,btn_wrapped,x,x,x
+Đảo thứ tự ô Email và Password,inputs_reordered,,,x
+Đổi thẻ nút Đăng nhập,btn_tag_changed,x,x,x
+Đảo thứ tự link About / Settings,nav_links_reordered,,,x
+"Thêm nút ""Đăng nhập"" SSO giống hệt",decoy_duplicate_login_btn,,x,
+Nút khác chiếm id cũ,decoy_takes_old_id,,,x
+Thêm input ẩn trùng name email,hidden_duplicate_email,x,x,x
+Viết lại toàn bộ nút Đăng nhập,login_btn_rewritten,,x,
+Viết lại toàn bộ ô Email,email_rewritten,,x,

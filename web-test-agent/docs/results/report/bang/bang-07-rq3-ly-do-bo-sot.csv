@@ -1,0 +1,7 @@
+﻿Lý do,Yêu cầu chi tiết (8 lỗi),Yêu cầu mơ hồ (10 lỗi)
+M1: không chạm chức năng,0,0
+M2: kiểm tra kết quả yếu,6,8
+M3: kịch bản không hợp lệ,0,0
+M4: lỗi thực thi,0,0
+M5a: kiểm tra lệch chỗ,0,2
+M5b: thiếu trường hợp con,2,0

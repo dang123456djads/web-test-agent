@@ -1,5 +1,7 @@
 # FINAL STATUS - evidence-readiness (2026-12-03)
 
+> **Superseded on 2026-12-24** by [report/BANG-SO-LIEU.md](results/report/BANG-SO-LIEU.md) and [report/TRUY-VET.md](results/report/TRUY-VET.md). This file dates from 2026-12-03, before the Claude runs; it is kept unchanged below as a record. Do not quote its numbers.
+
 Every number below is produced by `node tools/analysis/make-results.js` (branch `tool/results-builder`) and traced to a raw file and SHA-256 in `docs/results/TRACE.md`. Reproduction checks: 11/11 OK (`docs/results/checks.csv`). Frozen files: 22 rows, 0 mismatches. No Gemini call was made in this work and no tag or merge was created.
 
 ## RQ1 - requirement-based scenario generation

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 736 116" width="736" height="116" role="img" aria-label="Số thay đổi giao diện cần người sửa kịch bản" font-family="'Segoe UI', Arial, sans-serif">
+<rect x="-8" y="-8" width="736" height="116" fill="#ffffff"/>
+<text x="0" y="17" font-size="13" fill="#131c2c">Bộ test do tác giả viết</text>
+<rect x="190" y="4" width="138" height="20" rx="2" fill="#1d4fa3"/>
+<text x="338" y="17" font-size="13" fill="#131c2c" font-weight="600">7/23</text>
+<text x="0" y="49" font-size="13" fill="#131c2c">Agent, phục hồi bằng luật</text>
+<rect x="190" y="36" width="178" height="20" rx="2" fill="#1d4fa3"/>
+<text x="378" y="49" font-size="13" fill="#131c2c" font-weight="600">9/23</text>
+<text x="0" y="81" font-size="13" fill="#131c2c">Agent, luật và Claude</text>
+<rect x="190" y="68" width="58" height="20" rx="2" fill="#1d4fa3"/>
+<text x="258" y="81" font-size="13" fill="#131c2c" font-weight="600">3/23</text>
+</svg>

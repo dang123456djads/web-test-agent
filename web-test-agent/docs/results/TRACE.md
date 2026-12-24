@@ -1,5 +1,7 @@
 # TRACE - every number in RESULTS.md -> raw file -> SHA-256 -> command
 
+> **Superseded on 2026-12-24** by [report/BANG-SO-LIEU.md](report/BANG-SO-LIEU.md) and [report/TRUY-VET.md](report/TRUY-VET.md). This file dates from 2026-12-04, before the Claude runs; it is kept unchanged below as a record. Do not quote its numbers.
+
 Regenerate everything with: `node tools/analysis/make-results.js`
 
 SHA-256 is of the raw file as stored (bytes, no newline normalisation). "Producer" is the command that created the raw file (see the provenance notes next to it).

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 736 150" width="736" height="150" role="img" aria-label="Số thay đổi giao diện được phục hồi" font-family="'Segoe UI', Arial, sans-serif">
+<rect x="-8" y="-8" width="736" height="150" fill="#ffffff"/>
+<rect x="0" y="3" width="13" height="13" rx="2" fill="#1d4fa3"/>
+<text x="19" y="14" font-size="13" fill="#4b5870">Phục hồi bằng luật</text>
+<rect x="160" y="3" width="13" height="13" rx="2" fill="#92b0e2"/>
+<text x="179" y="14" font-size="13" fill="#4b5870">Phục hồi thêm nhờ Claude</text>
+<rect x="360.75" y="3.75" width="11.5" height="11.5" rx="2" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<text x="379" y="14" font-size="13" fill="#4b5870">Không phục hồi</text>
+<text x="0" y="49" font-size="13" fill="#131c2c">Không có cơ chế</text>
+<rect x="130.75" y="36.75" width="502.5" height="18.5" rx="2" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<text x="644" y="49" font-size="13" fill="#131c2c" font-weight="600">0/23</text>
+<text x="0" y="81" font-size="13" fill="#131c2c">Luật</text>
+<rect x="130" y="68" width="306" height="20" rx="2" fill="#1d4fa3"/>
+<rect x="438.75" y="68.75" width="194.5" height="18.5" rx="2" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<text x="644" y="81" font-size="13" fill="#131c2c" font-weight="600">14/23</text>
+<text x="0" y="113" font-size="13" fill="#131c2c">Luật và Claude</text>
+<rect x="130" y="100" width="306" height="20" rx="2" fill="#1d4fa3"/>
+<rect x="438" y="100" width="130" height="20" rx="2" fill="#92b0e2"/>
+<rect x="570.75" y="100.75" width="62.5" height="18.5" rx="2" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<text x="644" y="113" font-size="13" fill="#131c2c" font-weight="600">20/23</text>
+</svg>

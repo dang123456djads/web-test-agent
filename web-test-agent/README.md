@@ -126,6 +126,7 @@ npm run explore -- --url <url>
 - **RQ2** (độ bền locator khi giao diện thay đổi): [`docs/ui_mutations.md`](docs/ui_mutations.md). Chạy `npm run mutations`; kiểm thử `npm run test:mutations`.
 - **RQ3** (phát hiện lỗi cài sẵn): [`docs/seeded_defects.md`](docs/seeded_defects.md) và kế hoạch phân tích đăng ký trước [`docs/rq3-analysis-plan.md`](docs/rq3-analysis-plan.md). Chạy `npm run defects`, `npm run rq3:analyze`, `npm run test:defects`.
   - ⚠️ `npm run rq3:generate` **gọi Gemini thật** (tốn quota) và chỉ chạy theo đúng quy trình trong kế hoạch phân tích.
+- **Chạy lại nghiên cứu để kiểm tra**, không cần AI: [`docs/TAI-LAP.md`](docs/TAI-LAP.md).
 - Ghi chú nguồn gốc dữ liệu: [`docs/PROVENANCE-ADDENDA.md`](docs/PROVENANCE-ADDENDA.md).
 
 ---

@@ -1,0 +1,26 @@
+﻿Lỗi,Mã,"Agent, chi tiết","Agent, mơ hồ","Bổ sung quan sát, chi tiết","Bổ sung quan sát, mơ hồ","Bộ tác giả, chi tiết","Bộ tác giả, mơ hồ"
+Chấp nhận đăng nhập khi bỏ trống cả hai ô,empty_accepted,x,x,x,x,x,x
+Chấp nhận email đúng với mật khẩu trống,empty_password_accepted,x,x,x,x,x,
+Không kiểm tra email,email_not_checked,x,x,x,x,x,
+Không kiểm tra mật khẩu,password_not_checked,x,x,x,x,x,
+So khớp mật khẩu theo tiền tố,password_prefix_match,,x,,x,,
+Tài khoản đúng nhưng báo lỗi,valid_shows_error,x,x,x,x,x,x
+Sai tài khoản nhưng không báo lỗi,invalid_silent,x,x,x,x,x,x
+Sai nội dung thông báo lỗi,wrong_error_text,x,,x,,x,x
+Bỏ trống ô nhưng không báo lỗi,empty_error_missing,x,x,x,x,x,x
+Đăng nhập thành công kèm thông báo lỗi giả,success_with_error_toast,x,x,x,x,,
+Chọn vai trò không có xác nhận,role_message_hidden,x,,x,,x,x
+Nút Đăng nhập không phản hồi với tài khoản đúng,valid_does_nothing,x,x,x,x,x,x
+Phải bấm Đăng nhập hai lần,double_submit_required,x,x,x,x,x,x
+Nút Đăng nhập bị vô hiệu hoá,login_btn_disabled,x,x,x,x,x,x
+Phím Enter không gửi form,enter_key_ignored,,,,,x,
+Nút giảm counter không hoạt động,counter_decrement_noop,,,x,x,x,x
+Nút Đăng xuất không hoạt động,logout_noop,x,x,x,x,x,x
+Counter tăng sai bước,counter_increment_by_two,,,x,x,x,x
+Counter không reset khi đăng xuất,counter_not_reset_on_logout,,,x,,x,x
+Hiển thị sai vai trò đã chọn,role_message_wrong_value,x,,x,,x,x
+Chỉ báo trang hiện tại không cập nhật,page_indicator_stale,,,x,,x,
+URL không chuyển sang #dashboard sau đăng nhập,no_hash_after_login,x,,x,,x,x
+Link About mở nhầm Settings,about_link_opens_settings,x,x,x,x,x,x
+"Nút ""Quay lại Dashboard"" trong Settings không hoạt động",settings_back_noop,,,x,,x,x
+Link Profile không mở được,profile_link_dead,,x,x,x,x,x

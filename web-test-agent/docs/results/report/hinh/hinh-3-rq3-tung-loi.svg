@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 736 758" width="736" height="758" role="img" aria-label="Từng lỗi cài sẵn được bắt hay bỏ sót" font-family="'Segoe UI', Arial, sans-serif">
+<rect x="-8" y="-8" width="736" height="758" fill="#ffffff"/>
+<circle cx="6" cy="10" r="6" fill="#1d4fa3"/>
+<text x="18" y="14" font-size="13" fill="#4b5870">Bắt được</text>
+<circle cx="96" cy="10" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<text x="108" y="14" font-size="13" fill="#4b5870">Bỏ sót</text>
+<text x="425" y="14" font-size="13" fill="#131c2c" text-anchor="middle" font-weight="600">Agent</text>
+<text x="425" y="30" font-size="13" fill="#4b5870" text-anchor="middle">chi tiết</text>
+<text x="505" y="14" font-size="13" fill="#131c2c" text-anchor="middle" font-weight="600">Agent</text>
+<text x="505" y="30" font-size="13" fill="#4b5870" text-anchor="middle">mơ hồ</text>
+<text x="585" y="14" font-size="13" fill="#131c2c" text-anchor="middle" font-weight="600">Bộ tác giả</text>
+<text x="585" y="30" font-size="13" fill="#4b5870" text-anchor="middle">chi tiết</text>
+<text x="665" y="14" font-size="13" fill="#131c2c" text-anchor="middle" font-weight="600">Bộ tác giả</text>
+<text x="665" y="30" font-size="13" fill="#4b5870" text-anchor="middle">mơ hồ</text>
+<line x1="0" x2="720" y1="44" y2="44" stroke="#d8dee8"/>
+<text x="0" y="62" font-size="13" fill="#131c2c" font-weight="600">Kiểm tra dữ liệu nhập</text>
+<text x="12" y="83" font-size="12.5" fill="#131c2c">Chấp nhận đăng nhập khi bỏ trống cả hai ô</text>
+<circle cx="425" cy="79" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="79" r="6" fill="#1d4fa3"/>
+<circle cx="585" cy="79" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="79" r="6" fill="#1d4fa3"/>
+<text x="12" y="103" font-size="12.5" fill="#131c2c">Chấp nhận email đúng với mật khẩu trống</text>
+<circle cx="425" cy="99" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="99" r="6" fill="#1d4fa3"/>
+<circle cx="585" cy="99" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="99" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<text x="12" y="123" font-size="12.5" fill="#131c2c">Không kiểm tra email</text>
+<circle cx="425" cy="119" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="119" r="6" fill="#1d4fa3"/>
+<circle cx="585" cy="119" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="119" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<text x="12" y="143" font-size="12.5" fill="#131c2c">Không kiểm tra mật khẩu</text>
+<circle cx="425" cy="139" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="139" r="6" fill="#1d4fa3"/>
+<circle cx="585" cy="139" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="139" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<text x="12" y="163" font-size="12.5" fill="#131c2c">So khớp mật khẩu theo tiền tố</text>
+<circle cx="425" cy="159" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="505" cy="159" r="6" fill="#1d4fa3"/>
+<circle cx="585" cy="159" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="665" cy="159" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<line x1="0" x2="720" y1="178" y2="178" stroke="#d8dee8"/>
+<text x="0" y="196" font-size="13" fill="#131c2c" font-weight="600">Thông báo</text>
+<text x="12" y="217" font-size="12.5" fill="#131c2c">Tài khoản đúng nhưng báo lỗi</text>
+<circle cx="425" cy="213" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="213" r="6" fill="#1d4fa3"/>
+<circle cx="585" cy="213" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="213" r="6" fill="#1d4fa3"/>
+<text x="12" y="237" font-size="12.5" fill="#131c2c">Sai tài khoản nhưng không báo lỗi</text>
+<circle cx="425" cy="233" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="233" r="6" fill="#1d4fa3"/>
+<circle cx="585" cy="233" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="233" r="6" fill="#1d4fa3"/>
+<text x="12" y="257" font-size="12.5" fill="#131c2c">Sai nội dung thông báo lỗi</text>
+<circle cx="425" cy="253" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="253" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="585" cy="253" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="253" r="6" fill="#1d4fa3"/>
+<text x="12" y="277" font-size="12.5" fill="#131c2c">Bỏ trống ô nhưng không báo lỗi</text>
+<circle cx="425" cy="273" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="273" r="6" fill="#1d4fa3"/>
+<circle cx="585" cy="273" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="273" r="6" fill="#1d4fa3"/>
+<text x="12" y="297" font-size="12.5" fill="#131c2c">Đăng nhập thành công kèm thông báo lỗi giả</text>
+<circle cx="425" cy="293" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="293" r="6" fill="#1d4fa3"/>
+<circle cx="585" cy="293" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="665" cy="293" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<text x="12" y="317" font-size="12.5" fill="#131c2c">Chọn vai trò không có xác nhận</text>
+<circle cx="425" cy="313" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="313" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="585" cy="313" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="313" r="6" fill="#1d4fa3"/>
+<line x1="0" x2="720" y1="332" y2="332" stroke="#d8dee8"/>
+<text x="0" y="350" font-size="13" fill="#131c2c" font-weight="600">Thao tác</text>
+<text x="12" y="371" font-size="12.5" fill="#131c2c">Nút Đăng nhập không phản hồi với tài khoản đúng</text>
+<circle cx="425" cy="367" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="367" r="6" fill="#1d4fa3"/>
+<circle cx="585" cy="367" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="367" r="6" fill="#1d4fa3"/>
+<text x="12" y="391" font-size="12.5" fill="#131c2c">Phải bấm Đăng nhập hai lần</text>
+<circle cx="425" cy="387" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="387" r="6" fill="#1d4fa3"/>
+<circle cx="585" cy="387" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="387" r="6" fill="#1d4fa3"/>
+<text x="12" y="411" font-size="12.5" fill="#131c2c">Nút Đăng nhập bị vô hiệu hoá</text>
+<circle cx="425" cy="407" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="407" r="6" fill="#1d4fa3"/>
+<circle cx="585" cy="407" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="407" r="6" fill="#1d4fa3"/>
+<text x="12" y="431" font-size="12.5" fill="#131c2c">Phím Enter không gửi form</text>
+<circle cx="425" cy="427" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="505" cy="427" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="585" cy="427" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="427" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<text x="12" y="451" font-size="12.5" fill="#131c2c">Nút giảm counter không hoạt động</text>
+<circle cx="425" cy="447" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="505" cy="447" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="585" cy="447" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="447" r="6" fill="#1d4fa3"/>
+<text x="12" y="471" font-size="12.5" fill="#131c2c">Nút Đăng xuất không hoạt động</text>
+<circle cx="425" cy="467" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="467" r="6" fill="#1d4fa3"/>
+<circle cx="585" cy="467" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="467" r="6" fill="#1d4fa3"/>
+<line x1="0" x2="720" y1="486" y2="486" stroke="#d8dee8"/>
+<text x="0" y="504" font-size="13" fill="#131c2c" font-weight="600">Trạng thái</text>
+<text x="12" y="525" font-size="12.5" fill="#131c2c">Counter tăng sai bước</text>
+<circle cx="425" cy="521" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="505" cy="521" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="585" cy="521" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="521" r="6" fill="#1d4fa3"/>
+<text x="12" y="545" font-size="12.5" fill="#131c2c">Counter không reset khi đăng xuất</text>
+<circle cx="425" cy="541" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="505" cy="541" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="585" cy="541" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="541" r="6" fill="#1d4fa3"/>
+<text x="12" y="565" font-size="12.5" fill="#131c2c">Hiển thị sai vai trò đã chọn</text>
+<circle cx="425" cy="561" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="561" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="585" cy="561" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="561" r="6" fill="#1d4fa3"/>
+<text x="12" y="585" font-size="12.5" fill="#131c2c">Chỉ báo trang hiện tại không cập nhật</text>
+<circle cx="425" cy="581" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="505" cy="581" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="585" cy="581" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="581" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<line x1="0" x2="720" y1="600" y2="600" stroke="#d8dee8"/>
+<text x="0" y="618" font-size="13" fill="#131c2c" font-weight="600">Điều hướng</text>
+<text x="12" y="639" font-size="12.5" fill="#131c2c">URL không chuyển sang #dashboard sau đăng nhập</text>
+<circle cx="425" cy="635" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="635" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="585" cy="635" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="635" r="6" fill="#1d4fa3"/>
+<text x="12" y="659" font-size="12.5" fill="#131c2c">Link About mở nhầm Settings</text>
+<circle cx="425" cy="655" r="6" fill="#1d4fa3"/>
+<circle cx="505" cy="655" r="6" fill="#1d4fa3"/>
+<circle cx="585" cy="655" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="655" r="6" fill="#1d4fa3"/>
+<text x="12" y="679" font-size="12.5" fill="#131c2c">Nút &quot;Quay lại Dashboard&quot; trong Settings không hoạt động</text>
+<circle cx="425" cy="675" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="505" cy="675" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="585" cy="675" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="675" r="6" fill="#1d4fa3"/>
+<text x="12" y="699" font-size="12.5" fill="#131c2c">Link Profile không mở được</text>
+<circle cx="425" cy="695" r="5.25" fill="#ffffff" stroke="#76839a" stroke-width="1.5"/>
+<circle cx="505" cy="695" r="6" fill="#1d4fa3"/>
+<circle cx="585" cy="695" r="6" fill="#1d4fa3"/>
+<circle cx="665" cy="695" r="6" fill="#1d4fa3"/>
+<line x1="0" x2="720" y1="714" y2="714" stroke="#76839a"/>
+<text x="0" y="734" font-size="13" fill="#131c2c" font-weight="600">Tổng</text>
+<text x="425" y="734" font-size="13" fill="#131c2c" text-anchor="middle" font-weight="600">17/25</text>
+<text x="505" y="734" font-size="13" fill="#131c2c" text-anchor="middle" font-weight="600">15/25</text>
+<text x="585" y="734" font-size="13" fill="#131c2c" text-anchor="middle" font-weight="600">23/25</text>
+<text x="665" y="734" font-size="13" fill="#131c2c" text-anchor="middle" font-weight="600">18/25</text>
+</svg>

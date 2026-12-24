@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 736 172" width="736" height="172" role="img" aria-label="Số lỗi phát hiện trước và sau khi bổ sung phần tử quan sát" font-family="'Segoe UI', Arial, sans-serif">
+<rect x="-8" y="-8" width="736" height="172" fill="#ffffff"/>
+<rect x="0" y="3" width="13" height="13" rx="2" fill="#92b0e2"/>
+<text x="19" y="14" font-size="13" fill="#4b5870">Như thử nghiệm chính</text>
+<rect x="175" y="3" width="13" height="13" rx="2" fill="#1d4fa3"/>
+<text x="194" y="14" font-size="13" fill="#4b5870">Khi AI thấy thêm 3 phần tử hiển thị giá trị</text>
+<text x="0" y="74" font-size="13" fill="#131c2c">Yêu cầu chi tiết</text>
+<rect x="130" y="50" width="340" height="18" rx="2" fill="#92b0e2"/>
+<text x="478" y="64" font-size="13" fill="#131c2c" font-weight="600">17/25</text>
+<rect x="130" y="70" width="460" height="18" rx="2" fill="#1d4fa3"/>
+<text x="598" y="84" font-size="13" fill="#131c2c" font-weight="600">23/25</text>
+<text x="0" y="132" font-size="13" fill="#131c2c">Yêu cầu mơ hồ</text>
+<rect x="130" y="108" width="300" height="18" rx="2" fill="#92b0e2"/>
+<text x="438" y="122" font-size="13" fill="#131c2c" font-weight="600">15/25</text>
+<rect x="130" y="128" width="340" height="18" rx="2" fill="#1d4fa3"/>
+<text x="478" y="142" font-size="13" fill="#131c2c" font-weight="600">17/25</text>
+</svg>
