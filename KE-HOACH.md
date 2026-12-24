@@ -52,7 +52,7 @@ Xem tiến độ: gõ `/00` trong Claude Code, hoặc `.\00` trong PowerShell �
 ## F. Phần mở rộng
 
 - [x] **F1** (Claude; sau: D2; tuỳ chọn) Thiết kế và đăng ký thử nghiệm "tự phục hồi có che lỗi không", thêm lỗi mất hoặc thay nhầm phần tử (`web-test-agent/docs/rq3-addendum-v1.11-masking.md`)
-- [ ] **F2** (Claude; sau: F1; tuỳ chọn) Chạy F1. Điểm quyết định: không thấy lỗi bị che thì chỉ báo cáo ngắn, không làm thêm
+- [x] **F2** (Claude; sau: F1; tuỳ chọn) Chạy F1: có che lỗi, 19/502 cặp ở bộ chi tiết và 72/602 ở bộ mơ hồ; 1 và 3 lỗi mất hẳn khỏi cả bộ (`web-test-agent/docs/results/RQ3-MASKING.md`)
 - [x] **F3** (Bạn; kiểm: todomvc-freeze; tuỳ chọn) Duyệt và đóng băng 5 yêu cầu của TodoMVC
 - [~] **F4** (Claude; sau: F3, B4; tuỳ chọn) Đã thiết kế và đăng ký (`web-test-agent/docs/rq1-addendum-v1.10-todomvc.md`); đã gọi đủ 15 lượt Claude (34 kịch bản); còn lại: chạy trên bản sạch, báo kết quả
 - [x] **F5** (Claude; sau: D3; tuỳ chọn) Thiết kế và đăng ký thử nghiệm "cho AI thấy phần tử hiển thị giá trị" (`web-test-agent/docs/rq3-addendum-v1.8-observation.md`)

@@ -53,7 +53,7 @@ Chạy lại cùng các kịch bản với `--config full-agent --no-llm`, 2 l�
 | – trong đó thành "đạt" | 0 | 0 |
 | Ô chập chờn | 0 | 0 |
 
-- Tự phục hồi heuristic không che lỗi nào **trong 25 lỗi này**. Không suy ra rằng nó không bao giờ che lỗi: bộ lỗi không được thiết kế để thử điều đó (ví dụ thiếu lỗi làm mất hoặc thay nhầm phần tử), và phần LLM bị tắt.
+- Tự phục hồi heuristic không che lỗi nào **trong 25 lỗi này**. Không suy ra rằng nó không bao giờ che lỗi: bộ lỗi không được thiết kế để thử điều đó (ví dụ thiếu lỗi làm mất hoặc thay nhầm phần tử), và phần LLM bị tắt. *(Bổ sung 24/12/2026: thử nghiệm riêng với loại lỗi đó cho thấy **có** che lỗi, xem `RQ3-MASKING.md`.)*
 - Lượt chạy đầu bị ngắt khi máy ngủ và đã chạy lại toàn bộ (`docs/PROVENANCE-ADDENDA.md`). Cả 3 718 kết quả của lượt bị ngắt trùng với kết quả mới.
 
 ## Cách đọc và giới hạn

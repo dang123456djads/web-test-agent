@@ -84,8 +84,8 @@ Statuses: **implemented** = working code exercised by tests; **partial** = works
 - **Tests:** `tests/unit/healing.test.ts`, `healing-strategy.test.ts`, `tests/e2e/self-healing-e2e.test.ts`. (`healing-candidates.test.ts` imports only `src/report-v2/*`: it is a Reporter v2 test.)
 - **RQ:** **RQ2.**
 
-### Self-healing masking experiment (registered 2026-12-24, not run)
-- **Status:** design and programs ready; no run with a defect yet. Plan: `docs/rq3-addendum-v1.11-masking.md`.
+### Self-healing masking experiment (registered and run 2026-12-24)
+- **Status:** complete, 7,212 runs, no LLM. Rule-based healing hid defects in both scenario sets. Plan: `docs/rq3-addendum-v1.11-masking.md`; result: `docs/results/RQ3-MASKING.md`; data: `reports/masking-v1.11/`.
 - **Files:** `src/masking/operators.ts` (removes, replaces or renames a control from outside the page), `src/masking/analyze.ts`, `scripts/masking-matrix.ts`. `ExperimentRunner` has two optional hooks for it (`RunContext.prepare` / `inspect`); without them it behaves as before.
 - **Tests:** `tests/unit/masking-analyze.test.ts`, `tests/e2e/masking-operators-e2e.test.ts` (self-healing is not run on a defect there).
 - **Limits:** 13 controls of one small site; rule-based healing only, no LLM.
