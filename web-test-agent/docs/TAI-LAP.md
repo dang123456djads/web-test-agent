@@ -11,9 +11,11 @@ Tài liệu này dành cho người muốn kiểm tra kết quả trên máy c�
 ## Tải về
 
 ```bash
-git clone -c core.longpaths=true https://github.com/dang123456djads/web-test-agent.git
+git clone --branch tool/exploratory-sites -c core.longpaths=true https://github.com/dang123456djads/web-test-agent.git
 cd web-test-agent
 ```
+
+Phải ghi rõ nhánh `tool/exploratory-sites`: nhánh mặc định `main` là bản cũ, chưa có dữ liệu và công cụ này.
 
 Trên Windows **phải có `-c core.longpaths=true`**: vài file dữ liệu có tên rất dài, thiếu tuỳ chọn này thì git dừng giữa chừng và bỏ sót file. Nên đặt ở thư mục có đường dẫn ngắn.
 
@@ -99,7 +101,7 @@ Ngày 24/12/2026, Claude Code làm đúng các bước này theo yêu cầu củ
 
 **Một lần lỗi chưa rõ nguyên nhân.** Bài "matrix run" của `tools/baseline-runner` lỗi một lần, và chi tiết của lần đó không được giữ lại. Chạy lại 7 lần trên cùng bản tải về (2 lần cùng cả bộ, 2 lần riêng, 3 lần khi máy cố ý bị làm bận) đều đạt. Ở Mức 2, cả 520 lượt dùng công cụ này đều khớp dữ liệu gốc.
 
-Hai điểm khác một máy hoàn toàn mới: bản tải về lấy từ kho trên máy chứ không qua GitHub, và Chromium đã có sẵn từ trước.
+Mức 1 cũng đạt trên bản tải thẳng từ GitHub (commit `9242e57`). Hai điểm khác một máy hoàn toàn mới: Mức 2 chạy trên bản lấy từ kho trên máy, và Chromium đã có sẵn từ trước.
 
 ## Giới hạn
 
